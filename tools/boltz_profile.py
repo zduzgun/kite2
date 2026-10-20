@@ -81,20 +81,21 @@ class GpuSampler(threading.Thread):
 
     def __init__(self):
         super().__init__(daemon=True)
-        self.peak, self._stop = 0, threading.Event()
+        # `_stop` adı kullanılmaz: threading.Thread'in iç metodunu ezer (20.10.2026 hatası).
+        self.peak, self._halt = 0, threading.Event()
 
     def run(self):
-        while not self._stop.is_set():
+        while not self._halt.is_set():
             try:
                 out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
                                      capture_output=True, text=True, timeout=5).stdout
                 self.peak = max(self.peak, int(out.split()[0]))
             except Exception:
                 pass
-            self._stop.wait(1.0)
+            self._halt.wait(1.0)
 
     def stop(self):
-        self._stop.set()
+        self._halt.set()
         self.join()
         return self.peak
 
@@ -127,6 +128,8 @@ def main(argv=None):
     p.add_argument("--out", required=True, help="artifacts/<damga>_boltz_profile")
     a = p.parse_args(argv)
     require_cuda()
+    for d in CHILD_ENV.values():  # önbellek klasörleri yoksa PyTorch önbelleklemeyi kapatır
+        Path(d).mkdir(parents=True, exist_ok=True)
     ids = pick_ids(a.pick, a.n)
     allowed = set(dev_ids())
     if not set(ids) <= allowed:

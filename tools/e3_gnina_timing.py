@@ -95,7 +95,7 @@ def main(argv=None):
     (out / "yuk_izleme.json").write_text(json.dumps(load_log, indent=1))
     (out / "timing_summary.json").write_text(json.dumps(summ, indent=1, ensure_ascii=False))
     print(json.dumps(summ, indent=1, ensure_ascii=False))
-    return 0
+    return 3 if summ["hatalar"] else 0
 
 
 if __name__ == "__main__":

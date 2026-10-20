@@ -2,6 +2,25 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 1 Görev 5 tamam (Boltz duman testi ve süre profili); Görev 7 E3 GNINA kütüphanesi bekliyor
+
+- GPU koşusu 1 (`artifacts/20261020T195345Z_*`, günlük `artifacts/20261020T195345Z_plan1_gpu_run.log`; başarısız, saklandı):
+  - `boltz_profile.py` ilk vakadan sonra `TypeError: 'Event' object is not callable` ile çöktü. Neden: `GpuSampler`'daki `self._stop` adı `threading.Thread`'in iç metodunu eziyordu. İlk Boltz tahmini (10QH) başarılıydı.
+  - PyTorch çekirdek önbellek klasörü yoktu; uyarı verip önbelleği kapattı.
+  - E3: 60 GNINA koşusunun hepsi rc -6, "Error in dlopen for library libnvrtc.so.12". Kurulan 7 CUDA 12 paketi `ldd`'nin gördükleriydi; GNINA nvrtc'yi çalışma anında `dlopen` ile yüklüyor. Eski ortamda 15 paket vardı.
+  - E3 aracı hatalara rağmen çıkış 0 döndürüyordu.
+- Düzeltmeler: `_stop` yerine `_halt`, `test_gpu_sampler_start_stop` eklendi; önbellek klasörleri `main()` başında oluşturuluyor; `tools/wsl/run_plan1_gpu.sh` aşamaları `STAGES` ile seçilebilir; `e3_gnina_timing.py` hata varsa 3 döndürür.
+- GPU koşusu 2: önce `tests/boltz` 8 passed; ardından `STAGES="smoke profile" bash tools/wsl/run_plan1_gpu.sh`, 20:36:43 ile 23:05:27 UTC, tüm aşamalar çıkış 0. Günlük `artifacts/20261020T203643Z_plan1_gpu_run.log`; satırlar `artifacts/20261020T203643Z_boltz_smoke/`, `artifacts/20261020T203643Z_boltz_profile/`; özet `profile_summary.json`.
+- Sonuçlar (yalnız süre ve bellek, poz kalitesi bakılmadı; süre model yüklemeyi içerir; tohum 20261201, MSA boş, `--no_kernels`, RTX 4070 Laptop 8 GB):
+  - Duman testi (dev ilk 3, default): 3/3 model üretti; 340, 552, 641 token için 52,6, 120,3, 166,7 s.
+  - Profil default (dev 10, örnek tohumu 20261020): 10/10, medyan 93,4 s; 8I6I hariç medyan 76,5 s (44 ile 148 s).
+  - Profil fast (`--recycling_steps 0 --sampling_steps 50 --diffusion_samples 1`): 9/10, medyan 36,5 s (28 ile 56 s); 900 token altı vakalarda fast/default oranı medyan 0,48.
+  - 8I6I (949 token): default 7541 s (2 sa 6 dk), tepe GPU belleği 7894/8188 MiB; fast rc 1, `CUDA error: unspecified launch failure`. Yorum: ~950 token 8 GB kartın sınırında; bellek taşınca sürücü sistem belleğine taşıyor ve süre 50 kat artıyor ya da çekirdek çöküyor. Cep kırpma (DESIGN bölüm 4) hız için zorunlu.
+  - Süre token sayısıyla yaklaşık karesel artıyor (284 token 44 s, 641 token 167 s, default). Fast ayarda en küçük vakalar bile ~28 s; bunun önemli bir kısmı süreç başlatma ve model yükleme. Tarama modunda model bir kez yüklenmeli.
+- Bilinen sınırlar: profil 10 vaka; hız kapısı (medyan < 30 s) için kanıt değil, yalnız darboğaz yönü. Doğruluk ölçülmedi.
+- E3 (Görev 7): eksik CUDA 12 paketleri için kullanıcı onayı bekleniyor (önerilen: eski ortamın kalan 8 paketi aynı sürümlerle).
+- Sıradaki iş: Görev 6 Boltz kaynak notu (`docs/BOLTZ_NOTES.md`); onay gelince GNINA kütüphaneleri ve `STAGES=e3` koşusu.
+
 ## 20.10.2026: Plan 1 Görev 5 ve 7 kurulumları tamam (Boltz-2 ortamı, GNINA); disk düzeni
 
 - Yerel arama (kullanıcı isteği, indirmeden önce): KITE ve LIPDOCK'ta Boltz ağırlıkları, GNINA ikilisi ya da uygun PyTorch yok (hepsi kayıp WSL diskindeydi). Bulunan kayıtlar doğrulama için kullanıldı: KITE `artifacts/20261011T162214Z_bench_f2_boltz_memory/model_weights_receipt.json` (ağırlık SHA256), `setup_retry_execution.json` (`boltz==2.2.1 torch==2.14.1`), `artifacts/20261011T031647Z_bench_f2_gnina_local/protocol_freeze.json` (GNINA CUDA 12 kütüphane sürümleri), `artifacts/20261012T071014Z_bench_f3_stageB_prep/device_audit.json` (GNINA SHA256).

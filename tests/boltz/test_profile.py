@@ -33,6 +33,13 @@ def test_profile_refuses_without_cuda(monkeypatch):
         bp.require_cuda()
 
 
+def test_gpu_sampler_start_stop():
+    sampler = bp.GpuSampler()
+    sampler.start()
+    peak = sampler.stop()
+    assert isinstance(peak, int) and peak >= 0 and not sampler.is_alive()
+
+
 def test_holdout_ids_are_never_picked():
     holdout = set((ROOT / "splits/holdout_ids.txt").read_text().split())
     assert not set(bp.pick_ids("first", 3)) & holdout
