@@ -1,0 +1,1502 @@
+[
+ {
+  "pdb_id": "10GW",
+  "cpu": 0,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 34.46
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 108.08,
+   "kite_s": 23.2,
+   "vina_s": 52.9,
+   "feat_s": 28.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 13.84
+  }
+ },
+ {
+  "pdb_id": "31GL",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 28.18
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 52.49,
+   "kite_s": 10.9,
+   "vina_s": 15.3,
+   "feat_s": 22.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 15.51
+  }
+ },
+ {
+  "pdb_id": "35TM",
+  "cpu": 4,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 101.64
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 432.01,
+   "kite_s": 63.5,
+   "vina_s": 298.0,
+   "feat_s": 66.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 57.37
+  }
+ },
+ {
+  "pdb_id": "7FYG",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 28.3,
+   "kite_s": 8.6,
+   "vina_s": 5.1,
+   "feat_s": 11.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 26.88
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 6.59
+  }
+ },
+ {
+  "pdb_id": "7GWV",
+  "cpu": 8,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 29.9
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 36.79,
+   "kite_s": 10.6,
+   "vina_s": 9.7,
+   "feat_s": 13.6,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 10.46
+  }
+ },
+ {
+  "pdb_id": "7IEU",
+  "cpu": 10,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 34.46,
+   "kite_s": 9.5,
+   "vina_s": 10.1,
+   "feat_s": 12.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 27.92
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 8.05
+  }
+ },
+ {
+  "pdb_id": "7QOZ",
+  "cpu": 12,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 125.09
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 567.78,
+   "kite_s": 38.0,
+   "vina_s": 448.7,
+   "feat_s": 77.3,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 96.55
+  }
+ },
+ {
+  "pdb_id": "7XPI",
+  "cpu": 14,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 533.45,
+   "kite_s": 45.8,
+   "vina_s": 417.7,
+   "feat_s": 66.4,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 349.92
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 163.69
+  }
+ },
+ {
+  "pdb_id": "7XZK",
+  "cpu": 0,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 128.14,
+   "kite_s": 33.0,
+   "vina_s": 70.8,
+   "feat_s": 20.9,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 50.43
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 29.1
+  }
+ },
+ {
+  "pdb_id": "8B5M",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 32.81
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 36.74,
+   "kite_s": 13.0,
+   "vina_s": 7.5,
+   "feat_s": 13.2,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 5.87
+  }
+ },
+ {
+  "pdb_id": "8BAS",
+  "cpu": 4,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 237.58
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 443.01,
+   "kite_s": 92.8,
+   "vina_s": 289.3,
+   "feat_s": 57.3,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 89.33
+  }
+ },
+ {
+  "pdb_id": "8BDB",
+  "cpu": 6,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 26.92
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 100.75,
+   "kite_s": 30.9,
+   "vina_s": 42.7,
+   "feat_s": 24.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 20.72
+  }
+ },
+ {
+  "pdb_id": "8C8V",
+  "cpu": 8,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 58.83
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 118.96,
+   "kite_s": 26.9,
+   "vina_s": 63.2,
+   "feat_s": 25.9,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 36.15
+  }
+ },
+ {
+  "pdb_id": "8CJJ",
+  "cpu": 10,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 59.44,
+   "kite_s": 11.4,
+   "vina_s": 26.1,
+   "feat_s": 19.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 42.07
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 21.86
+  }
+ },
+ {
+  "pdb_id": "8CJL",
+  "cpu": 12,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 80.73
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 110.86,
+   "kite_s": 23.6,
+   "vina_s": 48.4,
+   "feat_s": 34.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 20.19
+  }
+ },
+ {
+  "pdb_id": "8CRC",
+  "cpu": 14,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 51.14
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 60.45,
+   "kite_s": 15.3,
+   "vina_s": 16.2,
+   "feat_s": 24.9,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 8.04
+  }
+ },
+ {
+  "pdb_id": "8ERD",
+  "cpu": 0,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 57.68,
+   "kite_s": 12.0,
+   "vina_s": 23.1,
+   "feat_s": 19.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 37.72
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 18.71
+  }
+ },
+ {
+  "pdb_id": "8FRK",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 95.33
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 207.79,
+   "kite_s": 20.5,
+   "vina_s": 146.5,
+   "feat_s": 36.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 72.17
+  }
+ },
+ {
+  "pdb_id": "8FTA",
+  "cpu": 4,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 74.6
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 84.0,
+   "kite_s": 23.0,
+   "vina_s": 15.8,
+   "feat_s": 39.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 7.02
+  }
+ },
+ {
+  "pdb_id": "8GZX",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 98.83,
+   "kite_s": 22.1,
+   "vina_s": 52.3,
+   "feat_s": 21.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 47.69
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 25.96
+  }
+ },
+ {
+  "pdb_id": "8OKE",
+  "cpu": 8,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 27.11
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 42.89,
+   "kite_s": 11.4,
+   "vina_s": 11.0,
+   "feat_s": 17.2,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 9.78
+  }
+ },
+ {
+  "pdb_id": "8PFL",
+  "cpu": 10,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 86.67
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 141.13,
+   "kite_s": 20.2,
+   "vina_s": 85.5,
+   "feat_s": 32.3,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 66.37
+  }
+ },
+ {
+  "pdb_id": "8Q5X",
+  "cpu": 12,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 201.32,
+   "kite_s": 53.2,
+   "vina_s": 99.7,
+   "feat_s": 44.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 51.42
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 23.56
+  }
+ },
+ {
+  "pdb_id": "8QCH",
+  "cpu": 14,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 77.17
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 142.4,
+   "kite_s": 41.0,
+   "vina_s": 57.2,
+   "feat_s": 40.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 18.5
+  }
+ },
+ {
+  "pdb_id": "8QUB",
+  "cpu": 0,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 24.55
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 32.04,
+   "kite_s": 11.2,
+   "vina_s": 5.0,
+   "feat_s": 12.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 6.14
+  }
+ },
+ {
+  "pdb_id": "8RAY",
+  "cpu": 2,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 140.67,
+   "kite_s": 40.8,
+   "vina_s": 71.7,
+   "feat_s": 24.3,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 59.66
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 35.89
+  }
+ },
+ {
+  "pdb_id": "8RCX",
+  "cpu": 4,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 74.01,
+   "kite_s": 15.8,
+   "vina_s": 22.9,
+   "feat_s": 30.9,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 43.36
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 12.45
+  }
+ },
+ {
+  "pdb_id": "8RHU",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 489.66,
+   "kite_s": 39.4,
+   "vina_s": 406.5,
+   "feat_s": 40.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 208.17
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 120.79
+  }
+ },
+ {
+  "pdb_id": "8S4V",
+  "cpu": 8,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 63.59,
+   "kite_s": 12.9,
+   "vina_s": 30.0,
+   "feat_s": 17.4,
+   "n_kite": 9,
+   "n_vina": 4
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 40.6
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 29.15
+  }
+ },
+ {
+  "pdb_id": "8T27",
+  "cpu": 10,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 34.27
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 63.16,
+   "kite_s": 18.3,
+   "vina_s": 25.3,
+   "feat_s": 16.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 13.94
+  }
+ },
+ {
+  "pdb_id": "8UFP",
+  "cpu": 12,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 37.0
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 39.41,
+   "kite_s": 9.9,
+   "vina_s": 9.4,
+   "feat_s": 17.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 9.64
+  }
+ },
+ {
+  "pdb_id": "8VHU",
+  "cpu": 14,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 121.13
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 188.37,
+   "kite_s": 32.9,
+   "vina_s": 108.7,
+   "feat_s": 42.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 34.86
+  }
+ },
+ {
+  "pdb_id": "8YHH",
+  "cpu": 0,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 97.65,
+   "kite_s": 24.6,
+   "vina_s": 49.7,
+   "feat_s": 20.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 44.34
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 23.66
+  }
+ },
+ {
+  "pdb_id": "8Z12",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 155.62
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 683.22,
+   "kite_s": 45.8,
+   "vina_s": 559.1,
+   "feat_s": 74.4,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 118.12
+  }
+ },
+ {
+  "pdb_id": "9G34",
+  "cpu": 4,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 208.27,
+   "kite_s": 19.2,
+   "vina_s": 159.7,
+   "feat_s": 26.4,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 136.41
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 61.16
+  }
+ },
+ {
+  "pdb_id": "9HDX",
+  "cpu": 6,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 48.31
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 107.09,
+   "kite_s": 32.1,
+   "vina_s": 35.9,
+   "feat_s": 35.2,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 12.43
+  }
+ },
+ {
+  "pdb_id": "9HJ4",
+  "cpu": 8,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 110.57,
+   "kite_s": 19.5,
+   "vina_s": 67.4,
+   "feat_s": 20.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 52.0
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 29.73
+  }
+ },
+ {
+  "pdb_id": "9IAY",
+  "cpu": 10,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 48.48
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 97.96,
+   "kite_s": 22.8,
+   "vina_s": 51.6,
+   "feat_s": 20.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 26.22
+  }
+ },
+ {
+  "pdb_id": "9JAC",
+  "cpu": 12,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 36.31
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 75.05,
+   "kite_s": 21.0,
+   "vina_s": 31.4,
+   "feat_s": 19.3,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 16.16
+  }
+ },
+ {
+  "pdb_id": "9JV9",
+  "cpu": 14,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 82.11,
+   "kite_s": 23.5,
+   "vina_s": 23.6,
+   "feat_s": 30.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 31.39
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 12.23
+  }
+ },
+ {
+  "pdb_id": "9KE7",
+  "cpu": 0,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 25.81,
+   "kite_s": 7.5,
+   "vina_s": 5.0,
+   "feat_s": 10.2,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 23.92
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 6.04
+  }
+ },
+ {
+  "pdb_id": "9KO5",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 58.77
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 82.32,
+   "kite_s": 24.4,
+   "vina_s": 26.7,
+   "feat_s": 27.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 10.84
+  }
+ },
+ {
+  "pdb_id": "9KWW",
+  "cpu": 4,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 46.89
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 55.22,
+   "kite_s": 15.2,
+   "vina_s": 12.3,
+   "feat_s": 23.6,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 5.48
+  }
+ },
+ {
+  "pdb_id": "9LMJ",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 68.38,
+   "kite_s": 23.2,
+   "vina_s": 20.0,
+   "feat_s": 20.9,
+   "n_kite": 5,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 28.59
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 9.51
+  }
+ },
+ {
+  "pdb_id": "9LXM",
+  "cpu": 8,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 129.64
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 658.27,
+   "kite_s": 31.4,
+   "vina_s": 559.4,
+   "feat_s": 63.9,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 102.4
+  }
+ },
+ {
+  "pdb_id": "9M56",
+  "cpu": 10,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 172.08,
+   "kite_s": 24.8,
+   "vina_s": 116.7,
+   "feat_s": 27.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 80.46
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 56.6
+  }
+ },
+ {
+  "pdb_id": "9MB3",
+  "cpu": 12,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 70.97,
+   "kite_s": 16.2,
+   "vina_s": 28.8,
+   "feat_s": 22.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 40.99
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 23.82
+  }
+ },
+ {
+  "pdb_id": "9OBI",
+  "cpu": 14,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 144.4
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 262.51,
+   "kite_s": 20.4,
+   "vina_s": 207.0,
+   "feat_s": 32.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 107.46
+  }
+ },
+ {
+  "pdb_id": "9OVQ",
+  "cpu": 0,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 54.5
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 89.39,
+   "kite_s": 15.0,
+   "vina_s": 46.3,
+   "feat_s": 24.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 31.15
+  }
+ },
+ {
+  "pdb_id": "9PCA",
+  "cpu": 2,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 121.61
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 189.04,
+   "kite_s": 42.7,
+   "vina_s": 89.3,
+   "feat_s": 53.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 36.13
+  }
+ },
+ {
+  "pdb_id": "9Q8F",
+  "cpu": 4,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 565.76,
+   "kite_s": 44.1,
+   "vina_s": 428.4,
+   "feat_s": 89.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 356.06
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 150.5
+  }
+ },
+ {
+  "pdb_id": "9QN5",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 191.6,
+   "kite_s": 58.9,
+   "vina_s": 105.3,
+   "feat_s": 23.8,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 61.28
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 37.21
+  }
+ },
+ {
+  "pdb_id": "9QSN",
+  "cpu": 8,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 353.36
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 435.14,
+   "kite_s": 92.2,
+   "vina_s": 295.8,
+   "feat_s": 43.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 133.03
+  }
+ },
+ {
+  "pdb_id": "9RAK",
+  "cpu": 10,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 147.58
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 274.82,
+   "kite_s": 25.7,
+   "vina_s": 216.7,
+   "feat_s": 29.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 115.16
+  }
+ },
+ {
+  "pdb_id": "9RLX",
+  "cpu": 12,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 47.14
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 71.45,
+   "kite_s": 13.9,
+   "vina_s": 32.6,
+   "feat_s": 21.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 25.48
+  }
+ },
+ {
+  "pdb_id": "9RYG",
+  "cpu": 14,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 34.48,
+   "kite_s": 10.8,
+   "vina_s": 7.4,
+   "feat_s": 13.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 16.4
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 6.74
+  }
+ },
+ {
+  "pdb_id": "9TCH",
+  "cpu": 0,
+  "order": [
+   "gnina_cpu",
+   "kite_judge"
+  ],
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 58.13
+  },
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 141.99,
+   "kite_s": 25.9,
+   "vina_s": 89.6,
+   "feat_s": 23.1,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 34.74
+  }
+ },
+ {
+  "pdb_id": "9V34",
+  "cpu": 2,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 85.07,
+   "kite_s": 25.7,
+   "vina_s": 37.2,
+   "feat_s": 18.7,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 43.52
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 27.15
+  }
+ },
+ {
+  "pdb_id": "9VPF",
+  "cpu": 4,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 631.4,
+   "kite_s": 90.4,
+   "vina_s": 492.2,
+   "feat_s": 45.0,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 139.5
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 121.21
+  }
+ },
+ {
+  "pdb_id": "9WYC",
+  "cpu": 6,
+  "order": [
+   "kite_judge",
+   "gnina_cpu"
+  ],
+  "kite_judge": {
+   "rc": 0,
+   "wall_s": 92.05,
+   "kite_s": 12.9,
+   "vina_s": 55.4,
+   "feat_s": 20.5,
+   "n_kite": 9,
+   "n_vina": 5
+  },
+  "gnina_cpu": {
+   "rc": 0,
+   "wall_s": 53.17
+  },
+  "gnina_gpu": {
+   "rc": 0,
+   "wall_s": 34.18
+  }
+ }
+]

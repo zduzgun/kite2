@@ -1,0 +1,2807 @@
+[
+ {
+  "t": 1792387976.1,
+  "load": [
+   "0.08",
+   "0.66",
+   "1.22"
+  ],
+  "top": [
+   "13.8 python",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd",
+   "0.0 systemd-journal"
+  ]
+ },
+ {
+  "t": 1792388006.1,
+  "load": [
+   "3.36",
+   "1.40",
+   "1.45"
+  ],
+  "top": [
+   "100 vina",
+   "99.2 python",
+   "97.6 gnina",
+   "97.5 gnina",
+   "97.3 gnina",
+   "96.9 gnina",
+   "92.1 gnina"
+  ]
+ },
+ {
+  "t": 1792388036.1,
+  "load": [
+   "5.27",
+   "2.05",
+   "1.66"
+  ],
+  "top": [
+   "99.8 vina",
+   "99.2 gnina",
+   "98.8 gnina",
+   "98.8 gnina",
+   "93.9 python",
+   "92.3 vina",
+   "89.4 vina"
+  ]
+ },
+ {
+  "t": 1792388066.1,
+  "load": [
+   "6.35",
+   "2.62",
+   "1.87"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.2 gnina",
+   "98.5 gnina",
+   "86.5 gnina",
+   "65.9 gnina",
+   "52.5 python",
+   "49.8 vina"
+  ]
+ },
+ {
+  "t": 1792388096.1,
+  "load": [
+   "7.06",
+   "3.15",
+   "2.07"
+  ],
+  "top": [
+   "100 vina",
+   "99.9 vina",
+   "99.8 python",
+   "99.4 gnina",
+   "60.4 python",
+   "51.2 gnina",
+   "49.8 python"
+  ]
+ },
+ {
+  "t": 1792388126.1,
+  "load": [
+   "7.43",
+   "3.61",
+   "2.26"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.9 python",
+   "99.8 vina",
+   "99.6 python",
+   "99.3 gnina",
+   "78.1 python",
+   "55.3 vina"
+  ]
+ },
+ {
+  "t": 1792388156.1,
+  "load": [
+   "7.72",
+   "4.05",
+   "2.45"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.6 vina",
+   "99.6 gnina",
+   "99.5 vina",
+   "99.4 vina",
+   "90.0 vina",
+   "73.2 python"
+  ]
+ },
+ {
+  "t": 1792388186.1,
+  "load": [
+   "7.89",
+   "4.45",
+   "2.63"
+  ],
+  "top": [
+   "100 python",
+   "99.9 vina",
+   "99.1 gnina",
+   "98.7 vina",
+   "98.6 gnina",
+   "50.4 gnina",
+   "49.9 vina"
+  ]
+ },
+ {
+  "t": 1792388216.1,
+  "load": [
+   "7.94",
+   "4.79",
+   "2.80"
+  ],
+  "top": [
+   "100 vina",
+   "99.6 gnina",
+   "98.5 vina",
+   "78.9 vina",
+   "58.3 python",
+   "50.3 gnina",
+   "49.8 vina"
+  ]
+ },
+ {
+  "t": 1792388246.1,
+  "load": [
+   "7.96",
+   "5.10",
+   "2.97"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "91.9 vina",
+   "70.5 vina",
+   "53.6 python",
+   "50.3 gnina",
+   "49.9 gnina"
+  ]
+ },
+ {
+  "t": 1792388276.1,
+  "load": [
+   "8.05",
+   "5.39",
+   "3.14"
+  ],
+  "top": [
+   "98.5 vina",
+   "87.2 vina",
+   "83.3 vina",
+   "66.5 vina",
+   "50.2 gnina",
+   "49.9 vina",
+   "49.7 python"
+  ]
+ },
+ {
+  "t": 1792388306.1,
+  "load": [
+   "8.03",
+   "5.64",
+   "3.29"
+  ],
+  "top": [
+   "99.7 gnina",
+   "98.9 gnina",
+   "83.2 vina",
+   "63.5 vina",
+   "50.4 vina",
+   "50.1 vina",
+   "50.0 python"
+  ]
+ },
+ {
+  "t": 1792388336.1,
+  "load": [
+   "8.02",
+   "5.87",
+   "3.44"
+  ],
+  "top": [
+   "99.9 gnina",
+   "99.5 python",
+   "82.3 vina",
+   "61.4 vina",
+   "50.0 vina",
+   "48.6 vina",
+   "43.7 python"
+  ]
+ },
+ {
+  "t": 1792388366.1,
+  "load": [
+   "8.09",
+   "6.09",
+   "3.60"
+  ],
+  "top": [
+   "99.8 gnina",
+   "99.4 vina",
+   "83.8 vina",
+   "59.8 vina",
+   "53.4 python",
+   "49.4 vina",
+   "46.5 vina"
+  ]
+ },
+ {
+  "t": 1792388396.1,
+  "load": [
+   "8.05",
+   "6.27",
+   "3.74"
+  ],
+  "top": [
+   "99.8 vina",
+   "99.7 python",
+   "99.2 gnina",
+   "85.1 vina",
+   "62.5 vina",
+   "45.0 vina",
+   "34.8 vina"
+  ]
+ },
+ {
+  "t": 1792388426.1,
+  "load": [
+   "8.03",
+   "6.44",
+   "3.87"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.7 vina",
+   "96.0 gnina",
+   "86.2 vina",
+   "66.5 vina",
+   "57.7 python",
+   "49.5 python"
+  ]
+ },
+ {
+  "t": 1792388456.1,
+  "load": [
+   "8.02",
+   "6.59",
+   "4.01"
+  ],
+  "top": [
+   "99.8 vina",
+   "99.2 gnina",
+   "99.1 vina",
+   "98.5 gnina",
+   "69.7 vina",
+   "33.5 vina",
+   "30.3 vina"
+  ]
+ },
+ {
+  "t": 1792388486.1,
+  "load": [
+   "8.09",
+   "6.74",
+   "4.14"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.7 gnina",
+   "70.0 vina",
+   "49.9 python",
+   "49.3 vina",
+   "49.3 vina",
+   "48.8 gnina"
+  ]
+ },
+ {
+  "t": 1792388516.1,
+  "load": [
+   "8.13",
+   "6.88",
+   "4.27"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.7 gnina",
+   "97.2 gnina",
+   "68.4 vina",
+   "49.9 python",
+   "49.3 gnina",
+   "47.8 gnina"
+  ]
+ },
+ {
+  "t": 1792388546.2,
+  "load": [
+   "8.08",
+   "6.99",
+   "4.39"
+  ],
+  "top": [
+   "99.9 vina",
+   "98.9 python",
+   "98.8 python",
+   "67.0 vina",
+   "51.0 vina",
+   "49.8 vina",
+   "49.6 gnina"
+  ]
+ },
+ {
+  "t": 1792388576.2,
+  "load": [
+   "8.04",
+   "7.09",
+   "4.51"
+  ],
+  "top": [
+   "99.9 vina",
+   "65.8 vina",
+   "58.3 vina",
+   "50.7 gnina",
+   "49.9 vina",
+   "49.8 python",
+   "49.2 python"
+  ]
+ },
+ {
+  "t": 1792388606.2,
+  "load": [
+   "8.03",
+   "7.18",
+   "4.62"
+  ],
+  "top": [
+   "100 vina",
+   "72.2 python",
+   "60.5 vina",
+   "50.5 gnina",
+   "49.8 vina",
+   "49.7 python",
+   "49.6 vina"
+  ]
+ },
+ {
+  "t": 1792388636.2,
+  "load": [
+   "8.17",
+   "7.29",
+   "4.74"
+  ],
+  "top": [
+   "100 vina",
+   "99.7 vina",
+   "59.3 vina",
+   "50.4 gnina",
+   "49.8 vina",
+   "48.5 vina",
+   "48.4 vina"
+  ]
+ },
+ {
+  "t": 1792388666.2,
+  "load": [
+   "8.23",
+   "7.39",
+   "4.85"
+  ],
+  "top": [
+   "99.9 vina",
+   "98.4 vina",
+   "50.3 gnina",
+   "48.8 vina",
+   "48.2 vina",
+   "47.7 gnina",
+   "47.6 vina"
+  ]
+ },
+ {
+  "t": 1792388696.2,
+  "load": [
+   "8.28",
+   "7.48",
+   "4.97"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "99.9 python",
+   "97.8 gnina",
+   "93.8 gnina",
+   "67.8 python",
+   "50.8 gnina"
+  ]
+ },
+ {
+  "t": 1792388726.2,
+  "load": [
+   "8.33",
+   "7.57",
+   "5.07"
+  ],
+  "top": [
+   "100 vina",
+   "99.5 gnina",
+   "99.5 gnina",
+   "90.9 python",
+   "88.2 vina",
+   "72.7 python",
+   "61.9 gnina"
+  ]
+ },
+ {
+  "t": 1792388756.2,
+  "load": [
+   "8.20",
+   "7.61",
+   "5.17"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "100 vina",
+   "99.8 gnina",
+   "99.6 gnina",
+   "99.1 python",
+   "90.0 vina"
+  ]
+ },
+ {
+  "t": 1792388786.2,
+  "load": [
+   "8.18",
+   "7.66",
+   "5.27"
+  ],
+  "top": [
+   "100 python",
+   "99.6 vina",
+   "99.2 gnina",
+   "98.1 vina",
+   "95.7 vina",
+   "55.1 gnina",
+   "49.9 gnina"
+  ]
+ },
+ {
+  "t": 1792388816.2,
+  "load": [
+   "8.18",
+   "7.71",
+   "5.36"
+  ],
+  "top": [
+   "100 vina",
+   "99.7 gnina",
+   "99.3 vina",
+   "90.9 vina",
+   "87.0 python",
+   "84.3 vina",
+   "54.6 gnina"
+  ]
+ },
+ {
+  "t": 1792388846.2,
+  "load": [
+   "8.18",
+   "7.76",
+   "5.45"
+  ],
+  "top": [
+   "99.8 vina",
+   "99.7 gnina",
+   "99.6 vina",
+   "98.8 gnina",
+   "77.2 vina",
+   "54.4 gnina",
+   "49.8 python"
+  ]
+ },
+ {
+  "t": 1792388876.2,
+  "load": [
+   "8.11",
+   "7.78",
+   "5.53"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.8 gnina",
+   "99.8 vina",
+   "99.0 gnina",
+   "98.9 gnina",
+   "75.2 python",
+   "72.2 vina"
+  ]
+ },
+ {
+  "t": 1792388906.2,
+  "load": [
+   "8.06",
+   "7.81",
+   "5.61"
+  ],
+  "top": [
+   "99.8 vina",
+   "99.8 vina",
+   "99.7 gnina",
+   "99.6 gnina",
+   "98.8 python",
+   "94.7 gnina",
+   "68.8 vina"
+  ]
+ },
+ {
+  "t": 1792388936.2,
+  "load": [
+   "8.04",
+   "7.83",
+   "5.69"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.8 vina",
+   "99.6 vina",
+   "99.3 python",
+   "98.9 gnina",
+   "98.2 vina",
+   "90.9 python"
+  ]
+ },
+ {
+  "t": 1792388966.2,
+  "load": [
+   "8.17",
+   "7.88",
+   "5.77"
+  ],
+  "top": [
+   "99.8 python",
+   "99.5 vina",
+   "99.0 vina",
+   "96.9 vina",
+   "85.3 vina",
+   "77.9 python",
+   "69.8 vina"
+  ]
+ },
+ {
+  "t": 1792388996.2,
+  "load": [
+   "8.10",
+   "7.89",
+   "5.85"
+  ],
+  "top": [
+   "98.9 gnina",
+   "97.2 vina",
+   "96.8 gnina",
+   "73.0 vina",
+   "64.7 python",
+   "62.1 vina",
+   "49.5 gnina"
+  ]
+ },
+ {
+  "t": 1792389026.2,
+  "load": [
+   "8.06",
+   "7.90",
+   "5.92"
+  ],
+  "top": [
+   "72.7 vina",
+   "70.7 gnina",
+   "55.5 vina",
+   "49.9 python",
+   "49.8 gnina",
+   "49.3 gnina",
+   "47.9 gnina"
+  ]
+ },
+ {
+  "t": 1792389056.2,
+  "load": [
+   "8.04",
+   "7.91",
+   "5.98"
+  ],
+  "top": [
+   "99.4 gnina",
+   "96.3 python",
+   "70.7 vina",
+   "63.1 gnina",
+   "54.5 vina",
+   "49.9 python",
+   "48.8 python"
+  ]
+ },
+ {
+  "t": 1792389086.2,
+  "load": [
+   "8.09",
+   "7.94",
+   "6.06"
+  ],
+  "top": [
+   "100 vina",
+   "99.8 gnina",
+   "79.3 python",
+   "69.1 vina",
+   "59.1 gnina",
+   "53.3 vina",
+   "50.0 vina"
+  ]
+ },
+ {
+  "t": 1792389116.2,
+  "load": [
+   "8.12",
+   "7.96",
+   "6.12"
+  ],
+  "top": [
+   "100 python",
+   "100 vina",
+   "99.8 gnina",
+   "99.0 gnina",
+   "69.3 vina",
+   "61.0 gnina",
+   "52.6 vina"
+  ]
+ },
+ {
+  "t": 1792389146.3,
+  "load": [
+   "8.07",
+   "7.97",
+   "6.19"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "99.9 vina",
+   "99.9 gnina",
+   "99.7 gnina",
+   "99.5 gnina",
+   "53.6 vina"
+  ]
+ },
+ {
+  "t": 1792389176.3,
+  "load": [
+   "8.04",
+   "7.97",
+   "6.24"
+  ],
+  "top": [
+   "100 python",
+   "100 vina",
+   "99.8 gnina",
+   "99.0 python",
+   "98.4 gnina",
+   "93.6 gnina",
+   "53.0 vina"
+  ]
+ },
+ {
+  "t": 1792389206.3,
+  "load": [
+   "8.18",
+   "8.01",
+   "6.31"
+  ],
+  "top": [
+   "101 vina",
+   "100 vina",
+   "99.8 gnina",
+   "99.6 vina",
+   "99.6 gnina",
+   "99.3 gnina",
+   "72.2 python"
+  ]
+ },
+ {
+  "t": 1792389236.3,
+  "load": [
+   "8.16",
+   "8.02",
+   "6.37"
+  ],
+  "top": [
+   "99.8 gnina",
+   "99.7 vina",
+   "99.7 vina",
+   "99.6 python",
+   "99.5 gnina",
+   "98.5 gnina",
+   "52.3 vina"
+  ]
+ },
+ {
+  "t": 1792389266.3,
+  "load": [
+   "8.10",
+   "8.02",
+   "6.43"
+  ],
+  "top": [
+   "100 python",
+   "99.8 vina",
+   "99.7 vina",
+   "99.5 gnina",
+   "98.5 gnina",
+   "90.2 python",
+   "52.3 vina"
+  ]
+ },
+ {
+  "t": 1792389296.3,
+  "load": [
+   "8.06",
+   "8.02",
+   "6.48"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.8 vina",
+   "99.7 gnina",
+   "99.6 vina",
+   "87.9 gnina",
+   "56.0 python",
+   "52.1 vina"
+  ]
+ },
+ {
+  "t": 1792389326.3,
+  "load": [
+   "8.09",
+   "8.03",
+   "6.53"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.8 vina",
+   "91.8 vina",
+   "81.1 gnina",
+   "51.9 vina",
+   "49.9 vina",
+   "49.5 gnina"
+  ]
+ },
+ {
+  "t": 1792389356.3,
+  "load": [
+   "8.05",
+   "8.03",
+   "6.58"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.9 vina",
+   "84.0 vina",
+   "76.3 gnina",
+   "51.7 vina",
+   "49.9 vina",
+   "49.9 vina"
+  ]
+ },
+ {
+  "t": 1792389386.3,
+  "load": [
+   "8.03",
+   "8.02",
+   "6.63"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.8 vina",
+   "99.0 gnina",
+   "78.7 vina",
+   "65.1 vina",
+   "51.6 vina",
+   "49.9 gnina"
+  ]
+ },
+ {
+  "t": 1792389416.3,
+  "load": [
+   "8.02",
+   "8.02",
+   "6.67"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.9 vina",
+   "99.6 gnina",
+   "76.4 vina",
+   "74.7 vina",
+   "51.4 vina",
+   "49.7 gnina"
+  ]
+ },
+ {
+  "t": 1792389446.3,
+  "load": [
+   "8.08",
+   "8.03",
+   "6.72"
+  ],
+  "top": [
+   "100 vina",
+   "99.9 vina",
+   "99.9 gnina",
+   "99.4 gnina",
+   "97.4 vina",
+   "71.8 vina",
+   "52.7 vina"
+  ]
+ },
+ {
+  "t": 1792389476.3,
+  "load": [
+   "8.05",
+   "8.03",
+   "6.76"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.9 vina",
+   "99.8 gnina",
+   "99.5 gnina",
+   "98.5 gnina",
+   "69.5 vina",
+   "55.4 vina"
+  ]
+ },
+ {
+  "t": 1792389506.3,
+  "load": [
+   "8.03",
+   "8.03",
+   "6.80"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "99.9 gnina",
+   "99.7 vina",
+   "99.5 gnina",
+   "67.6 vina",
+   "62.2 python"
+  ]
+ },
+ {
+  "t": 1792389536.3,
+  "load": [
+   "8.02",
+   "8.02",
+   "6.84"
+  ],
+  "top": [
+   "100 vina",
+   "99.9 vina",
+   "99.1 python",
+   "98.1 gnina",
+   "95.9 vina",
+   "86.6 vina",
+   "66.0 vina"
+  ]
+ },
+ {
+  "t": 1792389566.3,
+  "load": [
+   "8.07",
+   "8.03",
+   "6.89"
+  ],
+  "top": [
+   "100 vina",
+   "99.8 vina",
+   "99.1 gnina",
+   "64.7 vina",
+   "52.5 python",
+   "49.9 gnina",
+   "49.3 vina"
+  ]
+ },
+ {
+  "t": 1792389596.3,
+  "load": [
+   "8.04",
+   "8.03",
+   "6.92"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.7 python",
+   "95.3 vina",
+   "63.6 vina",
+   "49.9 gnina",
+   "49.9 python",
+   "49.7 vina"
+  ]
+ },
+ {
+  "t": 1792389626.3,
+  "load": [
+   "8.02",
+   "8.03",
+   "6.96"
+  ],
+  "top": [
+   "100 vina",
+   "99.9 vina",
+   "99.5 vina",
+   "99.5 vina",
+   "91.6 vina",
+   "72.9 python",
+   "62.7 vina"
+  ]
+ },
+ {
+  "t": 1792389656.3,
+  "load": [
+   "8.07",
+   "8.04",
+   "7.00"
+  ],
+  "top": [
+   "99.9 vina",
+   "99.9 vina",
+   "99.7 vina",
+   "99.2 gnina",
+   "88.4 vina",
+   "61.8 vina",
+   "49.9 python"
+  ]
+ },
+ {
+  "t": 1792389686.3,
+  "load": [
+   "8.04",
+   "8.03",
+   "7.03"
+  ],
+  "top": [
+   "100 vina",
+   "100 vina",
+   "99.7 vina",
+   "85.7 vina",
+   "61.3 vina",
+   "50.0 python",
+   "50.0 vina"
+  ]
+ },
+ {
+  "t": 1792389716.3,
+  "load": [
+   "7.71",
+   "7.95",
+   "7.04"
+  ],
+  "top": [
+   "100 vina",
+   "99.1 gnina",
+   "60.6 vina",
+   "50.0 python",
+   "49.9 vina",
+   "30.2 python",
+   "28.5 vina"
+  ]
+ },
+ {
+  "t": 1792389746.3,
+  "load": [
+   "7.10",
+   "7.78",
+   "7.01"
+  ],
+  "top": [
+   "100 vina",
+   "99.7 gnina",
+   "60.1 vina",
+   "50.0 python",
+   "50.0 vina",
+   "49.9 vina",
+   "25.2 python"
+  ]
+ },
+ {
+  "t": 1792389776.3,
+  "load": [
+   "6.33",
+   "7.53",
+   "6.95"
+  ],
+  "top": [
+   "101 vina",
+   "50.2 vina",
+   "50.0 vina",
+   "49.7 vina",
+   "48.4 vina",
+   "40.0 python",
+   "21.6 python"
+  ]
+ },
+ {
+  "t": 1792389806.4,
+  "load": [
+   "5.52",
+   "7.22",
+   "6.86"
+  ],
+  "top": [
+   "49.9 vina",
+   "49.8 vina",
+   "49.1 gnina",
+   "49.1 vina",
+   "31.7 python",
+   "18.9 python",
+   "4.9 python"
+  ]
+ },
+ {
+  "t": 1792389836.4,
+  "load": [
+   "4.64",
+   "6.84",
+   "6.75"
+  ],
+  "top": [
+   "60.8 vina",
+   "49.8 vina",
+   "49.6 gnina",
+   "26.3 python",
+   "16.8 python",
+   "0.1 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792389866.4,
+  "load": [
+   "3.99",
+   "6.47",
+   "6.63"
+  ],
+  "top": [
+   "71.1 vina",
+   "49.8 vina",
+   "49.7 gnina",
+   "22.5 python",
+   "15.1 python",
+   "0.1 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792389896.4,
+  "load": [
+   "3.60",
+   "6.14",
+   "6.51"
+  ],
+  "top": [
+   "77.2 vina",
+   "49.8 vina",
+   "49.8 gnina",
+   "19.6 python",
+   "13.7 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792389926.4,
+  "load": [
+   "3.36",
+   "5.84",
+   "6.40"
+  ],
+  "top": [
+   "81.1 vina",
+   "49.8 vina",
+   "49.8 gnina",
+   "17.4 python",
+   "12.6 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792389956.4,
+  "load": [
+   "3.22",
+   "5.57",
+   "6.29"
+  ],
+  "top": [
+   "83.9 vina",
+   "49.8 vina",
+   "49.8 gnina",
+   "15.6 python",
+   "11.6 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792389986.4,
+  "load": [
+   "3.13",
+   "5.32",
+   "6.18"
+  ],
+  "top": [
+   "85.9 vina",
+   "49.8 gnina",
+   "49.8 vina",
+   "14.2 python",
+   "10.8 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792390016.4,
+  "load": [
+   "3.08",
+   "5.10",
+   "6.08"
+  ],
+  "top": [
+   "87.5 vina",
+   "49.9 gnina",
+   "49.8 vina",
+   "13.0 python",
+   "10.1 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792390046.4,
+  "load": [
+   "3.05",
+   "4.90",
+   "5.98"
+  ],
+  "top": [
+   "88.8 vina",
+   "49.9 gnina",
+   "49.9 vina",
+   "12.0 python",
+   "9.4 python",
+   "0.0 python",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792390076.4,
+  "load": [
+   "3.03",
+   "4.71",
+   "5.88"
+  ],
+  "top": [
+   "87.5 vina",
+   "49.9 gnina",
+   "49.9 vina",
+   "11.1 python",
+   "8.9 python",
+   "0.0 python",
+   "0.0 init"
+  ]
+ },
+ {
+  "t": 1792390106.4,
+  "load": [
+   "2.79",
+   "4.50",
+   "5.77"
+  ],
+  "top": [
+   "49.9 gnina",
+   "49.9 vina",
+   "8.4 python",
+   "0.0 init",
+   "0.0 python",
+   "0.0 bash",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792390136.4,
+  "load": [
+   "2.48",
+   "4.26",
+   "5.65"
+  ],
+  "top": [
+   "49.9 gnina",
+   "49.9 vina",
+   "7.9 python",
+   "0.0 init",
+   "0.0 python",
+   "0.0 bash",
+   "0.0 python"
+  ]
+ },
+ {
+  "t": 1792390166.4,
+  "load": [
+   "1.90",
+   "3.95",
+   "5.50"
+  ],
+  "top": [
+   "96.8 vina",
+   "7.6 python",
+   "0.0 init",
+   "0.0 python",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd"
+  ]
+ },
+ {
+  "t": 1792390196.4,
+  "load": [
+   "1.66",
+   "3.69",
+   "5.37"
+  ],
+  "top": [
+   "87.5 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390226.4,
+  "load": [
+   "1.40",
+   "3.43",
+   "5.23"
+  ],
+  "top": [
+   "99.2 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390256.4,
+  "load": [
+   "1.24",
+   "3.20",
+   "5.09"
+  ],
+  "top": [
+   "99.6 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390286.4,
+  "load": [
+   "1.14",
+   "2.99",
+   "4.96"
+  ],
+  "top": [
+   "99.6 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390316.4,
+  "load": [
+   "1.09",
+   "2.80",
+   "4.83"
+  ],
+  "top": [
+   "99.7 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390346.4,
+  "load": [
+   "1.05",
+   "2.62",
+   "4.71"
+  ],
+  "top": [
+   "98.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390376.4,
+  "load": [
+   "1.03",
+   "2.46",
+   "4.59"
+  ],
+  "top": [
+   "97.7 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390406.4,
+  "load": [
+   "1.02",
+   "2.32",
+   "4.47"
+  ],
+  "top": [
+   "99.5 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390436.4,
+  "load": [
+   "1.01",
+   "2.20",
+   "4.36"
+  ],
+  "top": [
+   "97.3 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390466.4,
+  "load": [
+   "1.06",
+   "2.10",
+   "4.26"
+  ],
+  "top": [
+   "98.8 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390496.4,
+  "load": [
+   "1.04",
+   "1.99",
+   "4.15"
+  ],
+  "top": [
+   "99.4 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792390526.4,
+  "load": [
+   "1.02",
+   "1.89",
+   "4.05"
+  ],
+  "top": [
+   "99.6 gnina",
+   "0.2 wsl-pro-service",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792390556.4,
+  "load": [
+   "1.01",
+   "1.81",
+   "3.95"
+  ],
+  "top": [
+   "98.5 gnina",
+   "0.0 wsl-pro-service",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792392512.3,
+  "load": [
+   "1.01",
+   "1.79",
+   "3.94"
+  ],
+  "top": [
+   "98.8 gnina",
+   "0.0 wsl-pro-service",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792392542.3,
+  "load": [
+   "1.01",
+   "1.73",
+   "3.86"
+  ],
+  "top": [
+   "96.2 gnina",
+   "0.0 init",
+   "0.0 wsl-pro-service",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392572.3,
+  "load": [
+   "1.00",
+   "1.66",
+   "3.77"
+  ],
+  "top": [
+   "97.6 gnina",
+   "0.0 init",
+   "0.0 wsl-pro-service",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392602.3,
+  "load": [
+   "1.00",
+   "1.59",
+   "3.68"
+  ],
+  "top": [
+   "98.3 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392632.8,
+  "load": [
+   "1.00",
+   "1.54",
+   "3.59"
+  ],
+  "top": [
+   "98.6 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392662.8,
+  "load": [
+   "1.00",
+   "1.48",
+   "3.51"
+  ],
+  "top": [
+   "95.2 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392692.8,
+  "load": [
+   "1.00",
+   "1.44",
+   "3.43"
+  ],
+  "top": [
+   "93.2 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392722.8,
+  "load": [
+   "1.00",
+   "1.39",
+   "3.35"
+  ],
+  "top": [
+   "99.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392752.8,
+  "load": [
+   "1.00",
+   "1.35",
+   "3.27"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392782.8,
+  "load": [
+   "1.00",
+   "1.32",
+   "3.20"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392812.8,
+  "load": [
+   "1.00",
+   "1.29",
+   "3.13"
+  ],
+  "top": [
+   "96.8 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392842.8,
+  "load": [
+   "1.00",
+   "1.26",
+   "3.06"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392872.8,
+  "load": [
+   "1.00",
+   "1.23",
+   "2.99"
+  ],
+  "top": [
+   "98.0 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392902.8,
+  "load": [
+   "1.00",
+   "1.21",
+   "2.93"
+  ],
+  "top": [
+   "99.2 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392932.8,
+  "load": [
+   "1.06",
+   "1.20",
+   "2.87"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392962.8,
+  "load": [
+   "1.04",
+   "1.18",
+   "2.82"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792392992.8,
+  "load": [
+   "1.02",
+   "1.17",
+   "2.76"
+  ],
+  "top": [
+   "94.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393022.8,
+  "load": [
+   "1.01",
+   "1.15",
+   "2.70"
+  ],
+  "top": [
+   "90.7 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393052.8,
+  "load": [
+   "1.01",
+   "1.13",
+   "2.64"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393082.8,
+  "load": [
+   "1.00",
+   "1.12",
+   "2.59"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393112.8,
+  "load": [
+   "1.05",
+   "1.12",
+   "2.54"
+  ],
+  "top": [
+   "99.5 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393142.8,
+  "load": [
+   "1.03",
+   "1.11",
+   "2.49"
+  ],
+  "top": [
+   "91.5 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792393172.8,
+  "load": [
+   "1.02",
+   "1.10",
+   "2.45"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393202.8,
+  "load": [
+   "1.01",
+   "1.09",
+   "2.41"
+  ],
+  "top": [
+   "98.9 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393232.8,
+  "load": [
+   "1.00",
+   "1.08",
+   "2.36"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393262.8,
+  "load": [
+   "1.00",
+   "1.07",
+   "2.32"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393292.8,
+  "load": [
+   "1.00",
+   "1.06",
+   "2.27"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393322.9,
+  "load": [
+   "1.00",
+   "1.05",
+   "2.23"
+  ],
+  "top": [
+   "94.8 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393352.9,
+  "load": [
+   "1.00",
+   "1.05",
+   "2.19"
+  ],
+  "top": [
+   "91.8 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393382.9,
+  "load": [
+   "1.00",
+   "1.04",
+   "2.16"
+  ],
+  "top": [
+   "103 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393412.9,
+  "load": [
+   "1.00",
+   "1.04",
+   "2.12"
+  ],
+  "top": [
+   "95.6 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393442.9,
+  "load": [
+   "1.00",
+   "1.03",
+   "2.08"
+  ],
+  "top": [
+   "99.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393472.9,
+  "load": [
+   "1.00",
+   "1.03",
+   "2.05"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393502.9,
+  "load": [
+   "1.00",
+   "1.02",
+   "2.01"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393532.9,
+  "load": [
+   "1.00",
+   "1.02",
+   "1.98"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393562.9,
+  "load": [
+   "1.07",
+   "1.04",
+   "1.96"
+  ],
+  "top": [
+   "99.0 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393592.9,
+  "load": [
+   "1.04",
+   "1.03",
+   "1.92"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393622.9,
+  "load": [
+   "1.08",
+   "1.04",
+   "1.90"
+  ],
+  "top": [
+   "97.4 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393652.9,
+  "load": [
+   "1.04",
+   "1.04",
+   "1.87"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393682.9,
+  "load": [
+   "1.03",
+   "1.03",
+   "1.84"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393712.9,
+  "load": [
+   "1.02",
+   "1.03",
+   "1.82"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393742.9,
+  "load": [
+   "1.07",
+   "1.04",
+   "1.80"
+  ],
+  "top": [
+   "70.5 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393772.9,
+  "load": [
+   "1.04",
+   "1.03",
+   "1.77"
+  ],
+  "top": [
+   "101 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393802.9,
+  "load": [
+   "1.02",
+   "1.03",
+   "1.74"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393832.9,
+  "load": [
+   "1.01",
+   "1.03",
+   "1.72"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393862.9,
+  "load": [
+   "1.01",
+   "1.02",
+   "1.69"
+  ],
+  "top": [
+   "99.6 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393892.9,
+  "load": [
+   "1.00",
+   "1.02",
+   "1.67"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393922.9,
+  "load": [
+   "1.00",
+   "1.02",
+   "1.65"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393952.9,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.63"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792393982.9,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.61"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394012.9,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.59"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394042.9,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.57"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394072.9,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.55"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394102.9,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.53"
+  ],
+  "top": [
+   "103 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394132.9,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.51"
+  ],
+  "top": [
+   "99.0 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394162.9,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.50"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394192.9,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.48"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394222.9,
+  "load": [
+   "1.08",
+   "1.02",
+   "1.47"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394253.0,
+  "load": [
+   "1.05",
+   "1.01",
+   "1.45"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394283.0,
+  "load": [
+   "1.03",
+   "1.01",
+   "1.44"
+  ],
+  "top": [
+   "99.7 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394313.0,
+  "load": [
+   "1.02",
+   "1.01",
+   "1.42"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394343.0,
+  "load": [
+   "1.01",
+   "1.00",
+   "1.41"
+  ],
+  "top": [
+   "104 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394373.1,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.40"
+  ],
+  "top": [
+   "105 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd",
+   "0.0 systemd"
+  ]
+ },
+ {
+  "t": 1792394403.1,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.38"
+  ],
+  "top": [
+   "104 gnina",
+   "0.1 wsl-pro-service",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394433.1,
+  "load": [
+   "1.00",
+   "1.00",
+   "1.37"
+  ],
+  "top": [
+   "103 gnina",
+   "0.0 wsl-pro-service",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394463.1,
+  "load": [
+   "1.07",
+   "1.02",
+   "1.36"
+  ],
+  "top": [
+   "99.9 gnina",
+   "0.0 init",
+   "0.0 wsl-pro-service",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394493.1,
+  "load": [
+   "1.04",
+   "1.01",
+   "1.35"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 wsl-pro-service",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394523.1,
+  "load": [
+   "1.02",
+   "1.01",
+   "1.34"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394553.8,
+  "load": [
+   "1.01",
+   "1.01",
+   "1.33"
+  ],
+  "top": [
+   "103 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394583.8,
+  "load": [
+   "1.08",
+   "1.02",
+   "1.32"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394613.8,
+  "load": [
+   "1.11",
+   "1.03",
+   "1.31"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394643.8,
+  "load": [
+   "1.06",
+   "1.03",
+   "1.30"
+  ],
+  "top": [
+   "99.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 wsl-pro-service",
+   "0.0 python",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394673.8,
+  "load": [
+   "1.04",
+   "1.03",
+   "1.29"
+  ],
+  "top": [
+   "100 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394703.8,
+  "load": [
+   "1.02",
+   "1.02",
+   "1.28"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394733.8,
+  "load": [
+   "1.01",
+   "1.02",
+   "1.27"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394763.8,
+  "load": [
+   "1.01",
+   "1.02",
+   "1.26"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394793.8,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.25"
+  ],
+  "top": [
+   "77.1 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ },
+ {
+  "t": 1792394823.8,
+  "load": [
+   "1.00",
+   "1.01",
+   "1.24"
+  ],
+  "top": [
+   "102 gnina",
+   "0.0 init",
+   "0.0 bash",
+   "0.0 python",
+   "0.0 wsl-pro-service",
+   "0.0 polkitd",
+   "0.0 systemd-udevd"
+  ]
+ }
+]

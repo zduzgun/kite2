@@ -1,0 +1,64 @@
+{
+ "n_cases": 60,
+ "workers": 8,
+ "cpus": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14
+ ],
+ "seed": 20261201,
+ "evre1_s": 2358.2,
+ "evre2_s": 4493.3,
+ "machine": "Model name:                              13th Gen Intel(R) Core(TM) i9-13900HX",
+ "KITE_H2_hatti_toplam": {
+  "n": 60,
+  "median": 99.8,
+  "mean": 176.3,
+  "p90": 489.7
+ },
+ "KITE_motoru_H0": {
+  "n": 60,
+  "median": 23.1,
+  "mean": 27.9,
+  "p90": 45.8
+ },
+ "Vina_havuz_icin": {
+  "n": 60,
+  "median": 50.7,
+  "mean": 114.0,
+  "p90": 406.5
+ },
+ "H2_ozellik_hesabi": {
+  "n": 60,
+  "median": 24.5,
+  "mean": 30.9,
+  "p90": 57.3
+ },
+ "GNINA_yalniz_CPU": {
+  "n": 60,
+  "median": 51.3,
+  "mean": 82.2,
+  "p90": 147.6
+ },
+ "GNINA_GPU_acik": {
+  "n": 60,
+  "median": 25.7,
+  "mean": 41.4,
+  "p90": 115.2
+ },
+ "yuk_1dk": {
+  "n": 165,
+  "median": 1.07,
+  "max": 8.33
+ },
+ "hatalar": {
+  "kite_judge": 0,
+  "gnina_cpu": 0,
+  "gnina_gpu": 0
+ }
+}

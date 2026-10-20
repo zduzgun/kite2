@@ -39,6 +39,8 @@ else
 fi
 "$UV" --version | grep -q "^uv $UV_VERSION" || { echo "HATA: uv sürümü $UV_VERSION değil: $("$UV" --version)"; exit 3; }
 export UV_PYTHON_INSTALL_DIR="$ENVROOT/python"
+# Python kısayolları ~/.local/bin yerine ENVROOT içinde (ev dizinine dosya saçılmaz).
+export UV_PYTHON_BIN_DIR="$ENVROOT/python/bin"
 export UV_CACHE_DIR="$ENVROOT/cache/uv"
 
 PY="$ENVROOT/eval_venv/bin/python"
