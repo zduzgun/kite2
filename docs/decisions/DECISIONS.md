@@ -14,6 +14,8 @@ Başarı RMSD ≤ 2,0 Å ve PoseBusters geçerli (kullanıcı kararı). G-DOĞRU
 
 BENCH_F'in 1512 vakası `cluster_id` bazında, katmanlı ve sabit tuzlu SHA256 sırasıyla yüzde 15 geliştirme, yüzde 85 kilitli nihai küme olarak bölünür (kullanıcı kararı). Rakiplerin BENCH_F sonuçlarının ve Boltz-2 hata kalıplarının görülmüş olması kabul edilir; KITE2 hiçbir vakada koşulmadan bölme dondurulur. Ayar ve eğitim yalnız 01.06.2023 öncesi veriyle (Boltz-2 eğitim kesimi) ve geliştirme diliminde. PoseBusters V1, Boltz-2 eğitim verisiyle örtüşebildiği için nihai sınav değildir. Ayrıntı: `docs/DESIGN.md` bölüm 4.
 
+Dondurma (Plan 1 Görev 3, 20.10.2026): `splits/dev_ids.txt` 228 vaka, SHA256 af56a0ca022d6d4aeb9da1cd523102fbf715281660e4ba06a15c1e4f68ce8741; `splits/holdout_ids.txt` 1284 vaka, SHA256 b65c0311ee38aab1bedcea617384ce3f0772389231e4b1c62e7fc54de72dad7b; makbuz `splits/split_receipt.json`. Araç `tools/make_split.py` (0d6d481e...), kural `src/kite2/split.py` (f0269942...).
+
 ## 20.10.2026 ADR-K2-1: Boltz-2 forku; KITE2
 
 Bilgisayar çökmesi ve WSL diskinin kaybından sonra kullanıcı yön değiştirdi: KITE GA motoru tek başına Vina'nın altında kaldı (BENCH_F 1478 vakada H0 35,7, Vina 43,9); Boltz-2 doğru cebi bulduğunda çok hassas ama yavaş ve cebi bilmiyor. Sıfırdan motor yerine Boltz-2 (MIT lisansı) forku yazılır: bilinen reseptör sabit tutulur (inpainting), yalnız cep verilir, yalnız ligand üretilir. Ad KITE korunur, açılım "Known-receptor Inpainting in Trimmed Environments"; klasör `KITE2`. KITE'nin "sıfırdan, yayımlanmış tariflerden" kuralı KITE2'de kaldırılır; Boltz'un lisans ve telif bildirimleri korunur. Ayrıntı: `docs/DESIGN.md`.

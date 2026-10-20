@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 20.10.2026: Plan 1 Görev 3 tamam (bölme donduruldu)
+
+- `src/kite2/split.py` (`cluster_stratum`, `make_split`; SHA256 f0269942...), `tools/make_split.py` (0d6d481e...), `tests/eval/test_split.py`.
+- Testler (birim): önce kırmızı (toplama hatası), sonra `tests/eval/test_split.py` 4 passed. Beklenen dev listesi uygulamadan bağımsız, yalnız `hashlib` ile hesaplanan küme sırasından elle kuruldu (karışık katmanlı küme, tam sayıya denk gelmeyen hedef, hedefi bir kümeyle aşma).
+- Koşu: `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python tools/make_split.py --out splits`, çıkış 0. Hiçbir sonuç dosyası açılmadı. Evren 1512 vaka, 976 küme; `selected.jsonl`'daki 8YX5, 9AWX, 9BKQ evren dışı (BENCH_F F1 G1 graf kapısı dışlaması; araç bu listeyi denetler).
+- Sonuç: dev 228, holdout 1284. Küme düzeyi katmanlar (karışık kümeler en benzer katmana): similar 398 vaka/233 küme, dev 60/34; known_target_new_ligand 481/237, dev 73/40; new_target 633/506, dev 95/72. Vaka düzeyi katmanlara göre dev payı: similar 41/282 (yüzde 14,5), known_target_new_ligand 90/590 (yüzde 15,3), new_target 97/640 (yüzde 15,2). Karışık katmanlı küme 80.
+- Dondurma: `splits/dev_ids.txt` af56a0ca022d6d4aeb9da1cd523102fbf715281660e4ba06a15c1e4f68ce8741, `splits/holdout_ids.txt` b65c0311ee38aab1bedcea617384ce3f0772389231e4b1c62e7fc54de72dad7b (ADR-K2-2). Bu commit'ten sonra holdout kilitlidir.
+- Sıradaki iş: Görev 4 (E1 ve E2).
+
 ## 20.10.2026: Plan 1 Görev 2 tamam (değerlendirici)
 
 - `src/legacy_eval/`: `evalkit.py` ve `errors.py` `legacy_kite/src/kitedock/`'tan bayt olarak aynı (SHA256 3c74b200... ve 331f22d1...); `f3_mapping.py` yalnız import satırı `legacy_eval.evalkit` olarak değişti.
