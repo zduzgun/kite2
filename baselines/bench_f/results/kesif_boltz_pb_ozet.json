@@ -1,0 +1,42 @@
+{
+ "n": 2721,
+ "evaluated": 2329,
+ "errors": 392,
+ "pb_valid": 1839,
+ "success_rows": 1293,
+ "success_and_pb": 1081,
+ "top_fail_checks": [
+  [
+   "minimum_distance_to_protein",
+   467
+  ],
+  [
+   "non-aromatic_ring_non-flatness",
+   20
+  ],
+  [
+   "internal_steric_clash",
+   8
+  ],
+  [
+   "volume_overlap_with_protein",
+   5
+  ],
+  [
+   "bond_lengths",
+   4
+  ],
+  [
+   "bond_angles",
+   4
+  ],
+  [
+   "internal_energy",
+   3
+  ],
+  [
+   "double_bond_flatness",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "stage": "A",
+ "n_cases": 1512,
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "success_A": 2.0,
+ "n_rows": {
+  "h2": 4536,
+  "h1": 4536,
+  "h0": 4536,
+  "vina": 4536,
+  "gnina": 4536,
+  "gnina_pool": 4536,
+  "ceiling": 4536
+ },
+ "n_missing": {
+  "h2": 0,
+  "h1": 0,
+  "h0": 0,
+  "vina": 0,
+  "gnina": 0,
+  "gnina_pool": 0,
+  "ceiling": 0
+ },
+ "n_not_ok": {
+  "h2": 352,
+  "h1": 352,
+  "h0": 352,
+  "vina": 352,
+  "gnina": 351,
+  "gnina_pool": 352,
+  "ceiling": 352
+ },
+ "rate": {
+  "h2": 0.50066,
+  "h1": 0.49317,
+  "h0": 0.35604,
+  "vina": 0.43827,
+  "gnina": 0.54696,
+  "gnina_pool": 0.5776,
+  "ceiling": 0.70701
+ },
+ "primary": {
+  "P1": {
+   "n_cases": 1512,
+   "diff": 0.06239,
+   "ci95": [
+    0.04806,
+    0.07717
+   ],
+   "only_a": 446,
+   "only_b": 163,
+   "arms": [
+    "h2",
+    "vina"
+   ],
+   "statement": "Vina'yı geçer"
+  },
+  "P2": {
+   "n_cases": 1512,
+   "diff": -0.0463,
+   "ci95": [
+    -0.06548,
+    -0.02668
+   ],
+   "only_a": 428,
+   "only_b": 638,
+   "arms": [
+    "h2",
+    "gnina"
+   ],
+   "statement": "GNINA'nın altında"
+  }
+ },
+ "secondary": {
+  "gnina_pool-gnina": {
+   "n_cases": 1512,
+   "diff": 0.03064,
+   "ci95": [
+    0.01521,
+    0.04652
+   ],
+   "only_a": 496,
+   "only_b": 357
+  },
+  "strata": {
+   "primary_cov0.5": {
+    "known_target_new_ligand": {
+     "n_cases": 590,
+     "P1": {
+      "n_cases": 590,
+      "diff": 0.04633,
+      "ci95": [
+       0.02316,
+       0.07006
+      ],
+      "only_a": 149,
+      "only_b": 67,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 590,
+      "diff": -0.02316,
+      "ci95": [
+       -0.05763,
+       0.0113
+      ],
+      "only_a": 202,
+      "only_b": 243,
+      "statement": "ayırt edilemez"
+     }
+    },
+    "new_target": {
+     "n_cases": 640,
+     "P1": {
+      "n_cases": 640,
+      "diff": 0.07708,
+      "ci95": [
+       0.05469,
+       0.1
+      ],
+      "only_a": 210,
+      "only_b": 62,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 640,
+      "diff": -0.04844,
+      "ci95": [
+       -0.07656,
+       -0.02083
+      ],
+      "only_a": 168,
+      "only_b": 261,
+      "statement": "GNINA'nın altında"
+     }
+    },
+    "similar": {
+     "n_cases": 282,
+     "P1": {
+      "n_cases": 282,
+      "diff": 0.06265,
+      "ci95": [
+       0.02955,
+       0.09811
+      ],
+      "only_a": 87,
+      "only_b": 34,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 282,
+      "diff": -0.08983,
+      "ci95": [
+       -0.13239,
+       -0.0461
+      ],
+      "only_a": 58,
+      "only_b": 134,
+      "statement": "GNINA'nın altında"
+     }
+    }
+   },
+   "sensitivity_cov0": {
+    "known_target_new_ligand": {
+     "n_cases": 617,
+     "P1": {
+      "n_cases": 617,
+      "diff": 0.0443,
+      "ci95": [
+       0.02107,
+       0.06699
+      ],
+      "only_a": 155,
+      "only_b": 73,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 617,
+      "diff": -0.02323,
+      "ci95": [
+       -0.05619,
+       0.00972
+      ],
+      "only_a": 207,
+      "only_b": 250,
+      "statement": "ayırt edilemez"
+     }
+    },
+    "new_target": {
+     "n_cases": 551,
+     "P1": {
+      "n_cases": 551,
+      "diff": 0.08227,
+      "ci95": [
+       0.05747,
+       0.10768
+      ],
+      "only_a": 188,
+      "only_b": 52,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 551,
+      "diff": -0.04719,
+      "ci95": [
+       -0.07683,
+       -0.01815
+      ],
+      "only_a": 148,
+      "only_b": 226,
+      "statement": "GNINA'nın altında"
+     }
+    },
+    "similar": {
+     "n_cases": 344,
+     "P1": {
+      "n_cases": 344,
+      "diff": 0.06298,
+      "ci95": [
+       0.03295,
+       0.09399
+      ],
+      "only_a": 103,
+      "only_b": 38,
+      "statement": "Vina'yı geçer"
+     },
+     "P2": {
+      "n_cases": 344,
+      "diff": -0.08624,
+      "ci95": [
+       -0.12597,
+       -0.04748
+      ],
+      "only_a": 73,
+      "only_b": 162,
+      "statement": "GNINA'nın altında"
+     }
+    }
+   }
+  },
+  "pb_valid": {
+   "h2": {
+    "rate": 0.87522,
+    "success_and_pb_valid": 0.47773
+   },
+   "h1": {
+    "rate": 0.87412,
+    "success_and_pb_valid": 0.47002
+   },
+   "h0": {
+    "rate": 0.82275,
+    "success_and_pb_valid": 0.3265
+   },
+   "vina": {
+    "rate": 0.8922,
+    "success_and_pb_valid": 0.42813
+   },
+   "gnina": {
+    "rate": 0.88735,
+    "success_and_pb_valid": 0.52712
+   },
+   "gnina_pool": {
+    "rate": 0.875,
+    "success_and_pb_valid": 0.55313
+   }
+  },
+  "ceiling_rate": 0.70701,
+  "affinity": {
+   "n_with_affinity": 14,
+   "min_n": 20,
+   "types": [
+    "Kd",
+    "Ki"
+   ],
+   "per_arm": {
+    "h2": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    },
+    "h1": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    },
+    "h0": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    },
+    "vina": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    },
+    "gnina": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    },
+    "gnina_pool": {
+     "n": 14,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    }
+   }
+  }
+ },
+ "task_note": null,
+ "created_utc": "2026-10-12T02:57:30.796525+00:00",
+ "rows": "/home/zekeriya/kite_wsl/work/20261012T014434Z_bench_f3_v3/rows.jsonl",
+ "rows_sha256": "57ba1123b9e50cd3d699cfc2ce520ba51e03ecce3319564640516b376e49c89d",
+ "freeze_sha256": "dea02a6c80643679f31b8634edc89cffe58264ac5588b84077aa8e2df920d0df"
+}

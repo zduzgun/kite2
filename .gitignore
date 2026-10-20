@@ -1,0 +1,12 @@
+# Büyük veri, arşiv, PDF ve üçüncü taraf kaynaklar git dışında; bütünlük MANIFEST_SHA256.tsv ile izlenir.
+data/
+baselines/bench_f/results/*.tsv
+baselines/bench_f/results/**/*.jsonl
+baselines/bench_f/analysis/
+literature/
+third_party/
+artifacts/
+__pycache__/
+.pytest_cache/
+# YandexDisk çakışma kopyaları
+*(1)*

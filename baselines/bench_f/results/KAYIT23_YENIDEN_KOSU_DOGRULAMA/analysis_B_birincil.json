@@ -1,0 +1,160 @@
+{
+ "stage": "B",
+ "n_cases": 1478,
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "success_A": 2.0,
+ "n_rows": {
+  "boltz2": 4434
+ },
+ "n_missing": {
+  "boltz2": 0
+ },
+ "n_not_ok": {
+  "boltz2": 1713
+ },
+ "rate": {
+  "boltz2": 0.31484,
+  "h2": 0.5
+ },
+ "primary": {
+  "P3": {
+   "n_cases": 1478,
+   "diff": 0.18516,
+   "ci95": [
+    0.15696,
+    0.21267
+   ],
+   "only_a": 1323,
+   "only_b": 502,
+   "arms": [
+    "h2",
+    "boltz2"
+   ],
+   "statement": "Boltz-2'yi geçer"
+  }
+ },
+ "secondary": {
+  "strata": {
+   "primary_cov0.5": {
+    "known_target_new_ligand": {
+     "n_cases": 576,
+     "P3": {
+      "n_cases": 576,
+      "diff": 0.15972,
+      "ci95": [
+       0.11169,
+       0.20718
+      ],
+      "only_a": 504,
+      "only_b": 228,
+      "statement": "Boltz-2'yi geçer"
+     }
+    },
+    "new_target": {
+     "n_cases": 624,
+     "P3": {
+      "n_cases": 624,
+      "diff": 0.23665,
+      "ci95": [
+       0.19605,
+       0.27671
+      ],
+      "only_a": 600,
+      "only_b": 157,
+      "statement": "Boltz-2'yi geçer"
+     }
+    },
+    "similar": {
+     "n_cases": 278,
+     "P3": {
+      "n_cases": 278,
+      "diff": 0.1223,
+      "ci95": [
+       0.05755,
+       0.18705
+      ],
+      "only_a": 219,
+      "only_b": 117,
+      "statement": "Boltz-2'yi geçer"
+     }
+    }
+   },
+   "sensitivity_cov0": {
+    "known_target_new_ligand": {
+     "n_cases": 602,
+     "P3": {
+      "n_cases": 602,
+      "diff": 0.16279,
+      "ci95": [
+       0.11683,
+       0.20764
+      ],
+      "only_a": 526,
+      "only_b": 232,
+      "statement": "Boltz-2'yi geçer"
+     }
+    },
+    "new_target": {
+     "n_cases": 540,
+     "P3": {
+      "n_cases": 540,
+      "diff": 0.24259,
+      "ci95": [
+       0.2,
+       0.2858
+      ],
+      "only_a": 523,
+      "only_b": 130,
+      "statement": "Boltz-2'yi geçer"
+     }
+    },
+    "similar": {
+     "n_cases": 336,
+     "P3": {
+      "n_cases": 336,
+      "diff": 0.13294,
+      "ci95": [
+       0.07341,
+       0.19246
+      ],
+      "only_a": 274,
+      "only_b": 140,
+      "statement": "Boltz-2'yi geçer"
+     }
+    }
+   }
+  },
+  "pb_valid": {
+   "boltz2": {
+    "rate": 0.0,
+    "success_and_pb_valid": 0.0
+   }
+  },
+  "affinity": {
+   "n_with_affinity": 14,
+   "min_n": 20,
+   "types": [
+    "Kd",
+    "Ki"
+   ],
+   "per_arm": {
+    "boltz2": {
+     "n": 11,
+     "spearman": null,
+     "computed": false,
+     "note": "n < 20: hesaplanmadı (DESIGN_F 5)"
+    }
+   }
+  }
+ },
+ "task_note": "Görev farkı: Boltz-2 cebi bilmeden tahmin eder, docking kolları cebi bilir; eşdeğer görev iddiası yapılmaz (DESIGN_F 4).",
+ "created_utc": "2026-10-19T03:46:27.976624+00:00",
+ "rows": "/mnt/c/Users/Zekeriya/YandexDisk/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE/artifacts/20261019T000500Z_bench_f3_rerun23/stageB_primary/rows_B.jsonl",
+ "rows_sha256": "45b7c6f97ecf04b91aab66f84be58af88f71f162b48510548f18fe6e4cd85842",
+ "freeze_sha256": "956018ecd528bbecb62c470eab7fcc3fc5c6732b5bd43b6d20532bacb82f25cc",
+ "analysis_A_sha256": "1ce7457f7a1cd3dbe867a6297370d7aa1edf1fb5063a59f201411b10449d2427"
+}

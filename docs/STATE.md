@@ -1,0 +1,17 @@
+# KITE2 durum kaydı
+
+En yeni kayıt en üsttedir.
+
+## 20.10.2026: Proje açıldı; tasarım ve Plan 1 onaylandı; Görev 1 sürüyor
+
+- 19.10.2026'da bilgisayar çöktü; WSL sanal diski (`ext4.vhdx`) kayboldu: `~/kite_wsl` altındaki venv, önbellekler, Boltz MSA dosyaları ve KITE DESIGN_G (Argon) koşusu (runner işi 421, 19.10 10:34 UTC başladı, sonucu bilinmiyor). Kod, belgeler, KITE git geçmişi ve BENCH_F nihai çıktıları korundu; proje `D:\yandexdisk_kurtarma\PROJE\2026\DOCKING_ALGORITHM_PROJECT` altına taşındı.
+- KITE git deposunda YandexDisk çakışma kopyası `refs/heads/motor-b (1)` (32e1f6d) zararsız: `motor-b` (8fca748) geçmişinin atası.
+- Kullanıcıyla tasarım konuşması: Boltz-2 forku, ad KITE (Known-receptor Inpainting in Trimmed Environments), hedefler ve kapılar. `docs/DESIGN.md` bağımsız inceleyici denetiminden geçti ve kullanıcı tarafından onaylandı ("onaylıyorum"). ADR-K2-1 ile 4.
+- Kopyalama: `../KITE`'den 32173 dosya (yaklaşık 6,1 GB), robocopy, her klasörde dosya sayısı ve bayt toplamı kaynakla aynı, hata 0; `MANIFEST_SHA256.tsv` ve `KAYNAK.md`.
+- Ortam: kullanıcı `wsl --install -d Ubuntu-24.04` çalıştırdı ve yeniden başlattı. Doğrulama: WSL 3.0.3.0, çekirdek 6.18.54.1-microsoft-standard-WSL2, Ubuntu 24.04.5 LTS, kullanıcı `zekeriya`, RTX 4070 Laptop GPU 8188 MiB (sürücü 617.42) WSL içinden görünüyor, git 2.43.0, 32 mantıksal çekirdek, WSL belleği 31 GB, kök diskte 955 GB boş.
+- Görev 1 dosyaları: `tools/wsl/setup_eval_env.sh`, `tools/verify_manifest.py`, `tests/eval/test_env.py`, `tests/eval/test_verify_manifest.py`, `AGENTS.md`, `README.md`, `.gitignore`, `.gitattributes`, `docs/decisions/DECISIONS.md`, bu dosya.
+- Kurulum (kullanıcı onayı "evet, başlat"): `bash tools/wsl/setup_eval_env.sh`. İlk deneme pin denetiminde çıkış 3 ile durdu: yerel tekerlekten kurulan paketler `uv pip freeze`'de `@ file://` biçiminde görünüyor; ayrıca sabitlenmemiş dolaylı bağımlılıklar KITE'den yeni geldi (pillow 13.0.0, iniconfig 2.3.1, pluggy 1.7.0). Düzeltme: denetim `uv pip list --format freeze` ile, dolaylı bağımlılıklar `kite.lock` sürümlerine sabit (pillow 12.3.0, iniconfig 2.3.0, packaging 26.3, pluggy 1.6.0, pygments 2.21.0); yarım ortam silinip yeniden kuruldu, çıkış 0. Kayıt `artifacts/20261020T171017Z_eval_env/`. Python yapısı eski KITE ortamıyla aynı ("3.13.15 (main, Sep 29 2026, 15:01:28) [Clang 22.1.3]"), uv 0.12.22.
+- Testler (birim): `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python -m pytest tests/eval -q` 6 passed, çıkış 0.
+- Manifest: `tools/verify_manifest.py MANIFEST_SHA256.tsv` "TAMAM 32173 dosya", çıkış 0; süre 12 dk 40 s. `/mnt/d` üzerinden WSL G/Ç'si yavaş: ağır okuma işleri girdileri önce `~/kite2_wsl/work` altına almalı.
+- Git: `git init -b main`; yerel kimlik KITE ile aynı (Zekeriya Duzgun). İlk denemede PowerShell'den `wsl.exe`'ye geçen çift tırnaklar yutuldu (`user.name` yalnız "Zekeriya"); `--replace-all` ile düzeltildi. Ders: WSL komutları tırnak içeriyorsa betik dosyasından çalıştırılır.
+- Sıradaki iş: Görev 2 (değerlendirici).

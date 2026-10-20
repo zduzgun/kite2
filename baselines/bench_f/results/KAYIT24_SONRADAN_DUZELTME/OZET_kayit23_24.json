@@ -1,0 +1,100 @@
+{
+ "kayit23": {
+  "rows_sha256": "57ba1123b9e50cd3d699cfc2ce520ba51e03ecce3319564640516b376e49c89d",
+  "rows_dondurulmusla_ayni": true,
+  "asama_A_ayni": true,
+  "asama_B_birincil_ayni": true,
+  "asama_B_duyarlilik_ayni": true
+ },
+ "kayit24_sonradan_duzeltme": {
+  "docking_satir_farki": 0,
+  "boltz_gorev_degisimi": {
+   "E_MAPPING->ok": 691,
+   "ok_rmsd_kuculdu_permutasyon": 440,
+   "basari_degisen_ok_gorev": 271,
+   "ayni": 3405
+  },
+  "boltz_basarili_gorev": {
+   "dondurulmus": 1396,
+   "kayit24": 2162
+  },
+  "asama_A": {
+   "P1": {
+    "n_cases": 1512,
+    "diff": 0.06239,
+    "ci95": [
+     0.04806,
+     0.07717
+    ],
+    "only_a": 446,
+    "only_b": 163,
+    "arms": [
+     "h2",
+     "vina"
+    ],
+    "statement": "Vina'yı geçer"
+   },
+   "P2": {
+    "n_cases": 1512,
+    "diff": -0.0463,
+    "ci95": [
+     -0.06548,
+     -0.02668
+    ],
+    "only_a": 428,
+    "only_b": 638,
+    "arms": [
+     "h2",
+     "gnina"
+    ],
+    "statement": "GNINA'nın altında"
+   }
+  },
+  "P3_birincil": {
+   "P3": {
+    "n_cases": 1478,
+    "diff": 0.0124,
+    "ci95": [
+     -0.01601,
+     0.04082
+    ],
+    "only_a": 869,
+    "only_b": 814,
+    "arms": [
+     "h2",
+     "boltz2"
+    ],
+    "statement": "ayırt edilemez"
+   }
+  },
+  "P3_birincil_oranlar": {
+   "boltz2": 0.4876,
+   "h2": 0.5
+  },
+  "P3_duyarlilik": {
+   "P3": {
+    "n_cases": 1512,
+    "diff": 0.02403,
+    "ci95": [
+     -0.00331,
+     0.05203
+    ],
+    "only_a": 923,
+    "only_b": 814,
+    "arms": [
+     "h2",
+     "boltz2"
+    ],
+    "statement": "ayırt edilemez"
+   }
+  },
+  "P3_duyarlilik_oranlar": {
+   "boltz2": 0.47663,
+   "h2": 0.50066
+  },
+  "kesif_tahmini_perm_P": {
+   "boltz2": 0.4923,
+   "fark": 0.0077
+  }
+ }
+}
