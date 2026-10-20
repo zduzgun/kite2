@@ -2,6 +2,17 @@
 
 En yeni kayıt en üsttedir.
 
+## 20.10.2026: Plan 1 Görev 4 tamam: E1 ve E2 GEÇTİ
+
+- Araç `tools/e1e2_equivalence.py` ve `tests/eval/test_e1e2.py` (önce toplama hatası: geçersiz anahtar adı `..._5e-5`, düzeltildi; ardından 26 passed). Dondurma koşudan önce: `artifacts/20261020T172839Z_e1e2/protocol_freeze.json` SHA256 35a6dcdfd1a39acdb7fb36a0cb11f632a4d375fe01fcd20cdd2ac3840922a0ed, commit ccfab45 (araç SHA256 81f6cf0f...).
+- İlk koşu girişimi başlamadı: PowerShell'den `wsl.exe`'ye geçen tek tırnaklı komuttaki çift tırnaklar yutuldu, `pgrep` deseni bozuldu ve araç hiç çalışmadı (çalışma klasöründe yalnız dondurma dosyası vardı, sonuç yoktu). Aynı klasörde betik dosyasıyla koşuldu.
+- Koşu: `tools/e1e2_equivalence.py run --study artifacts/20261020T172839Z_e1e2 --workers 16`, 17:29:39 ile 17:31:29 UTC, çıkış 0 (E1 32,6 s, E2 76,5 s). Dondurulmuş dosya SHA256'ları koşu başında doğrulandı.
+- E1 GEÇTİ: h2, vina, gnina kollarında 12562 SDF; 12553 `ok` pozun hepsi `match`, en büyük mutlak fark 0,0 Å (bit düzeyinde aynı); 9 `E_MAPPING` pozu (her kolda 3) yine eşlenemedi; MISMATCH, MAPPING_LOST, MAPPING_GAINED 0; `tum_gorevler.tsv`'de SDF'i olmayan `ok` satır 0.
+- E2 GEÇTİ: 300 görevin (tohum 20261020) 300'ünde yeni PoseBusters kararı dondurulmuş `pb_gecerli` ve SDF `PB_GECERLI` alanıyla aynı; 285 geçerli, 15 geçersiz.
+- Çapraz denetimler: SDF ve TSV durum uyuşmazlığı 0; SDF ve TSV RMSD farkı > 5e-5 olan 0; `selected.jsonl` ve TSV katman uyuşmazlığı 0.
+- Sonuç: yeni değerlendirme ortamı BENCH_F docking kollarının dondurulmuş RMSD ve PB değerlerini birebir üretiyor; KITE2 satırları rakip satırlarıyla karşılaştırılabilir.
+- Sıradaki iş: Görev 5 (Boltz-2 ortamı), kullanıcı onayıyla indirmeler.
+
 ## 20.10.2026: Plan 1 Görev 3 tamam (bölme donduruldu)
 
 - `src/kite2/split.py` (`cluster_stratum`, `make_split`; SHA256 f0269942...), `tools/make_split.py` (0d6d481e...), `tests/eval/test_split.py`.
