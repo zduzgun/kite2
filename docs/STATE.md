@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 20.10.2026: Plan 1 Görev 2 tamam (değerlendirici)
+
+- `src/legacy_eval/`: `evalkit.py` ve `errors.py` `legacy_kite/src/kitedock/`'tan bayt olarak aynı (SHA256 3c74b200... ve 331f22d1...); `f3_mapping.py` yalnız import satırı `legacy_eval.evalkit` olarak değişti.
+- `src/kite2/eval/`: `rmsd.mapped_rmsd` (`f3_rows.mapped_rmsd` mantığı), `pb.PBChecker` (posebusters 0.6.5, "dock", `energy_ratio` tek iş parçacığı, F3 karar kuralı), `baselines.load_rows`/`success_pb` (`tum_gorevler.tsv`, 36288 satır, 8 kol, 1512 vaka).
+- Testler (birim, `tests/eval`): önce kırmızı (toplama hatası, modül yok), sonra 17 passed 1 failed: simetri testi 4,8e-5 Å verdi; neden testteki hassasiyet farkı (referans SDF 4 ondalık, poz tam hassasiyet), kod değil. Test pozu SDF'ten geri okunan koordinatlardan kuracak biçimde düzeltildi; 18 passed, çıkış 0.
+- Plan sapması: simetri testinde benzoat yerine `FC(F)(F)c1ccc(Cl)cc1` (benzoatın iki O'su graf düzeyinde eşdeğer değil); plan metni güncellendi.
+- Sınır: bu testler değerlendiricinin eskisiyle aynı karar verdiğini yalnız birkaç örnekte gösterir; asıl eşdeğerlik kanıtı Görev 4'teki E1 ve E2'dir.
+- Sıradaki iş: Görev 3 (bölme dondurma).
+
 ## 20.10.2026: Proje açıldı; tasarım ve Plan 1 onaylandı; Görev 1 sürüyor
 
 - 19.10.2026'da bilgisayar çöktü; WSL sanal diski (`ext4.vhdx`) kayboldu: `~/kite_wsl` altındaki venv, önbellekler, Boltz MSA dosyaları ve KITE DESIGN_G (Argon) koşusu (runner işi 421, 19.10 10:34 UTC başladı, sonucu bilinmiyor). Kod, belgeler, KITE git geçmişi ve BENCH_F nihai çıktıları korundu; proje `D:\yandexdisk_kurtarma\PROJE\2026\DOCKING_ALGORITHM_PROJECT` altına taşındı.
