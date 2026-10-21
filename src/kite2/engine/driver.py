@@ -58,27 +58,31 @@ def _predict_args(settings: InferenceSettings) -> dict:
     }
 
 
-def load_model(cache: Path, use_kernels: bool = False, settings: InferenceSettings = InferenceSettings()):
-    """`Boltz2.load_from_checkpoint` ile `boltz predict`'teki argümanların aynısı; değerlendirme kipinde, GPU'da."""
+def model_kwargs(settings: InferenceSettings, use_kernels: bool) -> dict:
+    """`boltz predict`'in checkpoint hiperparametrelerini ezdiği argümanlar (`boltz/main.py:1299-1325`)."""
     from boltz.main import Boltz2DiffusionParams, BoltzSteeringParams, MSAModuleArgs, PairformerArgsV2
-    from boltz.model.models.boltz2 import Boltz2
 
-    require_cuda()
     diffusion_params = Boltz2DiffusionParams()
     diffusion_params.step_scale = settings.step_scale
     steering_args = BoltzSteeringParams()  # --use_potentials kapalı: fk_steering ve physical_guidance False
-    model = Boltz2.load_from_checkpoint(
-        Path(cache) / "boltz2_conf.ckpt",
-        strict=True,
-        predict_args=_predict_args(settings),
-        map_location="cpu",
-        diffusion_process_args=asdict(diffusion_params),
-        ema=False,
-        use_kernels=use_kernels,
-        pairformer_args=asdict(PairformerArgsV2()),
-        msa_args=asdict(MSAModuleArgs(subsample_msa=False, num_subsampled_msa=1024, use_paired_feature=True)),
-        steering_args=asdict(steering_args),
-    )
+    return {
+        "predict_args": _predict_args(settings),
+        "diffusion_process_args": asdict(diffusion_params),
+        "ema": False,
+        "use_kernels": use_kernels,
+        "pairformer_args": asdict(PairformerArgsV2()),
+        "msa_args": asdict(MSAModuleArgs(subsample_msa=False, num_subsampled_msa=1024, use_paired_feature=True)),
+        "steering_args": asdict(steering_args),
+    }
+
+
+def load_model(cache: Path, use_kernels: bool = False, settings: InferenceSettings = InferenceSettings()):
+    """`Boltz2.load_from_checkpoint` ile `boltz predict`'teki argümanların aynısı; değerlendirme kipinde, GPU'da."""
+    from boltz.model.models.boltz2 import Boltz2
+
+    require_cuda()
+    model = Boltz2.load_from_checkpoint(Path(cache) / "boltz2_conf.ckpt", strict=True, map_location="cpu",
+                                        **model_kwargs(settings, use_kernels))
     model.eval()
     model.setup("predict")
     return model.to("cuda")

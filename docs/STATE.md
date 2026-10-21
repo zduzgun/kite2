@@ -2,6 +2,18 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 2 tamam (hızlı başlatma)
+
+- Dosyalar: `src/kite2/engine/fastload.py` (yeni), `src/kite2/engine/driver.py` (`model_kwargs` ayrıldı), `tools/startup_probe.py`, `tests/engine/test_fastload.py`; plan Görev 2'ye uygulama notu.
+- Ağırlık önbelleği: `~/kite2_wsl/cache/kite2/boltz2_conf/` (2,0 GB; `state_dict.pt` 5102 tensör, hepsi float32, SHA256 a58bdca2...; `hparams.pt` bc713f0f...); kaynak checkpoint SHA256 090e82ac... doğrulandı. Kurma 7,3 s, çıkış 0; kayıt `artifacts/20261021T051146Z_weight_cache/` (receipt.json, time.txt, sha256.txt). Keşif betiğinin kopyası `artifacts/20261021T051832Z_startup_probe/load_breakdown.py`.
+- Ölçüm 1, Lightning yükleyici (`artifacts/20261021T050818Z_startup_probe/rows_lightning.jsonl`, 3 dev vakası, ayrı süreçler, fast ayar, yük 0,00): model hazır olma (süreç başından) 21,8, 19,1, 18,0 s; süreç toplamı 29,1, 34,9, 52,5 s. İçe aktarmalar 2,2 ile 4,0 s, CUDA 0,2 s, girdi işleme ve öznitelik 0,3 ile 0,5 s, çıkış ~0,7 s.
+- İlk hızlı yükleyici (aynı klasör, `rows_fast.jsonl`): yalnız ~3,5 s kazanç (model hazır 14,8 ile 15,6 s). Keşif betiği (git dışı `load_breakdown.py`): kurulumun 10,9 s'si, bunun ~9,3 s'si Boltz'un CPU'da scipy `truncnorm` ile yaptığı ilklendirme (`boltz/model/layers/initialize.py:47-58`); `meta` cihazda kurulum da 9 s.
+- Düzeltmeler: ilklendirme kurulumda atlanıyor (ağırlıklar hemen ezildiği için), `boltz.main` içe aktarılmıyor (~1 s), kurulum 0,5 s, `load_state_dict` mmap'ten ~1,0 s.
+- Ölçüm 2, son hızlı yükleyici (`artifacts/20261021T051832Z_startup_probe/rows_fast.jsonl`, yük 0,93): model hazır olma 3,8, 4,0, 3,6 s; süreç toplamı 11,7 (9PSQ, 284 belirteç), 20,5 (9RLY, 451), 38,9 s (8X46, 607). Önce: 29,1, 34,9, 52,5 s. Sabit maliyet (çıkarım dışı) vaka başına ~21 ile 24 s'den ~5 s'ye indi; bunun ~0,7 s'si yalnız bu ölçüm betiğinde olan `boltz.main` içe aktarması.
+- Testler (birim, WSL betiğinden): `tests/engine -m "not gpu"` 14 passed, çıkış 0; `test_fastload.py -m gpu` 1 passed, çıkış 0: hızlı modelin bütün parametre ve tamponları Lightning modeliyle bayt olarak aynı (değer, dtype, cihaz), hiperparametreler aynı, 9PSQ fast tahmini bayt olarak aynı.
+- Bilinen sınırlar: ölçüm 3 vakada; `/home` sayfa önbelleği sıcakken (ilk soğuk yükleme daha uzun olabilir; G-HIZ koşuları sırayla olduğundan sıcak durum temsilîdir, ama raporda belirtilecek). Kalan sabit maliyetin en büyüğü içe aktarmalar (~2,3 s: torch ~1 s, Boltz modeli ve Lightning ~1,2 s).
+- Sıradaki iş: Plan 2 Görev 3 (girdi okuma ve yapı kurma).
+
 ## 21.10.2026: Plan 2 onaylandı; Görev 1 tamam (ince fork, taban denetimi, Trainer'sız sürücü)
 
 - Kullanıcı onayı: "evet uygun, onaylıyorum, Görev 1'e başla" (hızlı başlatmanın kritikliği ve tarama kipinde v1'in ligandları tek tek işlemesi dahil). `docs/PLAN2_FORK.md` durumu ONAYLANDI.
