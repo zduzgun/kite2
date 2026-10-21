@@ -2,6 +2,10 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 21.10.2026 ADR-K2-5: İnce fork
+
+KITE2, Boltz-2 kaynağının tamamını kopyalayıp değiştirmez. Kurulu `boltz==2.2.1` paketi olduğu gibi içe aktarılır; yalnız Plan 2'de adı geçen işlevler (örnekleyici, kırpma seçimi, öznitelik ve sürücü yolu) `src/kite2/engine/` altına kopyalanır, her değişiklik `# KITE2:` ile işaretlenir. Boltz MIT bildirimi `src/kite2/engine/BOLTZ_LICENSE`. Taban sürüm her koşuda `kite2.engine.base.verify_boltz_base()` ile `third_party/boltz-2.2.1/SOURCE.json` SHA256'larına karşı denetlenir (kayıtsız `.py` dosyası da hata). Gerekçe: değişiklik yüzeyi küçük ve denetlenebilir kalır; kaynakla bayt eşdeğerliği testlerle gösterilebilir. Lightning Trainer kullanılmaz; sürücünün CLI ile eşdeğerliği `tests/engine/test_driver.py` ile gösterildi (aynı yığınla fark 0,0 Å). Kullanıcı onayı: Plan 2, 21.10.2026.
+
 ## 20.10.2026 ADR-K2-4: Hesaplama yeri
 
 Doğruluk koşuları (geliştirme taraması ve nihai koşu) dizüstünde ya da TRUBA'da yapılabilir (kullanıcı kararı). Hız ölçümleri (ara kapı ve G-HIZ) yalnız dizüstünde, adil hız v2 düzeninde yapılır. TRUBA'da aynı sabit kod, ağırlık ve bağımlılıklar (SHA256 kayıtlı imaj) kullanılır; nihai koşu tek ortamda. Ayrıntı: `docs/DESIGN.md` bölüm 3.

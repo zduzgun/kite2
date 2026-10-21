@@ -2,6 +2,18 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 onaylandı; Görev 1 tamam (ince fork, taban denetimi, Trainer'sız sürücü)
+
+- Kullanıcı onayı: "evet uygun, onaylıyorum, Görev 1'e başla" (hızlı başlatmanın kritikliği ve tarama kipinde v1'in ligandları tek tek işlemesi dahil). `docs/PLAN2_FORK.md` durumu ONAYLANDI.
+- Dosyalar: `src/kite2/engine/{__init__.py, BOLTZ_LICENSE, base.py, driver.py}`, `tests/engine/{conftest.py, test_base.py, test_driver.py}`; ADR-K2-5 (ince fork); `docs/BOLTZ_NOTES.md` bölüm 5'e `ref_pos` artırımı notu; plan Görev 1 Adım 3 ve Görev 4 `featurize` arayüzüne uygulama notu.
+- `base.verify_boltz_base()`: kurulu `boltz` paketindeki 107 `boltz/...` dosyası `SOURCE.json` ile aynı; kayıtsız `.py` dosyası da hata.
+- `driver`: `load_model` (`boltz predict` ile aynı argümanlar, `setup("predict")`), `featurize_processed` (sessiz `__getitem__(0)` yedeği yok, `E_FEATURIZE`), `predict` (`seed_everything`, `inference_mode`, bf16 autocast; bellek taşması `E_OOM`).
+- Test komutları (betik dosyasından, WSL): `PYTHONPATH=src:tools ~/kite2_wsl/boltz_venv/bin/python -m pytest tests/engine -q -m "not gpu"` 5 passed, çıkış 0; `-m gpu` 1 passed, çıkış 0 (51 s).
+- Eşdeğerlik testinin ilk biçimi başarısız oldu ve nedeni bulundu: sürücü ile CLI arasında en büyük fark 1,56 Å, CLI'nin iki koşusu arasında 0,0 Å. Hata ayıklama betiği (git dışı, `drv_debug.py`, çıktı `~/kite2_wsl/work/g1_debug_*`): öznitelik anahtarlarından yalnız `ref_pos` farklı; CUDA RNG durumu tahmin başında aynı; sürücü kendi içinde belirlenimci (0,0). Neden Boltz'un öznitelikte `ref_pos`'a küresel CPU RNG'sinden uyguladığı katı artırım (`featurizerv2.py:1495-1500`). Test, eşik değiştirilmeden iki parçaya bölündü: aynı yığınla sürücü ile CLI farkı 0,0 Å; `ref_pos` en kötü grupta katı dönüşüm sonrası 6,5e-7 Å.
+- Görev 4 için çıkarım: motor öznitelik çıkarımını `fork_rng` ve tohumla yapmalı; öznitelikleyici gerçek koordinatları merkezlediği için sabit reseptör çerçevesi ayrıca saklanmalı.
+- Bilinen sınırlar: eşdeğerlik tek vakada (9PSQ) ve fast ayarda gösterildi.
+- Sıradaki iş: Plan 2 Görev 2 (hızlı başlatma).
+
 ## 21.10.2026: Plan 2 taslağı yazıldı (onay bekliyor)
 
 - Kullanıcı kararı ("evet, isteğe bağlı adım olarak koy, Plan 2'yi yaz"): `cuequivariance_torch` çekirdekleri Plan 2'de isteğe bağlı Görev 10; kurulum ayrıca sürüm ve boyutla onaya sunulacak.

@@ -93,6 +93,7 @@ Not: KITE2 `.gitignore` içindeki `data/` deseni ripgrep'te `boltz/data/` alt kl
   3. `_CIPRank` eksikliğinde kısıtların sessizce düşmesi.
   4. Eski CIP algılama çağrısının yeni RDKit etiketleriyle uyuşmaması.
   - Pratik sonuç: çıktı kiralite süzgeci (DESIGN'da var) zorunlu; ek olarak yalnız `ChiralAtomPotential`'ı (FK olmadan, gradyan yönlendirmesi olarak) açmak ucuz bir aday.
+- **`ref_pos` artırımı (Plan 2 Görev 1 bulgusu, ölçüldü).** Öznitelikleyici gerçek koordinatları çözülmüş atomların ortalamasına merkezler, sonra her `ref_space_uid` grubunun başvuru konformerine rastgele döndürme ve öteleme uygular (`boltz/data/feature/featurizerv2.py:1486-1500`). Rastgelelik küresel torch CPU RNG'sindendir; CLI'de DataLoader işçisinde, model kurulumundan sonra türetilen tohumla çalışır. Döngü `range(torch.max(ref_space_uid))` olduğu için en büyük kimlikli grup artırılmaz (kaynakta bir fazlalık eksik; davranış olduğu gibi korunur). Sonuç: aynı `--seed` ile `boltz predict` kendi içinde belirlenimcidir (9PSQ'da iki koşu farkı 0,0 Å), ama öznitelik başka bir süreçte çıkarılırsa `ref_pos` katı dönüşüm kadar farklıdır.
 - **Potansiyellerin maliyeti.** FK yönlendirme çoklukluğu `num_particles` (3) ile çarpar, yani 3 kat ağ çağrısı (`boltz/model/modules/diffusionv2.py:311-316`, doğrulandı; `boltz/main.py:152`). Gradyan yönlendirmesi adım başına 20 analitik gradyan yinelemesi, ağ çağrısı yok (`:444-473`). `VDWOverlap` O(M²) çift listesi kurar (`boltz/model/potentials/potentials.py:437-495`).
 
 ## 6. Görev 5 profilinden süre dağılımı
