@@ -2,6 +2,16 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 3 başladı; Görev 1-3 tamam (yönlendirme, iyileştirme, çekirdekler)
+
+- Kullanıcı yetkisi: "kalan her şeyi yap. tam yetki veriyorum"; aşamalar arasında beklemeden ilerleme ("bitince diğerine geç ... tam yetki veriyorum"). Ara kapı geçilmezse durulur (donmuş protokol). `docs/PLAN3_TUNING.md` yazıldı.
+- Görev 1: `EngineConfig.guidance="physical"` (Boltz `physical_guidance_update` potansiyel kümesi, FK kapalı; `sampler.physical_steering`, `kite_sample(steering_override=...)`).
+- Görev 2: `EngineConfig.refine="clash"`: `src/kite2/engine/refine.py` (MMFF94 ya da UFF ligand iç enerjisi + sabit reseptörle çakışma cezası, organik vdW / metal kovalent yarıçap toplamının 0,80'i, W_CLASH 100, W_RESTRAIN 1, L-BFGS en çok 500 yineleme; `SOURCE_GAP`); iyileştirme süzgeci bozarsa poz geri alınır ve kaydedilir. Testler `tests/engine/test_refine.py` (tek taraflı yapay çakışma 0,75 eşiğinin üstüne çıkar, stereo korunur, metal koordinasyonu itilmez). İlk denemede W_CLASH 10 yetersizdi, 100 yapıldı; test geometrisi tek taraflı duvar olarak düzeltildi.
+- Görev 3: WSL'de gcc yok ve `sudo` şifre istiyor; `ziglang` 0.15.2 (PyPI, 89,2 MiB) `~/kite2_wsl/bin/zig-0.15.2` altına (`tools/wsl/setup_zigcc.sh`, 381 MB). Zig bağlayıcısı GNU'ya özgü `-l:libcuda.so.1` biçimini tanımadığı için sarmalayıcı bunu tam yola çeviriyor (ilk çekirdek koşusu `artifacts/20261021T115341Z_kernels_check` bu yüzden 10/10 `E_INTERNAL`). `fastload.kernel_env` (`use_kernels=True` iken CUDA 13 kitaplık önyüklemesi ve `CC`). `EngineConfig.use_kernels`.
+- Testler: `tests/engine -m "not gpu"` 68 passed; `-m gpu` 7 passed (298,8 s; fiziksel yönlendirme ile iyileştirme ve kiral yönlendirme 9RLY'de çıkış 0; sürücü ile CLI aynı yığında 0,0 Å). Commit 2ff2f2e.
+- Çekirdek karşılaştırması (`tools/kernels_check.py`, `artifacts/20261021T120110Z_kernels_check`, pilotun ilk 10 vakası, `pilot_v0_inpaint`): durum 10/10, süzgeç 10/10 aynı; top-1 örnek 8/10 aynı. Aynı örnekli vakalarda top-1 koordinat farkı 0,008 ile 0,45 Å (çoğu ~0,01); 2 vakada (8BJK, 8BR1) yakın puanlar yüzünden farklı top-1 seçildi. Çıkarım ortancası 33,8 s'den 31,1 s'ye (yaklaşık %8). Benimseme taramanın ikinci aşamasında seçenek olarak.
+- Sıradaki iş: Plan 3 Görev 4 aşama 1 (60 vakalık ayar alt kümesi, geri dönüş 1, 100 adım, 5 örnek; yönlendirme × iyileştirme).
+
 ## 21.10.2026: Pilot yeniden koşusu, fosfat onarımı, Görev 10 C derleyicisi engeli
 
 - Kullanıcı isteği: "evet, pilotu yeniden koş ve nvidia-ml-py indir".
