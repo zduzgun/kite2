@@ -8,7 +8,8 @@ from kite2.engine.driver import EngineError, InferenceSettings
 
 E_CONFIG = "E_CONFIG"
 MODES = ("inpaint", "free_kabsch")
-GUIDANCE = ("none", "chiral")
+GUIDANCE = ("none", "chiral", "physical")
+REFINE = ("none", "clash")
 RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt")
 
 
@@ -30,12 +31,16 @@ class EngineConfig:
     step_scale: float = 1.5  # DEV_TUNED: step_scale
     guidance: str = "none"  # DEV_TUNED: guidance
     rank_by: str = "confidence_score"  # DEV_TUNED: rank_by
+    refine: str = "none"  # DEV_TUNED: refine (Plan 3 Görev 2)
+    use_kernels: bool = False  # DEV_TUNED: use_kernels (Plan 3 Görev 3)
 
     def __post_init__(self):
         if self.mode not in MODES:
             raise EngineError(f"{E_CONFIG}: mode {self.mode}")
         if self.guidance not in GUIDANCE:
             raise EngineError(f"{E_CONFIG}: guidance {self.guidance}")
+        if self.refine not in REFINE:
+            raise EngineError(f"{E_CONFIG}: refine {self.refine}")
         if self.rank_by not in RANK_BY:
             raise EngineError(f"{E_CONFIG}: rank_by {self.rank_by}")
         ints = (self.crop_neighborhood, self.crop_max_tokens, self.crop_max_tokens_protein, self.crop_max_atoms,

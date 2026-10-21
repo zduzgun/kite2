@@ -143,7 +143,7 @@ def to_device(batch: dict, device: str = "cuda") -> dict:
 
 
 def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_coords=None, fixed_mask=None,
-            extra_potentials=None, trace: bool = False) -> dict:
+            extra_potentials=None, trace: bool = False, steering_override: dict | None = None) -> dict:
     """`Boltz2.predict_step` çıktısı; örnekleme KITE2 örnekleyicisiyle (`sampler.kite_sample`).
 
     `fixed_mask` verilirse reseptör sabitlenir ve çıktı reseptör çerçevesindedir. Örnekleyici tanıları
@@ -156,7 +156,8 @@ def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_co
     model.structure_module.step_scale = settings.step_scale
     diagnostics = {"trace": []} if trace else {}
     seed_everything(seed, verbose=False)
-    with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics), \
+    with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics,
+                         steering_override=steering_override), \
             torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
         out = model.predict_step(batch, 0)
     if out.get("exception"):

@@ -52,11 +52,15 @@ def kite_sample(  # noqa: C901, PLR0912, PLR0915
     extra_potentials=None,
     diagnostics=None,
     align_x0=True,
+    steering_override=None,
     **network_condition_kwargs,
 ):
     from boltz.model.modules.utils import compute_random_augmentation, default
     from boltz.model.loss.diffusionv2 import weighted_rigid_align
     from boltz.model.potentials.potentials import get_potentials
+
+    if steering_override is not None:  # KITE2: yönlendirme seçeneği (Plan 3 Görev 1)
+        steering_args = steering_override
 
     potentials = []  # KITE2: kaynakta yalnız koşullu tanımlanır
     if steering_args is not None and (
@@ -320,13 +324,24 @@ def kite_sample(  # noqa: C901, PLR0912, PLR0915
     return dict(sample_atom_coords=atom_coords, diff_token_repr=token_repr)
 
 
+def physical_steering() -> dict:
+    """Boltz `--use_potentials`'ın yönlendirme kısmı, FK olmadan: `physical_guidance_update` açık, `fk_steering`
+    kapalı (`boltz/main.py:1309-1311`, `boltz/model/potentials/potentials.py` `get_potentials`). Değerler
+    Boltz `BoltzSteeringParams` varsayılanları (`boltz/main.py:147-157`)."""
+    from kite2.engine.fastload import _STEERING
+
+    return dict(_STEERING, fk_steering=False, physical_guidance_update=True)
+
+
 @contextmanager
-def install(model, fixed_coords=None, fixed_mask=None, extra_potentials=None, diagnostics=None, align_x0=True):
+def install(model, fixed_coords=None, fixed_mask=None, extra_potentials=None, diagnostics=None, align_x0=True,
+            steering_override=None):
     """`model.structure_module.sample`'ı bu blok boyunca `kite_sample`'a yönlendirir (örnek özniteliği,
     sınıf metodu değişmez). Boltz2'nin `forward`'ı (`boltz2.py:533-543`) değişmeden çağırır."""
     module = model.structure_module
     module.sample = partial(kite_sample, module, fixed_coords=fixed_coords, fixed_mask=fixed_mask,
-                            extra_potentials=extra_potentials, diagnostics=diagnostics, align_x0=align_x0)
+                            extra_potentials=extra_potentials, diagnostics=diagnostics, align_x0=align_x0,
+                            steering_override=steering_override)
     try:
         yield
     finally:

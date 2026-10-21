@@ -70,7 +70,7 @@ def run_screen(receptor_pdb: Path, box_json: Path, ligands: Path, cfg, seed: int
     try:
         base.verify_boltz_base()
         driver.require_cuda()
-        model = fastload.load_fast(settings=cfg.inference_settings())
+        model = fastload.load_fast(settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
         canonicals = load_canonicals(mol_dir)
         receptor = structure.read_receptor(Path(receptor_pdb), mol_dir)
     except EngineError as e:

@@ -118,6 +118,21 @@ def verify_weight_cache(cache_dir: Path = CACHE_DIR) -> dict:
 
 
 CU13_LIBS = ("libnvrtc.so.13", "libcublas.so.13", "libcublasLt.so.13")
+# Triton çekirdek başlatıcısını derlemek için C derleyicisi ister; WSL'de gcc yok (Plan 3 Görev 3,
+# `tools/wsl/setup_zigcc.sh`).
+KERNEL_CC = Path.home() / "kite2_wsl/bin/zig-0.15.2/zigcc"
+
+
+def kernel_env() -> None:
+    """KITE2: `use_kernels=True` için ortam: CUDA 13 kitaplıkları önceden yüklenir, `CC` tanımlı değilse
+    `zig cc` sarmalayıcısı."""
+    import os
+
+    preload_cu13_libs()
+    if "CC" not in os.environ:
+        if not KERNEL_CC.is_file():
+            raise EngineError(f"{E_WEIGHT_CACHE}: çekirdekler için C derleyicisi yok ({KERNEL_CC})")
+        os.environ["CC"] = str(KERNEL_CC)
 
 
 def preload_cu13_libs() -> None:
@@ -158,7 +173,7 @@ def load_fast(cache_dir: Path = CACHE_DIR, use_kernels: bool = False,
 
     require_cuda()
     if use_kernels:
-        preload_cu13_libs()
+        kernel_env()
     cache_dir = Path(cache_dir)
     check_weight_cache(cache_dir)
     hparams = torch.load(cache_dir / "hparams.pt", map_location="cpu", weights_only=False)  # kendi önbelleğimiz

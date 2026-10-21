@@ -187,7 +187,8 @@ def test_cli_determinism(tmp_path):
 def test_dock_modes_smoke(tmp_path):
     """Serbest kip ve kiral yönlendirme kod yolları gerçek modelde çalışır (hızlı ayar)."""
     case = bp.INPUTS / "9RLY"
-    for name, extra in (("free", {"mode": "free_kabsch"}), ("chiral", {"guidance": "chiral"})):
+    for name, extra in (("free", {"mode": "free_kabsch"}), ("chiral", {"guidance": "chiral"}),
+                        ("physical_refine", {"guidance": "physical", "refine": "clash"})):
         cfg = dict(json.loads((ROOT / "configs/pilot_v0_inpaint.json").read_text()), recycling_steps=0,
                    sampling_steps=50, diffusion_samples=2, **extra)
         path = tmp_path / f"{name}.json"

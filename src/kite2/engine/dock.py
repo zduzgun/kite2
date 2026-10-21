@@ -51,7 +51,7 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
     """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model`, `canonicals` ve `receptor`
     (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi)."""
     from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
-    from kite2.engine import sampler, structure, writer
+    from kite2.engine import refine, sampler, structure, writer
     from kite2.engine.config import config_sha
 
     t0 = time.time() if t0 is None else t0
@@ -74,7 +74,7 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         lap("verify_base")
         if model is None:
             driver.require_cuda()
-            model = fastload.load_fast(settings=cfg.inference_settings())
+            model = fastload.load_fast(settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
             lap("load_model")
         if canonicals is None:
             from boltz.data.mol import load_canonicals
@@ -94,11 +94,12 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         batch = driver.to_device(feats.batch)
         settings = cfg.inference_settings()
         extra = [sampler.chiral_potential()] if cfg.guidance == "chiral" else None
+        steering = sampler.physical_steering() if cfg.guidance == "physical" else None
         if cfg.mode == "inpaint":
             out = driver.predict(model, batch, settings, seed, feats.fixed_coords.cuda(), feats.fixed_mask.cuda(),
-                                 extra_potentials=extra)
+                                 extra_potentials=extra, steering_override=steering)
         else:
-            out = driver.predict(model, batch, settings, seed, extra_potentials=extra)
+            out = driver.predict(model, batch, settings, seed, extra_potentials=extra, steering_override=steering)
         import torch
         torch.cuda.synchronize()
         lap("predict")
@@ -108,6 +109,7 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         qa = feats.query_atoms.numpy()
         ca = protein_ca_indices(cropped) if cfg.mode == "free_kabsch" else None
         fixed_rmsd = out["diagnostics"].get("fixed_x0_rmsd")
+        rec_atoms = refine.receptor_atoms(inputs.receptor_pdb) if cfg.refine == "clash" else None
         samples, poses = [], {}
         for s in range(coords.shape[0]):
             lig = coords[s][qa]
@@ -123,6 +125,16 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
                 mol = filters.repair_pseudo_stereo(kt.query_mol,
                                                    filters.pose_mol(kt.query_mol, lig, kt.ligand_atom_order))
                 ok, reason = filters.check(kt.query_mol, mol)
+                if ok and rec_atoms is not None:
+                    rmol, rinfo = refine.refine_clash(mol, rec_atoms)
+                    rmol = filters.repair_pseudo_stereo(kt.query_mol, rmol)
+                    r_ok, r_reason = filters.check(kt.query_mol, rmol)
+                    if r_ok:
+                        mol = rmol
+                    else:  # iyileştirme süzgeci bozduysa iyileştirilmemiş poz kalır
+                        rinfo["reverted"] = r_reason
+                    info["refine"] = rinfo
+                    lig = mol.GetConformer().GetPositions()[np.asarray(kt.ligand_atom_order)]
                 poses[s] = mol
             info["filter"] = reason
             info["ligand_centroid_box_dist"] = float(box.distance(lig.mean(0)[None])[0]) if ok else None
