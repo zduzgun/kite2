@@ -2,6 +2,24 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Tavan deneyi (cep koşullandırması, 5 ve 15 örnek)
+
+- Kullanıcı kararı: "Tavan deneyi" (cep koşullandırması açık, örnek sayısı artırılır, en iyi örnek tavanı ölçülür).
+- Koşu (commit 1216c51; git dışı `sweep.sh`, artık her ayardan sonra `tools/diag_frames.py` da koşuyor; `CONFIGS='s3_phys_pocket_n5 s3_phys_pocket_n15' TAG=stage1b`): 15:23 ile 17:12 UTC, bütün adımlar çıkış 0. Aynı 60 vaka ve tohum 20261201. Klasörler `artifacts/<damga>_sweep_s3_phys_pocket_n5/`, `..._n15/` (rapor ve `diag/`), özet `artifacts/*_sweep_summary_stage1b.json`.
+- Not: 16:5x UTC civarında kullanıcının Antigravity ajanı (ADR-K2-7) CPU'da hafif analiz koştu; n15 süre ölçümü az etkilenmiş olabilir.
+- Sonuçlar (60 vaka; Vina 0,517, GNINA 0,533; betimleyici):
+
+  | Ayar | ≤ 2 Å ve PB | PB geçerli (ok içinde) | Süre ortanca | Çıkarım ortanca | Tavan ≤ 2 Å (56 vaka) | Güvenle seçilen ≤ 2 Å (56) |
+  |---|---|---|---|---|---|---|
+  | s2_phys_none (cep kapalı, 5) | 0,350 | 0,84 | 34,6 s | 27,0 s | 0,429 | 0,411 |
+  | s3_phys_pocket_n5 | 0,400 | 0,89 | 33,8 s | 27,3 s | 0,500 | 0,429 |
+  | s3_phys_pocket_n15 | 0,467 | 0,95 | 60,0 s | 53,7 s | 0,625 | 0,500 |
+
+  n15 eksi Vina -0,05 [-0,217, 0,117], eksi GNINA -0,067 [-0,20, 0,067] (eşleşik bootstrap; aralık sıfırı içeriyor). Aynı 56 vakada Vina ≤ 2 Å 0,571.
+- Hata sınıfları: cep koşullandırması "yanlış yer"i 8'den 2'ye indirdi (n5); n15'te ≤ 2 Å 28, yanlış yönelim 14, yanlış konformer 10, yanlış yer 3.
+- Yorum: 15 örnekte tavan (0,625) Vina'nın üstüne çıkıyor; açık artık iki yerde: (1) sıralama (güven puanı 0,50 ile tavan 0,625 arası), (2) süre (60 s, hedef < 30 s). İkisi de ayrı plan gerektirir (KITE2'nin kendi fiziksel puanıyla yeniden sıralama ve yerel yönelim araması; çok örnek için hız: çekirdekler, adım sayısı).
+- Sıradaki iş: Antigravity analiz ve literatür notları (`artifacts/20261021T164830Z_antigravity_analiz`, sürüyor) gelince plan taslağı; kullanıcı onayı beklenir.
+
 ## 21.10.2026: Plan 3 Görev 4 aşama 1 tamam; tanı: doğruluk tavanı Vina'nın altında, aşama 2'ye geçilmedi
 
 - Koşu (commit 70f836e; betik git dışı `sweep.sh`, `CONFIGS='s2_none_none s2_phys_none s2_none_clash s2_phys_clash' TAG=stage1`): 12:13 ile 14:51 UTC, bütün koşu ve rapor adımları çıkış 0. Vakalar `artifacts/20261021T121320Z_tuning_ids/ids.txt` (60 dev vakası, `random.Random(20261022)`, SHA256 a623509b...); tohum 20261201; ayar r1/s100/n5, çekirdek kapalı. Klasörler `artifacts/<damga>_sweep_<ayar>/`, özet `artifacts/20261021T145110Z_sweep_summary_stage1.json`.
