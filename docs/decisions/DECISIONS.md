@@ -2,6 +2,10 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 21.10.2026 ADR-K2-6: Ara kapı donduruldu
+
+DESIGN bölüm 7 aşama 5 ara kapısı, ilk KITE2 dev değerlendirmesinden önce donduruldu: `artifacts/20261021T093610Z_dev_gate/protocol_freeze.json` (SHA256 c31f0a28157b1ea8301e353d6ca14b4ea46f68bf76738b11aad634f33ebf7f9e; commit c7c562f üzerinde). Seçilen son ayar dev 228 vakada üç tohumla (a) "≤ 2 Å ve PB geçerli" vaka ortalamasında Vina'nın nokta tahmini 0,48392'den kesin yüksek ve (b) görev başına uçtan uca süre ortancası (dizüstü, `tools/kite2_run.py`, tohum 20261201, girdisi olan vakalar) 30 s'nin altında olmalı. Değerlendirme ve koşucu dosyalarının SHA256'ları dondurmada; kapı `tools/dev_gate.py check` ile uygulanır ve dondurulmuş dosyalardan biri değişmişse geçmez. Betimleyici dev oranları: GNINA 0,51023, GNINA havuz 0,57310, H2 0,47368, H0 0,32749. Eşikler sonuca bakılarak değiştirilmez.
+
 ## 21.10.2026 ADR-K2-5: İnce fork
 
 KITE2, Boltz-2 kaynağının tamamını kopyalayıp değiştirmez. Kurulu `boltz==2.2.1` paketi olduğu gibi içe aktarılır; yalnız Plan 2'de adı geçen işlevler (örnekleyici, kırpma seçimi, öznitelik ve sürücü yolu) `src/kite2/engine/` altına kopyalanır, her değişiklik `# KITE2:` ile işaretlenir. Boltz MIT bildirimi `src/kite2/engine/BOLTZ_LICENSE`. Taban sürüm her koşuda `kite2.engine.base.verify_boltz_base()` ile `third_party/boltz-2.2.1/SOURCE.json` SHA256'larına karşı denetlenir (kayıtsız `.py` dosyası da hata). Gerekçe: değişiklik yüzeyi küçük ve denetlenebilir kalır; kaynakla bayt eşdeğerliği testlerle gösterilebilir. Lightning Trainer kullanılmaz; sürücünün CLI ile eşdeğerliği `tests/engine/test_driver.py` ile gösterildi (aynı yığınla fark 0,0 Å). Kullanıcı onayı: Plan 2, 21.10.2026.

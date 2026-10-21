@@ -2,6 +2,14 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 8 tamam (değerlendirme, koşucu, ara kapı dondurma)
+
+- Dosyalar (commit c7c562f): `src/kite2/eval/compare.py` (vaka değeri, F3 bootstrap), `src/kite2/eval/kite2_rows.py` (top-1 `mapped_rmsd` ve PB; TSV), `tools/kite2_run.py` (görev başına süreç, 900 s zaman aşımında süreç grubu öldürülür, yük izleme, yalnız dev kimlikleri, başlangıçta ağırlık önbelleği SHA256 denetimi), `tools/dev_gate.py` (`freeze`, `check`), `tools/pilot_report.py` (Görev 9 değerlendirme ve rapor; dondurmaya dahil edilmesi için bu görevde yazıldı), `tests/eval/test_compare.py`, `tests/eval/test_kite2_rows.py`, `tests/engine/test_run_harness.py`.
+- Testler (birim): `tests/eval` 33 passed (eval_venv), `tests/engine tests/boltz -m "not gpu"` 69 passed (boltz_venv); çıkış 0. `test_compare_reproduces_frozen_analysis`: dondurulmuş `analiz_A_asamaA.json`'daki P2 (H2 eksi GNINA, 1512 vaka) farkı -0,04630 ve GA [-0,06548, -0,02668] beş ondalığa kadar aynen; H2, Vina, GNINA ≤ 2 Å oranları ve "≤ 2 Å ve PB" oranları aynen. Koşucu: zaman aşımında `E_TIMEOUT`, çöken süreçte `E_NO_RESULT`, holdout kimliklerinde `E_NOT_DEV`.
+- Plan sapması: `compare.success_2a` RMSD sütunu yerine `basari_2A` bayrağını kullanır (TSV RMSD'si 4 ondalığa yuvarlı; bayrak tam hassasiyetten).
+- Ara kapı dondurması (ilk KITE2 dev değerlendirmesinden önce): `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python tools/dev_gate.py freeze --out artifacts/20261021T093610Z_dev_gate`, çıkış 0; `protocol_freeze.json` SHA256 c31f0a28157b1ea8301e353d6ca14b4ea46f68bf76738b11aad634f33ebf7f9e; ADR-K2-6. Vina dev oranı ("≤ 2 Å ve PB", 228 vaka, üç tohum) 0,48392. Betimleyici: GNINA 0,51023, GNINA havuz 0,57310, H2 0,47368, H0 0,32749. Not: dev diliminde H2 Vina'nın altında (tam kümede üstündeydi).
+- Sıradaki iş: Plan 2 Görev 9 (40 vakalık dev pilotu, iki kip).
+
 ## 21.10.2026: Plan 2 Görev 7 tamam (tarama kipi)
 
 - Dosyalar: `src/kite2/engine/screen.py` (`split_ligands`, `run_screen`), `cli.py` (`screen` alt komutu), `structure.build_target(receptor=...)` ve `dock.run_dock(receptor=...)` (önceden okunmuş reseptör), `tests/engine/test_screen.py`, `tools/screen_throughput.py`.
