@@ -2,6 +2,14 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 1 Görev 7 tamam (E3 GNINA yeniden zamanlama; yalnız rapor)
+
+- Kullanıcı onayı ("olur A yap"): eski GNINA ortamının kalan 8 CUDA 12 paketi aynı sürümlerle (cuda-nvrtc 12.9.86, curand 10.3.9.90, cuda-cupti 12.8.90, cufile 1.13.1.3, nvtx 12.8.90, cusparselt 0.7.1, nccl 2.28.9, nvshmem 3.4.5; indirme ~850 MB). `tools/wsl/setup_gnina_cuda12.sh` artık 15 paketin tamamını kurar ve `ldd`'nin göremediği `libnvrtc.so.12`, `libcurand.so.10` için ayrıca denetler (betik SHA256 32132774...). Çıkış 0; kayıt `artifacts/20261021T002436Z_gnina_cuda12/` (setup.log, env.json, packages.txt). `~/kite2_wsl/bin/gnina-1.3.3` toplam 6,2 GB (cuda12 4,2 GB).
+- Ön denetim: dev 10QH üzerinde E3 komutuyla tek GNINA koşusu, rc 0, 13,4 s, 9 poz. Yalnız bu geçerse E3 başlayacak biçimde bağlandı.
+- Koşu: `STAGES=e3 bash tools/wsl/run_plan1_gpu.sh`, 00:26 ile 01:00:44 UTC, çıkış 0, günlük `artifacts/20261021T002620Z_plan1_gpu_run.log`, sonuç `artifacts/20261021T002620Z_e3_gnina/`. Başlangıç yükü kaydedildi; izleme süresince 1 dk yük medyanı 1,0, en çok 1,08.
+- Sonuç: 60/60 rc 0. GNINA GPU yeni medyan 22,5 s, ortalama 35,1 s, p90 98,9 s; eski adil hız v2 medyan 25,7 s, ortalama 41,4 s, p90 115,2 s. Eşleşik (aynı 60 vaka) medyan fark yeni eksi eski -3,6 s, bootstrap yüzde 95 GA [-4,5, -2,0] (10000, tohum 20261004); vaka başı oran medyanı 0,86 (0,75 ile 1,29). Yeni ölçüm yaklaşık yüzde 14 daha hızlı; olası neden temiz WSL kurulumu ve daha düşük arka plan yükü (BELİRSİZ). E3 kapı değildir; KITE2 hız karşılaştırmalarında GNINA için bu yeni ölçüm kullanılacak, çünkü KITE2 de aynı ortamda ölçülecek.
+- Önceki başarısız E3 (`artifacts/20261020T195345Z_e3_gnina`, 60/60 libnvrtc hatası) saklandı.
+
 ## 21.10.2026: Plan 1 Görev 5 tamam (Boltz duman testi ve süre profili); Görev 7 E3 GNINA kütüphanesi bekliyor
 
 - GPU koşusu 1 (`artifacts/20261020T195345Z_*`, günlük `artifacts/20261020T195345Z_plan1_gpu_run.log`; başarısız, saklandı):
