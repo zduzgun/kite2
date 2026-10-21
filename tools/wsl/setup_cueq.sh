@@ -11,8 +11,10 @@ PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2
 UV="$ENVROOT/uv/uv"
 export UV_CACHE_DIR="$ENVROOT/cache/uv"
 PY="$ENVROOT/boltz_venv/bin/python"
+# nvidia-ml-py (pynvml): cuequivariance_ops.triton içe aktarıyor ama PyPI'da bağımlılık olarak listelenmemiş
+# (21.10.2026 denetimi; kullanıcı onayı ayrıca alındı).
 PKGS=(cuequivariance==0.13.0 cuequivariance-torch==0.13.0 cuequivariance-ops-cu13==0.13.0
-      cuequivariance-ops-torch-cu13==0.13.0 opt-einsum==3.4.0)
+      cuequivariance-ops-torch-cu13==0.13.0 opt-einsum==3.4.0 nvidia-ml-py==13.615.71)
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 REC="$PROJECT/artifacts/${STAMP}_cueq_env"
 mkdir -p "$REC"
@@ -26,7 +28,13 @@ for spec in "${PKGS[@]}"; do
   echo "$LIST" | grep -qix "$spec" || { echo "HATA: $spec yok"; exit 3; }
 done
 "$PY" - <<'EOF' 2>&1 | tee "$REC/import_check.txt"
+import ctypes, os, sysconfig
 import torch
+# torch cu13 kitaplıkları nvidia/cu13/lib altında; libcue_ops.so onları kendi yolunda bulamıyor.
+lib = os.path.join(sysconfig.get_paths()["purelib"], "nvidia/cu13/lib")
+for name in ("libnvrtc.so.13", "libcublas.so.13", "libcublasLt.so.13"):
+    ctypes.CDLL(os.path.join(lib, name), mode=ctypes.RTLD_GLOBAL)
+import cuequivariance_ops_torch  # noqa: F401
 from cuequivariance_torch.primitives.triangle import triangle_attention, triangle_multiplicative_update
 print("import ok; cc", torch.cuda.get_device_capability())
 EOF

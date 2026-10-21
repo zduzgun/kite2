@@ -117,6 +117,25 @@ def verify_weight_cache(cache_dir: Path = CACHE_DIR) -> dict:
     return receipt
 
 
+CU13_LIBS = ("libnvrtc.so.13", "libcublas.so.13", "libcublasLt.so.13")
+
+
+def preload_cu13_libs() -> None:
+    """KITE2: cuEquivariance çekirdekleri (Görev 10) için. torch 2.14.1+cu130 CUDA 13 kitaplıklarını
+    `site-packages/nvidia/cu13/lib` altına koyar ve gerektiğinde yükler; `libcue_ops.so` ise `libnvrtc.so.13`'ü
+    kendi aradığı yolda bulamaz. Kitaplıklar küresel olarak önceden yüklenir. Yalnız `use_kernels=True` iken."""
+    import ctypes
+    import os
+    import sysconfig
+
+    lib = os.path.join(sysconfig.get_paths()["purelib"], "nvidia/cu13/lib")
+    for name in CU13_LIBS:
+        path = os.path.join(lib, name)
+        if not os.path.isfile(path):
+            raise EngineError(f"{E_WEIGHT_CACHE}: çekirdek kitaplığı yok {path}")
+        ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)
+
+
 @contextmanager
 def _skip_trunc_normal_init():
     """KITE2: kurulumda Boltz'un CPU'da scipy `truncnorm` ile yaptığı ilklendirmeyi atlar
@@ -138,6 +157,8 @@ def load_fast(cache_dir: Path = CACHE_DIR, use_kernels: bool = False,
     from boltz.model.models.boltz2 import Boltz2
 
     require_cuda()
+    if use_kernels:
+        preload_cu13_libs()
     cache_dir = Path(cache_dir)
     check_weight_cache(cache_dir)
     hparams = torch.load(cache_dir / "hparams.pt", map_location="cpu", weights_only=False)  # kendi önbelleğimiz
