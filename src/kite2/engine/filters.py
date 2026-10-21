@@ -57,13 +57,35 @@ def _stereo(mol) -> tuple[dict, dict]:
     return centers, bonds
 
 
+PSEUDO_TERMINAL = (8, 16)  # O, S
+
+
+def pseudo_stereo_atoms(mol) -> set:
+    """Aynı elementten en az iki uç (tek ağır komşulu) O ya da S komşusu olan merkezler: fosfat, tiyofosfat,
+    sülfonat gibi. Bu oksijenler rezonans ve protonlanma nedeniyle eşdeğerdir; 3D'den atanan "kiralite" kimyasal
+    değildir (sorgu SDF'inde O ile O- / OH ayrımından doğar). SOURCE_GAP: kaynakta tanım yok; pilot bulgusu
+    (21.10.2026): fosfatlı ligandlarda örneklerin çoğu yalnız fosfor "kiralitesi" yüzünden atılıyordu."""
+    out = set()
+    for atom in mol.GetAtoms():
+        counts = {}
+        for nb in atom.GetNeighbors():
+            if nb.GetAtomicNum() in PSEUDO_TERMINAL and nb.GetDegree() == 1:
+                counts[nb.GetAtomicNum()] = counts.get(nb.GetAtomicNum(), 0) + 1
+        if any(c >= 2 for c in counts.values()):
+            out.add(atom.GetIdx())
+    return out
+
+
 def check(query_mol, pose) -> tuple[bool, str]:
-    """(geçti mi, neden). Nedenler: "ok", "connectivity", "chirality", "double_bond_stereo"."""
+    """(geçti mi, neden). Nedenler: "ok", "connectivity", "chirality", "double_bond_stereo".
+    Eşdeğer uç O/S taşıyan sözde merkezler (`pseudo_stereo_atoms`) denetlenmez."""
     from rdkit import Chem
 
     if not connectivity_matches(query_mol, pose):
         return False, "connectivity"
     q_centers, q_bonds = _stereo(query_mol)
+    for i in pseudo_stereo_atoms(query_mol):
+        q_centers.pop(i, None)
     p = Chem.Mol(pose)
     for a in p.GetAtoms():
         a.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)

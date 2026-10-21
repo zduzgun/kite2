@@ -58,6 +58,37 @@ def test_stereo_filter_cases(tmp_path):
     assert filters.check(flat, _pose(flat, flat.GetConformer().GetPositions())) == (True, "ok")
 
 
+def test_phosphate_pseudo_stereo_is_ignored():
+    """8RAY (ATP): bir fosfatın iki uç oksijeninin yeri değişince fosfor "kiralitesi" ters döner ama poz kabul
+    edilir; bir şeker merkezi ters dönünce (aynı halkadaki H ve OH yerine iki ağır komşunun yer değişimi)
+    reddedilir."""
+    case = inputs.from_case_dir(bp.INPUTS / "8RAY")
+    q = inputs.read_query(case.query_sdf)
+    xyz = q.GetConformer().GetPositions().copy()
+    pseudo = filters.pseudo_stereo_atoms(q)
+    assert len(pseudo) >= 3 and all(q.GetAtomWithIdx(i).GetSymbol() == "P" for i in pseudo)
+    p = sorted(pseudo)[0]
+    term = [nb.GetIdx() for nb in q.GetAtomWithIdx(p).GetNeighbors()
+            if nb.GetSymbol() == "O" and nb.GetDegree() == 1][:2]
+    swapped = xyz.copy()
+    swapped[term[0]], swapped[term[1]] = xyz[term[1]].copy(), xyz[term[0]].copy()
+    assert filters.check(q, _pose(q, xyz)) == (True, "ok")
+    assert filters.check(q, _pose(q, swapped)) == (True, "ok")
+    assert filters.check(q, _pose(q, xyz * np.array([-1.0, 1.0, 1.0]))) == (False, "chirality")
+
+
+def test_pose_sdf_is_readable_for_nh_heterocycle(tmp_path):
+    """Pilot hatası: aromatik bağ tipiyle yazılan `[nH]` içeren poz geri okunamıyordu."""
+    from rdkit import Chem
+    from kite2.engine import writer
+    case = inputs.from_case_dir(bp.INPUTS / "9WOI")
+    q = inputs.read_query(case.query_sdf)
+    pose = _pose(q, q.GetConformer().GetPositions())
+    path = writer.write_poses(tmp_path, [(pose, {"KITE2_SAMPLE": 0})], {"KITE2_SEED": 1})
+    back = next(iter(Chem.SDMolSupplier(str(path), removeHs=False)))
+    assert back is not None and Chem.MolToSmiles(back) == Chem.MolToSmiles(q)
+
+
 def test_connectivity_filter(tmp_path):
     q = _query(tmp_path)
     xyz = q.GetConformer().GetPositions().copy()

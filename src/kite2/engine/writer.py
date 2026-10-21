@@ -19,7 +19,8 @@ def write_poses(out_dir: Path, ranked: list[tuple], common: dict) -> Path:
 
     path = Path(out_dir) / POSES
     writer = Chem.SDWriter(str(path))
-    writer.SetKekulize(False)
+    # Kekulé biçiminde yazılır (varsayılan). Pilot hatası (21.10.2026): `SetKekulize(False)` aromatik bağ tipi
+    # yazıyordu; `[nH]` içeren halkalarda RDKit dosyayı geri okurken kekulize edemedi (40 vakada 5 ile 7 poz).
     for rank, (mol, props) in enumerate(ranked, start=1):
         m = Chem.Mol(mol)
         m.SetProp("_Name", f"kite2_rank{rank}")
