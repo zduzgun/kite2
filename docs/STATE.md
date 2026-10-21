@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 7 tamam (tarama kipi)
+
+- Dosyalar: `src/kite2/engine/screen.py` (`split_ligands`, `run_screen`), `cli.py` (`screen` alt komutu), `structure.build_target(receptor=...)` ve `dock.run_dock(receptor=...)` (önceden okunmuş reseptör), `tests/engine/test_screen.py`, `tools/screen_throughput.py`.
+- Tasarım: model, CCD kanonikleri ve reseptör ayrıştırması bir kez; her ligand tek görev kipiyle aynı `run_dock` yolundan geçer (eşdeğerlik yapı gereği). Ligandlar GPU'da tek tek (kullanıcı onayı, plan onayıyla). Bir ligandın hatası diğerlerini durdurmaz; özet `screen_summary.jsonl`.
+- Testler: birim 2 (çok kayıtlı SDF adları; klasör girdisi baytları korur). GPU `test_screen_equals_single` passed: 9PSQ hedefinde 3 ligand (9PSQ, 9RLY, 8X46 sorguları, yalnız teknik), hızlı ayar; her ligandda tarama ve tek görev durumu aynı, başarılılarda `poses.sdf` bayt olarak aynı.
+- Verim ölçümü (betimleyici, poz kalitesi bakılmadı): `tools/screen_throughput.py --out artifacts/20261021T090617Z_screen_throughput`, çıkış 0, başlangıç yükü 0,73. 9PSQ hedefi, dev vakalarından 50 sorgu (`random.Random(20261021)`), `pilot_v0_inpaint` (geri dönüş 3, 200 adım, 5 örnek). Süreç toplamı 1682,6 s; hazırlık (model, kanonikler, reseptör) 8,8 s; ligand başı ortanca 33,2 s (ilk 33,8 s, sonrakiler 33,1 s); saatte 107 ligand. 43 ligand poz verdi, 7'si `E_NO_VALID_SAMPLE` (başka hedeflerin ligandları; süzgeç nedenleri `screen_summary.jsonl` altındaki `result.json`'larda).
+- Bilinen sınır: verim pilot ayarıyla; hızlı ayarlarda (Görev 5'te 4 örnek, geri dönüş 0, 50 adım: 8 ile 10 s) çok daha yüksek olması beklenir, ölçülmedi.
+- Sıradaki iş: Plan 2 Görev 8 (değerlendirme ve koşucu araçları, ara kapı dondurma).
+
 ## 21.10.2026: Plan 2 Görev 6 tamam (süzgeç, sıralama, çıktı, tek görev CLI)
 
 - Kullanıcı yetkisi: "tüm görevleri sırayla tamamla. tam yetki verdim" (Görev 6 ile 10 sırayla; Görev 10'daki paket indirmesi ayrıca onaylanacak; ara kapı ve pilot durma kuralları geçerli).

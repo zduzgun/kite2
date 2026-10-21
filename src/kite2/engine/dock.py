@@ -47,9 +47,9 @@ def protein_ca_indices(cropped) -> np.ndarray:
 
 
 def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None, t0: float | None = None,
-             mol_dir: Path = MOL_DIR) -> int:
-    """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model` ve `canonicals` verilirse
-    yeniden yüklenmez (tarama kipi)."""
+             mol_dir: Path = MOL_DIR, receptor=None) -> int:
+    """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model`, `canonicals` ve `receptor`
+    (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi)."""
     from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
     from kite2.engine import sampler, structure, writer
     from kite2.engine.config import config_sha
@@ -81,7 +81,7 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
             canonicals = load_canonicals(mol_dir)
             lap("load_canonicals")
         box = inp.load_box(inputs.box_json)
-        kt = structure.build_target(inputs, seed, mol_dir, canonicals=canonicals)
+        kt = structure.build_target(inputs, seed, mol_dir, canonicals=canonicals, receptor=receptor)
         lap("build")
         cropped, crop_report = crop.pocket_crop(kt, box, cfg)
         lap("crop")

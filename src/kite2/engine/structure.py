@@ -10,6 +10,7 @@ Kurma kuralı (`docs/PLAN2_FORK.md` Görev 3):
 4. Su dışı HETATM bileşenleri CCD koduyla ayrı ligand varlığı, koordinatları bilinen; CCD karşılığı yoksa düşer.
 5. Sorgu ligandı `query.sdf` grafiği ve stereosundan; başvuru konformeri Boltz'un SMILES yolu ile, tohumlu.
 """
+import copy
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -181,7 +182,7 @@ def _patched_conformer(seed: int):
 
 
 def build_target(case: CaseInputs, seed: int, mol_dir: Path, canonicals: dict | None = None,
-                 name: str = "kite2") -> KiteTarget:
+                 name: str = "kite2", receptor: tuple | None = None) -> KiteTarget:
     """Boltz `Target` ve sabit atom bilgisi. `canonicals` verilmezse `load_canonicals(mol_dir)`."""
     from boltz.data.mol import load_canonicals
     from boltz.data.parse.schema import parse_boltz_schema
@@ -189,7 +190,10 @@ def build_target(case: CaseInputs, seed: int, mol_dir: Path, canonicals: dict | 
 
     mol_dir = Path(mol_dir)
     query = read_query(case.query_sdf)
-    chains, components, report = read_receptor(case.receptor_pdb, mol_dir)
+    if receptor is None:
+        chains, components, report = read_receptor(case.receptor_pdb, mol_dir)
+    else:  # tarama kipi: aynı reseptörün önceden okunmuş hali (salt okunur kullanılır)
+        chains, components, report = receptor[0], receptor[1], copy.deepcopy(receptor[2])
     chain_res_idx = {c: residue_indices(r) for c, r in chains.items() if r}
 
     sequences = [_protein_entry(c, r) for c, r in chains.items() if r]

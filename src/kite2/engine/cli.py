@@ -2,6 +2,8 @@
 
   python -m kite2.engine.cli dock --receptor R.pdb --box box.json --ligand query.sdf --config C.json \
       --seed 20261201 --out DIR
+  python -m kite2.engine.cli screen --receptor R.pdb --box box.json --ligands LIGS.sdf|DIR --config C.json \
+      --seed 20261201 --out DIR
 
 Çıkış kodları: 0 başarılı, 2 girdi hatası, 3 geçerli örnek yok, 4 bellek taşması, 5 diğer. `result.json` her
 durumda yazılır.
@@ -39,6 +41,14 @@ def _dock(a) -> int:
     return dock.run_dock(inputs, cfg, a.seed, out, t0=T0)
 
 
+def _screen(a) -> int:
+    from kite2.engine import screen
+    from kite2.engine.config import load_config
+
+    return screen.run_screen(Path(a.receptor), Path(a.box), Path(a.ligands), load_config(Path(a.config)), a.seed,
+                             Path(a.out), t0=T0)
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="kite2", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -49,9 +59,18 @@ def main(argv=None) -> int:
     d.add_argument("--config", required=True)
     d.add_argument("--seed", type=int, required=True)
     d.add_argument("--out", required=True)
+    s = sub.add_parser("screen", help="bir hedefe çok ligand (model bir kez yüklenir)")
+    s.add_argument("--receptor", required=True)
+    s.add_argument("--box", required=True)
+    s.add_argument("--ligands", required=True, help="çok kayıtlı SDF ya da SDF klasörü")
+    s.add_argument("--config", required=True)
+    s.add_argument("--seed", type=int, required=True)
+    s.add_argument("--out", required=True)
     a = p.parse_args(argv)
     if a.cmd == "dock":
         return _dock(a)
+    if a.cmd == "screen":
+        return _screen(a)
     return 5
 
 
