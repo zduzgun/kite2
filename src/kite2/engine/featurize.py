@@ -24,6 +24,7 @@ class Features:
     fixed_mask: torch.Tensor  # (1, M_pad) bool, sabit (bilinen koordinatlı) atomlar
     fixed_coords: torch.Tensor  # (1, M_pad, 3) float32, reseptör çerçevesi; sabit olmayanlarda 0
     query_atoms: torch.Tensor  # (n_query,) long: Boltz sorgu ligandı atomlarının öznitelik indeksleri
+    query_tokens: torch.Tensor  # (n_query,) long: sorgu ligandı belirteçleri (atom başına bir belirteç)
 
 
 def dummy_msa_by_res_idx(residues: np.ndarray):
@@ -115,5 +116,8 @@ def featurize(kt: KiteTarget, seed: int, molecules: dict) -> Features:
     query_atoms = torch.arange(int(q["atom_idx"]), int(q["atom_idx"]) + int(q["atom_num"]), dtype=torch.long)
     if bool(fixed_mask[query_atoms].any()):
         raise EngineError(f"{E_FEATURIZE}: sorgu ligandı atomu sabit işaretli")
+    query_tokens = torch.nonzero(torch.from_numpy(tokenized.tokens["asym_id"] == int(q["asym_id"]))).flatten()
+    if len(query_tokens) != len(query_atoms):
+        raise EngineError(f"{E_FEATURIZE}: sorgu belirteç sayısı atom sayısından farklı")
     return Features(batch=collate_one(features), fixed_mask=fixed_mask[None], fixed_coords=fixed_coords[None],
-                    query_atoms=query_atoms)
+                    query_atoms=query_atoms, query_tokens=query_tokens.long())

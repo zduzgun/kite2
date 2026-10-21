@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 6 tamam (süzgeç, sıralama, çıktı, tek görev CLI)
+
+- Kullanıcı yetkisi: "tüm görevleri sırayla tamamla. tam yetki verdim" (Görev 6 ile 10 sırayla; Görev 10'daki paket indirmesi ayrıca onaylanacak; ara kapı ve pilot durma kuralları geçerli).
+- Dosyalar: `src/kite2/engine/{filters,rank,writer,dock,cli}.py`, `featurize.py` (`query_tokens`), `configs/pilot_v0_inpaint.json`, `configs/pilot_v0_free.json`, `tests/engine/test_dock.py`; plan Görev 6 uygulama notu.
+- Akış (`dock.run_dock`): taban denetimi, hızlı yükleme, kurma, kırpma, öznitelik, örnekleme (sabitleme ya da serbest + cep C-alfa Kabsch), süzgeç (3D bağlantı ve CIP stereo), sıralama, `poses.sdf` ve `result.json`. Çıkış kodları 0, 2 (girdi), 3 (geçerli örnek yok), 4 (bellek), 5 (diğer); başarısızlıkta eski `poses.sdf` silinir, `result.json` her durumda.
+- Testler (birim): `tests/engine -m "not gpu"` 56 passed (ilk koşuda E/Z testi başarısız: RDKit çift bağı CIS/TRANS işaretliyor; CIP etiketleyiciyle düzeltildi). GPU (`-k "determinism or modes_smoke"`): 2 passed, 120,6 s. 9PSQ `pilot_v0_inpaint` ile iki CLI koşusunun `poses.sdf`'i bayt olarak aynı; 5/5 örnek süzgeçten geçti. 9RLY hızlı ayarda serbest kip ve kiral yönlendirme çıkış 0.
+- Süre (9PSQ, `pilot_v0_inpaint`: geri dönüş 3, 200 adım, 5 örnek): süreç içi toplam 45,4 s; çıkarım 33,4 s; "load_model" 8,1 s (bu adım motorun Boltz içe aktarmalarını ve CUDA başlatmasını da içeriyor; Görev 2 ölçümünde model yükleme ~1,2 s idi, fark Görev 8 zamanlayıcısıyla incelenecek); kurma 0,9 s, öznitelik 0,6 s. Pilot ayarı 30 s hedefinin üstünde; ayar seçimi Plan 3'ün işi.
+- Sıradaki iş: Plan 2 Görev 7 (tarama kipi).
+
 ## 21.10.2026: Plan 2 Görev 5 tamam (reseptör sabitleme örnekleyicisi ve serbest kip)
 
 - Dosyalar: `src/kite2/engine/sampler.py` (`kite_sample`, `install`, `chiral_potential`), `src/kite2/engine/kabsch.py` (`kabsch`, `align_ligand_by_pocket`), `src/kite2/engine/driver.py` (`predict` artık her zaman `kite_sample` üzerinden; `fixed_coords`, `fixed_mask`, `extra_potentials`, `trace`), `tests/engine/test_sampler.py`; plan Görev 5 uygulama notu, BOLTZ_NOTES bölüm 2 ölçüm notu, DESIGN bölüm 9.

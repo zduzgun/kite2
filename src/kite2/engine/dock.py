@@ -1,0 +1,165 @@
+"""Tek görev akışı: girdi -> yapı -> kırpma -> öznitelik -> örnekleme -> süzgeç -> sıralama -> çıktı.
+
+Her başarısızlık `result.json`'da bir hata koduyla kaydedilir ve sıfırdan farklı çıkış kodu döner; sessiz geri
+dönüş yoktur (DESIGN bölüm 5). Çıkış kodları: 0 başarılı, 2 girdi hatası, 3 geçerli örnek yok, 4 bellek taşması,
+5 diğer.
+"""
+import hashlib
+import time
+import traceback
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+
+from kite2 import __version__
+from kite2.engine.driver import EngineError
+
+ENVROOT = Path.home() / "kite2_wsl"
+MOL_DIR = ENVROOT / "cache/boltz/mols"
+E_NO_VALID_SAMPLE = "E_NO_VALID_SAMPLE"
+E_INTERNAL = "E_INTERNAL"
+INPUT_CODES = {"E_INPUT_MISSING", "E_BOX", "E_LIGAND_PARSE", "E_RECEPTOR_MAP", "E_RES_NUMBERING",
+               "E_LIGAND_BUILD", "E_CONFORMER", "E_LIGAND_TOO_LARGE", "E_CONFIG", "E_CROP"}
+EXIT = {"ok": 0, E_NO_VALID_SAMPLE: 3, "E_OOM": 4}
+
+
+def exit_code(status: str) -> int:
+    if status in INPUT_CODES:
+        return 2
+    return EXIT.get(status, 5)
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def protein_ca_indices(cropped) -> np.ndarray:
+    """Kırpılmış yapıda koordinatı bilinen protein C-alfa atomları."""
+    st = cropped.target.structure
+    idx = []
+    for ch in st.chains:
+        if int(ch["mol_type"]) != 0:
+            continue
+        a0, n = int(ch["atom_idx"]), int(ch["atom_num"])
+        idx.extend(i for i in range(a0, a0 + n) if str(st.atoms["name"][i]) == "CA" and cropped.known_mask[i])
+    return np.asarray(idx, dtype=np.int64)
+
+
+def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None, t0: float | None = None,
+             mol_dir: Path = MOL_DIR) -> int:
+    """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model` ve `canonicals` verilirse
+    yeniden yüklenmez (tarama kipi)."""
+    from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
+    from kite2.engine import sampler, structure, writer
+    from kite2.engine.config import config_sha
+
+    t0 = time.time() if t0 is None else t0
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    timings = {}
+    mark = time.time()
+
+    def lap(name):
+        nonlocal mark
+        now = time.time()
+        timings[name] = round(now - mark, 4)
+        mark = now
+
+    result = {"status": None, "seed": int(seed), "kite2_version": __version__, "config": asdict(cfg),
+              "config_sha": config_sha(cfg), "boltz_source_sha256": _sha256(base.SOURCE_JSON),
+              "inputs": {k: str(v) for k, v in asdict(inputs).items()}}
+    try:
+        base.verify_boltz_base()
+        lap("verify_base")
+        if model is None:
+            driver.require_cuda()
+            model = fastload.load_fast(settings=cfg.inference_settings())
+            lap("load_model")
+        if canonicals is None:
+            from boltz.data.mol import load_canonicals
+            canonicals = load_canonicals(mol_dir)
+            lap("load_canonicals")
+        box = inp.load_box(inputs.box_json)
+        kt = structure.build_target(inputs, seed, mol_dir, canonicals=canonicals)
+        lap("build")
+        cropped, crop_report = crop.pocket_crop(kt, box, cfg)
+        lap("crop")
+        feats = featurize.featurize(cropped, seed, featurize.molecules_for(cropped, canonicals, mol_dir))
+        lap("featurize")
+        result["build"] = {k: kt.report[k] for k in ("protein_residues", "components_kept", "components_dropped",
+                                                      "free_template_atoms", "query_heavy_atoms", "query_smiles")}
+        result["crop"] = crop_report
+
+        batch = driver.to_device(feats.batch)
+        settings = cfg.inference_settings()
+        extra = [sampler.chiral_potential()] if cfg.guidance == "chiral" else None
+        if cfg.mode == "inpaint":
+            out = driver.predict(model, batch, settings, seed, feats.fixed_coords.cuda(), feats.fixed_mask.cuda(),
+                                 extra_potentials=extra)
+        else:
+            out = driver.predict(model, batch, settings, seed, extra_potentials=extra)
+        import torch
+        torch.cuda.synchronize()
+        lap("predict")
+
+        coords = out["coords"].float().cpu().numpy()
+        scores = rank.sample_scores(out, feats.query_tokens)
+        qa = feats.query_atoms.numpy()
+        ca = protein_ca_indices(cropped) if cfg.mode == "free_kabsch" else None
+        fixed_rmsd = out["diagnostics"].get("fixed_x0_rmsd")
+        samples, poses = [], {}
+        for s in range(coords.shape[0]):
+            lig = coords[s][qa]
+            info = {"sample": s, **scores[s]}
+            if cfg.mode == "free_kabsch":
+                lig, info["pocket_ca_rmsd"] = kabsch.align_ligand_by_pocket(coords[s][ca], cropped.known_coords[ca],
+                                                                           lig)
+            elif fixed_rmsd is not None:
+                info["fixed_x0_rmsd"] = float(fixed_rmsd[s])
+            if not np.all(np.isfinite(lig)):
+                ok, reason = False, "nonfinite"
+            else:
+                mol = filters.pose_mol(kt.query_mol, lig, kt.ligand_atom_order)
+                ok, reason = filters.check(kt.query_mol, mol)
+                poses[s] = mol
+            info["filter"] = reason
+            info["ligand_centroid_box_dist"] = float(box.distance(lig.mean(0)[None])[0]) if ok else None
+            samples.append(info)
+        valid = [x["sample"] for x in samples if x["filter"] == "ok"]
+        ranked = rank.order(scores, valid, cfg.rank_by) if valid else []
+        for r, s in enumerate(ranked, start=1):
+            samples[s]["rank"] = r
+        result["samples"] = samples
+        result["n_valid"] = len(valid)
+        lap("filter_rank")
+        if not valid:
+            raise EngineError(f"{E_NO_VALID_SAMPLE}: {len(samples)} örneğin hiçbiri süzgeçten geçmedi")
+        common = {"KITE2_RANK_BY": cfg.rank_by, "KITE2_MODE": cfg.mode, "KITE2_CONFIG_SHA": result["config_sha"],
+                  "KITE2_SEED": int(seed), "KITE2_VERSION": __version__}
+        keys = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt", "fixed_x0_rmsd",
+                "pocket_ca_rmsd")
+        writer.write_poses(out_dir, [(poses[s], {"KITE2_SAMPLE": s, "KITE2_SCORE": scores[s][cfg.rank_by],
+                                                  **{k: samples[s][k] for k in keys if k in samples[s]}})
+                                     for s in ranked], common)
+        lap("write")
+        result["top1_sample"] = ranked[0]
+        result["status"] = "ok"
+    except EngineError as e:
+        result["status"], result["error"] = e.code, str(e)
+    except Exception as e:  # noqa: BLE001
+        import torch
+        if isinstance(e, torch.cuda.OutOfMemoryError) or "out of memory" in str(e):
+            result["status"], result["error"] = "E_OOM", str(e)[:500]
+        else:
+            result["status"], result["error"] = E_INTERNAL, f"{type(e).__name__}: {e}"
+            result["traceback"] = traceback.format_exc()[-4000:]
+    result["timings_s"] = timings
+    result["wall_s_in_process"] = round(time.time() - t0, 4)
+    result["exit_code"] = exit_code(result["status"])
+    if result["status"] != "ok":
+        stale = out_dir / writer.POSES
+        if stale.exists():
+            stale.unlink()
+    writer.write_result(out_dir, result)
+    return result["exit_code"]
