@@ -151,3 +151,9 @@ Güç notu: nihai kümede (yaklaşık 1285 vaka) eşleşik farkın GA yarı geni
   - `SOURCE_GAP`: eşit uzaklıkta kararlı sıralama (kaynakta tanımsız).
   - `SOURCE_GAP`: `pocket_condition` açıkken cep kalıntıları, merkezi kutunun içinde olan protein belirteçleri; `max_distance` 6,0 (Boltz varsayılanı), `force` false.
   - Sahte MSA `res_idx` konumlu (Boltz davranışının boşluklu numaralamaya genellenmesi; bitişikte aynı).
+- Plan 2 Görev 5 (`src/kite2/engine/sampler.py`):
+  - `SOURCE_GAP`: sabitleme çerçevesinin merkezi, sabit atomların ortalaması.
+  - `SOURCE_GAP`: sabit atomlar gürültülü girdide `K + t_hat * z` (yeni gürültü), başlangıçta `K + sigma_0 * z`.
+  - `SOURCE_GAP`: ağın `x0` önerisi önerilen sabit atomlar üzerinden `K`'ya katı hizalanır, sonra sabit atomlar `K` (Görev 5 ölçümüyle seçildi; hizalamasız biçim ligandı cepten iter).
+  - Parçalama `ceil(mult/max)` (kaynaktaki hata düzeltmesi).
+  - `guidance="chiral"`: `ChiralAtomPotential`, Boltz'un fiziksel yönlendirmedeki parametreleriyle (ağırlık 0,1, aralık 1, tampon 0,5236), FK kapalı.

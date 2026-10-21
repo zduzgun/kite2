@@ -142,15 +142,24 @@ def to_device(batch: dict, device: str = "cuda") -> dict:
     return {k: (v if k in HOST_KEYS else v.to(device)) for k, v in batch.items()}
 
 
-def predict(model, batch: dict, settings: InferenceSettings, seed: int) -> dict:
-    """`Boltz2.predict_step` çıktısı. Bellek taşmasında Boltz kaydı atlar; burada `E_OOM` yükselir."""
+def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_coords=None, fixed_mask=None,
+            extra_potentials=None, trace: bool = False) -> dict:
+    """`Boltz2.predict_step` çıktısı; örnekleme KITE2 örnekleyicisiyle (`sampler.kite_sample`).
+
+    `fixed_mask` verilirse reseptör sabitlenir ve çıktı reseptör çerçevesindedir. Örnekleyici tanıları
+    `out["diagnostics"]`. Bellek taşmasında Boltz kaydı atlar; burada `E_OOM` yükselir."""
     from pytorch_lightning import seed_everything
+
+    from kite2.engine import sampler
 
     model.predict_args = _predict_args(settings)
     model.structure_module.step_scale = settings.step_scale
+    diagnostics = {"trace": []} if trace else {}
     seed_everything(seed, verbose=False)
-    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
+    with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics), \
+            torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
         out = model.predict_step(batch, 0)
     if out.get("exception"):
         raise EngineError(f"{E_OOM}: {batch['record'][0].id}")
+    out["diagnostics"] = diagnostics
     return out

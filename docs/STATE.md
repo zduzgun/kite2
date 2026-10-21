@@ -2,6 +2,16 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 5 tamam (reseptör sabitleme örnekleyicisi ve serbest kip)
+
+- Dosyalar: `src/kite2/engine/sampler.py` (`kite_sample`, `install`, `chiral_potential`), `src/kite2/engine/kabsch.py` (`kabsch`, `align_ligand_by_pocket`), `src/kite2/engine/driver.py` (`predict` artık her zaman `kite_sample` üzerinden; `fixed_coords`, `fixed_mask`, `extra_potentials`, `trace`), `tests/engine/test_sampler.py`; plan Görev 5 uygulama notu, BOLTZ_NOTES bölüm 2 ölçüm notu, DESIGN bölüm 9.
+- `kite_sample`, Boltz `AtomDiffusion.sample` kopyası: parçalama düzeltmesi; sabitlemede artırım ve yeniden hizalama kapalı, sabit atomlar her adımda bilinen konumdan gürültülendirilir, ağın `x0` önerisi önerilen proteini bilinen konuma oturtan katı dönüşümle taşınıp sabit atomlar yazılır, yönlendirme sabit atomları oynatmaz, son adımda sabit atomlar tam bilinen konumda; çıktı reseptör çerçevesinde. Model örneğinde geçici yönlendirme (`install`) ile Boltz'un `forward`'ı değişmeden kullanılır.
+- Geliştirme bulgusu (kristal kullanılmadı; yalnız ligand merkezinin kutuya uzaklığı): ilk biçim `x0` sabit atomlarını hizalamasız değiştiriyordu; 9PSQ'da ligand 4/4 örnekte kutunun 29 ile 34 Å dışında (hızlı ayar), varsayılan ayarda 72 ile 81 Å. Adım izi: önerilen protein orta gürültüde bilinen konumdan ~10 ile 13 Å ötelenmiş. Hizalama eklenince 9PSQ hızlı ayarda 4/4, varsayılanda 2/4 örnekte merkez kutuda; 9RLY ve 8X46'da her iki ayarda 8/8. Serbest kipte (Kabsch ile hizalanmış) 9PSQ hızlı 2/4, varsayılan 0/4; 9RLY ve 8X46 8/8. Kayıtlar: `artifacts/20261021T084333Z_inpaint_debug` (hizalamasız), `artifacts/20261021T084621Z_inpaint_debug` (hizalamalı); betik git dışı, kopyası klasörde. Bu sayılar doğruluk değildir.
+- Süre (model yüklü, kırpılmış cep ~230 belirteç, 4 örnek): hızlı ayar (geri dönüş 0, 50 adım) 7,7 ile 9,8 s; varsayılan (3, 200) 27,7 ile 33,4 s.
+- Testler (birim, WSL): `tests/engine -m "not gpu"` 48 passed; `tests/engine -m gpu` 3 passed, çıkış 0. Sabitsiz kip sahte ağla kaynakla bayt olarak aynı (3 çoklukluk/parça bileşimi); sürücü ile CLI aynı yığında hâlâ 0,0 Å (`kite_sample` üzerinden). 9PSQ GPU testi: sabit atom en büyük sapma 1,9e-6 Å, son adım `x0` sabit atom Kabsch RMSD 0,003 Å, 2 örnekte ligand merkezi kutuda, tahmin 5,1 s (2 örnek, hızlı).
+- Bilinen sınırlar: `guidance="chiral"` gerçek modelde henüz koşulmadı (Görev 6 CLI ile); serbest kipin cep hizalaması Görev 6'da akışa bağlanacak.
+- Sıradaki iş: Plan 2 Görev 6 (süzgeç, sıralama, çıktı ve tek görev CLI).
+
 ## 21.10.2026: Plan 2 Görev 4 tamam (cep kırpma ve öznitelik çıkarımı)
 
 - Dosyalar: `src/kite2/engine/config.py` (`EngineConfig`, `load_config`, `config_sha`), `src/kite2/engine/crop.py` (`select_tokens`, `pocket_token_dists`, `crop_structure`, `pocket_crop`), `src/kite2/engine/featurize.py` (`featurize`, `molecules_for`, `dummy_msa_by_res_idx`), `src/kite2/engine/driver.py` (`collate_one`), `tests/engine/test_crop.py`, `tools/dev_crop_scan.py`; plan Görev 4 uygulama notu, BOLTZ_NOTES bölüm 4 düzeltmesi, DESIGN bölüm 9.
