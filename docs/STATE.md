@@ -2,6 +2,14 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 taslağı yazıldı (onay bekliyor)
+
+- Kullanıcı kararı ("evet, isteğe bağlı adım olarak koy, Plan 2'yi yaz"): `cuequivariance_torch` çekirdekleri Plan 2'de isteğe bağlı Görev 10; kurulum ayrıca sürüm ve boyutla onaya sunulacak.
+- `docs/PLAN2_FORK.md` (TASLAK): ince fork ve taban denetimi, Trainer'sız sürücü (Boltz CLI ile eşdeğerlik), hızlı başlatma, bilinen reseptör ve bileşenlerle yapı kurma, `AffinityCropper` tabanlı kutu merkezli kırpma, reseptör sabitleme örnekleyicisi ve serbest Kabsch kipi, süzgeç, sıralama, tek görev CLI, tarama kipi, değerlendirme ve koşucu araçları, ara kapı dondurma, 40 vakalık dev pilotu, isteğe bağlı çekirdek denetimi.
+- Taslakta kullanıcıya sorulacak iki nokta: (1) G-HIZ görev başına süreç ve model yüklemeyi içerdiği için hızlı başlatma (Görev 2) kritik; (2) tarama kipinde v1 ligandları GPU'da tek tek işler, DESIGN bölüm 5'teki "GPU'ya toplu" ifadesinden sapma.
+- Kod değişikliği yok; test koşulmadı.
+- Sıradaki iş: kullanıcı onayı; onaydan sonra Plan 2 Görev 1.
+
 ## 21.10.2026: Plan 1 Görev 6 tamam (Boltz-2 kaynak notu); Plan 1 bitti
 
 - `docs/BOLTZ_NOTES.md`: çağrı zinciri, örnekleyici ve reseptör sabitleme müdahale noktası, koşullama, kırpma ve kalıntı indeksi, ligand ve kiralite, aşama süreleri, Plan 2 önerisi. Kaynak okuması üç paralel okuma ajanıyla yapıldı; kritik satırlar elle doğrulandı. Not: KITE2 `.gitignore`'daki `data/` deseni ripgrep'te `third_party/boltz-2.2.1/boltz/data/`'yı da gizliyor; ilk aramalar bu yüzden eksik döndü, `Select-String` ile doğrulandı.
