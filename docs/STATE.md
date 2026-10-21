@@ -2,6 +2,27 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 3 Görev 4 aşama 1 tamam; tanı: doğruluk tavanı Vina'nın altında, aşama 2'ye geçilmedi
+
+- Koşu (commit 70f836e; betik git dışı `sweep.sh`, `CONFIGS='s2_none_none s2_phys_none s2_none_clash s2_phys_clash' TAG=stage1`): 12:13 ile 14:51 UTC, bütün koşu ve rapor adımları çıkış 0. Vakalar `artifacts/20261021T121320Z_tuning_ids/ids.txt` (60 dev vakası, `random.Random(20261022)`, SHA256 a623509b...); tohum 20261201; ayar r1/s100/n5, çekirdek kapalı. Klasörler `artifacts/<damga>_sweep_<ayar>/`, özet `artifacts/20261021T145110Z_sweep_summary_stage1.json`.
+- Sonuçlar (60 vaka; aynı vakalarda Vina 0,517, GNINA 0,533; betimleyici):
+
+  | Ayar | ≤ 2 Å ve PB | ≤ 2 Å | PB geçerli (ok içinde) | Süre ortanca | Çıkarım ortanca |
+  |---|---|---|---|---|---|
+  | s2_none_none | 0,233 | 0,283 | 0,50 | 26,8 s | 17,0 s |
+  | s2_phys_none | 0,350 | 0,383 | 0,84 | 34,6 s | 27,0 s |
+  | s2_none_clash | 0,283 | 0,283 | 0,90 | 25,9 s | 18,3 s |
+  | s2_phys_clash | 0,350 | 0,367 | 0,93 | 34,9 s | 27,9 s |
+
+  Seçim kuralıyla (ortanca < 30 s) `s2_none_clash`. Fiziksel yönlendirme kiralite retlerini kaldırıyor (60 → 5 örnek) ve en yüksek oranı veriyor ama 30 s'yi aşıyor. s2_phys_none'da bir görev 1894 s sürdü (süreç içi; dış süre ölçümünde görünmüyor, BELİRSİZ, incelenecek).
+- Tanı (kullanıcı sorusu: "align ettin mi? yapılar hizalı olmayabilir"). Yeni araç `tools/diag_frames.py` (eval_venv; kristal ligand yalnız değerlendirmede), çıktılar `artifacts/20261021T144858Z_diag_frames_phys_none`, `artifacts/20261021T145204Z_diag_s2_*`, kayıt `artifacts/20261021T145204Z_diag_logs`:
+  - Çerçeve sorunu yok: 56 vakanın hepsinde `reseptor_hazirlanmis.pdb` CA atomları `protein_kristal.pdb` ile fitsiz 0,000 Å (en az 157 CA); kristal ligand kutu merkezine ≤ 1,95 Å, reseptöre en yakın 1,9 ile 3,3 Å; motorun çıktı reseptörü girdiyle 0,003 Å.
+  - Hata sınıfları (s2_phys_none, 56 vaka): ≤ 2 Å 23; doğru yer (merkez ≤ 4 Å) ve doğru şekil (fitli ≤ 2 Å) ama yanlış yönelim 16; yanlış konformer 8; yanlış yer 8; geçerli örnek yok 1.
+  - Sıralama sorun değil: süzgeçten geçen örnekler arasında en iyisini seçen tavan (oracle) ≤ 2 Å 0,429; güven puanıyla seçilen 0,411 (56 vaka). Diğer ölçütler (iptm, ligand_iptm, pLDDT) daha düşük. Aynı 56 vakada Vina ≤ 2 Å 0,571, GNINA 0,589, dondurulmuş Boltz-2 0,357. Örneklerin kristale RMSD aralığı vaka başına ortanca 2,1 Å.
+  - Vina ile örtüşme (≤ 2 Å): ikisi de 16, yalnız Vina 16, yalnız KITE2 7.
+- Sonuç: 5 örnekle mükemmel sıralama bile Vina'nın altında; aşama 2 (hız ayarları, çekirdekler) doğruluğu artıramaz, Görev 5'in 228 vakalık koşusu (yaklaşık 7 saat) bu ayarlarla ara kapıyı geçemez. Plan 3 Görev 4 aşama 2'ye ve Görev 5'e geçilmedi; doğruluğu artıracak yön kullanıcıyla tartışılacak (protokol: kapı geçilemeyecekse durulur).
+- Sıradaki iş: kullanıcı kararı. Adaylar (yalnız dev vakaları): cep koşullandırması (`pocket_condition`, şu an kapalı); daha çok örnek ve örnek çeşitliliği; KITE2'nin kendi fiziksel puanıyla yeniden sıralama ve yerel yönelim araması (Vina ve GNINA gömülemez, AGENTS.md).
+
 ## 21.10.2026: Plan 3 başladı; Görev 1-3 tamam (yönlendirme, iyileştirme, çekirdekler)
 
 - Kullanıcı yetkisi: "kalan her şeyi yap. tam yetki veriyorum"; aşamalar arasında beklemeden ilerleme ("bitince diğerine geç ... tam yetki veriyorum"). Ara kapı geçilmezse durulur (donmuş protokol). `docs/PLAN3_TUNING.md` yazıldı.
