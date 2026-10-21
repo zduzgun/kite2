@@ -1,6 +1,6 @@
 # KITE2 Plan 3B: kendi fiziksel puanla yeniden sıralama, yönelim araması ve hız
 
-Tarih: 21.10.2026. Durum: TASLAK, kullanıcı onayı bekliyor.
+Tarih: 21.10.2026. Durum: kullanıcı onayıyla yürürlükte ("evet, onaylıyorum, tüm görevleri tamamla", 21.10.2026).
 Dayanak: Plan 3 Görev 4 aşama 1 ve tavan deneyi (`docs/STATE.md` 21.10.2026 kayıtları); Antigravity analiz ve
 literatür notları (`artifacts/20261021T164830Z_antigravity_analiz`, ADR-K2-7).
 

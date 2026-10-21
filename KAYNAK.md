@@ -20,6 +20,12 @@ Bilgisayar çöktükten sonra WSL sanal diski (`ext4.vhdx`) kayboldu. Bu nedenle
 | `legacy_kite/{AGENTS,README}.md`, `MANIFEST_SHA256.json` | kök | Eski kurallar ve veri manifesti |
 | `literature/` | `literature/` | Birincil kaynak PDF'leri |
 
+## Sonradan kopyalanan kod
+
+| KITE2 yolu | Kaynak | Tarih ve neden |
+|---|---|---|
+| `src/kite2/score/{errors,params,typing,metal,terms,tripos,torsion,ligand,reference,grid,fastscore,fastexact,fastpose,fastlocal,local,receptor}.py`, `src/kite2/score/data/*.json` | `legacy_kite/src/kitedock/` (aynı adlar) | 21.10.2026, Plan 3B Görev 1: ChemPLP (Korb 2009 M5) kesin puanı ve Nelder-Mead cilası. İçerik değiştirilmedi (bayt eşdeğerliği `tests/score/test_score_port.py`); `__init__.py` yeniden yazıldı (Numba önbelleği `~/kite2_wsl/cache/numba`); `rescore.py` KITE2'nin. |
+
 Kopyalanmayanlar (yerinde başvurulur): `../KITE/BENCH_F_KOMPLEKSLER/01_*`, `02_*`, `05_HAM_CIKTILAR/` (seçilmiş pozlar, kompleksler, ham motor çıktıları; 2,2 GB) ve `../PDBbind v2020.R1/` (`P-L.tar.gz`, 3,3 GB).
 
 `MANIFEST_SHA256.tsv`: bu klasördeki kopyalanmış her dosyanın SHA256 değeri ve boyutu (32173 dosya, bu not ve manifestin kendisi hariç).
