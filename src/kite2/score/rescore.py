@@ -30,7 +30,7 @@ POLISH_EVALS = 2000
 class CasePaths:
     receptor_pdbqt: Path
     query_sdf: Path
-    query_pdbqt: Path
+    query_pdbqt: Path | None  # None: torsiyon ağacı sorgu SDF'inden (`Ligand.from_mol`; tarama kipi)
     box_json: Path
 
     @classmethod
@@ -43,7 +43,13 @@ class CaseScorer:
     """Bir vakanın ChemPLP kesin puanlayıcısı (M5 ağırlıkları, MMFF torsiyon kaynağı; KITE varsayılanları)."""
 
     def __init__(self, paths: CasePaths):
-        self.lig = Ligand.from_files(str(paths.query_sdf), str(paths.query_pdbqt))
+        if paths.query_pdbqt is not None:
+            self.lig = Ligand.from_files(str(paths.query_sdf), str(paths.query_pdbqt))
+        else:
+            from rdkit import Chem
+            mol = Chem.MolFromMolFile(str(paths.query_sdf), removeHs=False)
+            # SOURCE_GAP: PDBQT yoksa dönebilen bağlar KITE'nin SMARTS kuralıyla (Meeko'nun amit kuralı yok).
+            self.lig = Ligand.from_mol(mol)
         self.rec = Receptor.from_pdbqt(paths.receptor_pdbqt)
         self.box = json.loads(Path(paths.box_json).read_text(encoding="utf-8"))
         self.scorer = ExactFastScorer(self.rec, self.lig, self.box, weights=P.M5, torsion="mmff")

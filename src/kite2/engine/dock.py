@@ -20,7 +20,7 @@ MOL_DIR = ENVROOT / "cache/boltz/mols"
 E_NO_VALID_SAMPLE = "E_NO_VALID_SAMPLE"
 E_INTERNAL = "E_INTERNAL"
 INPUT_CODES = {"E_INPUT_MISSING", "E_BOX", "E_LIGAND_PARSE", "E_RECEPTOR_MAP", "E_RES_NUMBERING",
-               "E_LIGAND_BUILD", "E_CONFORMER", "E_LIGAND_TOO_LARGE", "E_CONFIG", "E_CROP"}
+               "E_LIGAND_BUILD", "E_CONFORMER", "E_LIGAND_TOO_LARGE", "E_CONFIG", "E_CROP", "E_RESCORE_INPUT"}
 EXIT = {"ok": 0, E_NO_VALID_SAMPLE: 3, "E_OOM": 4}
 
 
@@ -51,10 +51,11 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
     """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model`, `canonicals` ve `receptor`
     (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi)."""
     from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
-    from kite2.engine import refine, sampler, structure, writer
+    from kite2.engine import refine, rerank, sampler, structure, writer
     from kite2.engine.config import config_sha
 
     t0 = time.time() if t0 is None else t0
+    inputs = inp.with_prep(inputs)  # Plan 3B: hazırlık dosyaları adla bulunur (yalnız rescore kullanır)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     timings = {}
@@ -148,15 +149,26 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         lap("filter_rank")
         if not valid:
             raise EngineError(f"{E_NO_VALID_SAMPLE}: {len(samples)} örneğin hiçbiri süzgeçten geçmedi")
-        common = {"KITE2_RANK_BY": cfg.rank_by, "KITE2_MODE": cfg.mode, "KITE2_CONFIG_SHA": result["config_sha"],
-                  "KITE2_SEED": int(seed), "KITE2_VERSION": __version__}
         keys = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt", "fixed_x0_rmsd",
                 "pocket_ca_rmsd")
-        writer.write_poses(out_dir, [(poses[s], {"KITE2_SAMPLE": s, "KITE2_SCORE": scores[s][cfg.rank_by],
-                                                  **{k: samples[s][k] for k in keys if k in samples[s]}})
-                                     for s in ranked], common)
+        meta = lambda s: {k: samples[s][k] for k in keys if k in samples[s]}  # noqa: E731
+        if cfg.rescore == "chemplp_flip":
+            rec_atoms = rec_atoms if rec_atoms is not None else refine.receptor_atoms(inputs.receptor_pdb)
+            reranked, result["rescore"] = rerank.chemplp_flip(kt.query_mol, inputs, [(s, poses[s]) for s in ranked],
+                                                              rec_atoms)
+            lap("rescore")
+            out_poses = [(m, {"KITE2_SAMPLE": s, "KITE2_SCORE": p["KITE2_CHEMPLP"], **p, **meta(s)})
+                         for s, m, p in reranked]
+            top1 = reranked[0][0]
+        else:
+            out_poses = [(poses[s], {"KITE2_SAMPLE": s, "KITE2_SCORE": scores[s][cfg.rank_by], **meta(s)})
+                         for s in ranked]
+            top1 = ranked[0]
+        common = {"KITE2_RANK_BY": cfg.rank_by if cfg.rescore == "none" else cfg.rescore, "KITE2_MODE": cfg.mode,
+                  "KITE2_CONFIG_SHA": result["config_sha"], "KITE2_SEED": int(seed), "KITE2_VERSION": __version__}
+        writer.write_poses(out_dir, out_poses, common)
         lap("write")
-        result["top1_sample"] = ranked[0]
+        result["top1_sample"] = top1
         result["status"] = "ok"
     except EngineError as e:
         result["status"], result["error"] = e.code, str(e)

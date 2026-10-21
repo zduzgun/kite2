@@ -16,21 +16,36 @@ BOX_NAME = "docking_girdileri/box.json"
 QUERY_NAME = "docking_girdileri/query.sdf"
 
 
+RECEPTOR_PDBQT_NAME = "receptor.pdbqt"
+
+
 @dataclass(frozen=True)
 class CaseInputs:
     receptor_pdb: Path
     box_json: Path
     query_sdf: Path
+    # Plan 3B: ChemPLP yeniden sıralaması için docking hazırlık dosyaları (BENCH_F'te Vina ve GNINA'ya verilenler).
+    receptor_pdbqt: Path | None = None
+    query_pdbqt: Path | None = None
+
+
+def with_prep(inputs: CaseInputs) -> CaseInputs:
+    """Verilmemişse hazırlık dosyalarını adla bulur: kutu dosyasının klasöründe `receptor.pdbqt`, sorgu SDF'inin
+    yanında aynı adlı `.pdbqt` (BENCH_F `docking_girdileri/` düzeni). Bulunamayan alan None kalır."""
+    rec = inputs.receptor_pdbqt or Path(inputs.box_json).parent / RECEPTOR_PDBQT_NAME
+    qry = inputs.query_pdbqt or Path(inputs.query_sdf).with_suffix(".pdbqt")
+    return CaseInputs(inputs.receptor_pdb, inputs.box_json, inputs.query_sdf,
+                      rec if Path(rec).is_file() else None, qry if Path(qry).is_file() else None)
 
 
 def from_case_dir(case_dir: Path) -> CaseInputs:
-    """BENCH_F vaka klasöründen yalnız üç girdi dosyası."""
+    """BENCH_F vaka klasöründen üç girdi dosyası ve (varsa) hazırlık dosyaları."""
     case_dir = Path(case_dir)
     inputs = CaseInputs(case_dir / RECEPTOR_NAME, case_dir / BOX_NAME, case_dir / QUERY_NAME)
     for p in (inputs.receptor_pdb, inputs.box_json, inputs.query_sdf):
         if not p.is_file():
             raise EngineError(f"{E_INPUT_MISSING}: {p}")
-    return inputs
+    return with_prep(inputs)
 
 
 @dataclass(frozen=True)

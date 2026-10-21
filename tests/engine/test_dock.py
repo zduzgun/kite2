@@ -198,3 +198,23 @@ def test_dock_modes_smoke(tmp_path):
         print(name, rc, res["status"], [(s["filter"], s.get("pocket_ca_rmsd"), s.get("ligand_centroid_box_dist"))
                                          for s in res.get("samples", [])])
         assert rc in (0, 3) and res["status"] in ("ok", "E_NO_VALID_SAMPLE"), res.get("error")
+
+
+@pytest.mark.gpu
+def test_rescore_smoke_and_determinism(tmp_path):
+    """Plan 3B: `rescore="chemplp_flip"` gerçek modelde çalışır, hazırlık dosyalarını bulur ve aynı tohumla
+    `poses.sdf` bayt olarak aynıdır (hızlı ayar, 9PSQ)."""
+    case = bp.INPUTS / "9PSQ"
+    cfg = dict(json.loads((ROOT / "configs/pilot_v0_inpaint.json").read_text()), recycling_steps=0,
+               sampling_steps=50, diffusion_samples=3, guidance="physical", pocket_condition=True,
+               rescore="chemplp_flip")
+    path = tmp_path / "rescore.json"
+    path.write_text(json.dumps(cfg))
+    assert _cli(case, path, tmp_path / "a") == 0
+    assert _cli(case, path, tmp_path / "b") == 0
+    res = json.loads((tmp_path / "a/result.json").read_text(encoding="utf-8"))
+    print("rescore", {k: res["rescore"][k] for k in ("chosen", "pool_size", "setup_s", "total_s")},
+          "timings", res["timings_s"], "wall_in_process", res["wall_s_in_process"])
+    assert res["rescore"]["method"] == "chemplp_flip" and res["inputs"]["receptor_pdbqt"].endswith("receptor.pdbqt")
+    assert res["top1_sample"] == res["rescore"]["chosen"]["sample"]
+    assert (tmp_path / "a/poses.sdf").read_bytes() == (tmp_path / "b/poses.sdf").read_bytes()

@@ -11,6 +11,7 @@ MODES = ("inpaint", "free_kabsch")
 GUIDANCE = ("none", "chiral", "physical")
 REFINE = ("none", "clash")
 RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt")
+RESCORE = ("none", "chemplp_flip")
 
 
 @dataclass(frozen=True)
@@ -33,8 +34,12 @@ class EngineConfig:
     rank_by: str = "confidence_score"  # DEV_TUNED: rank_by
     refine: str = "none"  # DEV_TUNED: refine (Plan 3 Görev 2)
     use_kernels: bool = False  # DEV_TUNED: use_kernels (Plan 3 Görev 3)
+    # "chemplp_flip": Plan 3B F2c (ChemPLP cilası + ters çevirme adayları, seçilene çakışma gidericisi).
+    rescore: str = "none"  # DEV_TUNED: rescore (Plan 3B)
 
     def __post_init__(self):
+        if self.rescore not in RESCORE:
+            raise EngineError(f"{E_CONFIG}: rescore {self.rescore}")
         if self.mode not in MODES:
             raise EngineError(f"{E_CONFIG}: mode {self.mode}")
         if self.guidance not in GUIDANCE:

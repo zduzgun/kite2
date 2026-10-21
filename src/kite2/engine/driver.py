@@ -6,11 +6,18 @@
 kümesindeki sessiz `__getitem__(0)` yedeği (`boltz/data/module/inferencev2.py:236`, `:299`) burada yoktur:
 her hata `EngineError` olarak yükselir.
 """
+import os
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-import numpy as np
-import torch
+# Plan 3B Görev 4 (belirlenimcilik): Boltz potansiyel gradyanları CUDA'da `scatter_reduce(sum)` ile toplanır (atomik
+# toplama; sıra koşudan koşuya değişir). Yönlendirme açıkken örnekleme PyTorch belirlenimci kipinde koşar; cuBLAS'ın
+# belirlenimci çalışması için çalışma alanı ayarı CUDA başlamadan önce verilir.
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
 
 E_NO_CUDA = "E_NO_CUDA"
 E_OOM = "E_OOM"
@@ -142,6 +149,19 @@ def to_device(batch: dict, device: str = "cuda") -> dict:
     return {k: (v if k in HOST_KEYS else v.to(device)) for k, v in batch.items()}
 
 
+@contextmanager
+def deterministic(enabled: bool):
+    """`enabled` iken PyTorch belirlenimci algoritmaları (warn_only: belirlenimci karşılığı olmayan işlem hata
+    vermez, uyarı verir); çıkışta önceki ayar geri gelir."""
+    prev, prev_warn = torch.are_deterministic_algorithms_enabled(), torch.is_deterministic_algorithms_warn_only_enabled()
+    if enabled:
+        torch.use_deterministic_algorithms(True, warn_only=True)
+    try:
+        yield
+    finally:
+        torch.use_deterministic_algorithms(prev, warn_only=prev_warn)
+
+
 def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_coords=None, fixed_mask=None,
             extra_potentials=None, trace: bool = False, steering_override: dict | None = None) -> dict:
     """`Boltz2.predict_step` çıktısı; örnekleme KITE2 örnekleyicisiyle (`sampler.kite_sample`).
@@ -156,8 +176,9 @@ def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_co
     model.structure_module.step_scale = settings.step_scale
     diagnostics = {"trace": []} if trace else {}
     seed_everything(seed, verbose=False)
+    guided = bool(extra_potentials) or steering_override is not None
     with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics,
-                         steering_override=steering_override), \
+                         steering_override=steering_override), deterministic(guided), \
             torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
         out = model.predict_step(batch, 0)
     if out.get("exception"):
