@@ -1,0 +1,65 @@
+"""Motor yapılandırması. Her alan geliştirme diliminde seçilir (`# DEV_TUNED`); varsayılanlar kaynak değerleridir."""
+import hashlib
+import json
+from dataclasses import asdict, dataclass, fields
+from pathlib import Path
+
+from kite2.engine.driver import EngineError, InferenceSettings
+
+E_CONFIG = "E_CONFIG"
+MODES = ("inpaint", "free_kabsch")
+GUIDANCE = ("none", "chiral")
+RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt")
+
+
+@dataclass(frozen=True)
+class EngineConfig:
+    mode: str = "inpaint"  # DEV_TUNED: mode
+    # Kırpma: kaynak `AffinityCropper` değerleri (`boltz/data/crop/affinity.py:16-17`,
+    # `boltz/data/module/inferencev2.py:240-244`).
+    crop_neighborhood: int = 10  # DEV_TUNED: crop_neighborhood
+    crop_max_tokens: int = 256  # DEV_TUNED: crop_max_tokens
+    crop_max_tokens_protein: int = 200  # DEV_TUNED: crop_max_tokens_protein
+    crop_max_atoms: int = 2048  # DEV_TUNED: crop_max_atoms
+    pocket_condition: bool = False  # DEV_TUNED: pocket_condition
+    # Çıkarım: Boltz-2 CLI varsayılanları (`boltz/main.py:852-888`).
+    recycling_steps: int = 3  # DEV_TUNED: recycling_steps
+    sampling_steps: int = 200  # DEV_TUNED: sampling_steps
+    diffusion_samples: int = 1  # DEV_TUNED: diffusion_samples
+    max_parallel_samples: int = 5  # DEV_TUNED: max_parallel_samples
+    step_scale: float = 1.5  # DEV_TUNED: step_scale
+    guidance: str = "none"  # DEV_TUNED: guidance
+    rank_by: str = "confidence_score"  # DEV_TUNED: rank_by
+
+    def __post_init__(self):
+        if self.mode not in MODES:
+            raise EngineError(f"{E_CONFIG}: mode {self.mode}")
+        if self.guidance not in GUIDANCE:
+            raise EngineError(f"{E_CONFIG}: guidance {self.guidance}")
+        if self.rank_by not in RANK_BY:
+            raise EngineError(f"{E_CONFIG}: rank_by {self.rank_by}")
+        ints = (self.crop_neighborhood, self.crop_max_tokens, self.crop_max_tokens_protein, self.crop_max_atoms,
+                self.sampling_steps, self.diffusion_samples, self.max_parallel_samples)
+        if min(ints) < 1 or self.recycling_steps < 0 or not self.step_scale > 0:
+            raise EngineError(f"{E_CONFIG}: geçersiz sayı")
+
+    def inference_settings(self) -> InferenceSettings:
+        return InferenceSettings(recycling_steps=self.recycling_steps, sampling_steps=self.sampling_steps,
+                                 diffusion_samples=self.diffusion_samples,
+                                 max_parallel_samples=self.max_parallel_samples, step_scale=self.step_scale)
+
+
+def load_config(path: Path) -> EngineConfig:
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise EngineError(f"{E_CONFIG}: {path}: {e}") from e
+    known = {f.name for f in fields(EngineConfig)}
+    unknown = sorted(set(doc) - known)
+    if unknown:
+        raise EngineError(f"{E_CONFIG}: bilinmeyen alan {unknown}")
+    return EngineConfig(**doc)
+
+
+def config_sha(cfg: EngineConfig) -> str:
+    return hashlib.sha256(json.dumps(asdict(cfg), sort_keys=True).encode()).hexdigest()

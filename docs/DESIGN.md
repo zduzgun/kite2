@@ -145,3 +145,9 @@ Güç notu: nihai kümede (yaklaşık 1285 vaka) eşleşik farkın GA yarı geni
   - Sorgu ligandı birden çok parçalıysa `E_LIGAND_PARSE` (dev 213 kurulumda görülmedi).
   - Başvuru konformeri Boltz'un ETKDGv3 yolu, `randomSeed` = koşu tohumu (Boltz tohumsuz).
   - PDB'de olup Boltz şablonunda olmayan atomlar düşer (dev'de yalnız OXT, 115 atom); şablonda olup PDB'de olmayan atomlar serbest (sabitlenmez).
+- Plan 2 Görev 4 (`src/kite2/engine/{config,crop,featurize}.py`):
+  - Kırpma değerleri (`DEV_TUNED`, başlangıç = kaynak `AffinityCropper`): komşuluk 10, protein belirteci en çok 200, belirteç en çok 256, atom en çok 2048.
+  - `SOURCE_GAP`: kırpma uzaklığı, belirteç merkezinin kutuya Öklid uzaklığı (kaynakta ligand belirteçlerine uzaklık); sorgu ligandı belirteçleri uzaklık -1 ile her zaman ilk.
+  - `SOURCE_GAP`: eşit uzaklıkta kararlı sıralama (kaynakta tanımsız).
+  - `SOURCE_GAP`: `pocket_condition` açıkken cep kalıntıları, merkezi kutunun içinde olan protein belirteçleri; `max_distance` 6,0 (Boltz varsayılanı), `force` false.
+  - Sahte MSA `res_idx` konumlu (Boltz davranışının boşluklu numaralamaya genellenmesi; bitişikte aynı).

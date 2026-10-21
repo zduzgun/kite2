@@ -96,7 +96,7 @@ def featurize_processed(processed_dir: Path, mol_dir: Path, record_index: int = 
     """
     from boltz.data import const
     from boltz.data.feature.featurizerv2 import Boltz2Featurizer
-    from boltz.data.module.inferencev2 import collate, load_input
+    from boltz.data.module.inferencev2 import load_input
     from boltz.data.mol import load_canonicals, load_molecules
     from boltz.data.tokenize.boltz2 import Boltz2Tokenizer
     from boltz.data.types import Manifest
@@ -128,7 +128,14 @@ def featurize_processed(processed_dir: Path, mol_dir: Path, record_index: int = 
     except Exception as e:  # noqa: BLE001
         raise EngineError(f"{E_FEATURIZE}: {record_id}: {type(e).__name__}: {e}") from e
     features["record"] = record
-    return to_device(collate([features]))
+    return to_device(collate_one(features))
+
+
+def collate_one(features: dict) -> dict:
+    """Boltz `collate` ile yığın boyu 1 (`boltz/data/module/inferencev2.py:112-154`)."""
+    from boltz.data.module.inferencev2 import collate
+
+    return collate([features])
 
 
 def to_device(batch: dict, device: str = "cuda") -> dict:

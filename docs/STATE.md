@@ -2,6 +2,19 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 4 tamam (cep kırpma ve öznitelik çıkarımı)
+
+- Dosyalar: `src/kite2/engine/config.py` (`EngineConfig`, `load_config`, `config_sha`), `src/kite2/engine/crop.py` (`select_tokens`, `pocket_token_dists`, `crop_structure`, `pocket_crop`), `src/kite2/engine/featurize.py` (`featurize`, `molecules_for`, `dummy_msa_by_res_idx`), `src/kite2/engine/driver.py` (`collate_one`), `tests/engine/test_crop.py`, `tools/dev_crop_scan.py`; plan Görev 4 uygulama notu, BOLTZ_NOTES bölüm 4 düzeltmesi, DESIGN bölüm 9.
+- Uygulama sırasında bulunan iki kaynak davranışı ve çözümleri:
+  1. Boltz kalıntı kısıtları yapı atom indeksleriyle tutuluyor; belirteç düzeyinde kırpma bunları bozar. Kırpma yapı düzeyinde: seçilen atomlarla yeni `StructureV2`, indeksler ve kısıtlar yeniden yazılıyor. Test: 9PSQ'da kiral kısıtlar kırpmadan sonra aynı atom adlarını gösteriyor.
+  2. MSA'sız zincirde Boltz'un sahte MSA'sı boşluklu `res_idx`'te dizinin dışına taşıyor (öznitelik `AssertionError`). BOLTZ_NOTES'taki "MSA kullanılmadığı için sorun yok" notu yanlıştı, düzeltildi. `res_idx` konumlu sahte MSA kopyası; bitişik numaralamada Boltz'unkiyle bayt olarak aynı.
+  - Ayrıca kaynaktaki komşuluk döngüsü boşluklu numaralamada sonsuza dönebiliyor; pencere tükenince duruyor. `AffinityCropper` ile seçim aynılığı 6 rastgele sentetik yapıda gösterildi.
+- Testler (birim, WSL): `tests/engine -m "not gpu"` 39 passed, çıkış 0. GPU testleri (`-m gpu`, sürücü değişikliğinden sonra) 2 passed, çıkış 0 (taşımadan önceki koşuda).
+- Dev kırpma taraması (kurma + kırpma + öznitelik, CPU, çıkarım yok, kristal okunmadı): `tools/dev_crop_scan.py --out artifacts/20261021T083417Z_dev_crop_scan`, çıkış 0. Varsayılan `EngineConfig`. 213 kuruldu, 15 `E_INPUT_MISSING`, başka hata yok (`E_LIGAND_TOO_LARGE` 0). Belirteç sayısı önce ortanca 464 (p90 1112, en çok 4048), sonra ortanca 227 (p90 248, en çok 256). Protein belirteci sınırına (200) ulaşan 72 vaka; kırpılmadan sığan 18 küçük vaka. Kırpmada sabit bileşen kalan 81 vaka. Seçilen en uzak belirtecin kutuya uzaklığı ortanca 17,5 Å. Hazırlık süresi ortanca: kurma 0,18 s, kırpma 0,06 s, öznitelik 0,11 s.
+- Önceki yarım tarama (`artifacts/20261021T065456Z_dev_crop_scan`, klasör taşıma nedeniyle kesildi) saklandı, kullanılmadı.
+- Bilinen sınırlar: kırpma değerleri henüz yalnız kaynak değerleri; doğruluk etkisi Plan 3'te. Görev 2'nin 30 s bütçesinde kırpılmış ~230 belirteçle çıkarımın süresi Görev 5'ten sonra ölçülecek.
+- Sıradaki iş: Plan 2 Görev 5 (reseptör sabitleme örnekleyicisi ve serbest kip).
+
 ## 21.10.2026: Proje klasörü taşındı (D:\yandexdisk_kurtarma -> D:\BULUT_DEPO)
 
 - Kullanıcı kök klasörün adını değiştirdi: proje artık `D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE2` (WSL'de `/mnt/d/BULUT_DEPO/...`). Değişiklikten önce çalışan Görev 4 dev kırpma taraması durduruldu; yarım klasör `artifacts/20261021T065456Z_dev_crop_scan/` (127/228 satır, `KESILDI.txt`) saklandı, sonuç olarak kullanılmaz. Aynı betikte önce koşan `tests/engine -m gpu` 2 passed.
