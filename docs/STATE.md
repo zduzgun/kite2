@@ -2,6 +2,16 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 2 Görev 3 tamam (girdi okuma ve yapı kurma)
+
+- Dosyalar: `src/kite2/engine/inputs.py` (`CaseInputs`, `from_case_dir`, `Box.distance`, `load_box`, `read_query`), `src/kite2/engine/structure.py` (`read_receptor`, `residue_indices`, `build_target`, tohumlu `compute_3d_conformer` kopyası), `tests/engine/test_structure.py`, `tools/dev_build_scan.py`; DESIGN bölüm 9'a yapı kurma seçimleri; plan Görev 3 test notu.
+- Yol: reseptör PDB'si gemmi ile okunur; protein zincirleri Boltz şemasına (`msa: empty`, standart dışı kalıntılar `modifications`), HETATM bileşenleri CCD koduyla, sorgu ligandı kanonik izomerik SMILES ile verilir ve Boltz'un `parse_boltz_schema`'sı çalıştırılır (konformer üreteci tohumlu kopyayla geçici olarak değiştirilir). Ardından `res_idx` PDB numarasından yeniden yazılır, bilinen koordinatlar atom adıyla eşlenir; sorgu ligandının Boltz atom sırası SMILES çıktı sırasından sorgu atomlarına eşlenir, element sırası ve kanonik SMILES denetlenir.
+- Testler (birim, `tests/engine -m "not gpu"`): 24 passed, çıkış 0. İlk koşu 3 başarısız: (1) uydurma bileşen kodu `QQQ` Boltz mols klasöründe gerçekten var (45227 CCD; denenen büyük harfli 3 karakterli kodların hepsi var), küçük harfli `zzz` ile değiştirildi; bu yüzden serbest atom testi de 16 sayıyordu (QQQ şablonunun 15 atomu); (2) `kristal` araması açıklama satırına takıldı, `kristal_ligand` aranıyor.
+- Dev taraması (yalnız kurma, kristal okunmadı): `PYTHONPATH=src:tools ~/kite2_wsl/boltz_venv/bin/python tools/dev_build_scan.py --out artifacts/20261021T063327Z_dev_build_scan`, çıkış 0. 228 vakada 213 kuruldu, 15 `E_INPUT_MISSING` (hazırlığı başarısız vakalar), başka hata yok. Kırpma öncesi belirteç tahmini ortanca 464, en büyük 4048, 900'ün üstünde 34 vaka (kırpma zorunlu). Sorgu ağır atomu en çok 53. Serbest şablon atomu olan vaka 8; düşen PDB atomlarının hepsi OXT (115). Kalan bileşenler çoğunlukla metal ve kofaktör (MG 70, NA 61, ZN 37, CA 28, SF4 25, K 24, CD 17, MN 15, NAD 14 ...); CCD'siz düşen bileşen 0. Kurma süresi ortanca 0,2 s, en çok 1,7 s.
+- Girdi denetimi (git dışı `g3_audit.py`, kopyası ve çıktısı aynı klasörde `g3_audit.py`, `audit.txt`): 21 dev vakasında reseptör dosyasında sorgu ligandıyla aynı kimyada (stereo hariç) 31 bileşen kopyası var (örneğin sorgu FAD iken diğer alt birimlerdeki FAD). Kutuya en yakını 8RAY ATP (kutuya 0,40 Å; hazırlık kaydına göre kristal ligandına 5,85 Å, B zincirindeki komşu bağlanma yeri). Bunlar BENCH_F hazırlığının "listelenen kofaktör" kuralıyla tutulmuş ve Vina ile GNINA'ya da aynı reseptör dosyasıyla verilmiş; DESIGN'ın "rakiplerle aynı girdi" kuralına uygun. Ancak sabitlenen bu kopyalar KITE2'nin difüzyon girdisinde görünür; Plan 3 raporunda bu vakalar ayrıca işaretlenecek. Kutunun içinde atomu olan bileşen 89 (çoğu metal).
+- Bilinen sınırlar: glikan ve başlık gibi kovalent bileşenler bağsız; çok parçalı sorgu desteklenmiyor.
+- Sıradaki iş: Plan 2 Görev 4 (cep kırpma ve öznitelik çıkarımı).
+
 ## 21.10.2026: Plan 2 Görev 2 tamam (hızlı başlatma)
 
 - Dosyalar: `src/kite2/engine/fastload.py` (yeni), `src/kite2/engine/driver.py` (`model_kwargs` ayrıldı), `tools/startup_probe.py`, `tests/engine/test_fastload.py`; plan Görev 2'ye uygulama notu.

@@ -105,7 +105,7 @@ Gerekçe: G-HIZ (DESIGN bölüm 6) görev başına bir süreç ölçer ve model 
   - `test_known_coords_mapping`: sentetik PDB'de her ağır atom `known_coords`'ta ve PDB koordinatıyla aynı; bir yan zincir atomu silinince o atom serbest ve sayılıyor; CA silinince `E_RECEPTOR_MAP`.
   - `test_hetatm_components`: ZN içeren sentetik reseptörde ZN ayrı varlık, koordinatı bilinen; uydurma CCD kodlu bileşen düşürülüyor ve sayılıyor, hata yok.
   - `test_ligand_stereo_and_seeded_conformer`: bir dev `query.sdf` için kurulan ligandın kanonik izomerik SMILES'i sorguyla aynı; aynı tohumla iki kurma aynı `ref_pos`, farklı tohumla farklı.
-  - `test_engine_never_reads_crystal_ligand`: bir dev vakasının yalnız üç girdi dosyası `tmp_path`'e kopyalanır, `build_target` çalışır; ayrıca `src/kite2/engine` altındaki hiçbir dosyada `kristal` dizgesi geçmez.
+  - `test_engine_never_reads_crystal_ligand`: bir dev vakasının yalnız üç girdi dosyası `tmp_path`'e kopyalanır, `build_target` çalışır; ayrıca `src/kite2/engine` altındaki hiçbir dosyada `kristal_ligand` dizgesi geçmez. (Uygulamada düzeltildi: ilk biçim `kristal` arıyordu ve motorun "kristal ligandı okumaz" diyen açıklama satırına takıldı; aranan dosya adıdır.)
 - [ ] **Adım 2:** `inputs.py` ve `structure.py` yaz; testler geçer.
 - [ ] **Adım 3: Dev taraması** (yalnız kurma, çıkarım yok, kristal okunmaz): 228 dev vakasında `build_target`; hata kodu sayıları, düşürülen bileşen türleri, serbest atom sayıları, toplam belirteç sayısı dağılımı. Girdisi olmayan vakalar `E_INPUT_MISSING` olarak sayılır.
 - [ ] **Adım 4: Commit.** `git add src/kite2/engine tests/engine docs && git commit -m "Plan 2 Görev 3: bilinen reseptör, bileşen ve ligand yapı kurma"`

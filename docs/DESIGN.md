@@ -137,3 +137,11 @@ Güç notu: nihai kümede (yaklaşık 1285 vaka) eşleşik farkın GA yarı geni
 ## 9. Sapma ve ayar listesi
 
 (Uygulama sırasında doldurulur: her `DEV_TUNED` ve `SOURCE_GAP` değeri, gerekçesi ve geliştirme dilimi kanıtıyla.)
+
+- Plan 2 Görev 3 (`src/kite2/engine/structure.py`), kaynakta karşılığı olmayan yapı kurma seçimleri:
+  - Kalıntı indeksi: `resSeq - ilk resSeq`, ekleme kodlu kalıntı ve sonrası 1 kaydırılır; artmayan numaralama `E_RES_NUMBERING`. Gerekçe: Boltz YAML yolu boşluk ifade edemez (`schema.py:839-840`); eğitim kırpıcısı özgün `res_idx`'i korur (BOLTZ_NOTES bölüm 4).
+  - MSE: Boltz dizide MET okur (`schema.py:843`); bilinen koordinatta SE konumu SD atomuna verilir.
+  - HETATM bileşenleri (glikan, ACE başlığı dahil) proteine kovalent bağ olmadan ayrı ligand varlığıdır.
+  - Sorgu ligandı birden çok parçalıysa `E_LIGAND_PARSE` (dev 213 kurulumda görülmedi).
+  - Başvuru konformeri Boltz'un ETKDGv3 yolu, `randomSeed` = koşu tohumu (Boltz tohumsuz).
+  - PDB'de olup Boltz şablonunda olmayan atomlar düşer (dev'de yalnız OXT, 115 atom); şablonda olup PDB'de olmayan atomlar serbest (sabitlenmez).
