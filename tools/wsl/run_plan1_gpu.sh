@@ -3,7 +3,7 @@
 # (dev 10 vaka, default ve fast), Görev 7 E3 (GNINA 60 vaka). Her aşamadan önce 1 dk yük <= 2 beklenir
 # (en çok 10 dk); başka bir Boltz/GNINA/değerlendirme süreci varsa durur. Hiçbir şeyi silmez.
 set -uo pipefail
-PROJECT="${PROJECT:-/mnt/d/yandexdisk_kurtarma/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
 cd "$PROJECT"
 ENVROOT="$HOME/kite2_wsl"
 export XDG_CACHE_HOME="$ENVROOT/cache/xdg" TORCH_HOME="$ENVROOT/cache/torch" TRITON_CACHE_DIR="$ENVROOT/cache/triton" \

@@ -2,6 +2,12 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Proje klasörü taşındı (D:\yandexdisk_kurtarma -> D:\BULUT_DEPO)
+
+- Kullanıcı kök klasörün adını değiştirdi: proje artık `D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE2` (WSL'de `/mnt/d/BULUT_DEPO/...`). Değişiklikten önce çalışan Görev 4 dev kırpma taraması durduruldu; yarım klasör `artifacts/20261021T065456Z_dev_crop_scan/` (127/228 satır, `KESILDI.txt`) saklandı, sonuç olarak kullanılmaz. Aynı betikte önce koşan `tests/engine -m gpu` 2 passed.
+- Taşıma sonrası denetim: git deposu ve commit edilmemiş Görev 4 dosyaları yerinde.
+- Eski yol şu dosyalarda yenisiyle değiştirildi: `AGENTS.md`, `docs/PLAN1_ALTYAPI.md`, `tools/wsl/run_plan1_gpu.sh`, `tools/wsl/setup_boltz_env.sh`, `tools/wsl/setup_eval_env.sh`. Bu kayıttan önceki STATE kayıtları ve `artifacts/` içindeki günlükler eski yolu geçmiş bilgisi olarak taşır. `AGENTS.md`'ye motor test komutu eklendi.
+
 ## 21.10.2026: Plan 2 Görev 3 tamam (girdi okuma ve yapı kurma)
 
 - Dosyalar: `src/kite2/engine/inputs.py` (`CaseInputs`, `from_case_dir`, `Box.distance`, `load_box`, `read_query`), `src/kite2/engine/structure.py` (`read_receptor`, `residue_indices`, `build_target`, tohumlu `compute_3d_conformer` kopyası), `tests/engine/test_structure.py`, `tools/dev_build_scan.py`; DESIGN bölüm 9'a yapı kurma seçimleri; plan Görev 3 test notu.

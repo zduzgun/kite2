@@ -30,10 +30,11 @@ Bu dosya her oturumun başında okunur. Kullanıcı Türkçe iletişim kurar; a�
 
 ## Ortam ve yürütme
 
-- WSL2 Ubuntu 24.04. Proje yolu WSL'de `/mnt/d/yandexdisk_kurtarma/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2`.
+- WSL2 Ubuntu 24.04. Proje yolu WSL'de `/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2`.
 - İki ortam: `~/kite2_wsl/eval_venv` (değerlendirme, `tools/wsl/setup_eval_env.sh`) ve `~/kite2_wsl/boltz_venv` (Boltz-2, `tools/wsl/setup_boltz_env.sh`). Testler:
   - `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python -m pytest tests/eval -q`
   - `PYTHONPATH=src:tools ~/kite2_wsl/boltz_venv/bin/python -m pytest tests/boltz -q`
+  - `PYTHONPATH=src:tools ~/kite2_wsl/boltz_venv/bin/python -m pytest tests/engine -q` (GPU testleri `-m gpu`; başka GPU koşusu varken `-m "not gpu"`)
 - Yeni paket ancak kullanıcı onayıyla ve sabit sürümle, kurulum betikleri üzerinden eklenir. Ağır G/Ç `~/kite2_wsl/work` ve `~/kite2_wsl/cache` üzerinde yapılır.
 - Disk düzeni (kullanıcı isteği: dosyalar saçılmaz, SSD dolmaz). KITE2'nin WSL'de oluşturduğu her şey `~/kite2_wsl/` altındadır: `uv/` (uv ikilisi), `python/` (uv yönetimli Python'lar ve kısayolları, `UV_PYTHON_BIN_DIR`), `eval_venv/`, `boltz_venv/`, `bin/` (GNINA gibi ikililer, sürüm klasörüyle), `cache/` (`uv`, `boltz`, `torch`, `triton`, `xdg`; ortam değişkenleriyle yönlendirilir), `work/<UTC damga>_<ad>/` (ağır ara çıktılar; projedeki `artifacts/` klasörüyle aynı ad). Ev dizinine (`~/.local`, `~/.cache`, `~/.boltz` vb.) dosya bırakılmaz; bırakan bir araç bulunursa yönlendirilir ve kayda geçirilir. Proje klasörüne yalnız küçük özetler yazılır. Durum `bash tools/wsl/disk_report.sh` ile raporlanır; silme yalnız kullanıcı onayıyla. Ev dizinindeki `.antigravity-server` ve `.gemini` kullanıcının başka aracına aittir; dokunulmaz.
 - Koşudan önce çalıştırılacak betiğin SHA256'sı makbuza yazılır. Canlı süreçler kontrol edilmeden ikinci bir uzun koşu başlatılmaz. Hız ölçümleri yalnız dizüstünde, başka iş eşzamanlı koşmazken yapılır.

@@ -4,7 +4,7 @@
 # Ağdan yalnız halka açık PyPI paketleri, Boltz ağırlık/CCD dosyaları ve PyPI meta verisi indirilir.
 set -euo pipefail
 
-PROJECT="${PROJECT:-/mnt/d/yandexdisk_kurtarma/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
 ENVROOT="${ENVROOT:-$HOME/kite2_wsl}"
 PYVER="${PYVER:-3.11}"
 BOLTZ=2.2.1
