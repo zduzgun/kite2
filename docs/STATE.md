@@ -2,6 +2,33 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 3B onaylandı; Görev 1-4 tamam (ChemPLP yeniden sıralama motorda), Görev 5 koşuyor
+
+- Kullanıcı onayı: "evet, onaylıyorum, tüm görevleri tamamla" (`docs/PLAN3B_RESCORE.md`). Antigravity'ye paralelde "yanlış konformer" analizi verildi (ADR-K2-7; çıktı `artifacts/*_antigravity_konformer`, bu kayıt yazılırken klasör yoktu).
+- Görev 1 (commit 06d1265, 983cc17): `legacy_kite/src/kitedock` ChemPLP kesin puanı, Nelder-Mead cilası ve tipleme modülleri `src/kite2/score/` altına bayt olarak aynı kopyalandı (`KAYNAK.md`); `__init__.py` yeniden yazıldı (Numba önbelleği `~/kite2_wsl/cache/numba`), `rescore.py` KITE2 uyum katmanı (Boltz ağır atom pozuna torsiyon ağacı uydurma, puan, cila, üç ana eksende 180 derece ters çevirme). `.gitignore` artık yalnız kökteki `/data/` klasörünü dışlıyor (parametre tabloları izleniyor). Testler `tests/score` 7 passed (bayt eşdeğerliği; KITE paketiyle ayrı süreçte sayısal eşdeğerlik; kristal pozu kendi ters çevrilmişlerinden iyi puan, 3 dev vakasında en az 2).
+- Görev 2-3 (`tools/rescore_offline.py`, commit bb2270c, 0548a92, 8f3bb83; GPU yok): mevcut tavan deneyi pozları üzerinde önceden yazılmış seçenekler; değerlendirme `pilot_report.py` ile docking kollarıyla aynı yoldan.
+  - Klasörler: `artifacts/20261021T172710Z_rescore_offline_s3_phys_pocket_n15` (ilk koşu, R0-F3), `..._173659Z_...` (başarısız: günlük satırında `KeyError`, `HATA.txt`), `..._173735Z_...` (son, R2c ve F2c dahil; tablo bu klasörden), `artifacts/20261021T174641Z_rescore_offline_s3_phys_pocket_n5`.
+  - 15 örnek (60 vaka, Vina 0,517):
+
+    | Seçenek | ≤ 2 Å ve PB | ≤ 2 Å | PB (ok içinde) | eksi Vina [GA] |
+    |---|---|---|---|---|
+    | R0 güven (bugünkü) | 0,467 | 0,467 | 0,95 | -0,050 [-0,217, 0,117] |
+    | R1 ChemPLP | 0,433 | 0,433 | 0,98 | |
+    | R2 ChemPLP + cila | 0,450 | 0,500 | 0,80 | |
+    | R3 R2 + güven sıra ortalaması | 0,417 | 0,483 | 0,73 | |
+    | F2 cila + ters çevirme havuzu | 0,483 | 0,533 | 0,82 | |
+    | F3 F2 + güven sıra ortalaması | 0,400 | 0,483 | 0,75 | |
+    | R2c (R2 + çakışma gidericisi) | 0,500 | 0,500 | 1,00 | -0,017 [-0,183, 0,150] |
+    | F2c (F2 + çakışma gidericisi) | **0,533** | 0,533 | 1,00 | +0,017 [-0,133, 0,167] |
+
+    Tavan (55 pozlu vaka): özgün örnekler 35, cilalı 35, ters çevirme havuzu 42. Yeniden sıralama süresi ortanca 2,2 s (en çok 5,8 s).
+  - 5 örnek (`artifacts/*_rescore_offline_s3_phys_pocket_n5`): R0 0,400, F2c 0,517 (Vina ile fark 0,000 [-0,150, 0,150]); tavan özgün 28, havuz 36; süre ortanca 1,0 s.
+  - Sapma 1 (planda kayıtlı): ilk koşuda cilalı seçimlerin bütün PB hataları `minimum_distance_to_protein` idi (ChemPLP apolar temaslarda protein H atomlarını görmüyor); R2c ve F2c eklendi (Plan 3 Görev 2 çakışma gidericisi son adım olarak; yeni parametre yok). Seçim: F2c (iki örnek sayısında da en yüksek). Seçenekler aynı 60 vakada karşılaştırıldı; iyimserlik payı var, karar 228 vakalık kapıda.
+- Görev 4 (commit f86f5a8): `EngineConfig.rescore` (`none` | `chemplp_flip`), `src/kite2/engine/rerank.py` (F2c akışı; çevrimdışı seçimle bire bir aynı, `tests/engine/test_rerank.py`), `inputs.with_prep` (hazırlık dosyaları `receptor.pdbqt` kutu klasöründen, `query.pdbqt` sorgu SDF'inin yanından adla bulunur; `tools/kite2_run.py` dondurulmuş olduğu için CLI argümanı eklenmedi; PDBQT yoksa torsiyon ağacı SDF'ten, `Ligand.from_mol`), `E_RESCORE_INPUT` girdi hatası (çıkış 2).
+  - Belirlenimcilik hatası bulundu ve düzeltildi: fiziksel yönlendirme açıkken aynı tohumla iki koşunun pozları farklıydı (yeniden sıralama kapalıyken de; bir örneğin güven puanı 0,5563 ile 0,5551). Kaynak: Boltz potansiyel gradyanlarındaki CUDA `scatter_reduce(sum)` atomik toplaması. Düzeltme: `driver.deterministic` (yönlendirme açıkken örnekleme `torch.use_deterministic_algorithms(True, warn_only=True)`), `CUBLAS_WORKSPACE_CONFIG=:4096:8` sürücü içe aktarılırken. Sonra iki koşu bayt olarak aynı. Önceki fiziksel yönlendirmeli tarama sonuçları (s2_phys_*, s3_*) belirlenimsiz koşuldu; doğruluklarına etkisi küçük gürültü düzeyinde (BELİRSİZ, ölçülmedi).
+  - Testler: `tests/engine tests/score tests/boltz -m "not gpu"` 88 passed; `tests/engine -m gpu` 8 passed (335,5 s; yeni `test_rescore_smoke_and_determinism`); `tests/eval` 34 passed.
+- Görev 5 (commit 7411de3): `configs/sweep/s4_n{10,15}_s{50,100}_k.json` (cep koşullandırması, fiziksel yönlendirme, `chemplp_flip`, çekirdek açık), 60 vaka, arka planda koşuyor (`TAG=stage3b`).
+
 ## 21.10.2026: Tavan deneyi (cep koşullandırması, 5 ve 15 örnek)
 
 - Kullanıcı kararı: "Tavan deneyi" (cep koşullandırması açık, örnek sayısı artırılır, en iyi örnek tavanı ölçülür).
