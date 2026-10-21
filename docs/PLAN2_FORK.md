@@ -260,6 +260,10 @@ Amaç: hattın gerçek dev vakalarında çalıştığını, hata kodlarının ve
 - [ ] **Adım 4: Eşdeğerlik ve hız** (dev, pilot vakalarından ilk 10, `pilot_v0_inpaint`, tohum 20261201): çekirdekli ve çekirdeksiz top-1 koordinat farkı (kristalsiz, iki tahmin birbirine karşı), süzgeç sonucu uyumu, gövde süresi ve uçtan uca süre. Benimseme kararı Plan 3'teki ayar seçimine bırakılır (DESIGN bölüm 5 kuralı).
 - [ ] **Adım 5: Commit.** `git add tools/wsl/setup_cueq.sh tests/engine/test_kernels.py docs && git commit -m "Plan 2 Görev 10: üçgen çekirdekleri denetimi"`
 
+## Uygulama durumu (21.10.2026)
+
+- Görev 1 ile 8 tamam. Görev 9 koşuldu; karar noktasında Plan 3'e geçilmedi (iki hat hatası düzeltildi: SDF Kekulé yazımı, fosfat sözde kiraliteleri; bir yöntem açığı: pozların proteine fazla yakınlığı, PoseBusters `minimum_distance_to_protein`). Görev 10 kurulum düzeyinde kaldı (`pynvml` için ek onay). Ayrıntı `docs/STATE.md`.
+
 ## Görev sırası ve bağımlılıklar
 
 1 → 2 → 3 → 4 → 5 → 6 → 7 ve 8 → 9. Görev 7 ve 8 birbirinden bağımsızdır. Görev 10, Görev 6'dan sonra herhangi bir anda yapılabilir; Görev 9'dan önce yapılırsa pilot çekirdeksiz koşar (pilot yapılandırması değişmez).
