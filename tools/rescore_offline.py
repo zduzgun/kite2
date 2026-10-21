@@ -134,7 +134,7 @@ def main(argv=None) -> int:
         if ok:
             cands, picks, timing = rescore_case(src, INPUTS / r["pdb_id"])
             xtal = INPUTS / r["pdb_id"] / "kristal_ligand.sdf"
-            for c in cands:  # tavan için; seçimden sonra
+            for c in cands + list(picks.values()):  # tavan ve günlük için; seçimden sonra
                 try:
                     c["rmsd_A"] = round(float(mapped_rmsd(c["mol"], xtal)), 4)
                 except ValueError:
