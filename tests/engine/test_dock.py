@@ -58,10 +58,10 @@ def test_stereo_filter_cases(tmp_path):
     assert filters.check(flat, _pose(flat, flat.GetConformer().GetPositions())) == (True, "ok")
 
 
-def test_phosphate_pseudo_stereo_is_ignored():
-    """8RAY (ATP): bir fosfatın iki uç oksijeninin yeri değişince fosfor "kiralitesi" ters döner ama poz kabul
-    edilir; bir şeker merkezi ters dönünce (aynı halkadaki H ve OH yerine iki ağır komşunun yer değişimi)
-    reddedilir."""
+def test_phosphate_pseudo_stereo_is_repaired():
+    """8RAY (ATP): bir fosfatın iki uç oksijeninin yeri değişince fosfor etiketi ters döner; süzgeç bunu reddeder,
+    onarım (oksijen koordinatlarının geri yer değişimi) sonrası poz kabul edilir ve bütün etiketler sorguyla
+    aynıdır. Ayna görüntüsü (şeker merkezleri ters) onarımdan sonra da reddedilir."""
     case = inputs.from_case_dir(bp.INPUTS / "8RAY")
     q = inputs.read_query(case.query_sdf)
     xyz = q.GetConformer().GetPositions().copy()
@@ -73,8 +73,12 @@ def test_phosphate_pseudo_stereo_is_ignored():
     swapped = xyz.copy()
     swapped[term[0]], swapped[term[1]] = xyz[term[1]].copy(), xyz[term[0]].copy()
     assert filters.check(q, _pose(q, xyz)) == (True, "ok")
-    assert filters.check(q, _pose(q, swapped)) == (True, "ok")
-    assert filters.check(q, _pose(q, xyz * np.array([-1.0, 1.0, 1.0]))) == (False, "chirality")
+    assert filters.check(q, _pose(q, swapped)) == (False, "chirality")
+    repaired = filters.repair_pseudo_stereo(q, _pose(q, swapped))
+    assert filters.check(q, repaired) == (True, "ok")
+    assert np.allclose(repaired.GetConformer().GetPositions(), xyz)
+    mirror = filters.repair_pseudo_stereo(q, _pose(q, xyz * np.array([-1.0, 1.0, 1.0])))
+    assert filters.check(q, mirror) == (False, "chirality")
 
 
 def test_pose_sdf_is_readable_for_nh_heterocycle(tmp_path):

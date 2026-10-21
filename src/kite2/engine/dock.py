@@ -120,7 +120,8 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
             if not np.all(np.isfinite(lig)):
                 ok, reason = False, "nonfinite"
             else:
-                mol = filters.pose_mol(kt.query_mol, lig, kt.ligand_atom_order)
+                mol = filters.repair_pseudo_stereo(kt.query_mol,
+                                                   filters.pose_mol(kt.query_mol, lig, kt.ligand_atom_order))
                 ok, reason = filters.check(kt.query_mol, mol)
                 poses[s] = mol
             info["filter"] = reason

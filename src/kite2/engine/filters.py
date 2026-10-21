@@ -63,8 +63,9 @@ PSEUDO_TERMINAL = (8, 16)  # O, S
 def pseudo_stereo_atoms(mol) -> set:
     """Aynı elementten en az iki uç (tek ağır komşulu) O ya da S komşusu olan merkezler: fosfat, tiyofosfat,
     sülfonat gibi. Bu oksijenler rezonans ve protonlanma nedeniyle eşdeğerdir; 3D'den atanan "kiralite" kimyasal
-    değildir (sorgu SDF'inde O ile O- / OH ayrımından doğar). SOURCE_GAP: kaynakta tanım yok; pilot bulgusu
-    (21.10.2026): fosfatlı ligandlarda örneklerin çoğu yalnız fosfor "kiralitesi" yüzünden atılıyordu."""
+    değildir (sorgu SDF'inde O ile O- / OH ayrımından doğar). Bu merkezler süzgeçten önce onarılır
+    (`repair_pseudo_stereo`). SOURCE_GAP: kaynakta tanım yok; pilot bulgusu (21.10.2026): fosfatlı ligandlarda
+    örneklerin çoğu yalnız fosfor "kiralitesi" yüzünden atılıyordu."""
     out = set()
     for atom in mol.GetAtoms():
         counts = {}
@@ -76,23 +77,62 @@ def pseudo_stereo_atoms(mol) -> set:
     return out
 
 
-def check(query_mol, pose) -> tuple[bool, str]:
-    """(geçti mi, neden). Nedenler: "ok", "connectivity", "chirality", "double_bond_stereo".
-    Eşdeğer uç O/S taşıyan sözde merkezler (`pseudo_stereo_atoms`) denetlenmez."""
+def _pose_stereo(pose) -> tuple[dict, dict]:
     from rdkit import Chem
 
-    if not connectivity_matches(query_mol, pose):
-        return False, "connectivity"
-    q_centers, q_bonds = _stereo(query_mol)
-    for i in pseudo_stereo_atoms(query_mol):
-        q_centers.pop(i, None)
     p = Chem.Mol(pose)
     for a in p.GetAtoms():
         a.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)
     for b in p.GetBonds():
         b.SetStereo(Chem.BondStereo.STEREONONE)
     Chem.AssignStereochemistryFrom3D(p, replaceExistingTags=True)
-    p_centers, p_bonds = _stereo(p)
+    return _stereo(p)
+
+
+def repair_pseudo_stereo(query_mol, pose):
+    """Sözde merkezlerde (`pseudo_stereo_atoms`) pozun etiketi sorgununkinden farklıysa merkezin iki eşdeğer uç
+    O/S atomunun koordinatları yer değiştirir. Fiziksel olarak aynı pozdur (aynı element, aynı konum kümesi);
+    yalnız hangi atomun O-/OH/=O olarak adlandırıldığı değişir. Değerlendirici (BENCH_F docking kollarıyla aynı)
+    bu etiketleri kimyanın parçası sayar; Vina gibi araçlar giriş geometrisini koruduğu için etiketleri hiç
+    değişmez. SOURCE_GAP: kaynakta yok; pilot yeniden koşusu bulgusu (21.10.2026): yalnız atlanan sözde merkezler
+    değerlendiricide `E_MAPPING` verdi. Onarılmış (yeni) poz döner."""
+    from rdkit import Chem
+
+    pseudo = pseudo_stereo_atoms(query_mol)
+    if not pseudo:
+        return pose
+    q_centers, _ = _stereo(query_mol)
+    pose = Chem.Mol(pose)
+    for p in sorted(pseudo):
+        if p not in q_centers:
+            continue
+        p_centers, _ = _pose_stereo(pose)
+        if p_centers.get(p) == q_centers[p]:
+            continue
+        atom = query_mol.GetAtomWithIdx(p)
+        by_elem = {}
+        for nb in atom.GetNeighbors():
+            if nb.GetAtomicNum() in PSEUDO_TERMINAL and nb.GetDegree() == 1:
+                by_elem.setdefault(nb.GetAtomicNum(), []).append(nb.GetIdx())
+        pair = next((v[:2] for v in by_elem.values() if len(v) >= 2), None)
+        if pair is None:
+            continue
+        conf = pose.GetConformer()
+        a, b = conf.GetAtomPosition(pair[0]), conf.GetAtomPosition(pair[1])
+        conf.SetAtomPosition(pair[0], b)
+        conf.SetAtomPosition(pair[1], a)
+    return pose
+
+
+def check(query_mol, pose) -> tuple[bool, str]:
+    """(geçti mi, neden). Nedenler: "ok", "connectivity", "chirality", "double_bond_stereo".
+    Sözde merkezler önce `repair_pseudo_stereo` ile onarılmış olmalıdır; burada bütün merkezler denetlenir."""
+    from rdkit import Chem
+
+    if not connectivity_matches(query_mol, pose):
+        return False, "connectivity"
+    q_centers, q_bonds = _stereo(query_mol)
+    p_centers, p_bonds = _pose_stereo(pose)
     if any(p_centers.get(i) != lab for i, lab in q_centers.items()):
         return False, "chirality"
     if any(p_bonds.get(i) != lab for i, lab in q_bonds.items()):
