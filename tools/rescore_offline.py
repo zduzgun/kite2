@@ -8,6 +8,8 @@ sırasıyla taşır. Önceden sabitlenmiş seçenekler (Plan 3B):
   R3  R2 sırası ile güven sırasının ortalaması; cilalı poz
   F2  havuz: cilalı örnekler + her örneğin üç ana eksen etrafında 180 derece çevrilip cilalanmış hali; en iyi ChemPLP
   F3  F2 havuzu; ChemPLP sırası ile adayın kaynak örneğinin güven sırası ortalaması
+  R2c, F2c  R2 ve F2 seçimine motorun çakışma gidericisi (`refine.refine_clash`) son adım olarak (Plan 3B sapma 1:
+      ilk koşuda cilalı seçimlerin bütün PB hataları `minimum_distance_to_protein` idi)
 Cilalı ve çevrilmiş adaylar motorun süzgecinden (`filters.check`) geçmezse havuza girmez.
 
 Her seçenek için `<out>/runs/<seçenek>/` altına `kite2_run.py` biçiminde koşu klasörü yazılır (`rows.jsonl`, görev
@@ -30,7 +32,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 INPUTS = ROOT / "data/bench_f/inputs"
-VARIANTS = ("R0", "R1", "R2", "R3", "F2", "F3")
+VARIANTS = ("R0", "R1", "R2", "R3", "F2", "F3", "R2c", "F2c")
 
 
 def _ranks(values):
@@ -97,6 +99,18 @@ def rescore_case(run_dir: Path, case_dir: Path):
         picks["F3"] = pool[int(np.lexsort(([c["score"] for c in pool], r_s + r_c))[0])]
     for v in ("R2", "R3", "F2", "F3"):  # cilalı aday kalmadıysa özgün güven seçimi (motorun bugünkü pozu)
         picks.setdefault(v, orig[0])
+    # Plan 3B sapma 1: R2 ve F2 seçimine motorun mevcut çakışma gidericisi (Plan 3 Görev 2) son adım olarak uygulanır;
+    # süzgeci bozarsa seçilen poz olduğu gibi kalır (dock.py ile aynı kural).
+    from kite2.engine import refine
+    rec_atoms = refine.receptor_atoms(case_dir / "reseptor_hazirlanmis.pdb")
+    for v in ("R2", "F2"):
+        c = picks[v]
+        rmol, info = refine.refine_clash(c["mol"], rec_atoms)
+        rmol = filters.repair_pseudo_stereo(query, rmol)
+        ok, reason = filters.check(query, rmol)
+        picks[v + "c"] = dict(c, kind=c["kind"] + "+clash", mol=rmol if ok else c["mol"],
+                              refine=dict(info, reverted=None if ok else reason))
+    t_all = time.perf_counter() - t0
     return cands, picks, dict(setup_s=round(t_setup, 3), total_s=round(t_all, 3), n_candidates=len(cands))
 
 

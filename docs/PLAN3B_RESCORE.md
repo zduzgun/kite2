@@ -66,6 +66,14 @@ literatür notları (`artifacts/20261021T164830Z_antigravity_analiz`, ADR-K2-7).
 ### Görev 6: Plan 3 Görev 5'e dönüş
 - Seçilen ayar `configs/kite2_v1.json`; 228 dev vakası, tohumlar 20261201/02/03; `tools/dev_gate.py check`.
 
+## Uygulama notları ve sapmalar
+
+- Sapma 1 (Görev 2 ilk koşusu, `artifacts/*_rescore_offline_s3_phys_pocket_n15` ilk klasör): cilalı seçimlerde
+  (R2, F2) PB geçerliliği 0,95'ten 0,80 ile 0,82'ye düştü; PB hatalarının hepsi `minimum_distance_to_protein`
+  (ChemPLP apolar temaslarda protein H atomlarını görmüyor). Önceden sabitlenmiş listeye iki seçenek eklendi: R2c ve
+  F2c, yani R2 ve F2 seçimine motorun mevcut çakışma gidericisi (Plan 3 Görev 2, `refine.refine_clash`) son adım
+  olarak. Yeni parametre yok.
+
 ## İsteğe bağlı (bu planın dışında, ayrıca onay)
 
 - Difüzyon sırasında metal ile ligand akseptörleri arasında yumuşak çekici potansiyel (Antigravity Hipotez 4).
