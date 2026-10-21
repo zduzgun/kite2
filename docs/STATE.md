@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Plan 1 Görev 6 tamam (Boltz-2 kaynak notu); Plan 1 bitti
+
+- `docs/BOLTZ_NOTES.md`: çağrı zinciri, örnekleyici ve reseptör sabitleme müdahale noktası, koşullama, kırpma ve kalıntı indeksi, ligand ve kiralite, aşama süreleri, Plan 2 önerisi. Kaynak okuması üç paralel okuma ajanıyla yapıldı; kritik satırlar elle doğrulandı. Not: KITE2 `.gitignore`'daki `data/` deseni ripgrep'te `third_party/boltz-2.2.1/boltz/data/`'yı da gizliyor; ilk aramalar bu yüzden eksik döndü, `Select-String` ile doğrulandı.
+- Kaynaktan çıkan kritik bulgular: (1) model bir klasördeki tüm girdiler için bir kez yüklenir; (2) yapı tahmininde kırpma yok, YAML koordinat ve boşluklu indeks kabul etmez; (3) örnekleyici her adımda rastgele katı artırım ve Kabsch yeniden hizalama yapar, reseptör sabitleme bunların kapatılmasını gerektirir; (4) `ref_chirality` hesaplanır ama model okumaz, kiral potansiyel yalnız `--use_potentials` ile açılır, SMILES konformeri tohumsuz ETKDG; (5) `max_parallel_samples` parçalama hatası; (6) öznitelik hatasında sessizce kayıt 0'a dönülmesi.
+- Aşama ölçümü (tek seferlik keşif, git dışı betik `stage_probe.py`; kopyası, günlük ve sonuçlar `artifacts/20261021T010114Z_boltz_stage_probe/`): `start_stage_probe.sh`, 01:01 ile 01:06 UTC, iki ayar da çıkış 0. 3 dev vakası (9PSQ 284, 9RLY 451, 8X46 607 belirteç). Model yüklü vaka süresi default 23,1, 54,1, 124,5 s; fast 6,7, 14,5, 33,3 s. Süreç başlatma ve yükleme vaka başına 21 ile 24 s. Default'ta gövde yüzde 57 ile 74, difüzyon yüzde 37 ile 24. Gövde ~N^2,6, difüzyon adımı ~N^1,6. Checkpoint: `token_s` 384, `token_z` 128, `atom_s` 128, `atom_z` 16.
+- Bilinen sınırlar: aşama ölçümü 3 vaka; kazanç tahminleri yansıtmadır. Doğruluk ölçülmedi. `cuequivariance_torch` kurulu değil.
+- Plan 1 durumu: Görev 1 ile 7 tamam; E1 ve E2 geçti; E3 raporlandı.
+- Sıradaki iş: Plan 2 (fork) taslağı, `docs/BOLTZ_NOTES.md` bölüm 7 sırasıyla; kullanıcı onayına sunulur.
+
 ## 21.10.2026: Plan 1 Görev 7 tamam (E3 GNINA yeniden zamanlama; yalnız rapor)
 
 - Kullanıcı onayı ("olur A yap"): eski GNINA ortamının kalan 8 CUDA 12 paketi aynı sürümlerle (cuda-nvrtc 12.9.86, curand 10.3.9.90, cuda-cupti 12.8.90, cufile 1.13.1.3, nvtx 12.8.90, cusparselt 0.7.1, nccl 2.28.9, nvshmem 3.4.5; indirme ~850 MB). `tools/wsl/setup_gnina_cuda12.sh` artık 15 paketin tamamını kurar ve `ldd`'nin göremediği `libnvrtc.so.12`, `libcurand.so.10` için ayrıca denetler (betik SHA256 32132774...). Çıkış 0; kayıt `artifacts/20261021T002436Z_gnina_cuda12/` (setup.log, env.json, packages.txt). `~/kite2_wsl/bin/gnina-1.3.3` toplam 6,2 GB (cuda12 4,2 GB).
