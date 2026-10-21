@@ -2,6 +2,22 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 3B Görev 5 bitti; hiçbir ayar 30 s altında değil, Görev 6 (dev kapısı) koşulmadı
+
+- Koşu: 4 ayar, 60 vakalık ayar kümesi (`artifacts/20261021T121320Z_tuning_ids/ids.txt`), tohum 20261201, dizüstü, eşzamanlı başka GPU işi yok; her ayarda koşu, rapor ve tanı çıkışı 0. Klasörler `artifacts/20261021T193438Z_sweep_s4_n10_s50_k`, `..._201134Z_sweep_s4_n15_s50_k`, `..._205604Z_sweep_s4_n10_s100_k`, `..._215358Z_sweep_s4_n15_s100_k`.
+
+  | Ayar | ≤ 2 Å ve PB | PB (ok içinde) | süre ortancası (s) | predict | load_model | rescore |
+  |---|---|---|---|---|---|---|
+  | n10 s50 | **0,533** | 1,00 | 35,1 | 26,4 | 3,1 | 2,2 |
+  | n15 s50 | 0,450 | 1,00 | 41,2 | 31,4 | 3,3 | 3,7 |
+  | n10 s100 | 0,500 | 1,00 | 55,1 | 42,6 | 4,5 | 4,2 |
+  | n15 s100 | 0,517 | 1,00 | 67,8 | 55,1 | 4,7 | 4,7 |
+
+  n10 s50 eksi Vina +0,017 [-0,117, 0,150], eksi GNINA 0,000 [-0,150, 0,150] (60 vaka; üstünlük yok). Ayarlar arası farklar bu örnek boyutunda gürültü düzeyinde.
+- DESIGN kuralına göre seçim yok (ortanca < 30 s koşulu sağlanmadı); dev kapısı koşulmadı, kullanıcıyla tartışılacak.
+- Süre ayrıştırması (n10 s50, ortanca): predict 26,4 s, sürecin ölçülmeyen kısmı (Python başlangıcı, içe aktarma) 1,7 s, model yükleme 3,1 s, rescore 2,2 s, build+featurize 1,1 s. Dört ayardan kaba doğrusal uyum: predict ≈ 10 s sabit + 0,032 s × örnek × adım (BELİRSİZ: sabit kısmın gövde, geri dönüşüm ya da yönlendirme kurulumu arasında dağılımı profillenmedi). 30 s için predict yaklaşık 21 s altına inmeli.
+- Sıradaki iş: kullanıcı kararı (seçenekler: sabit maliyetin profillenmesi ve geri dönüşüm 0, daha az adım, daha az örnek, model yükleme ve cila bütçesi kısaltma).
+
 ## 21.10.2026: Plan 3B onaylandı; Görev 1-4 tamam (ChemPLP yeniden sıralama motorda), Görev 5 koşuyor
 
 - Kullanıcı onayı: "evet, onaylıyorum, tüm görevleri tamamla" (`docs/PLAN3B_RESCORE.md`). Antigravity'ye paralelde "yanlış konformer" analizi verildi (ADR-K2-7; çıktı `artifacts/*_antigravity_konformer`, bu kayıt yazılırken klasör yoktu).
@@ -27,7 +43,7 @@ En yeni kayıt en üsttedir.
 - Görev 4 (commit f86f5a8): `EngineConfig.rescore` (`none` | `chemplp_flip`), `src/kite2/engine/rerank.py` (F2c akışı; çevrimdışı seçimle bire bir aynı, `tests/engine/test_rerank.py`), `inputs.with_prep` (hazırlık dosyaları `receptor.pdbqt` kutu klasöründen, `query.pdbqt` sorgu SDF'inin yanından adla bulunur; `tools/kite2_run.py` dondurulmuş olduğu için CLI argümanı eklenmedi; PDBQT yoksa torsiyon ağacı SDF'ten, `Ligand.from_mol`), `E_RESCORE_INPUT` girdi hatası (çıkış 2).
   - Belirlenimcilik hatası bulundu ve düzeltildi: fiziksel yönlendirme açıkken aynı tohumla iki koşunun pozları farklıydı (yeniden sıralama kapalıyken de; bir örneğin güven puanı 0,5563 ile 0,5551). Kaynak: Boltz potansiyel gradyanlarındaki CUDA `scatter_reduce(sum)` atomik toplaması. Düzeltme: `driver.deterministic` (yönlendirme açıkken örnekleme `torch.use_deterministic_algorithms(True, warn_only=True)`), `CUBLAS_WORKSPACE_CONFIG=:4096:8` sürücü içe aktarılırken. Sonra iki koşu bayt olarak aynı. Önceki fiziksel yönlendirmeli tarama sonuçları (s2_phys_*, s3_*) belirlenimsiz koşuldu; doğruluklarına etkisi küçük gürültü düzeyinde (BELİRSİZ, ölçülmedi).
   - Testler: `tests/engine tests/score tests/boltz -m "not gpu"` 88 passed; `tests/engine -m gpu` 8 passed (335,5 s; yeni `test_rescore_smoke_and_determinism`); `tests/eval` 34 passed.
-- Görev 5 (commit 7411de3): `configs/sweep/s4_n{10,15}_s{50,100}_k.json` (cep koşullandırması, fiziksel yönlendirme, `chemplp_flip`, çekirdek açık), 60 vaka, arka planda koşuyor (`TAG=stage3b`).
+- Görev 5 (commit 7411de3): `configs/sweep/s4_n{10,15}_s{50,100}_k.json` (cep koşullandırması, fiziksel yönlendirme, `chemplp_flip`, çekirdek açık), 60 vaka, arka planda koşuyor (`TAG=stage3b`; sonuç 22.10.2026 kaydında).
 
 ## 21.10.2026: Tavan deneyi (cep koşullandırması, 5 ve 15 örnek)
 
