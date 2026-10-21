@@ -2,6 +2,16 @@
 
 En yeni kayıt en üsttedir.
 
+## 21.10.2026: Pilot yeniden koşusu, fosfat onarımı, Görev 10 C derleyicisi engeli
+
+- Kullanıcı isteği: "evet, pilotu yeniden koş ve nvidia-ml-py indir".
+- Görev 10: `nvidia-ml-py` 13.615.71 (PyPI, 58 KB) `tools/wsl/setup_cueq.sh` ile kuruldu (`artifacts/<damga>_cueq_env`); motorda yalnız `use_kernels=True` iken CUDA 13 kitaplıklarını önceden yükleyen `fastload.preload_cu13_libs` (commit c224a04; `tests/engine` 65 passed). İçe aktarma artık geçiyor; `pynvml` WSL'de GPU bilgisini okuyamıyor ("Not Supported"), varsayılan değerleri kullanıyor.
+- Yeniden koşu (aynı 40 vaka, yalnız sabitleme, commit c224a04; betik git dışı `g9b_rerun.sh`): 11:00 ile 11:26 UTC, çıkış 0. `artifacts/20261021T110017Z_pilot_v0_rerun` (rapor), `..._pilot_v0_rerun_inpaint` (koşu). "≤ 2 Å ve PB" 0,150 (ilk pilot 0,125); ≤ 2 Å 0,325 (0,275); ≤ 5 Å 0,50. Durumlar: ok 27, `E_NO_VALID_SAMPLE` 6, `E_MAPPING` 4, `E_INPUT_MISSING` 3; `E_NO_POSE` 0 (yazıcı düzeltmesi çalıştı). Kiralite reddi 185 örnekten 48 (ilk pilot 76). Başarılı pozlarda PB geçerli 0,370. Aynı vakalarda Vina 0,30, GNINA 0,40; fark eksi Vina -0,15 [-0,325, 0,025]. Süre ortanca 41,1 s (çıkarım 32,6 s).
+- Yeni bulgu ve düzeltme: 4 `E_MAPPING` (8CGA, 8FOV, 8RAY, 9GXB) önceki "sözde merkezi atla" düzeltmesinin yan etkisi. Değerlendirici (dondurulmuş, docking kollarıyla aynı) SDF'i okurken stereoyu 3D'den atar ve fosfat fosforu etiketini kimyanın parçası sayar; etiket dönmüş poz "Different chemistry". Düzeltme (commit 7fc1647): sözde merkezler atlanmaz, onarılır (`filters.repair_pseudo_stereo`: etiketi farklıysa iki eşdeğer uç oksijenin koordinatları yer değiştirir; fiziksel olarak aynı poz); süzgeç yine bütün merkezleri denetler. Testler: `tests/engine` 65 passed, `tests/eval` 34 passed (`test_repaired_phosphate_pose_maps_in_evaluator`: SDF gidiş dönüşünde dönmüş etiket reddedilir, onarılmış poz eşlenir).
+- Çevrimdışı etki (git dışı `repair_offline.py`, kopyası ve çıktısı yeniden koşu klasöründe): onarım süzgeçten geçen örnek kümesini değiştirmediği için top-1 aynıdır; 4 vakanın top-1 pozu onarılıp aynı değerlendiriciyle değerlendirildi: 8RAY 0,86 Å PB geçerli (başarılı), 8CGA 3,40 Å, 8FOV 3,22 Å, 9GXB 10,15 Å. Düzeltilmiş motorla beklenen pilot: "≤ 2 Å ve PB" 0,175 (7/40), ≤ 2 Å 0,350 (14/40). Bu bir tahmindir, koşu değildir.
+- Görev 10 çekirdek koşusu (`artifacts/20261021T112728Z_kernels_check`): çekirdekli koşuların hepsi `E_INTERNAL`: Triton çekirdek başlatıcısını derlemek için C derleyicisi arıyor ("Failed to find C compiler"); WSL Ubuntu'da `gcc` kurulu değil. Sistem paketi gerektirir (kullanıcı eylemi: `sudo apt-get install -y gcc`). Görev 10 burada bekliyor.
+- Sıradaki iş: kullanıcı kararı (gcc; Plan 3 yönü: PoseBusters proteine yakınlık açığı, gerçek merkezlerde kiralite ters çevirmesi, hız).
+
 ## 21.10.2026: Plan 2 Görev 10 (isteğe bağlı çekirdekler) kurulum düzeyinde kaldı; ek onay gerekiyor
 
 - Uyumluluk (yalnız PyPI sayfaları): boltz 2.2.1 `cuda` ekstrası cu12 paketlerini ister; boltz_venv torch 2.14.1+cu130 olduğu için CUDA 13 yapıları seçildi: `cuequivariance` 0.13.0, `cuequivariance-torch` 0.13.0, `cuequivariance-ops-cu13` 0.13.0 (42,9 MiB), `cuequivariance-ops-torch-cu13` 0.13.0 cp311 (27,2 MiB), eksik bağımlılık `opt-einsum` 3.4.0.
