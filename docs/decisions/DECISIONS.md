@@ -2,6 +2,10 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 21.10.2026 ADR-K2-8: Poz üreticisi Boltz-2'dir; fiziksel puan yalnız son adımdır
+
+Kullanıcı kararı ("evet, ADR olarak kaydet"; soru: "yine kite e dönmeyelim ga tarzında?"). KITE2'de pozu Boltz-2 difüzyonu üretir. Fiziksel puan (ChemPLP, `src/kite2/score/`, Plan 3B) yalnız Boltz örnekleri üzerinde son adım olarak kullanılır: örnek başına kısa yerel cila (Nelder-Mead, sabit bütçe), ana eksenlerde 180 derece ters çevirme adayları, aralarından seçim ve çakışma giderme. Sınırlar: (1) GA, rastgele başlangıçlı arama, kutu taraması ya da Boltz örneklerinden bağımsız poz üretimi eklenmez; (2) aday havuzu Boltz örneklerinden türetilen sabit, küçük bir küme olarak kalır; (3) doğruluk açığı kalırsa çözüm önce Boltz tarafında aranır (örnek çeşitliliği, cep koşullandırması, adım sayısı, yönlendirme potansiyelleri). Bu sınırların dışına çıkacak her değişiklik yeni bir ADR ve kullanıcı onayı gerektirir. Gerekçe: KITE'de aynı puan kendi GA havuzunu sıralamada zayıf kaldı (havuzda doğru poz %82,5 iken top-1 0,446); Plan 3B'de ChemPLP Boltz örnekleri arasından tek başına seçim yaptığında (R1) Boltz güven puanının altında kaldı (0,433 ile 0,467), kazanç Boltz pozları ile küçük fiziksel düzeltmenin birleşiminden geldi (F2c 0,533, 60 vakalık ayar kümesi).
+
 ## 21.10.2026 ADR-K2-7: Gizlilik kuralında Antigravity istisnası
 
 Kullanıcı kararı ("gizlilik kuralını esnetelim. antigravity istisna olsun"): AGENTS.md gizlilik kuralı (kaynak kod, molekül girdileri ve sonuçlar yapay zeka servislerine gönderilmez) kullanıcının kendi kodlama ajanı Antigravity için esnetildi; Antigravity proje dosyalarını okuyabilir. Paralel çalışmada çakışmayı ve süre ölçümlerinin bozulmasını önlemek için koşullar: GPU kullanmaz; `src/`, `tools/`, `configs/`, `tests/`, `docs/` dosyalarına yazmaz; çıktısını yalnız `artifacts/<UTC damga>_antigravity_<ad>/` altına bırakır; salt okunur klasörler, kilitli holdout ve PoseBusters test/val kuralları aynen geçerlidir. Başka yapay zeka servisleri için kural değişmedi.
