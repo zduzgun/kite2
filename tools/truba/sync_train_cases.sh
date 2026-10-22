@@ -11,6 +11,6 @@ NAME=$(basename "$SRC")
 LIST="$SRC/cases.sha256"
 [ -f "$LIST" ] || ( cd "$SRC" && find cases -type f -print0 | sort -z | xargs -0 sha256sum ) > "$LIST"
 echo "dosya $(wc -l < "$LIST")"
-ssh -o BatchMode=yes "$HOST" "mkdir -p $TROOT/data/$NAME"
+ssh -n -o BatchMode=yes "$HOST" "mkdir -p $TROOT/data/$NAME"  # -n: betik stdin'den okunuyorsa yutmasın
 tar -C "$SRC" -czf - cases cases.sha256 | ssh -o BatchMode=yes -o ServerAliveInterval=60 "$HOST" \
   "tar -xzf - -C $TROOT/data/$NAME && cd $TROOT/data/$NAME && sha256sum -c --quiet cases.sha256 && echo AKTARIM_TAMAM"

@@ -25,7 +25,7 @@ printf '{"git_head": "%s", "ids_file": "%s", "n_cases": %s, "utc": "%s"}\n' "$HE
   "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$STAGE/SYNC.json"
 ( cd "$STAGE" && find . -type f ! -name SYNC.sha256 -print0 | sort -z | xargs -0 sha256sum ) > "$STAGE.sha256"
 mv "$STAGE.sha256" "$STAGE/SYNC.sha256"
-ssh -o BatchMode=yes "$HOST" "mkdir -p $TROOT/KITE2"
+ssh -n -o BatchMode=yes "$HOST" "mkdir -p $TROOT/KITE2"  # -n: betik stdin'den okunuyorsa yutmasın
 tar -C "$STAGE" -czf - . | ssh -o BatchMode=yes "$HOST" "tar -xzf - -C $TROOT/KITE2 && cd $TROOT/KITE2 && sha256sum -c --quiet SYNC.sha256 && echo AKTARIM_TAMAM"
 cat "$STAGE/SYNC.json"
 rm -rf "$STAGE"
