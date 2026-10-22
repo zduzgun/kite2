@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 4 Görev 3 motor tarafı: aday öznitelik kaydı ve havuz koşucusu
+
+- Kullanıcı: "evet, görev 3'e başla" (TRUBA eşdeğerlik işi kuyruktayken).
+- Yeni `src/kite2/engine/features.py`; `dock --features` (CLI bayrağı, yapılandırma alanı değil: `config_sha` ve `kite2_v1` çıktısı değişmez). Görev klasörüne `features.jsonl` (F2c havuzunun her adayı: ChemPLP 11 terim ve toplam, havuz sırası ve farkı, uydurma RMSD'si, cila bütçesi; tür ve güven sırası; Boltz güven ölçüleri, ptm/protein_iptm/complex_iplddt/pde, sorgu ile diğer belirteçler arası ortalama PAE ve PDE, en düşük ligand pLDDT; PB'ye yakın reseptör uzaklık oranı ve temas sayıları, kutu uzaklığı; havuz ve ham örnek uzlaşısı, kendi ham örneğinden RMSD), aynı sırayla `candidates.sdf` ve `trunk.npy` (sorgu belirteçlerinde gövde `s` ortalaması ve standart sapması, 2 x 384). Değişen: `score/rescore.py` (`polish` terimleri de döndürür), `engine/rerank.py` (`keep_pool`), `engine/dock.py` (`features`), `engine/cli.py`.
+- Yeni `tools/pool_run.py`: eğitim vakalarında tek süreçte (model bir kez) `--features` ile havuz üretimi, parça (`--shard i/n`), sürdürme; dev ve nihai küme kimliklerini reddeder.
+- Testler: `tests/engine/test_features.py` (terim toplamı = puan; `keep_pool` seçimi değiştirmez; satır alanları; GPU: `--features` açıkken `poses.sdf` bayt eşit, üç çıktı iki koşuda bayt eşit, öznitelik süresi 0,10 s). `tests/engine -m "not gpu"` 76 geçti, `tests/engine -m gpu` 9 geçti (6 dk), `tests/score` 7, `tests/eval` 35 geçti; hepsi çıkış 0.
+- Duman: `pool_run.py` 3 PDBbind vakası (10gs, 13gs, 16pk), tohum 20261101, `kite2_v1`, dizüstü: 3/3 ok, aday 40/40/32, görev 17,6-26,4 s; `~/kite2_wsl/work/20261022T153428Z_pool_smoke`.
+- Sıradaki: etiket aracı (aday başına RMSD ve PB), TRUBA eşdeğerlik sonucu, havuz üretimi iş dizisi.
+
 ## 22.10.2026: Plan 4 Görev 2: TRUBA ortamı kuruldu, eşdeğerlik işi kuyrukta
 
 - Kullanıcı: "vpn bağladım. trubada kurabilirsin. scratch/study/kite2 içinde olabilir." Kök `/arf/scratch/zduzgun/Studies/kite2` (var olan `Studies` klasörü).

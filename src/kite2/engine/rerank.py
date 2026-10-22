@@ -25,8 +25,10 @@ def _with_xyz(mol, heavy_xyz):
     return m
 
 
-def chemplp_flip(query_mol, inputs, poses: list, rec_atoms) -> tuple[list, dict]:
-    """`poses`: [(örnek, mol)] güven sırasıyla (ilk en iyi). Dönüş: ([(örnek, mol, props)] seçilen ilk, bilgi)."""
+def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | None = None) -> tuple[list, dict]:
+    """`poses`: [(örnek, mol)] güven sırasıyla (ilk en iyi). Dönüş: ([(örnek, mol, props)] seçilen ilk, bilgi).
+    `keep_pool` liste verilirse süzgeçten geçen bütün adaylar oluşma sırasıyla eklenir (Plan 4 Görev 3 öznitelik
+    kaydı; seçim değişmez)."""
     from kite2.engine import filters, refine
     from kite2.engine.driver import EngineError
     from kite2.score.rescore import CasePaths, CaseScorer, flip_candidates
@@ -54,8 +56,12 @@ def chemplp_flip(query_mol, inputs, poses: list, rec_atoms) -> tuple[list, dict]
             entry["candidates"].append({"kind": kind, "chemplp": round(p["score"], 6), "filter": reason,
                                         "fit_rmsd": round(p["fit_rmsd"], 4), "hit_budget": p["hit_budget"]})
             if ok:
-                pool.append(dict(sample=int(s), conf_rank=conf_rank, kind=kind, score=p["score"], mol=pm))
+                pool.append(dict(sample=int(s), conf_rank=conf_rank, kind=kind, score=p["score"], mol=pm,
+                                 terms=p["terms"], fit_rmsd=p["fit_rmsd"], n_evals=p["n_evals"],
+                                 hit_budget=p["hit_budget"]))
         per_sample.append(entry)
+    if keep_pool is not None:
+        keep_pool.extend(pool)
 
     if pool:
         best = min(pool, key=lambda c: c["score"])

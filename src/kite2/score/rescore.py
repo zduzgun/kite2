@@ -76,8 +76,9 @@ class CaseScorer:
         """Uydurulmuş pozdan kesin puanda Nelder-Mead (rijit + torsiyon; KITE `refine_pose_exact`)."""
         rotvec, trans, tors, rmsd = self.fit(heavy_xyz)
         p = refine_pose_exact(self.builder, self.scorer, rotvec, trans, tors, max_evals=int(max_evals))
+        # Plan 4 Görev 3: cilalı pozun terimleri (toplamı `score`; sıralamayı etkilemez, öznitelik kaydı için).
         return dict(score=float(p["score"]), fit_rmsd=rmsd, heavy_xyz=p["xyz"][self.lig.heavy].copy(),
-                    n_evals=int(p["n_evals"]), hit_budget=bool(p["hit_budget"]))
+                    n_evals=int(p["n_evals"]), hit_budget=bool(p["hit_budget"]), terms=self.scorer.terms(p["xyz"]))
 
 
 def principal_axes(heavy_xyz):

@@ -38,7 +38,7 @@ def _dock(a) -> int:
             from kite2.engine import writer
             writer.write_result(out, {"status": "E_INPUT_MISSING", "error": str(p), "exit_code": 2})
             return 2
-    return dock.run_dock(inputs, cfg, a.seed, out, t0=T0)
+    return dock.run_dock(inputs, cfg, a.seed, out, t0=T0, features=a.features)
 
 
 def _screen(a) -> int:
@@ -59,6 +59,8 @@ def main(argv=None) -> int:
     d.add_argument("--config", required=True)
     d.add_argument("--seed", type=int, required=True)
     d.add_argument("--out", required=True)
+    d.add_argument("--features", action="store_true",
+                   help="aday öznitelikleri: features.jsonl, candidates.sdf, trunk.npy (Plan 4 Görev 3)")
     s = sub.add_parser("screen", help="bir hedefe çok ligand (model bir kez yüklenir)")
     s.add_argument("--receptor", required=True)
     s.add_argument("--box", required=True)

@@ -47,9 +47,10 @@ def protein_ca_indices(cropped) -> np.ndarray:
 
 
 def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None, t0: float | None = None,
-             mol_dir: Path = MOL_DIR, receptor=None) -> int:
+             mol_dir: Path = MOL_DIR, receptor=None, features: bool = False) -> int:
     """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model`, `canonicals` ve `receptor`
-    (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi)."""
+    (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi). `features`: aday öznitelik
+    kaydı (`kite2.engine.features`; yalnız `rescore="chemplp_flip"`; seçim ve `poses.sdf` değişmez)."""
     from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
     from kite2.engine import refine, rerank, sampler, structure, writer
     from kite2.engine.config import config_sha
@@ -71,6 +72,8 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
               "config_sha": config_sha(cfg), "boltz_source_sha256": _sha256(base.SOURCE_JSON),
               "inputs": {k: str(v) for k, v in asdict(inputs).items()}}
     try:
+        if features and cfg.rescore != "chemplp_flip":
+            raise EngineError("E_CONFIG: öznitelik kaydı yalnız rescore=chemplp_flip ile")
         base.verify_boltz_base()
         lap("verify_base")
         if model is None:
@@ -154,8 +157,9 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         meta = lambda s: {k: samples[s][k] for k in keys if k in samples[s]}  # noqa: E731
         if cfg.rescore == "chemplp_flip":
             rec_atoms = rec_atoms if rec_atoms is not None else refine.receptor_atoms(inputs.receptor_pdb)
+            keep_pool = [] if features else None
             reranked, result["rescore"] = rerank.chemplp_flip(kt.query_mol, inputs, [(s, poses[s]) for s in ranked],
-                                                              rec_atoms)
+                                                              rec_atoms, keep_pool=keep_pool)
             lap("rescore")
             out_poses = [(m, {"KITE2_SAMPLE": s, "KITE2_SCORE": p["KITE2_CHEMPLP"], **p, **meta(s)})
                          for s, m, p in reranked]
@@ -168,6 +172,13 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
                   "KITE2_CONFIG_SHA": result["config_sha"], "KITE2_SEED": int(seed), "KITE2_VERSION": __version__}
         writer.write_poses(out_dir, out_poses, common)
         lap("write")
+        if features:
+            from kite2.engine import features as fz
+            rows = fz.candidate_rows(keep_pool, samples, fz.sample_metrics(out, feats.query_tokens),
+                                     {s: poses[s] for s in valid}, rec_atoms, box)
+            fz.write(out_dir, rows, keep_pool, fz.trunk_summary(out, feats.query_tokens), common)
+            result["features"] = {"n_candidates": len(rows)}
+            lap("features")
         result["top1_sample"] = top1
         result["status"] = "ok"
     except EngineError as e:
@@ -183,8 +194,7 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
     result["wall_s_in_process"] = round(time.time() - t0, 4)
     result["exit_code"] = exit_code(result["status"])
     if result["status"] != "ok":
-        stale = out_dir / writer.POSES
-        if stale.exists():
-            stale.unlink()
+        for name in (writer.POSES, "features.jsonl", "candidates.sdf", "trunk.npy"):
+            (out_dir / name).unlink(missing_ok=True)
     writer.write_result(out_dir, result)
     return result["exit_code"]
