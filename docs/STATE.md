@@ -2,6 +2,17 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Dev kapısı `kite2_v1` sonucu: (a) beraberlik, geçmedi; havuz tavanı ölçüldü
+
+- Koşu `artifacts/20261022T065252Z_dev_gate_kite2_v1` (betik `dev_gate_v1.sh`: üç tohum `kite2_run`, her tohumda `pilot_report`, sonra `dev_gate.py check`, `diag_frames.py`); bütün çıkış kodları 0. Tohumlar 20261201/02/03 başlangıç yükü 0,56/0,92/0,85.
+- `gate.json`: `kite2_dev_rate` 0.4839181286549708, `vina_dev_rate` 0.48391812865497075, `gate_a` true, `median_wall_s` 26.523 (n 213), `gate_b` true, `frozen_files_changed` {}, `pass` true.
+- Tam sayı denetimi: KITE2 684 görevde 331 başarı (111 + 110 + 110), oran tam 331/684; dondurulmuş Vina oranı da tam 331/684 (`float(Fraction(331, 684))` dondurmadaki değerle bayt eşit). İki oran eşit; `gate_a` yalnız kayan nokta toplama sırası farkıyla (1 ulp) true. Kural "kesin büyük" olduğu için kapı (a) geçilmedi; kapı geçmedi sayılır. AGENTS.md gereği durulur ve kullanıcıyla konuşulur. Kapı (b) geçti. Not: dondurulmuş `dev_gate.py` değiştirilmedi; sonraki kapıda (Plan 4 Görev 6) yanına tam sayı karşılaştırması eklenmesi önerilecek (kullanıcı kararı).
+- Tohum başına "≤ 2 Å ve PB": 0,4868 / 0,4825 / 0,4825; aynı tohumda eksi Vina -0,004 [-0,075, 0,070], -0,009 [-0,083, 0,066], +0,013 [-0,057, 0,088]; eksi GNINA -0,039, -0,018 [-0,092, 0,057], -0,022 [-0,092, 0,053]. Süre ortancası 26,5 / 26,5 / 26,6 s.
+- Tanı (tohum 1, `diag_s20261201`, girdili 213): ok_2A 115, yanlış yönelim 48, yanlış konformer 35, yanlış yer 11, E_NO_VALID_SAMPLE 4; Boltz örneklerinde ≤ 2 Å kahin 0,657, güven puanı seçimi 0,423.
+- ADR-K2-10 gereği `kite2_v1` nihai kümede koşulmaz; ara sürüm olarak kalır.
+- Plan 4 Görev 0 (havuz tavanı; plan onayı beklerken yalnız GPU'suz ölçüm): `artifacts/20261022T122838Z_pool_ceiling_kite2_v1` (betik kopyası `code/pool_ceiling.py`, SHA256 2a8f4469...e0a1; çıkış 0). `poses.sdf`'in bütün kayıtları docking kollarıyla aynı yoldan (`mapped_rmsd`, `PBChecker`). Seçilen (ilk kayıt) 331/684 = 0,484, kapı sayısıyla aynı (denetim). Tavan "≤ 2 Å ve PB" 385/684 = 0,563 (tohumlar 0,561 / 0,566 / 0,561); yalnız ≤ 2 Å tavanı 0,601. Fark 7,9 puan; durma kuralı (5 puandan az) tetiklenmedi. Sınır: `poses.sdf` örnek başına yalnız en iyi ChemPLP adayını tutar; ölçülen tavan alt sınırdır (tohum 1'de ham Boltz örneklerinde ≤ 2 Å kahini 0,657).
+- Sıradaki: kullanıcıyla kapı sonucu ve Plan 4 onayı.
+
 ## 22.10.2026: Dev kapısı tohum 1 ara bakış; ADR-K2-10; Plan 4 taslağı
 
 - Tohum 20261201 tamam (`artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201`, ana betiğin kendi raporu; kapı değil): 228 vaka, "≤ 2 Å ve PB" 0,4868 (yalnız ≤ 2 Å 0,5044; PB ok içinde 0,98); durum ok 209, E_INPUT_MISSING 15, E_NO_VALID_SAMPLE 4. Aynı tohumda eksi Vina -0,004 [-0,075, 0,070], eksi GNINA -0,039 [-0,118, 0,039]. Süre (girdili 213 vaka): ortanca 26,5 s, p90 29,6 s. Kapı (a) eşiği 0,48392; karar üç tohumla `dev_gate.py check`. Ayrı bekleyici (`interim_s1`, ikinci değerlendirme) gereksiz kaldığı için hiçbir şey yazmadan durduruldu.
