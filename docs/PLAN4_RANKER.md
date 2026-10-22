@@ -91,11 +91,14 @@ fiziksel puan yalnız son adım), ADR-K2-10 (nihai küme sıralayıcıdan sonray
   Geçerse motor dondurulur ve nihai küme planı (DESIGN bölüm 6 kapıları, bir kez) ayrı onaya sunulur. Geçmezse
   durulur.
 
-## Kullanıcı kararları (onayla birlikte)
+## Kullanıcı kararları
 
-- K1 sızıntı süzgecinin sertliği: varsayılan "benzer" katmanını çıkar; alternatif olarak BENCH_F'e %30 üstü dizi
-  kimliği olan bütün proteinleri çıkar (daha temiz, eğitim kümesi belirgin küçülür).
-- K2 MMseqs2 `18-8cc5c` kurulumu (WSL ve TRUBA).
+- K1 sızıntı süzgecinin sertliği: KARAR 22.10.2026 "varsayılan süzgeç olsun": BENCH_F'e karşı "benzer" katmanı
+  (dizi ≥ 0,30 ve Tanimoto ≥ 0,70) eğitimden çıkarılır.
+- K2 MMseqs2 `18-8cc5c` kurulumu (WSL ve TRUBA): KARAR 22.10.2026 "mmseqs kurulumunu onaylıyorum". İkili:
+  GitHub soedinglab/MMseqs2 sürüm `18-8cc5c`, `mmseqs-linux-avx2.tar.gz` (17.375.777 bayt); indirme ayrıca dosya
+  adı ve boyutuyla onaylandı (22.10.2026); kuruldu: `tools/wsl/setup_mmseqs.sh`, `~/kite2_wsl/bin/mmseqs-18-8cc5c/`,
+  SHA256 bd9b0234da5949ad528d5b5f9ea4cda9c1e23dce14b46c0791d4d919a76e61ce, `mmseqs version` 8cc5ce36.
 - K3 PDBbind kullanım koşulları akademik araştırma içindir; yayında atıf ve sürüm belirtilir.
 
 ## Takvim (tahmin)
