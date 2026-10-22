@@ -2,6 +2,13 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Hız profili; küçük tarama (stage3c) başladı
+
+- Kullanıcı kararı: "Profil + küçük tarama". Profil betiği (tek süreç, model bir kez yüklenir, Boltz2 üst modülleri ve her adımdaki ağ çağrısı `cuda.synchronize` ile zamanlanır) klasörlerde kopyasıyla: `artifacts/*_speed_profile` (10QH, 9PSQ; değişkeler), `*_speed_profile_det` ve `*_speed_profile_nodet` (belirlenimci kip açık ve kapalı). Dizüstü, eşzamanlı GPU işi yok; çıkış 0.
+- Bulgular (n10 s50, 10QH sıcak, `predict_step` 21,9 s): difüzyon ağı 10,9 s, fiziksel yönlendirme ve örnekleyici geri kalanı yaklaşık 7 s (yönlendirme kapalıyken `predict_step` 13,4 s), güven modülü 2,4 s, pairformer 1,8 s. Süreç içi ilk tahmin sıcaktan yaklaşık 5 s yavaş (çoğu `template_module` ilk çağrısı, 2,3-3,7 s); `kite2_run` her görevi ayrı süreçte koştuğu için bu soğuk maliyet kapı süresinin içindedir. Tek parti (`max_parallel_samples` 10) kazanç vermedi (24,0 s). Geri dönüşüm 0: 1-3 s kazanç. 30 adım: 8,7 s kazanç (ağ ve yönlendirme adımla doğrusal). Belirlenimci kipin maliyeti 1-3 s (ölçüm gürültüsü düzeyinde); korunuyor.
+- Tahmin (n10 s50 kapı süresi 35,1 s üzerinden): 30 adım yaklaşık 26 s, 30 adım ve geri dönüşüm 0 yaklaşık 25 s, 40 adım ve geri dönüşüm 0 yaklaşık 29 s, 15 örnek 30 adım geri dönüşüm 0 yaklaşık 30 s (sınırda).
+- Tarama (stage3c): `configs/sweep/s5_n10_s30_k`, `s5_n10_s30_r0_k`, `s5_n10_s40_r0_k`, `s5_n15_s30_r0_k`; aynı 60 vaka ve tohum. Seçim DESIGN kuralıyla (ortanca < 30 s, en yüksek "≤ 2 Å ve PB").
+
 ## 22.10.2026: Plan 3B Görev 5 bitti; hiçbir ayar 30 s altında değil, Görev 6 (dev kapısı) koşulmadı
 
 - Koşu: 4 ayar, 60 vakalık ayar kümesi (`artifacts/20261021T121320Z_tuning_ids/ids.txt`), tohum 20261201, dizüstü, eşzamanlı başka GPU işi yok; her ayarda koşu, rapor ve tanı çıkışı 0. Klasörler `artifacts/20261021T193438Z_sweep_s4_n10_s50_k`, `..._201134Z_sweep_s4_n15_s50_k`, `..._205604Z_sweep_s4_n10_s100_k`, `..._215358Z_sweep_s4_n15_s100_k`.
