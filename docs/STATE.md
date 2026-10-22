@@ -2,6 +2,21 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: stage3c bitti; `kite2_v1` seçildi, Görev 6 (dev kapısı) başladı
+
+- İlk başlatma kapı korumasıyla durdu (`kite2_run` E_MAKINE_MESGUL, yük 2,56; profil koşusundan hemen sonra; hiç vaka koşulmadı). Klasörler `artifacts/20261022T0357*_sweep_s5_*`, nedeni `HATA.txt`. Yeniden koşu yük 1,0 altına düşünce: `artifacts/20261022T035855Z_sweep_s5_n10_s30_k`, `..._042846Z_sweep_s5_n10_s30_r0_k`, `..._045933Z_sweep_s5_n10_s40_r0_k`, `..._061643Z_sweep_s5_n15_s30_r0_k`; özet `artifacts/20261022T065005Z_sweep_summary_stage3c.json`. Her ayarda koşu, rapor, tanı çıkışı 0.
+
+  | Ayar | ≤ 2 Å ve PB | süre ortancası (s) | p90 | predict | eksi Vina [GA] |
+  |---|---|---|---|---|---|
+  | n10 s30 r1 | **0,517** | **26,9** | 30,5 | 17,7 | 0,000 [-0,150, 0,150] |
+  | n10 s30 r0 | 0,450 | 28,5 | 31,4 | 16,4 | -0,067 [-0,200, 0,067] |
+  | n10 s40 r0 | 0,467 | 31,4 | 35,5 | 20,6 | -0,050 [-0,183, 0,083] |
+  | n15 s30 r0 | 0,483 | 30,3 | 34,4 | 21,7 | -0,033 [-0,167, 0,100] |
+
+  PB (ok içinde) hepsinde 1,00. Geri dönüşüm 0 beklenen hız kazancını vermedi (yükleme ve rescore süreleri koşudan koşuya 0,5-1 s oynuyor; ölçüm gürültüsü). n10 s40 r0 koşusunun izleme günlüğünde tek 2.657 s boşluk var (bilgisayar uykusu; görev süreleri etkilenmedi, en uzun 37,9 s).
+- DESIGN kuralıyla seçim: `s5_n10_s30_k` (ortanca < 30 s olanlar içinde en yüksek başarı). `configs/kite2_v1.json` aynı içerik. Not: 60 vakalık ayar kümesinde Vina ile fark 0; dev kapısı (228 vaka, 3 tohum, Vina 0,48392'den kesin büyük) belirsiz.
+- Görev 6: `tools/kite2_run.py --ids splits/dev_ids.txt --config configs/kite2_v1.json`, tohumlar 20261201/02/03; `tools/pilot_report.py`; `tools/dev_gate.py check --freeze artifacts/20261021T093610Z_dev_gate/protocol_freeze.json`. Koşuyor.
+
 ## 22.10.2026: Hız profili; küçük tarama (stage3c) başladı
 
 - Kullanıcı kararı: "Profil + küçük tarama". Profil betiği (tek süreç, model bir kez yüklenir, Boltz2 üst modülleri ve her adımdaki ağ çağrısı `cuda.synchronize` ile zamanlanır) klasörlerde kopyasıyla: `artifacts/*_speed_profile` (10QH, 9PSQ; değişkeler), `*_speed_profile_det` ve `*_speed_profile_nodet` (belirlenimci kip açık ve kapalı). Dizüstü, eşzamanlı GPU işi yok; çıkış 0.
