@@ -9,7 +9,9 @@ En yeni kayıt en üsttedir.
 - Yeni `tools/pool_run.py`: eğitim vakalarında tek süreçte (model bir kez) `--features` ile havuz üretimi, parça (`--shard i/n`), sürdürme; dev ve nihai küme kimliklerini reddeder.
 - Testler: `tests/engine/test_features.py` (terim toplamı = puan; `keep_pool` seçimi değiştirmez; satır alanları; GPU: `--features` açıkken `poses.sdf` bayt eşit, üç çıktı iki koşuda bayt eşit, öznitelik süresi 0,10 s). `tests/engine -m "not gpu"` 76 geçti, `tests/engine -m gpu` 9 geçti (6 dk), `tests/score` 7, `tests/eval` 35 geçti; hepsi çıkış 0.
 - Duman: `pool_run.py` 3 PDBbind vakası (10gs, 13gs, 16pk), tohum 20261101, `kite2_v1`, dizüstü: 3/3 ok, aday 40/40/32, görev 17,6-26,4 s; `~/kite2_wsl/work/20261022T153428Z_pool_smoke`.
-- Sıradaki: etiket aracı (aday başına RMSD ve PB), TRUBA eşdeğerlik sonucu, havuz üretimi iş dizisi.
+- `tools/pool_labels.py` (eval_venv): aday başına `mapped_rmsd`; PB yalnız RMSD ≤ 2 Å adaylarda (diğerleri etikette zaten 0); etiket "≤ 2 Å ve PB". `features.write` adayları 3B işaretli yazar (okuyucu uyarısı giderildi).
+- Veri kalitesi denetimi (30 rastgele hazırlanmış PDBbind vakası, tohum 20261101, dizüstü; `~/kite2_wsl/work/20261022T153740Z_pool30`): 30/30 ok, görev ortancası 17,4 s (tek süreç). En iyi ChemPLP adayı (çakışma gidericisi öncesi, F2c seçimine yakın) 8/30 = 0,27; havuz tavanı "≤ 2 Å ve PB" 15/30 = 0,50, yalnız ≤ 2 Å 17/30. Dev diliminde seçilen 0,48, tavan 0,56 (Görev 0). PDBbind'de seçim daha zayıf, tavan benzer: sıralayıcı için seçim açığı geniş, etiketler dengesiz değil. 2,0-2,5 Å arasında kalan 6 vaka var (PDBbind ligand dosyalarının bağ derecesi farkı olabilir; ölçülmedi). Hazırlıkta hata belirtisi görülmedi (pozlar cepte, merkez farkı çoğunlukla 1-2 Å).
+- Sıradaki: TRUBA eşdeğerlik sonucu (iş 6831656 kuyrukta), ardından havuz üretimi iş dizisi.
 
 ## 22.10.2026: Plan 4 Görev 2: TRUBA ortamı kuruldu, eşdeğerlik işi kuyrukta
 

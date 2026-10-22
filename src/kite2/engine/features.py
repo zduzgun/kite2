@@ -118,6 +118,7 @@ def write(out_dir: Path, rows: list, pool: list, trunk: np.ndarray, common: dict
     w = Chem.SDWriter(str(out_dir / CANDIDATES))
     for r, c in zip(rows, pool):
         m = Chem.Mol(c["mol"])
+        m.GetConformer().Set3D(True)  # okuyucu "2D etiketli ama z sıfır değil" uyarısı vermesin
         m.SetProp("_Name", f"kite2_cand{r['cand']}")
         for k, v in {**common, "KITE2_CAND": r["cand"], "KITE2_SAMPLE": r["sample"], "KITE2_KIND": r["kind"]}.items():
             m.SetProp(k, str(v))
