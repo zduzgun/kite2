@@ -2,6 +2,16 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 4 Görev 2: TRUBA ortamı kuruldu, eşdeğerlik işi kuyrukta
+
+- Kullanıcı: "vpn bağladım. trubada kurabilirsin. scratch/study/kite2 içinde olabilir." Kök `/arf/scratch/zduzgun/Studies/kite2` (var olan `Studies` klasörü).
+- TRUBA keşfi: GPU bölümleri akya-cuda (4 GPU/düğüm) ve barbun-cuda (2 GPU/düğüm). Deneme işi (debug, akya): Tesla V100-SXM2-16GB, sürücü 565.57.01 (CUDA 12.7), compute 7.0. A100 değil. Giriş düğümünden PyPI ve astral.sh erişimi var.
+- Sapmalar (PLAN4 Görev 2 uygulama notu, koşudan önce yazıldı): `torch==2.14.1+cu126` (sm_70 içeriyor); cuEquivariance çekirdekleri yok, TRUBA koşuları `configs/kite2_v1_nokernels.json`. Diğer paketler dizüstü boltz_venv sürümlerine sabit (CUDA'ya özgü satırlar hariç; kurulum betiği pin denetimi geçti).
+- Yeni dosyalar: `tools/truba/sync_to_truba.sh` (git HEAD + third_party/boltz-2.2.1 + seçili vaka girdileri, SHA256 denetimli aktarım), `tools/truba/setup_truba_env.sh` (`~/kite2_wsl` -> `$TROOT/kite2_wsl` bağlantısı; kod değişmeden aynı yollar), `tools/truba/equiv20.slurm`, `tools/truba_equiv.py` (dizüstünde değerlendirme ve dondurulmuş ölçüt), `configs/kite2_v1_nokernels.json`, `configs/truba_equiv20_ids.txt`.
+- Aktarım: ilk deneme `SYNC.sha256` kendi özetini içerdiği için denetimde FAILED (betik düzeltildi; ilk denemenin hazırlık klasörü `~/kite2_wsl/work/truba_sync.WGNb` silinmedi). İkinci aktarım commit f49b522, 20 vaka, AKTARIM_TAMAM.
+- Kurulum (giriş düğümü): çıkış 0. Ağırlıklar BENCH_F SHA256'larıyla OK; hızlı yükleme önbelleği dizüstüyle bayt eşit (state_dict.pt a58bdca2..., hparams.pt bc713f0f...); Boltz taban denetimi tamam. Günlük `$TROOT/setup_truba_env.log`.
+- Eşdeğerlik işi 6831656 (akya-cuda, 1 GPU, 10 çekirdek), çıktı `$TROOT/KITE2/artifacts/20261022T151122Z_truba_equiv20`; kuyrukta (Priority).
+
 ## 22.10.2026: Plan 4 Görev 1 tamam: PDBbind eğitim kümesi 10.631 seçildi, 10.161 hazırlandı
 
 - PDBbind arşivi SHA256'ları kite-judge `PL_SHA`/`INDEX_SHA` ile doğrulanıp yalnız `*_protein.pdb` ve `*_ligand.sdf` açıldı: `~/kite2_wsl/work/20261022T134514Z_pdbbind_extract` (14 GB).
