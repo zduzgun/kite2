@@ -2,13 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
-## 22.10.2026: Plan 4 Görev 1: PDBbind eğitim kümesi seçildi (10.631), hazırlık koşuyor
+## 22.10.2026: Plan 4 Görev 1 tamam: PDBbind eğitim kümesi 10.631 seçildi, 10.161 hazırlandı
 
 - PDBbind arşivi SHA256'ları kite-judge `PL_SHA`/`INDEX_SHA` ile doğrulanıp yalnız `*_protein.pdb` ve `*_ligand.sdf` açıldı: `~/kite2_wsl/work/20261022T134514Z_pdbbind_extract` (14 GB).
 - `tools/train_set.py` (prep_venv; dizi, parmak izi, INDEX ve peptit kuralları kite-judge `kite_judge_data.py`'den aynen; MMseqs2 18-8cc5c, `easy-search --min-seq-id 0.0 -c 0.5 --cov-mode 0`, sorgu BENCH_F'in 1515 seçim kaydının cep zinciri, hedef adayların bütün zincirleri). Çıktı `artifacts/20261022T134824Z_train_set` (candidates.tsv, train_ids.txt, manifest.tsv, summary.json); çıkış 0.
 - Sayılar (19.037 kompleks): eğitimde 10.631; çözünürlük > 2,5 Å ya da NMR 3.750; peptit (n-mer) 1.678; molekül ağırlığı 200-800 dışı 1.653; kovalent 533; sızıntı "benzer" 473; izinsiz element 106; eksik ligand yapısı 98; peptit SMARTS 45; çok parçalı 43; ağır atom > 85 23; SDF okunamadı 4. Eğitimde katmanlar: tanıdık hedef yeni ligand 7.109, yeni hedef 3.522.
 - Karar notu (plan belirsizliği): sızıntı katmanı DESIGN_F'teki gibi bağımsız en yüksek değerlerle (en yüksek dizi kimliği ve en yakın ligand ayrı ayrı); aynı çift şartı aranmaz, bu daha çok kompleks çıkarır. BENCH_F tarafında 1512 vaka yerine 1515 seçim kaydı (üst küme) kullanıldı.
-- Hazırlık koşusu başladı: `tools/prep_cases.py ccd` ve `run` (28 işçi), çıktı `artifacts/<damga>_train_prep`, ağır klasör `~/kite2_wsl/work/<damga>_train_prep`.
+- Hazırlık: `artifacts/20261022T134919Z_train_prep` (records.jsonl, ccd.json, betik kopyası), vakalar `~/kite2_wsl/work/20261022T134919Z_train_prep/cases`. CCD: 122 kod (116 indirildi, 6 önbellekte), çıkış 0. `run` 28 işçi, 16:50-17:17 (27 dk), çıkış 0. Sonuç: 10.161 ok, 470 E_PREP (sorgu üretimi makrosiklik kapsam dışı 210, diğer sorgu hataları 44, atanmamış stereo yaklaşık 20; reseptörde tiplenemeyen metal Hg 56, As 42, Yb 31, Li 7, Y 7; iki ayrıştırıcının da reddettiği 12). Hata türleri BENCH_F hazırlığının kapsam sınırlarıyla aynı; başarısızlar eğitime girmez. Görev 1 tamam.
+- Not: `artifacts/` `.gitignore` içinde; artifact klasörleri commit'e girmez, bütünlük SHA256 kayıtlarıyla.
+- Sıradaki: Görev 2 (TRUBA ortamı ve 20 vakalık eşdeğerlik; VPN gerekir) ve Görev 3'ün motor tarafı (`features.jsonl`, dizüstünde yazılıp test edilebilir).
 
 ## 22.10.2026: Plan 4 Görev 1 ara adım: hazırlık hattı yeniden kuruldu, 20 vakalık eşdeğerlik geçti
 
