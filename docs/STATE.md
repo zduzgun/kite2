@@ -2,6 +2,13 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 4 onaylandı (ADR-K2-11); kapı (a) tam sayı denetimi eklendi
+
+- Kullanıcı kararı: "evet, plan 4'ü onaylıyorum, tam sayı denetimi de eklensin". `docs/PLAN4_RANKER.md` durumu ONAYLANDI; DESIGN bölüm 5 güncellendi (tek öğrenilmiş bileşen poz sıralayıcısı); ADR-K2-11.
+- Yeni `tools/dev_gate_exact.py` (SHA256 43d36b72...ebcfed3): `dev_gate.check`'i aynen çağırır, başarıları tam sayı sayar, Vina sayısını dondurmadaki oranla bayt düzeyinde denetler; karar `pass_exact`. Dondurulmuş dosyalar değişmedi. Test `tests/eval/test_dev_gate_exact.py` (Vina ile birebir aynı başarılar: geçmez; bir fazla: geçer).
+- Komutlar: `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python -m pytest tests/eval -q` 35 geçti (çıkış 0). `tools/dev_gate_exact.py` kite2_v1 kapı girdileriyle: `kite2_k` 331, `vina_k` 331, `n_tasks` 684, `gate_a_float` true, `gate_a_exact` false, `pass_exact` false (çıkış 3; `artifacts/20261022T065252Z_dev_gate_kite2_v1/gate_exact.json`).
+- Sıradaki: Plan 4 Görev 1 (PDBbind eğitim kümesi ve sızıntı süzgeci).
+
 ## 22.10.2026: Dev kapısı `kite2_v1` sonucu: (a) beraberlik, geçmedi; havuz tavanı ölçüldü
 
 - Koşu `artifacts/20261022T065252Z_dev_gate_kite2_v1` (betik `dev_gate_v1.sh`: üç tohum `kite2_run`, her tohumda `pilot_report`, sonra `dev_gate.py check`, `diag_frames.py`); bütün çıkış kodları 0. Tohumlar 20261201/02/03 başlangıç yükü 0,56/0,92/0,85.

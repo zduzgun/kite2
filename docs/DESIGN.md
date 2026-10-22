@@ -68,7 +68,7 @@ Değişenler:
 ## 5. Yöntem
 
 Kararlaştırılan:
-- Taban: Boltz-2, sabit sürüm ve commit; ağırlıklar değiştirilmeden (v1'de eğitim yok).
+- Taban: Boltz-2, sabit sürüm ve commit; ağırlıklar değiştirilmeden. Tek öğrenilmiş bileşen F2c aday havuzundan seçim yapan poz sıralayıcısıdır (ADR-K2-11, Plan 4).
 - Girdiler: rakiplerle aynı dosyalar: `docking_girdileri/receptor.pdbqt` ve hazırlanmış reseptör (`reseptor_hazirlanmis.pdb`), `box.json`, `query.sdf` (ligand kimyası ve stereo buradan; SMILES buradan türetilir). Kristal ligand (`kristal_ligand.sdf`) yalnız değerlendirmede kullanılır.
 - Bilinen reseptör: protein atomları difüzyon boyunca hazırlanmış reseptörün koordinatlarında sabit tutulur (inpainting); yalnız ligand üretilir. Çıktı pozu hazırlanmış reseptörün koordinat çerçevesindedir; hizalama yapılmaz.
 - Protein dışı bileşenler (benim kararım; rakiplerle aynı girdi ilkesi): hazırlanmış reseptördeki su dışı HETATM bileşenleri (metal iyonları, kofaktörler, glikanlar) kırpma bölgesine düşüyorsa modele kendi CCD kodlarıyla ayrı varlıklar olarak verilir ve koordinatları proteinle birlikte sabit tutulur. Hazırlanmış reseptörde su yoktur (ADR-R04-1). CCD karşılığı bulunamayan bileşen görev hatası değildir; dışarıda bırakılır ve sayısı raporlanır.

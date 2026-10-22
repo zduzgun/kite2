@@ -1,6 +1,6 @@
 # KITE2 Plan 4: öğrenilmiş poz sıralayıcı (TRUBA, MN5 öncesi)
 
-Tarih: 22.10.2026. Durum: TASLAK, kullanıcı onayı bekliyor. Hiçbir görev başlamadı.
+Tarih: 22.10.2026. Durum: ONAYLANDI 22.10.2026 (ADR-K2-11). Görev 0 tamam (STATE), Görev 1 başladı.
 Dayanak: Plan 3B sonuçları (`docs/STATE.md`), dev kapısı koşusu `artifacts/20261022T065252Z_dev_gate_kite2_v1`
 (ilk tohum ara bakış: "≤ 2 Å ve PB" 0,487, aynı tohumda Vina 0,491, GNINA 0,526), ADR-K2-8 (poz üreticisi Boltz-2,
 fiziksel puan yalnız son adım), ADR-K2-10 (nihai küme sıralayıcıdan sonraya ertelendi), ADR-K2-4 (TRUBA).
@@ -87,11 +87,14 @@ fiziksel puan yalnız son adım), ADR-K2-10 (nihai küme sıralayıcıdan sonray
   birim, GPU duman ve belirlenimcilik testleri. Süre bütçesi: sıralayıcı görev başına < 1 s.
 
 ### Görev 6: Dev kapısı (ADR-K2-6, aynen)
-- `configs/kite2_v2.json`; 228 dev vakası, tohumlar 20261201/02/03, dizüstünde; `tools/dev_gate.py check`.
-  Geçerse motor dondurulur ve nihai küme planı (DESIGN bölüm 6 kapıları, bir kez) ayrı onaya sunulur. Geçmezse
+- `configs/kite2_v2.json`; 228 dev vakası, tohumlar 20261201/02/03, dizüstünde; `tools/dev_gate.py check` ve
+  aynı girdilerle `tools/dev_gate_exact.py` (ADR-K2-11; karar `pass_exact`, beraberlik geçmez). Geçerse motor dondurulur ve nihai küme planı (DESIGN bölüm 6 kapıları, bir kez) ayrı onaya sunulur. Geçmezse
   durulur.
 
 ## Kullanıcı kararları
+
+- Plan onayı ve kapı (a) tam sayı denetimi: KARAR 22.10.2026 "evet, plan 4'ü onaylıyorum, tam sayı denetimi de
+  eklensin" (ADR-K2-11).
 
 - K1 sızıntı süzgecinin sertliği: KARAR 22.10.2026 "varsayılan süzgeç olsun": BENCH_F'e karşı "benzer" katmanı
   (dizi ≥ 0,30 ve Tanimoto ≥ 0,70) eğitimden çıkarılır.
