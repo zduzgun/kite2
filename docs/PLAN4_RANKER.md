@@ -62,6 +62,12 @@ fiziksel puan yalnız son adım), ADR-K2-10 (nihai küme sıralayıcıdan sonray
 - Eşdeğerlik (dondurulmuş ölçüt, koşudan önce): 20 dev vakası, tohum 20261201, `kite2_v1`. Farklı GPU mimarisinde
   bayt eşitliği beklenmez; ölçüt: top-1 RMSD farkı ≤ 0,5 Å en az 18/20 vakada ve başarı sınıflaması 20/20 aynı.
   Geçmezse TRUBA yalnız eğitim için kullanılır, havuz üretimi dizüstünde.
+- Uygulama notu (22.10.2026, koşudan önce): TRUBA GPU'ları Tesla V100 16 GB (sm_70, sürücü 565.57, CUDA 12.7);
+  A100 değil. CUDA 13 ve cuEquivariance çekirdekleri kullanılamaz: `torch==2.14.1+cu126`, TRUBA koşuları
+  `configs/kite2_v1_nokernels.json` (`kite2_v1` ile tek fark `use_kernels: false`). Karşılaştırma referansı dizüstü
+  dev kapısı koşusunun tohum 20261201 satırları (`artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201`,
+  çekirdekli). Vakalar `configs/truba_equiv20_ids.txt` (Görev 1 hazırlık eşdeğerliğiyle aynı 20). Ölçüt aynen.
+  Kurulum `tools/truba/setup_truba_env.sh`, aktarım `tools/truba/sync_to_truba.sh`, iş `tools/truba/equiv20.slurm`.
 
 ### Görev 3: Havuz üretimi ve öznitelik kaydı
 - Motor, F2c havuzunun her adayı için öznitelikleri `features.jsonl` olarak yazar (yeni çıktı; sıralama
