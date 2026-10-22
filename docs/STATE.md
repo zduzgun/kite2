@@ -2,6 +2,14 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 4 Görev 1: PDBbind eğitim kümesi seçildi (10.631), hazırlık koşuyor
+
+- PDBbind arşivi SHA256'ları kite-judge `PL_SHA`/`INDEX_SHA` ile doğrulanıp yalnız `*_protein.pdb` ve `*_ligand.sdf` açıldı: `~/kite2_wsl/work/20261022T134514Z_pdbbind_extract` (14 GB).
+- `tools/train_set.py` (prep_venv; dizi, parmak izi, INDEX ve peptit kuralları kite-judge `kite_judge_data.py`'den aynen; MMseqs2 18-8cc5c, `easy-search --min-seq-id 0.0 -c 0.5 --cov-mode 0`, sorgu BENCH_F'in 1515 seçim kaydının cep zinciri, hedef adayların bütün zincirleri). Çıktı `artifacts/20261022T134824Z_train_set` (candidates.tsv, train_ids.txt, manifest.tsv, summary.json); çıkış 0.
+- Sayılar (19.037 kompleks): eğitimde 10.631; çözünürlük > 2,5 Å ya da NMR 3.750; peptit (n-mer) 1.678; molekül ağırlığı 200-800 dışı 1.653; kovalent 533; sızıntı "benzer" 473; izinsiz element 106; eksik ligand yapısı 98; peptit SMARTS 45; çok parçalı 43; ağır atom > 85 23; SDF okunamadı 4. Eğitimde katmanlar: tanıdık hedef yeni ligand 7.109, yeni hedef 3.522.
+- Karar notu (plan belirsizliği): sızıntı katmanı DESIGN_F'teki gibi bağımsız en yüksek değerlerle (en yüksek dizi kimliği ve en yakın ligand ayrı ayrı); aynı çift şartı aranmaz, bu daha çok kompleks çıkarır. BENCH_F tarafında 1512 vaka yerine 1515 seçim kaydı (üst küme) kullanıldı.
+- Hazırlık koşusu başladı: `tools/prep_cases.py ccd` ve `run` (28 işçi), çıktı `artifacts/<damga>_train_prep`, ağır klasör `~/kite2_wsl/work/<damga>_train_prep`.
+
 ## 22.10.2026: Plan 4 Görev 1 ara adım: hazırlık hattı yeniden kuruldu, 20 vakalık eşdeğerlik geçti
 
 - Durum tespiti: BENCH_F hazırlığı (kite-judge 2.0.0 `prepare`) eski `~/lipdock_wsl` ortamında koşuyordu; ortam, worktree ve CCD önbelleği WSL kaybında gitti. Kod `../KITE` deposunda `kite-judge-v2.0.0` etiketinde (3ab2daf) duruyor.
