@@ -2,6 +2,12 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Dev kapısı tohum 1 ara bakış; ADR-K2-10; Plan 4 taslağı
+
+- Tohum 20261201 tamam (`artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201`, ana betiğin kendi raporu; kapı değil): 228 vaka, "≤ 2 Å ve PB" 0,4868 (yalnız ≤ 2 Å 0,5044; PB ok içinde 0,98); durum ok 209, E_INPUT_MISSING 15, E_NO_VALID_SAMPLE 4. Aynı tohumda eksi Vina -0,004 [-0,075, 0,070], eksi GNINA -0,039 [-0,118, 0,039]. Süre (girdili 213 vaka): ortanca 26,5 s, p90 29,6 s. Kapı (a) eşiği 0,48392; karar üç tohumla `dev_gate.py check`. Ayrı bekleyici (`interim_s1`, ikinci değerlendirme) gereksiz kaldığı için hiçbir şey yazmadan durduruldu.
+- ADR-K2-10 (kullanıcı kararı): kapı geçse de `kite2_v1` nihai kümede koşulmaz; nihai küme öğrenilmiş sıralayıcılı son motorla, aynı dev kapısından sonra bir kez.
+- `docs/PLAN4_RANKER.md` taslak (onay bekliyor): PDBbind v2020.R1 ve BENCH_F sızıntı süzgeci, TRUBA A100'de havuz üretimi, iki önceden yazılmış sıralayıcı (L1 ağaç, L2 küçük ağ; scikit-learn 1.6.1 kurulu), dev karşılaştırması ve dondurulmuş dev kapısı. Kurulu olmayan: MMseqs2 (onay gerekir).
+
 ## 22.10.2026: stage3c bitti; `kite2_v1` seçildi, Görev 6 (dev kapısı) başladı
 
 - İlk başlatma kapı korumasıyla durdu (`kite2_run` E_MAKINE_MESGUL, yük 2,56; profil koşusundan hemen sonra; hiç vaka koşulmadı). Klasörler `artifacts/20261022T0357*_sweep_s5_*`, nedeni `HATA.txt`. Yeniden koşu yük 1,0 altına düşünce: `artifacts/20261022T035855Z_sweep_s5_n10_s30_k`, `..._042846Z_sweep_s5_n10_s30_r0_k`, `..._045933Z_sweep_s5_n10_s40_r0_k`, `..._061643Z_sweep_s5_n15_s30_r0_k`; özet `artifacts/20261022T065005Z_sweep_summary_stage3c.json`. Her ayarda koşu, rapor, tanı çıkışı 0.
