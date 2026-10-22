@@ -49,7 +49,11 @@ fiziksel puan yalnız son adım), ADR-K2-10 (nihai küme sıralayıcıdan sonray
   Varsayılan: "benzer" katmanı (dizi ≥ 0,30 ve Tanimoto ≥ 0,70) eğitimden çıkarılır (kullanıcı kararı K1).
 - Hazırlık: BENCH_F girdileriyle aynı hat (`kite-judge 2.0.0 prepare`, `legacy_kite/tools/bench_f/f2_prep.py`).
   Eşdeğerlik: 20 BENCH_F dev vakası aynı hatla yeniden hazırlanır; dosyalar `data/bench_f/inputs` ile aynı olmalı
-  (geçmezse durulur).
+  (geçmezse durulur). Ölçüt (koşudan önce, 22.10.2026): `tools/prep_cases.py equiv`; `docking_girdileri` dosyaları
+  bayt eşit, `prep.json` yalnız `seconds` ve `trace` dışında alan eşit (BENCH_F F2'de kullanıcı onaylı kapsamla aynı),
+  `reseptor_hazirlanmis.pdb` yalnız OpenMM'in yazım tarihi satırı ("REMARK 1 CREATED WITH OPENMM 8.6.1, <tarih>")
+  dışında bayt eşit, `kristal_ligand.sdf` bayt eşit. Vakalar: girdisi olan dev vakalarından kimlik sırasıyla ilk 20.
+  Ortam: `tools/wsl/setup_prep_env.sh` (KITE `envs/prep.lock` sürümleri, kod `kite-judge-v2.0.0`).
 - Çıktı: `artifacts/<damga>_train_set/` (kimlik listesi, sızıntı tablosu, SHA256 makbuzu), dondurulur.
 
 ### Görev 2: TRUBA ortamı ve eşdeğerlik

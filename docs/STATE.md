@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 22.10.2026: Plan 4 Görev 1 ara adım: hazırlık hattı yeniden kuruldu, 20 vakalık eşdeğerlik geçti
+
+- Durum tespiti: BENCH_F hazırlığı (kite-judge 2.0.0 `prepare`) eski `~/lipdock_wsl` ortamında koşuyordu; ortam, worktree ve CCD önbelleği WSL kaybında gitti. Kod `../KITE` deposunda `kite-judge-v2.0.0` etiketinde (3ab2daf) duruyor.
+- Kullanıcı kararları (22.10.2026): hazırlık ortamı kurulumu ("Evet, kur"; PyPI 114,8 MB) ve RCSB CCD bileşen dosyalarının indirilmesi ("Evet, indir").
+- `tools/wsl/setup_prep_env.sh`: `~/kite2_wsl/prep_venv` (Python 3.13.15; KITE `envs/prep.lock`: pdbfixer 1.12.0, OpenMM 8.6.1, meeko 0.8.0, gemmi 0.7.5, rdkit 2025.9.4, scipy 1.17.0, numpy 2.3.5); kod `git archive` ile `~/kite2_wsl/package/kite_judge_2.0.0` (package, src, üç araç; ../KITE'ye yazılmaz). Kayıt `artifacts/20261022T133944Z_prep_env` (ilk koşu, `src` eksikti: `kitedock` içe aktarılamadı) ve `artifacts/20261022T134038Z_prep_env` (düzeltilmiş, 118 dosya). Çıkış 0.
+- `tools/prep_cases.py`: `ccd` (önceden indirme, geçici dosya + yeniden adlandırma, SHA256), `run` (vaka başına ayrı süreç `kite_judge.prep_user --box-ligand <ligand>`, 900 s, KITE2 vaka düzeni, sürdürme), `equiv` (dondurulmuş ölçüt, PLAN4 Görev 1).
+- Eşdeğerlik: `artifacts/20261022T134304Z_prep_equiv20` (girdili dev vakalarından ilk 20; işçi 10). CCD: 24 kod, 24'ü BENCH_F F1 önbellek SHA256'larıyla eşit. Hazırlık 20/20 ok; `equiv` 20/20 eşit, `passed` true (çıkış 0). Tek fark türü OpenMM tarih satırı; ölçüt koşudan önce PLAN4'e yazıldı.
+- Sıradaki: PDBbind aday listesi (çözünürlük, ligand süzgeçleri), MMseqs2/ECFP4 sızıntı tablosu, eğitim kümesi hazırlığı.
+
 ## 22.10.2026: Plan 4 onaylandı (ADR-K2-11); kapı (a) tam sayı denetimi eklendi
 
 - Kullanıcı kararı: "evet, plan 4'ü onaylıyorum, tam sayı denetimi de eklensin". `docs/PLAN4_RANKER.md` durumu ONAYLANDI; DESIGN bölüm 5 güncellendi (tek öğrenilmiş bileşen poz sıralayıcısı); ADR-K2-11.
