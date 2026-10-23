@@ -6,6 +6,7 @@ En yeni kayıt en üsttedir.
 
 - TRUBA GPU kuyruğu `normal` QOS ile (öncelik katkısı 0) uzun sürünce kullanıcı UHeM Akademik Hazırlık Programı'nı (400.000 çekirdek-saat, ücretsiz) seçti; belirli GPU türü istenmez, yalnız GPU kullanımı belirtilir (kullanıcı: "a100 gpular da var onlar da işimizi görür"); başvuru hesap@uhem.itu.edu.tr'ye e-postayla (portal geçici kapalı).
 - `artifacts/20261023T083241Z_uhem_basvuru/`: `KITE2_UHeM_On_Calisma_Raporu.html` ve `.pdf` (2 sayfa; Edge headless ile yerel yazdırma, yeni paket yok), `eposta_ve_portal_metinleri.md` (e-posta, portal özet ve gerekçe, yürütücünün doğrulayacakları). Rapor yalnız özet sayılar içerir (dev kapısı, havuz tavanı, tanı, eğitim kümesi); kod, molekül girdisi ve nihai küme sonucu yok. zd-humanizer mekanik denetimi: rapor ve e-posta 0 sorun.
+- Kullanıcı isteğiyle çerçeve "Boltz-2 tabanlı, algoritma düzeyinde farklı, Vina'dan daha doğru ve hızlı kenetleme algoritması" (hedef olarak; ölçülen sonuç Vina ile eşit) ve rapora 4 SVG şekil eklendi (algoritma akışı, başarı oranları, hata tanısı, eğitim kümesi seçimi); renkler dataviz doğrulayıcısından geçti. PDF 3 sayfa.
 - UHeM onaylı hesaplama ortamı değil (ADR-K2-4 TRUBA, ADR-K2-9 MN5); hesap açılırsa kullanıcı kararıyla ADR eklenecek. E-postayı kullanıcı gönderir.
 
 ## 23.10.2026: Plan 4 Görev 2/3: barbun ikiz eşdeğerlik işi; havuz işi 1 günlük sınır ve kendini yeniden kuyruğa alma
