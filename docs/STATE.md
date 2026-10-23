@@ -2,6 +2,14 @@
 
 En yeni kayıt en üsttedir.
 
+## 23.10.2026: Plan 4 Görev 2/3: barbun ikiz eşdeğerlik işi; havuz işi 1 günlük sınır ve kendini yeniden kuyruğa alma
+
+- Eşdeğerlik işi 6831656 (akya-cuda) yaklaşık 14 saattir Priority'de. Kullanıcı: "bir tane de mirror barbun-cuda yamı göndersek. biri başlarsa öbürünü iptal ederiz. tabi ikisi farklı klasöre çıktı üretmeli". Aynı betik, `sbatch -p barbun-cuda -c 20 -J kite2_equiv20b` (barbun 20'nin katı çekirdek istiyor; ilk gönderim bu yüzden reddedildi): iş 6834765, çıktı `$TROOT/KITE2/artifacts/20261023T045535Z_truba_equiv20_barbun` (çalışma klasörü çıktı adından türer, çakışma yok). TRUBA kodu değiştirilmedi (iki iş de aynı ağaçla koşacak). Barbun GPU türü Slurm'de görünmüyor (TRUBA belgesine göre P100, sm_60; TRUBA torch'u sm_60 içeriyor); koşu `.gpu.csv`'ye yazacak. Bellek isteği yok, kuyruk öntanımlısı çekirdek başına 8,5 GB.
+- İzleyici (dizüstü, arka plan): iki işi 2 dk'da bir sorgular; biri başlayınca öbürü hâlâ bekliyorsa `scancel`; aynı anda başlarsa akya kalır. Barbun kazanırsa eşdeğerlik barbun'u doğrular ve havuz işi de barbun'a (`-p barbun-cuda -c 20`) gönderilir.
+- Kullanıcı: "tamam, eşdeğerlik geçince 1 günlük sınırı ekle". `tools/truba/pool_array.slurm` güncellendi (TRUBA'ya eşdeğerlik bittikten sonra aktarılacak): `-t 1-00:00:00` (boşluk doldurmaya uygun), `--requeue`, `--open-mode=append`. USR1'de (bitişten 10 dk önce) koşucu durdurulur, yarım tohum `.partial` olarak arşivlenir, öğe `scontrol requeue <dizi>_<i>` ile kendini yeniden kuyruğa alır (en çok `MAX_REQUEUE`=6); TERM (iptal) yalnız arşivler. Yeniden başlayan öğe tamamlanan tohumu atlar, yarım arşivi SHA denetimiyle açıp `pool_run.py` satır kaydından sürdürür. Arşivler önce geçici adla yazılıp yerine taşınır; SHA dosyaları göreli adlıdır (dizüstünde de denetlenir).
+- Test (WSL, sahte `pool_run`/`scontrol`/`nvidia-smi`, 10 vaka, scratchpad): `bash -n` tamam; USR1 ile kesme 7/10 kayıtla `.partial` ve requeue çağrısı (çıkış 99); ikinci koşu yarımdan sürdü, iki tohum 10/10 eşsiz satır, `.partial` silindi, SHA OK; üçüncü koşu iki tohumu atladı; TERM yarım arşivledi, requeue yok (çıkış 98); /dev/shm temiz. Gerçek GPU koşusu değildir.
+- Sıradaki: eşdeğerlik sonucu; geçerse kod aktarımı (HEAD) ve `sbatch --array=0-7 tools/truba/pool_array.slurm` (kazanan bölümde).
+
 ## 22.10.2026: Plan 4 Görev 3 motor tarafı: aday öznitelik kaydı ve havuz koşucusu
 
 - Kullanıcı: "evet, görev 3'e başla" (TRUBA eşdeğerlik işi kuyruktayken).
