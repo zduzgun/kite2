@@ -2,6 +2,12 @@
 
 En yeni kayıt en üsttedir.
 
+## 23.10.2026: UHeM Akademik Hazırlık Programı başvuru belgeleri (taslak)
+
+- TRUBA GPU kuyruğu `normal` QOS ile (öncelik katkısı 0) uzun sürünce kullanıcı UHeM'in yeni H200 sunucularını (26.10.2026'da hizmete giriyor) ve Akademik Hazırlık Programı'nı (400.000 çekirdek-saat, ücretsiz) seçti; başvuru hesap@uhem.itu.edu.tr'ye e-postayla (portal geçici kapalı).
+- `artifacts/20261023T083241Z_uhem_basvuru/`: `KITE2_UHeM_On_Calisma_Raporu.html` ve `.pdf` (2 sayfa; Edge headless ile yerel yazdırma, yeni paket yok), `eposta_ve_portal_metinleri.md` (e-posta, portal özet ve gerekçe, yürütücünün doğrulayacakları). Rapor yalnız özet sayılar içerir (dev kapısı, havuz tavanı, tanı, eğitim kümesi); kod, molekül girdisi ve nihai küme sonucu yok. zd-humanizer mekanik denetimi: rapor ve e-posta 0 sorun.
+- UHeM onaylı hesaplama ortamı değil (ADR-K2-4 TRUBA, ADR-K2-9 MN5); hesap açılırsa kullanıcı kararıyla ADR eklenecek. E-postayı kullanıcı gönderir.
+
 ## 23.10.2026: Plan 4 Görev 2/3: barbun ikiz eşdeğerlik işi; havuz işi 1 günlük sınır ve kendini yeniden kuyruğa alma
 
 - Eşdeğerlik işi 6831656 (akya-cuda) yaklaşık 14 saattir Priority'de. Kullanıcı: "bir tane de mirror barbun-cuda yamı göndersek. biri başlarsa öbürünü iptal ederiz. tabi ikisi farklı klasöre çıktı üretmeli". Aynı betik, `sbatch -p barbun-cuda -c 20 -J kite2_equiv20b` (barbun 20'nin katı çekirdek istiyor; ilk gönderim bu yüzden reddedildi): iş 6834765, çıktı `$TROOT/KITE2/artifacts/20261023T045535Z_truba_equiv20_barbun` (çalışma klasörü çıktı adından türer, çakışma yok). TRUBA kodu değiştirilmedi (iki iş de aynı ağaçla koşacak). Barbun GPU türü Slurm'de görünmüyor (TRUBA belgesine göre P100, sm_60; TRUBA torch'u sm_60 içeriyor); koşu `.gpu.csv`'ye yazacak. Bellek isteği yok, kuyruk öntanımlısı çekirdek başına 8,5 GB.
