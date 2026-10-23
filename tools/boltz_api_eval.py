@@ -251,11 +251,15 @@ def sample_files(pred_dir: Path) -> list[Path]:
     return files
 
 
-def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protein_out: Path | None):
-    """Sabit eşleme ve simetriye duyarlı eşleme için (rmsd, pb, n_ca) döndürür."""
+def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protein_out: Path | None, bonds=None):
+    """Sabit eşleme ve simetriye duyarlı eşleme için (rmsd, pb, n_ca) döndürür.
+
+    `bonds` verilmezse ligand bağlantısı dosyanın `_chem_comp_bond` döngüsünden okunur.
+    """
     pred = gemmi.read_structure(str(path))
     pred.remove_hydrogens()
-    bonds = cif_bonds(path)
+    if bonds is None:
+        bonds = cif_bonds(path)
     pca = predicted_ca(pred, entities)
     prot_chains = {cid for e in entities if e["type"] == "protein" for cid in e["chain_ids"]}
     from kite2.eval.rmsd import mapped_rmsd
