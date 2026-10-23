@@ -2,6 +2,17 @@
 
 En yeni kayıt en üsttedir.
 
+## 23.10.2026: Boltz API (boltz-2.1) dev karşılaştırması (ADR-K2-12)
+
+- Kullanıcı: Boltz API konsolu ($100 akademik kredi), "evet onaylıyorum, dev kümesiyle başla"; "cep kalıplı 5 örnek ve kör 1 örnekle başla". ADR-K2-12 eklendi (betimleyici karşılaştırıcı; ToS §4.3 gereği çıktılar eğitim havuzuna girmez; nihai küme ayrı onay).
+- CLI `boltz-api` 0.43.0 (Linux) `~/kite2_wsl/bin/boltz-api/0.43.0/`, arşiv SHA resmi checksums.txt ile eşleşti; XDG yolları `~/kite2_wsl/cache/xdg/`. Claude eklentisi kurulmadı.
+- Araçlar: `tools/boltz_api_inputs.py` (dizi + SMILES; kalıp = ligandsız hazırlanmış reseptör, zincir eşleme dizi kimliği + kutu atomları; cep kısıtı kutu kalıntılarından, `max_distance_angstrom` 6,0 `SOURCE_GAP`; 8WR2 ve 9XWT cepsiz), `tools/boltz_api_submit.sh` (ücretsiz tahmin, bütçe sigortası, sabit idempotency anahtarı), `tools/boltz_api_eval.py`. Commit c20a534, aa3c8c8 (homo-multimer simetriye duyarlı zincir eşlemesi; `_sabit` kol dondurulmuş Boltz-2 ile aynı kural), d93798e (ligand bağlantısı mmCIF `_chem_comp_bond`'dan; uzaklıktan bağ tahmini bozuk yerel geometride sahte bağ kurup 30 yapay E_MAPPING üretiyordu, kalan 7'si gerçek stereo uyuşmazlığı).
+- Gönderim: `bash tools/boltz_api_submit.sh artifacts/20261023T121500Z_boltz_api_dev ~/kite2_wsl/work/20261023T121500Z_boltz_api_dev 65 6`; 426 görev (213 x 2; 15 vaka E_NO_BOLTZ_INPUT), tahmin toplamı 58,80 USD, 12:06-15:22 UTC, 426/426 rc=0, run.json hepsi succeeded. Gerçek harcama konsoldan doğrulanacak.
+- Değerlendirme ve karşılaştırma Antigravity'ye verildi (ADR-K2-7), Claude denetledi. İlk rapor (`artifacts/20261023T152230Z_antigravity_boltz21_karsilastirma`) eski araçla; hata nedeni olarak dev kümesinde olmayan 11 kimlik yazmıştı, geçersiz. Geçerli rapor `artifacts/20261023T161000Z_antigravity_boltz21_karsilastirma/ozet.md`; ana oranlar ve GA'lar Claude tarafından bağımsız yeniden hesaplandı, eşleşti.
+- Sonuç (N=228, tohum 20261201, RMSD ≤ 2 Å ve PB): boltz21 cep+kalıp s5 0,526 (havuz 0,614), kör s1 0,496; GNINA 0,526, Vina 0,491, KITE2 v1 0,487. Cep+kalıp ile KITE2, Vina, GNINA farklarının GA'sı sıfırı içeriyor. 2026 dilimi (N=58) dahil hiçbir katmanda üstünlük yok. Boltz-2.1 kör ile dondurulmuş Boltz-2 farkı değerlendirme yolu farkıyla karışık; ikisinin de ok olduğu 141 vakada yalnız ≤ 2 Å +0,099 [+0,036, +0,163], aynı sabit zincir kuralıyla +0,064 [0,000, +0,135].
+- Bilinen sınırlar: boltz-2.1 eğitim kesim tarihi bilinmiyor (contact@boltz.bio'ya soruldu); dondurulmuş Boltz-2 kolu eski değerlendiriciyle (uzaklıktan bağ, sabit zincir) üretildi ve dezavantajlı olabilir. Hız karşılaştırması yapılmaz.
+- Sıradaki: kullanıcı kararıyla dondurulmuş Boltz-2 .cif'lerinin düzeltilmiş yolla keşif amaçlı yeniden değerlendirilmesi (ayrı satır, dondurulmuş tabloya dokunulmaz); Boltz yanıtı.
+
 ## 23.10.2026: UHeM Akademik Hazırlık Programı başvuru belgeleri (taslak)
 
 - TRUBA GPU kuyruğu `normal` QOS ile (öncelik katkısı 0) uzun sürünce kullanıcı UHeM Akademik Hazırlık Programı'nı (400.000 çekirdek-saat, ücretsiz) seçti; belirli GPU türü istenmez, yalnız GPU kullanımı belirtilir (kullanıcı: "a100 gpular da var onlar da işimizi görür"); başvuru hesap@uhem.itu.edu.tr'ye e-postayla (portal geçici kapalı).
