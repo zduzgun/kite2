@@ -8,6 +8,10 @@ Yol (`legacy_kite/tools/bench_f/f3_rows_boltz.py` `evaluate_task` ile aynı adı
 Kristal zincirle girdi zinciri eşlemesi dizi hizalamasıyla (gemmi) yapılır; dondurulmuş koldaki numaralandırma
 makbuzlarının yerine geçer.
 
+Homo-multimerlerde kopya etiketleri keyfidir: birincil kol (`boltz21_<değişke>_s<n>`) özdeş kopyalar arasındaki
+zincir permütasyonlarından en düşük ligand RMSD'sini verenini kullanır (simetriye duyarlı). `_sabit` son ekli kol,
+dondurulmuş Boltz-2 kolundaki gibi tek sabit eşlemedir. Tekli zincirlerde ikisi aynıdır.
+
 Top-1 = API'nin güvene göre sıraladığı ilk örnek (sample_0). Havuz tavanı = örneklerden herhangi biri başarılı.
 
 Kullanım:
@@ -65,35 +69,64 @@ def _align_map(seq: str, chain: gemmi.Chain) -> tuple[dict, float]:
     return out, aln.match_count / max(1, polymer.length())
 
 
-def crystal_ca(crystal: gemmi.Structure, entities: list[dict], lig_xyz: np.ndarray) -> dict:
-    """(girdi zinciri, konum) -> kristal CA. Her girdi zinciri kimliği yeterli, ligand çevresinde en çok CA'sı
-    olan kullanılmamış kristal zincire eşlenir."""
-    model = crystal[0]
-    chains = [ch for ch in model if ch.get_polymer().length() > 0]
-    out, used = {}, set()
+MAX_CHAIN_MAPS = 120
+
+
+def crystal_ca_maps(crystal: gemmi.Structure, entities: list[dict], lig_xyz: np.ndarray) -> list[dict]:
+    """Olası zincir eşlemeleri; her biri (girdi zinciri, konum) -> kristal CA.
+
+    İlk eşleme sabit eşlemedir (dondurulmuş Boltz-2 kolunun mantığı): girdi zincirleri sırayla, kimliği yeterli ve
+    ligand çevresinde en çok CA'sı olan kullanılmamış kristal zincire. Diğerleri aynı varlığın özdeş kopyaları
+    arasındaki permütasyonlardır (homo-multimer simetrisi); kopya etiketleri keyfi olduğu için simetriye duyarlı
+    sonuç bunların en iyisidir.
+    """
+    import itertools
+
+    chains = [ch for ch in crystal[0] if ch.get_polymer().length() > 0]
+    per_entity = []
     for ent in entities:
         if ent["type"] != "protein":
             continue
-        for cid in ent["chain_ids"]:
-            best = None
-            for ch in chains:
-                if ch.name in used:
-                    continue
-                amap, ident = _align_map(ent["value"], ch)
-                if ident < MIN_IDENTITY:
-                    continue
-                cas = {}
-                for k, res in enumerate(ch.get_polymer()):
-                    a = res.find_atom("CA", "*")
-                    if a and k in amap:
-                        cas[(cid, amap[k])] = np.array(a.pos.tolist())
-                near = sum(1 for p in cas.values() if np.min(np.sum((lig_xyz - p) ** 2, axis=1)) <= POCKET_CA_A ** 2)
-                if best is None or near > best[0]:
-                    best = (near, ch.name, cas)
-            if best is not None:
-                used.add(best[1])
-                out.update(best[2])
-    return out
+        cands = []
+        for ch in chains:
+            amap, ident = _align_map(ent["value"], ch)
+            if ident < MIN_IDENTITY:
+                continue
+            cas = {}
+            for k, res in enumerate(ch.get_polymer()):
+                a = res.find_atom("CA", "*")
+                if a and k in amap:
+                    cas[amap[k]] = np.array(a.pos.tolist())
+            near = sum(1 for p in cas.values() if np.min(np.sum((lig_xyz - p) ** 2, axis=1)) <= POCKET_CA_A ** 2)
+            cands.append((near, ch.name, cas))
+        cands.sort(key=lambda c: -c[0])
+        per_entity.append((ent["chain_ids"], cands))
+
+    def fixed():
+        out, used = {}, set()
+        for cids, cands in per_entity:
+            for cid in cids:
+                pick = next((c for c in cands if c[1] not in used), None)
+                if pick:
+                    used.add(pick[1])
+                    out.update({(cid, pos): p for pos, p in pick[2].items()})
+        return out
+
+    maps = [fixed()]
+    options = []
+    for cids, cands in per_entity:
+        n = min(len(cids), len(cands))
+        options.append([(cids, perm) for perm in itertools.permutations(cands, n)] or [(cids, ())])
+    for combo in itertools.islice(itertools.product(*options), MAX_CHAIN_MAPS):
+        names = [c[1] for _, perm in combo for c in perm]
+        if len(names) != len(set(names)):
+            continue
+        m = {}
+        for cids, perm in combo:
+            for cid, c in zip(cids, perm):
+                m.update({(cid, pos): p for pos, p in c[2].items()})
+        maps.append(m)
+    return maps
 
 
 def predicted_ca(pred: gemmi.Structure, entities: list[dict]) -> dict:
@@ -176,35 +209,66 @@ def sample_files(pred_dir: Path) -> list[Path]:
     return files
 
 
-def eval_sample(path: Path, entities, smiles, ref_sdf, cryst_ca, keys, pb, protein_out: Path | None):
+def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protein_out: Path | None):
+    """Sabit eşleme ve simetriye duyarlı eşleme için (rmsd, pb, n_ca) döndürür."""
     pred = gemmi.read_structure(str(path))
     pred.remove_hydrogens()
     pca = predicted_ca(pred, entities)
-    matched = [k for k in keys if k in pca]
-    if len(matched) < 3:
-        raise EvalFailure("E_POCKET_ALIGN")
-    rot, tr = kabsch(np.array([pca[k] for k in matched]), np.array([cryst_ca[k] for k in matched]))
-    st = transformed(pred, rot, tr)
     prot_chains = {cid for e in entities if e["type"] == "protein" for cid in e["chain_ids"]}
-    mol = ligand_mol(st, prot_chains, smiles)
     from kite2.eval.rmsd import mapped_rmsd
-    try:
-        rmsd = float(mapped_rmsd(mol, ref_sdf))
-    except Exception as e:
-        raise EvalFailure("E_MAPPING") from e
-    valid = None
-    if pb is not None:
-        prot = st.clone()
-        for n in reversed(range(len(prot[0]))):
-            if prot[0][n].name not in prot_chains:
-                del prot[0][n]
-        # PDB biçimi zincir adını tek karaktere sınırlar; yeniden adlandırma geçerliliği etkilemez
-        for i, ch in enumerate(prot[0]):
-            ch.name = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i]
-        prot.setup_entities()
-        protein_out.write_text(prot.make_pdb_string(gemmi.PdbWriteOptions(minimal=True)))
-        valid = bool(pb.valid(mol, protein_out))
-    return rmsd, valid, len(matched)
+
+    def place(cmap):
+        keys = [k for k, p in cmap.items() if np.min(np.sum((lig_xyz - p) ** 2, axis=1)) <= POCKET_CA_A ** 2]
+        matched = [k for k in keys if k in pca]
+        if len(matched) < 3:
+            raise EvalFailure("E_POCKET_ALIGN")
+        rot, tr = kabsch(np.array([pca[k] for k in matched]), np.array([cmap[k] for k in matched]))
+        st = transformed(pred, rot, tr)
+        mol = ligand_mol(st, prot_chains, smiles)
+        try:
+            return float(mapped_rmsd(mol, ref_sdf)), st, mol, len(matched)
+        except Exception as e:
+            raise EvalFailure("E_MAPPING") from e
+
+    results, codes = [], []
+    for m in maps:
+        try:
+            results.append(place(m))
+        except EvalFailure as e:
+            results.append(None)
+            codes.append(e.code)
+    out = {}
+    if results[0] is None:
+        out["fixed"] = EvalFailure(codes[0])
+    ok = [r for r in results if r is not None]
+    if not ok:
+        out["sym"] = EvalFailure(codes[0])
+        out.setdefault("fixed", out["sym"])
+        return out
+    best = min(ok, key=lambda r: r[0])
+    for tag, res in (("fixed", results[0]), ("sym", best)):
+        if res is None:
+            continue
+        if tag == "sym" and res is results[0]:
+            out["sym"] = out["fixed"]
+            continue
+        rmsd, st, mol, n = res
+        valid = _pb(st, mol, prot_chains, pb, protein_out.with_suffix(f".{tag}.pdb")) if pb else None
+        out[tag] = (rmsd, valid, n)
+    return out
+
+
+def _pb(st, mol, prot_chains, pb, protein_out: Path) -> bool:
+    prot = st.clone()
+    for n in reversed(range(len(prot[0]))):
+        if prot[0][n].name not in prot_chains:
+            del prot[0][n]
+    # PDB biçimi zincir adını tek karaktere sınırlar; yeniden adlandırma geçerliliği etkilemez
+    for i, ch in enumerate(prot[0]):
+        ch.name = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i]
+    prot.setup_entities()
+    protein_out.write_text(prot.make_pdb_string(gemmi.PdbWriteOptions(minimal=True)))
+    return bool(pb.valid(mol, protein_out))
 
 
 def evaluate_case(pdb_id, run_dir: Path, inp: dict, pb, work: Path) -> dict:
@@ -226,21 +290,22 @@ def evaluate_case(pdb_id, run_dir: Path, inp: dict, pb, work: Path) -> dict:
                         if a.GetAtomicNum() > 1])
     cryst = gemmi.read_structure(str(case / "protein_kristal.pdb"))
     cryst.remove_hydrogens()
-    cca = crystal_ca(cryst, entities, lig_xyz)
-    keys = [k for k, p in cca.items() if np.min(np.sum((lig_xyz - p) ** 2, axis=1)) <= POCKET_CA_A ** 2]
-    out = {"status": "ok", "score": score, "n": len(files), "prediction_id": run.get("id", ""),
-           "pool": [], "rmsd": None, "pb": False, "pocket_ca": len(keys)}
+    maps = crystal_ca_maps(cryst, entities, lig_xyz)
+    base = {"status": "ok", "score": score, "n": len(files), "prediction_id": run.get("id", ""),
+            "pool": [], "rmsd": None, "pb": False, "pocket_ca": "", "n_maps": len(maps)}
+    out = {"sym": dict(base, pool=[]), "fixed": dict(base, pool=[])}
     for k, f in enumerate(files):
-        try:
-            r, v, n = eval_sample(f, entities, smiles, ref_sdf, cca, keys, pb, work / f"{pdb_id}_s{k}.pdb")
-        except EvalFailure as e:
+        res = eval_sample(f, entities, smiles, ref_sdf, maps, lig_xyz, pb, work / f"{pdb_id}_s{k}.pdb")
+        for tag in ("sym", "fixed"):
+            r = res[tag]
+            if isinstance(r, EvalFailure):
+                if k == 0:
+                    out[tag]["status"] = r.code
+                out[tag]["pool"].append((None, False))
+                continue
+            out[tag]["pool"].append((r[0], r[1]))
             if k == 0:
-                out["status"] = e.code
-            out["pool"].append((None, False))
-            continue
-        out["pool"].append((r, v))
-        if k == 0:
-            out["rmsd"], out["pb"], out["pocket_ca"] = r, v, n
+                out[tag]["rmsd"], out[tag]["pb"], out[tag]["pocket_ca"] = r
     return out
 
 
@@ -273,23 +338,29 @@ def main(argv=None) -> int:
         run_dir = Path(a.runs) / key
         inp_path = Path(a.inputs) / f"{pdb_id}.{a.variant}.json"
         if not inp_path.is_file():
-            res = {"status": "E_NO_BOLTZ_INPUT"}
+            both = {"sym": {"status": "E_NO_BOLTZ_INPUT"}}
         elif not (run_dir / "run.json").is_file():
-            res = {"status": "E_NOT_RUN"}
+            both = {"sym": {"status": "E_NOT_RUN"}}
         else:
-            res = evaluate_case(pdb_id, run_dir, json.loads(inp_path.read_text()), pb, work)
-        ok = res["status"] == "ok"
-        rmsd = res.get("rmsd")
-        pool = res.get("pool", [])
-        pool_ok = any(r is not None and r <= 2.0 and (v or pb is None) for r, v in pool)
-        pool_min = min((r for r, _ in pool if r is not None), default=None)
+            both = evaluate_case(pdb_id, run_dir, json.loads(inp_path.read_text()), pb, work)
+            if "sym" not in both:  # API hatası: iki eşlemede de aynı satır
+                both = {"sym": both}
+        both.setdefault("fixed", both["sym"])
         st, prim = strata.get(pdb_id, ("", "0"))
-        rows.append([pdb_id, st, prim, arm, "Boltz-2.1 API", a.seed, res["status"],
-                     "" if rmsd is None else f"{rmsd:.4f}", int(ok and rmsd is not None and rmsd <= 2.0),
-                     int(bool(ok and res.get("pb"))), "" if res.get("score") is None else f"{res['score']:.4f}",
-                     res.get("n", 0), int(pool_ok), "" if pool_min is None else f"{pool_min:.4f}",
-                     res.get("pocket_ca", ""), res.get("prediction_id", "")])
-        print("\t".join(map(str, rows[-1])), flush=True)
+        # birincil kol simetriye duyarlı eşleme; "_sabit" dondurulmuş Boltz-2 koluyla aynı sabit zincir eşlemesi
+        for tag, arm_name in (("sym", arm), ("fixed", arm + "_sabit")):
+            res = both[tag]
+            ok = res["status"] == "ok"
+            rmsd = res.get("rmsd")
+            pool = res.get("pool", [])
+            pool_ok = any(r is not None and r <= 2.0 and (v or pb is None) for r, v in pool)
+            pool_min = min((r for r, _ in pool if r is not None), default=None)
+            rows.append([pdb_id, st, prim, arm_name, "Boltz-2.1 API", a.seed, res["status"],
+                         "" if rmsd is None else f"{rmsd:.4f}", int(ok and rmsd is not None and rmsd <= 2.0),
+                         int(bool(ok and res.get("pb"))), "" if res.get("score") is None else f"{res['score']:.4f}",
+                         res.get("n", 0), int(pool_ok), "" if pool_min is None else f"{pool_min:.4f}",
+                         res.get("pocket_ca", ""), res.get("prediction_id", "")])
+            print("\t".join(map(str, rows[-1])), flush=True)
     with open(a.out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(COLUMNS)
