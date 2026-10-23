@@ -3,7 +3,9 @@
 Yol (`legacy_kite/tools/bench_f/f3_rows_boltz.py` `evaluate_task` ile aynı adımlar):
   1. Tahmin, kristal ligand ağır atomlarına 10 Å içindeki kristal cep CA'ları üzerinden Kabsch ile kristal
      reseptör çerçevesine taşınır (kristal ligand yalnız değerlendirmede kullanılır).
-  2. Ligand tahmin yapısından alınır, bağ dereceleri girdi SMILES şablonundan atanır.
+  2. Ligand tahmin yapısından alınır, bağ dereceleri girdi SMILES şablonundan atanır. Bağlantı, dosyada varsa
+     `_chem_comp_bond` döngüsünden okunur (dondurulmuş koldan fark: orada atomlar arası uzaklıktan tahmin edilirdi
+     ve bozuk yerel geometride sahte bağ kurup E_MAPPING üretiyordu); yoksa uzaklıktan tahmine düşülür.
   3. RMSD `kite2.eval.rmsd.mapped_rmsd`, PoseBusters `kite2.eval.pb.PBChecker` (tahmin edilen protein, PDB).
 Kristal zincirle girdi zinciri eşlemesi dizi hizalamasıyla (gemmi) yapılır; dondurulmuş koldaki numaralandırma
 makbuzlarının yerine geçer.
@@ -168,11 +170,51 @@ def transformed(st: gemmi.Structure, rot, tr) -> gemmi.Structure:
     return out
 
 
-def ligand_mol(st: gemmi.Structure, protein_chains: set, smiles: str):
+def cif_bonds(path: Path) -> dict[str, list[tuple[str, str]]]:
+    """mmCIF `_chem_comp_bond` döngüsü: bileşen adı -> (atom, atom) çiftleri. Yoksa boş."""
+    out = {}
+    try:
+        table = gemmi.cif.read(str(path)).sole_block().find("_chem_comp_bond.", ["comp_id", "atom_id_1", "atom_id_2"])
+    except Exception:
+        return out
+    for row in table:
+        out.setdefault(gemmi.cif.as_string(row[0]), []).append(
+            (gemmi.cif.as_string(row[1]), gemmi.cif.as_string(row[2])))
+    return out
+
+
+def ligand_mol(st: gemmi.Structure, protein_chains: set, smiles: str, bonds: dict | None = None):
     residues = [res for ch in st[0] if ch.name not in protein_chains for res in ch
                 if any(not a.element.is_hydrogen for a in res)]
     if len(residues) != 1:
         raise EvalFailure("E_MAPPING")
+    pairs = (bonds or {}).get(residues[0].name)
+    if pairs:
+        # Bağlantı dosyadaki `_chem_comp_bond`'dan; yakınlık tahmini bozuk geometride (ör. P-P 2,4 Å) sahte bağ kurar.
+        try:
+            rw = Chem.RWMol()
+            conf = Chem.Conformer()
+            idx = {}
+            for a in residues[0]:
+                if a.element.is_hydrogen:
+                    continue
+                idx[a.name] = rw.AddAtom(Chem.Atom(a.element.atomic_number))
+                conf.SetAtomPosition(idx[a.name], a.pos.tolist())
+            for n1, n2 in pairs:
+                if n1 in idx and n2 in idx:
+                    rw.AddBond(idx[n1], idx[n2], Chem.BondType.SINGLE)
+            mol = rw.GetMol()
+            mol.AddConformer(conf, assignId=True)
+            tmpl = Chem.MolFromSmiles(smiles)
+            if tmpl is None:
+                raise ValueError("load")
+            mol.UpdatePropertyCache(strict=False)
+            mol = AllChem.AssignBondOrdersFromTemplate(tmpl, mol)
+            Chem.SanitizeMol(mol)
+            Chem.AssignStereochemistryFrom3D(mol, replaceExistingTags=True)
+            return mol
+        except Exception as e:
+            raise EvalFailure("E_MAPPING") from e
     lig = gemmi.Structure()
     model = gemmi.Model("1")
     chain = gemmi.Chain("L")
@@ -213,6 +255,7 @@ def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protei
     """Sabit eşleme ve simetriye duyarlı eşleme için (rmsd, pb, n_ca) döndürür."""
     pred = gemmi.read_structure(str(path))
     pred.remove_hydrogens()
+    bonds = cif_bonds(path)
     pca = predicted_ca(pred, entities)
     prot_chains = {cid for e in entities if e["type"] == "protein" for cid in e["chain_ids"]}
     from kite2.eval.rmsd import mapped_rmsd
@@ -224,7 +267,7 @@ def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protei
             raise EvalFailure("E_POCKET_ALIGN")
         rot, tr = kabsch(np.array([pca[k] for k in matched]), np.array([cmap[k] for k in matched]))
         st = transformed(pred, rot, tr)
-        mol = ligand_mol(st, prot_chains, smiles)
+        mol = ligand_mol(st, prot_chains, smiles, bonds)
         try:
             return float(mapped_rmsd(mol, ref_sdf)), st, mol, len(matched)
         except Exception as e:
