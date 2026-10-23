@@ -117,7 +117,10 @@ def main(argv=None) -> int:
     p.add_argument("--work", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--no-pb", action="store_true")
+    p.add_argument("--kayit24", action="store_true", help="fosfor sahte stereo kuralı; kol adlarına _k24 eklenir")
     a = p.parse_args(argv)
+    E.KAYIT24 = a.kayit24
+    sfx = "_k24" if a.kayit24 else ""
     RDLogger.DisableLog("rdApp.*")
     from kite2.eval.pb import PBChecker
     pb = None if a.no_pb else PBChecker()
@@ -142,7 +145,7 @@ def main(argv=None) -> int:
                 if "sym" not in both:
                     both = {"sym": both}
             both.setdefault("fixed", both["sym"])
-            for tag, arm in (("sym", "boltz2_kesif_yeni_yol"), ("fixed", "boltz2_kesif_yeni_yol_sabit")):
+            for tag, arm in (("sym", "boltz2_kesif_yeni_yol" + sfx), ("fixed", "boltz2_kesif_yeni_yol_sabit" + sfx)):
                 r = both[tag]
                 ok = r["status"] == "ok"
                 rmsd = r.get("rmsd")

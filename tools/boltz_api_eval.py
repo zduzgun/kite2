@@ -37,6 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ROOT / "data/bench_f/inputs"
 POCKET_CA_A = 10.0  # f3_rows_boltz.pocket_positions ile aynı
 MIN_IDENTITY = 0.9
+# --kayit24: KITE DESIGN_F kayıt 24 fosfor sahte stereo kuralı (tools/kayit24_rmsd.py); kollar "_k24" etiketlenir
+KAYIT24 = False
 COLUMNS = ("pdb_id", "katman", "birincil_1478", "kol", "poz_ureten_motor", "tohum", "durum", "rmsd_A", "basari_2A",
            "pb_gecerli", "skor", "n_ornek", "havuz_basari", "havuz_min_rmsd", "pocket_ca", "prediction_id")
 
@@ -264,7 +266,10 @@ def eval_sample(path: Path, entities, smiles, ref_sdf, maps, lig_xyz, pb, protei
         bonds = cif_bonds(path)
     pca = predicted_ca(pred, entities)
     prot_chains = {cid for e in entities if e["type"] == "protein" for cid in e["chain_ids"]}
-    from kite2.eval.rmsd import mapped_rmsd
+    if KAYIT24:
+        from kayit24_rmsd import mapped_rmsd_p as mapped_rmsd
+    else:
+        from kite2.eval.rmsd import mapped_rmsd
 
     def place(cmap):
         keys = [k for k, p in cmap.items() if np.min(np.sum((lig_xyz - p) ** 2, axis=1)) <= POCKET_CA_A ** 2]
@@ -370,7 +375,10 @@ def main(argv=None) -> int:
     p.add_argument("--work", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--no-pb", action="store_true")
+    p.add_argument("--kayit24", action="store_true", help="fosfor sahte stereo kuralı; kol adlarına _k24 eklenir")
     a = p.parse_args(argv)
+    global KAYIT24
+    KAYIT24 = a.kayit24
     RDLogger.DisableLog("rdApp.*")
     from kite2.eval.pb import PBChecker
     pb = None if a.no_pb else PBChecker()
@@ -380,7 +388,7 @@ def main(argv=None) -> int:
     with open(a.strata, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f, delimiter="\t"):
             strata[r["pdb_id"]] = (r["katman"], r["birincil_1478"])
-    arm = f"boltz21_{a.variant}_s{a.samples}"
+    arm = f"boltz21_{a.variant}_s{a.samples}" + ("_k24" if a.kayit24 else "")
     rows = []
     for pdb_id in Path(a.ids).read_text().split():
         key = f"kite2-boltz21-{a.variant}-s{a.samples}-seed{a.seed}-{pdb_id}"
