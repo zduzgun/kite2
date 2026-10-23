@@ -12,7 +12,9 @@ makbuzlarının yerine geçer.
 
 Homo-multimerlerde kopya etiketleri keyfidir: birincil kol (`boltz21_<değişke>_s<n>`) özdeş kopyalar arasındaki
 zincir permütasyonlarından en düşük ligand RMSD'sini verenini kullanır (simetriye duyarlı). `_sabit` son ekli kol,
-dondurulmuş Boltz-2 kolundaki gibi tek sabit eşlemedir. Tekli zincirlerde ikisi aynıdır.
+tek sabit eşlemedir: her girdi zincirine cebe en çok CA'sı yakın kullanılmamış kristal zincir verilir. Bu, dondurulmuş
+Boltz-2 kolunun makbuz numaralandırmasıyla aynı değildir; homo-multimerlerde ondan farklı sonuç verebilir. Tekli
+zincirlerde iki kol aynıdır.
 
 Top-1 = API'nin güvene göre sıraladığı ilk örnek (sample_0). Havuz tavanı = örneklerden herhangi biri başarılı.
 
@@ -394,7 +396,7 @@ def main(argv=None) -> int:
                 both = {"sym": both}
         both.setdefault("fixed", both["sym"])
         st, prim = strata.get(pdb_id, ("", "0"))
-        # birincil kol simetriye duyarlı eşleme; "_sabit" dondurulmuş Boltz-2 koluyla aynı sabit zincir eşlemesi
+        # birincil kol simetriye duyarlı eşleme; "_sabit" tek açgözlü zincir eşlemesi (bkz. modül belgesi)
         for tag, arm_name in (("sym", arm), ("fixed", arm + "_sabit")):
             res = both[tag]
             ok = res["status"] == "ok"
