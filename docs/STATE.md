@@ -2,6 +2,17 @@
 
 En yeni kayıt en üsttedir.
 
+## 24.10.2026: Yerel Boltz-2 ve KITE2 eşleşik süre ölçümü (dev, dizüstü)
+
+- Kullanıcı: "bu gece yapılabilir. agy yürütsün sen denetlersin", "şimdi başlatabilirsin gpu boşta". GPU koşusunu Claude yaptı (ADR-K2-7), analizi Antigravity, denetimi Claude.
+- Araç `tools/boltz2_timing.py` (commit 4a2e9ef): `kite2_run.py` ile aynı düzen (vaka başına ayrı süreç, model yükleme dahil, 900 s zaman aşımı, yük izleme), Boltz-2 2.2.1 `boltz predict` varsayılan örnekleme, 1 örnek, çekirdekler açık, tohum 20261201, MSA boş (MSA üretim süresi dahil değil: Boltz-2 için alt sınır). Koşu `artifacts/20261023T185815Z_boltz2_timing` (RTX 4070 Laptop 8 GB).
+- Kesinti: 185. vakadan sonra Claude oturumu kapanınca süreç sonlandı (son satır 04:29 UTC); 04:40 UTC'de aynı `--out` ile sürdürüldü (`resume_skipped` 185), yarım vaka baştan koşuldu, kısmi satır yok. `done.json` toplamı ve yük kaydı yalnız ikinci bölümü kapsar; ilk bölümün yalnız başlangıç yükü (0,22) var. Sonuç: 228 satır, ok 192, E_TIMEOUT 21, E_NO_BOLTZ_INPUT 15, E_OOM/E_NO_MODEL 0.
+- Sonuç (213 eşleşik vaka, KITE2 satırları `artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201/rows_kite2_v1.tsv`): ortanca KITE2 26,5 s, Boltz-2 en az 50,5 s; vaka başına oran ortancası en az 1,91 kat, eşleşik bootstrap %95 GA [1,82, 2,00] (10000, tohum 20261004); ortanca fark en az +24,1 s [+20,9, +26,5]; 213/213 vakada KITE2 hızlı. Token kümeleri (Boltz-2 tam girdi): < 400 1,6 kat; 400-700 2,6 kat; 700-900 en az 27,7 kat (3/13 zaman aşımı); ≥ 900 en az 32,2 kat (18/18 zaman aşımı). KITE2 kırpılmış cep nedeniyle bütün kümelerde 26-28 s. Toplam süre Boltz-2 en az 10,2 sa, KITE2 1,6 sa.
+- Antigravity raporu `artifacts/20261024T061900Z_antigravity_boltz2_hiz/ozet_v2.md` (v1'de üç düzeltme istendi: dondurulmuş tabloda Boltz-2 PB alanı hesaplanmamış, 0 başarı değil; VRAM nedensellik ifadesi; eski profil karşılaştırması betimleyici). Claude ana sayıları bağımsız yeniden hesapladı, aynı.
+- Sınırlar: Boltz-2 MSA'sız ve tek örnek (ikisi de Boltz-2 lehine); 21 zaman aşımı 900 s'de sansürlü, ortalama ve oranlar "en az". Tek makine. Doğruluk yan yana (betimleyici, N=228, tohum 20261201): KITE2 0,487, Boltz-2 kayıt 24 + simetri 0,377.
+- Testler ve commit: kod değişmedi; yalnız STATE.
+- Sıradaki iş: TRUBA eşdeğerlik işi (6831656 akya, 6834765 barbun, kuyrukta); ardından havuz üretimi ve Plan 4 görev 4-6 (öğrenilmiş poz sıralayıcı).
+
 ## 23.10.2026: Boltz API (boltz-2.1) dev karşılaştırması (ADR-K2-12)
 
 - Kullanıcı: Boltz API konsolu ($100 akademik kredi), "evet onaylıyorum, dev kümesiyle başla"; "cep kalıplı 5 örnek ve kör 1 örnekle başla". ADR-K2-12 eklendi (betimleyici karşılaştırıcı; ToS §4.3 gereği çıktılar eğitim havuzuna girmez; nihai küme ayrı onay).
