@@ -2,6 +2,22 @@
 
 En yeni kayıt en üsttedir.
 
+## 24.10.2026: Plan 4 Görev 2: TRUBA eşdeğerlik kapısı GEÇMEDİ (durduruldu, kullanıcıyla tartışılacak)
+
+- Kuyruk: 6831656 (akya-cuda) ve 6834765 (barbun-cuda) Priority'de bekledi. Tanı: barbun-cuda "mix" düğümlerinde GPU'ların hepsi dolu (GresUsed=gpu:2); akya10'da boş GPU vardı ama görünmeyen yüksek öncelikli işler (PrivateData=jobs). Kullanıcı onayıyla üçüncü kopya `sbatch -p debug -t 01:00:00 -J kite2_equiv20d tools/truba/equiv20.slurm configs/truba_equiv20_ids.txt artifacts/20261024T133858Z_truba_equiv20_debug` (iş 6842131); başlayınca diğer ikisi iptal edildi (hiç koşmadılar). Düğüm akya7, Tesla V100-SXM2-16GB, 10:44 dk, RUN_EXIT=0, 20/20 ok. Paylaşımlı düğümde başka kullanıcıların işleri vardı (yalnız doğruluk koşusu; hız ölçülmedi).
+- Resmi TRUBA kuralı (docs.truba.gov.tr kuyruk sayfası): debug "kısa süreli test işleri, maksimum 4 saat". Kullanıcı kararı: debug'a aynı anda en çok 4 GPU işi; uyarı gelirse durulur. barbun-cuda GPU'ları P100 (ortamımızda denenmedi).
+- Değerlendirme: görev klasörleri TRUBA `~/kite2_wsl/work/20261024T133858Z_truba_equiv20_debug` altında; dizüstüne `~/kite2_wsl/work/` aynı adla kopyalandı. `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python tools/truba_equiv.py --rows ... --tasks ... --ref artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201/rows_kite2_v1.tsv --out ...`.
+  - `artifacts/20261024T135130Z_truba_equiv20_eval`: GEÇERSİZ; `--tasks` yanlış klasörü gösterdi (yalnız rows.jsonl), 20/20 E_NO_RESULT. Saklandı.
+  - `artifacts/20261024T135158Z_truba_equiv20_eval` (geçerli, çıkış 3): |ΔRMSD| ≤ 0,5 Å 15/20 (ölçüt ≥ 18), başarı sınıfı 19/20 aynı (ölçüt 20/20). Kapı GEÇMEDİ. TRUBA başarı 9/20, referans 8/20.
+  - Sapan vakalar: 13XS +0,73, 13YY +1,24, 29AH +0,67 (TRUBA kötü, sınıf aynı); 31GL -6,07 ve 7GEF -6,14 (TRUBA iyi; 7GEF sınıf değişti, TRUBA başarılı). Kalan 15 vakada fark ≤ 0,32 Å.
+- Bilinen karışıklık: referans koşu dizüstünde çekirdekler açık (`configs/kite2_v1.json`, use_kernels true), TRUBA çekirdeksiz (`kite2_v1_nokernels.json`; V100'de cuEquivariance yok). Donanım ve çekirdek farkı ayrılmamış. Dizüstünde aynı tohumla koşular belirlenimci (bkz. fiziksel yönlendirme belirlenimcilik düzeltmesi kaydı).
+- Ölçüt değiştirilmedi. Kullanıcı: "evet gpu boşta, tanı koşusunu başlat".
+- Tanı (dizüstü, çekirdeksiz, aynı 20 vaka ve tohum): `tools/kite2_run.py` (SHA256 b3d44f84...), `configs/kite2_v1_nokernels.json` (e7700bf7...), koşu `artifacts/20261024T135524Z_laptop_nokernels_equiv20`, RUN_EXIT=0, başlangıçta GPU %6. Karşılaştırmalar aynı dondurulmuş `truba_equiv.py` ile:
+  - Dizüstü çekirdeksiz - dizüstü çekirdekli (yalnız çekirdek farkı), `artifacts/20261024T140540Z_laptop_nokernels_vs_kernels_eval`: 16/20 ≤ 0,5 Å, sınıf 20/20, başarı 8 ve 8. Sapanlar 10QV +10,58, 13YY +4,93, 29AH +1,00, 31GL -6,06.
+  - TRUBA - dizüstü çekirdeksiz (yalnız donanım farkı), `artifacts/20261024T140630Z_truba_vs_laptop_nokernels_eval`: 16/20, sınıf 19/20, başarı 9 ve 8. Sapanlar 10QV -10,60, 13YY -3,69, 13XS +0,90, 7GEF -6,15 (sınıf değişen tek vaka; TRUBA başarılı). 31GL farkı çekirdekten geliyordu (TRUBA 2,342, dizüstü çekirdeksiz 2,346).
+- Yorum: aynı makinede yalnız çekirdek anahtarı, TRUBA ile aynı büyüklükte sapma üretiyor (4/20 vaka farklı moda gidiyor, başarı sayısı değişmiyor). Dondurulmuş ölçüt sayısal yeniden üretilebilirliği varsayıyordu; difüzyon örneklemesi küçük sayısal farklara karşı kaotik olduğu için bu ölçüt kurulum hatasını sayısal kaostan ayıramıyor. Uyuşan vakalarda farklar ≤ 0,07 Å (TRUBA - dizüstü çekirdeksiz), yani hazırlık, puanlama ve değerlendirme yolu aynı.
+- Kullanıcı kararı: "TRUBA'da üret, ADR yaz" (ADR-K2-13). Kapı kayıtta GEÇMEDİ olarak kalır; TRUBA yalnız eğitim havuzu için. Sıradaki: kod aktarımı ve `pool_array.slurm` gönderimi (bölüm seçimi kullanıcıyla).
+
 ## 24.10.2026: Yerel Boltz-2 ve KITE2 eşleşik süre ölçümü (dev, dizüstü)
 
 - Kullanıcı: "bu gece yapılabilir. agy yürütsün sen denetlersin", "şimdi başlatabilirsin gpu boşta". GPU koşusunu Claude yaptı (ADR-K2-7), analizi Antigravity, denetimi Claude.
