@@ -6,6 +6,9 @@
 # (USR1) koşu durdurulur, yarım tohum `.partial` olarak arşivlenir ve öğe kendini yeniden kuyruğa alır (en çok
 # MAX_REQUEUE kez); iptal (TERM) yalnız arşivler. Yeniden başlayan öğe tamamlanmış tohumları atlar, yarım arşivi açıp
 # `pool_run.py` satır kaydından sürdürür. Model öğe başına bir kez yüklenir.
+# Birden çok dizi aynı OUT'u paylaşabilir (ör. akya ve barbun): parça kilidi `OUT/lock_shard<i>` (atomik mkdir) ilk
+# başlayan dizinin kimliğini taşır; başka dizinin aynı öğesi iş yapmadan çıkar, sahibinin yeniden kuyruğa alınan öğesi
+# sürer. Hata ya da iptal çıkışında kilit bırakılır (parça elle yeniden gönderilir).
 # Kullanım ($TROOT/KITE2 içinde; barbun-cuda için `-p barbun-cuda -c 20`):
 #   sbatch --array=0-7 tools/truba/pool_array.slurm DATA_DIR OUT_DIR
 #SBATCH -J kite2_pool
@@ -27,9 +30,18 @@ MAX_REQUEUE=${MAX_REQUEUE:-6}
 cd "${SLURM_SUBMIT_DIR:?}"
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 mkdir -p "$OUT"
+LOCK="$OUT/lock_shard$I"
+ME=${SLURM_ARRAY_JOB_ID:?}
+if mkdir "$LOCK" 2>/dev/null; then
+  echo "$ME $(hostname) $(date '+%F %T')" > "$LOCK/owner"
+elif [ "$(cut -d' ' -f1 "$LOCK/owner" 2>/dev/null)" != "$ME" ]; then
+  echo "ATLANDI: parça $I başka dizide ($(cat "$LOCK/owner" 2>/dev/null))"
+  exit 0
+fi
 W=/dev/shm/kite2_${SLURM_JOB_ID}_$I
 mkdir -p "$W"
 echo "== başlangıç $(date '+%F %T') düğüm $(hostname) yeniden başlatma ${SLURM_RESTART_COUNT:-0}"
+release() { rm -rf "$LOCK"; echo "KILIT_BIRAKILDI $I"; }
 cleanup() { rm -rf "$W"; }
 pack() {  # $1 tohum, $2 ek; önce geçici dosyaya, sonra yerine (yarım paketleme eski arşivi bozmasın)
   local f="$OUT/pool_s$1_shard$I.tar.gz$2"
@@ -51,13 +63,14 @@ on_usr1() {
     scontrol requeue "${SLURM_ARRAY_JOB_ID}_${I}" && echo "yeniden kuyruğa alındı"
   else
     echo "HATA: yeniden kuyruk sınırı ($MAX_REQUEUE) doldu"
+    release
   fi
   exit 99
 }
 trap on_usr1 USR1
-trap 'stop_and_pack TERM; exit 98' TERM
+trap 'stop_and_pack TERM; release; exit 98' TERM
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
-( cd "$DATA" && sha256sum -c --quiet <(grep -E "shard_$I\.(tar\.gz|txt)$" SHA256SUMS) ) || { echo "HATA: parça SHA256"; cleanup; exit 4; }
+( cd "$DATA" && sha256sum -c --quiet <(grep -E "shard_$I\.(tar\.gz|txt)$" SHA256SUMS) ) || { echo "HATA: parça SHA256"; cleanup; release; exit 4; }
 tar -C "$W" -xzf "$DATA/shard_$I.tar.gz"
 echo "açıldı: $(ls "$W/cases" | wc -l) vaka $(date +%T)"
 for SEED in 20261101 20261102; do
@@ -65,7 +78,7 @@ for SEED in 20261101 20261102; do
   if [ -f "$F" ]; then echo "tohum $SEED tamam, atlandı"; continue; fi
   mkdir -p "$W/out"
   if [ -f "$F.partial" ]; then
-    ( cd "$OUT" && sha256sum -c --quiet "$(basename "$F").partial.sha256" ) || { echo "HATA: yarım arşiv SHA256"; cleanup; exit 5; }
+    ( cd "$OUT" && sha256sum -c --quiet "$(basename "$F").partial.sha256" ) || { echo "HATA: yarım arşiv SHA256"; cleanup; release; exit 5; }
     tar -C "$W/out" -xzf "$F.partial"
     echo "tohum $SEED yarım arşivden sürdürülüyor: $(cat "$W/out/s$SEED"/rows_*.jsonl 2>/dev/null | wc -l) kayıt"
   fi
@@ -77,7 +90,7 @@ for SEED in 20261101 20261102; do
   RC=$?
   PID=""
   echo "tohum $SEED çıkış $RC $(date +%T)"
-  if [ $RC -ne 0 ]; then pack "$SEED" .partial; CUR=""; cleanup; exit $RC; fi
+  if [ $RC -ne 0 ]; then pack "$SEED" .partial; CUR=""; cleanup; release; exit $RC; fi
   pack "$SEED" "" && rm -f "$F.partial" "$F.partial.sha256"
   CUR=""
 done
