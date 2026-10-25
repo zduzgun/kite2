@@ -2,6 +2,24 @@
 
 En yeni kayıt en üsttedir.
 
+## 25.10.2026: BENCH_F köken denetimi, Zenodo notu ve nükleik asit sınırlılığı
+
+- Klasör: `artifacts/20261025T200956Z_benchf_rcsb_koken/`. İçerik: README, 4 betik, `betik_sha256.txt`, `koken_denetimi.json`, `rcsb_guncel.json`, `nukleik_asit.json`, `nukleik_asit_ga.json`.
+- Yerel köken denetimi:
+  - 1515 ham `assembly1` ve asimetrik birim dosyasının SHA256 değeri indirme kaydıyla aynı.
+  - `protein_kristal.pdb`'deki 7 748 607 atom ham mmCIF'teki atomlarla ≤ 0,001 Å içinde aynı; ligandlar 1512/1512.
+  - 8QFE'nin RCSB `assembly1` dosyasında montaj operatörleri 2-6 aynı, beş zincir üst üste. Kompleks `E_PREP_PDBFIXER` ile hazırlanamadı, sonuçlara etkisi yok. Zenodo README'sine not eklendi.
+- RCSB güncel karşılaştırması (kullanıcı onayıyla; 3030 dosya, `~/kite2_wsl/work/20261025T200956Z_rcsb_koken/indir/`):
+  - 1503 kayıt bayt düzeyinde aynı.
+  - 11 kayıtta yalnız yayın bilgisi değişmiş; `atom_site` tablosu aynı.
+  - 8JOZ revizyon 3.0'da yalnız bir DNA atomunun adı değişmiş (OP3 yerine OP1); reseptör dışında.
+- Nükleik asitler:
+  - Reseptör ve Boltz-2 girdisi yalnız protein zincirlerini içeriyor. 34 komplekste DNA ya da RNA var; 29'unda ligandla temasta (≤ 3,73 Å).
+  - Docking kollarının başarısı bu grupta 0,19 ile 0,32 daha düşük: KITE-Judge 0,230, diğerlerinde 0,506. Sonradan düzeltilmiş Boltz-2'de belirgin fark yok (0,507 ile 0,487, Stage B).
+  - Kullanıcı onayıyla makaleye işlendi: Yöntemlere bir cümle, Sınırlılıklar 5'e bir paragraf, SI S2'ye alt bölüm ve Table S2 Part C. Metin zd-humanizer kontrolünden geçti. Yedekler `*.nukleik_oncesi_yedek.md`.
+- Çıktılar: ana metin 55 sayfa, SI 19 sayfa; `yayin/1-JCIM` yenilendi.
+- Sıradaki: Zenodo yüklemesi ve DOI; TRUBA havuz dizileri (6842930/6842931) sürüyor, ikinci tohum 26-27.10'da bitecek.
+
 ## 25.10.2026: KITE1 JCIM makalesi revizyon adım 3 (anlatı ve büyük yeniden düzenleme)
 
 - Kullanıcı kararları:
