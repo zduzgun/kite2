@@ -2,6 +2,10 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 25.10.2026 ADR-K2-14: KITE1 makalesi için GitHub sürüm deposu; yerel-yalnız kuralına istisna
+
+Kullanıcı kararı (25.10.2026, "GitHub deposunu açalım"; seçimler: önce özel, gönderimde herkese açık; lisans Apache-2.0; kod ve tablolar GitHub'a, büyük arşivler Zenodo'ya; ad `kite-judge`). KITE ve KITE2'nin "uzak depo oluşturulmaz, push yapılmaz" ve "kod web servislerine gönderilmez" kurallarına yalnız bu sürüm deposu için istisnadır; KITE ve KITE2 depoları ve geçmişleri itilmez. Depo, KITE'den yalnız okunarak kurulan temiz bir ağaçtır (`~/kite2_wsl/work/20261025T130822Z_kite_judge_github/repo`, makbuz `artifacts/20261025T130822Z_kite_judge_github/`). Dışarıda kalanlar: PDBbind v2020.R1 türevi model ağırlıkları (PDBbind+ sözleşmesi madde 2.4), TRUBA hesap betikleri, LIPDock/RMSDpred deneysel araçları, BENCH_F büyük arşivleri (Zenodo). Makale ve kapak mektubundaki lisans MIT'ten Apache-2.0'a düzeltildi (KITE paketinin lisansı).
+
 ## 24.10.2026 ADR-K2-13: TRUBA eğitim havuzu, eşdeğerlik kapısı yazıldığı haliyle geçmeden kullanılır
 
 Plan 4 Görev 2 eşdeğerlik kapısı (20 dev vakası, tohum 20261201; |ΔRMSD| ≤ 0,5 Å en az 18/20 ve başarı sınıfı 20/20) TRUBA koşusunda geçmedi: 15/20 ve 19/20 (`artifacts/20261024T135158Z_truba_equiv20_eval`). Sonuç görüldükten sonra yapılan tanıda, aynı dizüstünde yalnız cuEquivariance çekirdeklerini kapatmak aynı büyüklükte sapma üretti: 16/20 ve 20/20 (`artifacts/20261024T140540Z_laptop_nokernels_vs_kernels_eval`). TRUBA ile dizüstü çekirdeksiz arasında 16/20 ve 19/20 (`artifacts/20261024T140630Z_truba_vs_laptop_nokernels_eval`). Başarı sayıları 9, 8, 8. Sapma 20 vakanın 4'ünde difüzyon örneğinin başka bir moda gitmesinden geliyor; uyuşan vakalarda fark ≤ 0,07 Å. Ölçüt sayısal yeniden üretilebilirliği varsaydığı için kurulum hatasını sayısal kaostan ayıramıyor.
