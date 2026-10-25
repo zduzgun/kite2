@@ -2,6 +2,28 @@
 
 En yeni kayıt en üsttedir.
 
+## 25.10.2026: KITE1 JCIM makalesi revizyon adım 1 ve 2; yeni sohbete devir
+
+- Kullanıcı harici revizyon talimatını (`yayin/1-JCIM/08_revizyon_talimatı/`) onayladı. Onaylar: "onaylıyorum, 1. adımla başla" ve "evet, 2. adıma geç". Bütün analizler kayıtlardan yapıldı (ADDITIONAL_POSTHOC); yeni docking, Boltz-2 ya da eğitim koşusu yok, `../KITE` salt okunur kaldı.
+- Adım 1, `artifacts/20261025T190000Z_kite1_revizyon_adim1`:
+  - 2×2 düzeltme muhasebesi;
+  - havuz kontrolleri (GNINA 14 eksi GNINA Vina 5 = +0,042 [+0,031; +0,052]);
+  - kayıp dökümü (havuzda doğru poz yok 0,216; var ama ilk değil 0,206);
+  - 976 kümelik bootstrap.
+  - Ayrıca makalede yanlış yazılmış permütasyon kuralı düzeltildi: `f3_record24.py` satır 167'ye göre en küçük ligand RMSD'si seçiliyor.
+- Adım 2, `artifacts/20261025T210000Z_kite1_revizyon_adim2`: 4434 Boltz-2 görevi arşivden KITE değerlendirici koduyla yeniden değerlendirildi (eval_venv, 16 işçi).
+  - E00 ve E11, 4075 görevde kayıtla aynı çıktı; katı E10 1830.
+  - Permütasyon duyarlılığı: katı cep Cα kuralında Boltz-2 0,442 ve P3 +0,058 [+0,030; +0,087]; 0,25 Å toleransla 0,487 ve +0,013 [−0,015; +0,042].
+  - PoseBusters 3412 görevde tamamlandı; ortak oran Boltz-2 0,391, KITE-Judge 0,477.
+  - 691 fosfor görevinin hepsi sözde stereo; kontrol vakaları çalıştırıldı.
+  - Metin, Tablo 3, Şekil 5b, SI ve `yayin/1-JCIM` güncellendi.
+- Devir `artifacts/20261025T141530Z_kite1_devir_adim3/DEVIR.md`. Sıradaki iş adım 3: başlık ve anlatı (STORY-01), kullanıcı kararıyla.
+- Argon iletişimi:
+  - "Claude Colab Integration" sohbetinin kimliği `1951ae39-a18c-4e40-93dd-fa7944399e48`.
+  - `agy --conversation` masaüstü sohbetine ulaşamadı ("trajectory not found"); computer use Team planda açılmıyor.
+  - Kullanıcı istemi elle yapıştıracak. Görev trio-memory düğümü `Task-2026-10-25-kite1-revizyon-argon-01`.
+- Bilinen sınır: bootstrap güven aralıkları yeniden hesaplamada Monte Carlo farkı kadar (≤ 0,001) oynuyor. Makalede E11 için önceki değerler korundu.
+
 ## 24.10.2026: Plan 4 Görev 2: TRUBA eşdeğerlik kapısı GEÇMEDİ (durduruldu, kullanıcıyla tartışılacak)
 
 - Kuyruk: 6831656 (akya-cuda) ve 6834765 (barbun-cuda) Priority'de bekledi. Tanı: barbun-cuda "mix" düğümlerinde GPU'ların hepsi dolu (GresUsed=gpu:2); akya10'da boş GPU vardı ama görünmeyen yüksek öncelikli işler (PrivateData=jobs). Kullanıcı onayıyla üçüncü kopya `sbatch -p debug -t 01:00:00 -J kite2_equiv20d tools/truba/equiv20.slurm configs/truba_equiv20_ids.txt artifacts/20261024T133858Z_truba_equiv20_debug` (iş 6842131); başlayınca diğer ikisi iptal edildi (hiç koşmadılar). Düğüm akya7, Tesla V100-SXM2-16GB, 10:44 dk, RUN_EXIT=0, 20/20 ok. Paylaşımlı düğümde başka kullanıcıların işleri vardı (yalnız doğruluk koşusu; hız ölçülmedi).
