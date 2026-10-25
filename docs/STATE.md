@@ -2,6 +2,26 @@
 
 En yeni kayıt en üsttedir.
 
+## 25.10.2026: KITE1 JCIM makalesi revizyon adım 3 (anlatı ve büyük yeniden düzenleme)
+
+- Kullanıcı kararları:
+  - A anlatısı, başlık "Complementary Docking Pools and Learned Pose Selection on the Time-Split BENCH_F Benchmark";
+  - özette kapsam cümlesi;
+  - Şekil 3c'ye Vina 14 çubuğu;
+  - talimat 14.2-14.6 yeniden düzenlemesi Faz A-E halinde, her faz ayrı onayla.
+- Eşit aday sayısı kontrolü, `artifacts/20261025T150000Z_kite1_revizyon_adim3_vina14`:
+  - Vina'nın arşivdeki 20 modu dondurulmuş `mapped_rmsd` ile değerlendirildi; 1-5. modlar havuzla 0,012 Å içinde aynı.
+  - Karma 14 poz 0,707, Vina ilk 14 0,674; fark +0,033 [+0,023; +0,044].
+  - Argon aynı sonucu bağımsız olarak üretti.
+- Yöntem bilgileri bir alt ajanla KITE kodundan toplandı; makaleye girenler dosya:satır ile ayrıca doğrulandı. Düzeltilen hata: kutu küp değil, ligand + 5 Å dikdörtgen.
+- Faz B'nin tablo numarası betiği yeni cümlelerde 5 atfı ters çevirmişti. Faz E'de PDF kontrolünde bulundu ve düzeltildi; ilk anılma sırası denetlendi.
+- Argon görev 01 ve 02 kabul edildi (denetimler `artifacts/20261025T151000Z_kite1_argon02/`). Argon'un bulguları:
+  - 17 görevin `symmetrizeConjugatedTerminalGroups` nedeni;
+  - özetteki +0,042'nin post hoc etiketi eksikti.
+  - İkisi de makaleye işlendi.
+- Argon iletişimi Codex köprüsüyle (`bridge.ps1 -Action Antigravity`, açık ConversationId) çalışıyor; betik isteği gönderildi.
+- Çıktılar: ana metin 54 sayfa, SI 18 sayfa; `yayin/1-JCIM` ve `SHA256SUMS.tsv` yenilendi; `references.bib` Crossref'ten 30 kaynakla yeniden üretildi.
+
 ## 25.10.2026: KITE1 JCIM makalesi revizyon adım 1 ve 2; yeni sohbete devir
 
 - Kullanıcı harici revizyon talimatını (`yayin/1-JCIM/08_revizyon_talimatı/`) onayladı. Onaylar: "onaylıyorum, 1. adımla başla" ve "evet, 2. adıma geç". Bütün analizler kayıtlardan yapıldı (ADDITIONAL_POSTHOC); yeni docking, Boltz-2 ya da eğitim koşusu yok, `../KITE` salt okunur kaldı.
