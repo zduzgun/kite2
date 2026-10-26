@@ -558,3 +558,9 @@ En yeni kayıt en üsttedir.
 - Manifest: `tools/verify_manifest.py MANIFEST_SHA256.tsv` "TAMAM 32173 dosya", çıkış 0; süre 12 dk 40 s. `/mnt/d` üzerinden WSL G/Ç'si yavaş: ağır okuma işleri girdileri önce `~/kite2_wsl/work` altına almalı.
 - Git: `git init -b main`; yerel kimlik KITE ile aynı (Zekeriya Duzgun). İlk denemede PowerShell'den `wsl.exe`'ye geçen çift tırnaklar yutuldu (`user.name` yalnız "Zekeriya"); `--replace-all` ile düzeltildi. Ders: WSL komutları tırnak içeriyorsa betik dosyasından çalıştırılır.
 - Sıradaki iş: Görev 2 (değerlendirici).
+
+## 26.10.2026: Plan 4 Görev 3 TRUBA havuz üretimi TAMAMLANDI (dizi 6842931)
+
+- 8 parça × 2 tohum (20261101, 20261102) = 16 arşiv `artifacts/20261024T162710Z_truba_pool/pool_s<tohum>_shard<i>.tar.gz` (TRUBA, toplam 661 MB); yarım arşiv 0; `.sha256` denetimi 16/16 geçti; kuyruk boş. Son üç öğe (3, 6, 7) 20261102 tohumunu yarım arşivden sürdürüp bitirdi (çıkış 0; 16:58, 21:08, 21:43); hepsi COMPLETED, yeniden kuyruk sınırına (6) ulaşılmadı. İzleyici günlüğü `~/kite2_wsl/work/truba_izle_20261026.log`.
+- Sıradaki iş: arşivlerin dizüstüne alınması ve SHA denetimi (kullanıcı kararı), ardından Plan 4 Görev 4 (sıralayıcı eğitimi için birleştirme).
+
