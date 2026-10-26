@@ -564,3 +564,9 @@ En yeni kayıt en üsttedir.
 - 8 parça × 2 tohum (20261101, 20261102) = 16 arşiv `artifacts/20261024T162710Z_truba_pool/pool_s<tohum>_shard<i>.tar.gz` (TRUBA, toplam 661 MB); yarım arşiv 0; `.sha256` denetimi 16/16 geçti; kuyruk boş. Son üç öğe (3, 6, 7) 20261102 tohumunu yarım arşivden sürdürüp bitirdi (çıkış 0; 16:58, 21:08, 21:43); hepsi COMPLETED, yeniden kuyruk sınırına (6) ulaşılmadı. İzleyici günlüğü `~/kite2_wsl/work/truba_izle_20261026.log`.
 - Sıradaki iş: arşivlerin dizüstüne alınması ve SHA denetimi (kullanıcı kararı), ardından Plan 4 Görev 4 (sıralayıcı eğitimi için birleştirme).
 
+## 26.10.2026 gece: KITE1 JCIM, bağımsız denetçi bulguları (A + B)
+
+- Bağımsız denetçi (Opus, yalnız makale ve SI): genel 55/100, JCIM için major revision (Google eski sürüme 83). Gerçek sayısal hatalar düzeltildi: KITE-GA Stage B 0.358 → 0.357 (1585/4434); Tablo S6 KITE-Judge Stage B ortak 0.476 → 0.477 (2113/4434; E/Z betiğinde çift yuvarlama); Tablo S3 ve SI havuz sayısı 4187/58351 → 4085/56924 (Stage B); Boltz-2 yapı döndüren 1916, yerleşen 1906; 58360 havuz pozu açıklaması; 0.376 paydası; Tablo 3 Part A yuvarlama notu; Limitations 4 ve 5.
+- Benchmark odaklı çerçeve: özet (224 kelime, 4 cümle), katkı sırası (BENCH_F başta), Discussion konum paragrafı (GNINA Vina-5 0.536, PB 0.671), Conclusions girişi, kapak mektubu. Belgeler 65 / 25 sayfa; yayin 123 dosya SHA ile aynı. Betik `artifacts/20261024T112736Z_kite1_makale_denetim/duzeltme_denetci_AB.py`, yedek `*.denetci_oncesi_yedek.md`.
+- Bekleyen: başlık kararı (kite-judge CITATION.cff ve README, Zenodo README ve açıklaması etkilenir).
+
