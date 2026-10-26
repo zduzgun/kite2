@@ -2,6 +2,15 @@
 
 En yeni kayıt en üsttedir.
 
+## 26.10.2026: Zenodo taslağı, DOI, kite-judge d1d3403 ve bağımsız hakem düzeltmeleri
+
+- Zenodo: kayıt 23657441 taslak, DOI 10.5281/zenodo.23657441 ayrıldı; metadata tarayıcıda dolduruldu, dosyaları kullanıcı yüklüyor. Publish kullanıcıda; önce 8 dosyanın MD5'i yerel değerlerle karşılaştırılacak (`~/kite2_wsl/work/zenodo_md5.txt`).
+- kite-judge: `bench_f/revision/step4_nucleic_acid/` eklendi ve GitHub'a gönderildi (d1d3403). Anlık görüntü LF satır sonuyla yeniden üretildi (`kite-judge-d1d3403.tar.gz`); eski CRLF arşivi `~/kite2_wsl/work/20261025T162535Z_zenodo_bench_f_eski_38dddf1/`. DOI commit'i 90be585 yerelde (`scratchpad/kite-judge-push`), Publish sonrası gönderilecek. WSL'deki depo kopyası (f6ae064) geride.
+- DOI işlendi: ana metin Veri Erişilebilirliği, kapak mektubu (docx yeniden üretildi), `yayin/1-JCIM/README.md`. Yedek `*.doi_oncesi_yedek.md`.
+- Bağımsız hakem ajanı (eski 24.10 ve yeni sürüm): ortalama 5,3 ve 6,9; tahmin major revision. Doğrulanıp düzeltilen 5 madde (yedek `*.hakem5_oncesi_yedek.md`): özetin son cümlesi; doğrulama alt kümesi ifadesi (tanılar bölmeden önce 186 kompleksin tamamında, KITE `docs/DESIGN_B.md:18`); SI Tablo S4'te havuz yeniden puanlaması GPU yerine CPU (`tools/bench_f/f2_arms.py:110`); Tablo S1 notu; "Notes" bölümünde çıkar çatışması beyanı. Özet 249 kelime. PDF 55 ve 19 sayfa.
+- Açık (revizyon ölçeği): literatür konumlandırması, +0.042 yorumu, kilitli testte GNINA, cep koşullu Boltz-2 gerekçesi, metin uzunluğu.
+- TRUBA: izleyici 09:08'de boş kuyruk bildirdi, ama ssh bağlantısı kapanıyor; durum doğrulanamadı.
+
 ## 25.10.2026: BENCH_F köken denetimi, Zenodo notu ve nükleik asit sınırlılığı
 
 - Klasör: `artifacts/20261025T200956Z_benchf_rcsb_koken/`. İçerik: README, 4 betik, `betik_sha256.txt`, `koken_denetimi.json`, `rcsb_guncel.json`, `nukleik_asit.json`, `nukleik_asit_ga.json`.
