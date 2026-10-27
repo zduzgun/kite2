@@ -563,6 +563,7 @@ En yeni kayıt en üsttedir.
 
 - 8 parça × 2 tohum (20261101, 20261102) = 16 arşiv `artifacts/20261024T162710Z_truba_pool/pool_s<tohum>_shard<i>.tar.gz` (TRUBA, toplam 661 MB); yarım arşiv 0; `.sha256` denetimi 16/16 geçti; kuyruk boş. Son üç öğe (3, 6, 7) 20261102 tohumunu yarım arşivden sürdürüp bitirdi (çıkış 0; 16:58, 21:08, 21:43); hepsi COMPLETED, yeniden kuyruk sınırına (6) ulaşılmadı. İzleyici günlüğü `~/kite2_wsl/work/truba_izle_20261026.log`.
 - Sıradaki iş: arşivlerin dizüstüne alınması ve SHA denetimi (kullanıcı kararı), ardından Plan 4 Görev 4 (sıralayıcı eğitimi için birleştirme).
+- 27.10.2026 (kullanıcı kararı): 16 arşiv dizüstüne indirildi, `~/kite2_wsl/work/20261024T162710Z_truba_pool/` (rsync, 661 MB); `sha256sum -c` 16/16 ve `gzip -t` 16/16, çıkış 0. Kayıt `artifacts/20261027T105859Z_truba_pool_indirme/` (betik, günlük, yerel SHA256 listesi). TRUBA'daki kopyalar duruyor. Sıradaki iş: Plan 4 Görev 4 (arşivleri açıp öznitelik ve etiketleri birleştirme).
 
 ## 26.10.2026 gece: KITE1 JCIM, bağımsız denetçi bulguları (A + B)
 
