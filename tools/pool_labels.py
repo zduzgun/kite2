@@ -68,12 +68,17 @@ def main(argv=None) -> int:
     done = set()
     if out.exists():
         done = {(r["id"], r["seed"]) for r in map(json.loads, out.read_text(encoding="utf-8").splitlines())}
-    jobs = []
+    jobs, empty = [], 0
     for t in sorted(Path(a.tasks).iterdir()):
         ident, seed = t.name.rsplit("_", 1)
-        if (t / "candidates.sdf").is_file() and (ident, int(seed)) not in done:
-            jobs.append((str(t), str(Path(a.cases) / ident)))
-    print(f"görev {len(jobs)} (kayıtlı {len(done)})", flush=True)
+        cand = t / "candidates.sdf"
+        if not cand.is_file() or (ident, int(seed)) in done:
+            continue
+        if cand.stat().st_size == 0:  # boş F2c havuzu (n_candidates 0): etiketlenecek aday yok
+            empty += 1
+            continue
+        jobs.append((str(t), str(Path(a.cases) / ident)))
+    print(f"görev {len(jobs)} (kayıtlı {len(done)}, boş havuz {empty})", flush=True)
     n = 0
     with ProcessPoolExecutor(a.workers) as ex, out.open("a", encoding="utf-8") as f:
         for rows in ex.map(label_task, jobs, chunksize=4):
