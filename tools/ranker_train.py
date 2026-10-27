@@ -113,14 +113,18 @@ def load(tasks_root, labels_path, groups_path, limit_tasks=None) -> dict:
     if limit_tasks:
         dirs = dirs[:limit_tasks]
     xs, ys, tasks, cands, trunks, meta = [], [], [], [], [], []
-    seen, missing, n_inf_rows = set(), 0, 0
-    for t, d in enumerate(dirs):
+    seen, missing, empty = set(), 0, 0
+    for d in dirs:
         ident, seed = d.name.rsplit("_", 1)
         seed = int(seed)
         if (ident, seed) in seen:
             raise ValueError(f"yinelenen görev: {d.name}")
         seen.add((ident, seed))
         feats = [json.loads(l) for l in (d / "features.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        if not feats:  # boş F2c havuzu (n_candidates 0): sıralanacak aday yok
+            empty += 1
+            continue
+        t = len(meta)
         if [r["cand"] for r in feats] != list(range(len(feats))):
             raise ValueError(f"E_CAND_ORDER: {d}")
         x, m = task_matrix(feats)
@@ -147,7 +151,7 @@ def load(tasks_root, labels_path, groups_path, limit_tasks=None) -> dict:
     return dict(X=X, y=np.concatenate(ys), task=np.concatenate(tasks), cand=np.concatenate(cands),
                 T=np.stack(trunks), task_id=[m[0] for m in meta], task_seed=np.array([m[1] for m in meta]),
                 task_group=np.array([m[2] for m in meta], dtype=np.int64), missing=missing,
-                nan_cells=int(np.isnan(X).sum()))
+                nan_cells=int(np.isnan(X).sum()), empty_pools=empty)
 
 
 def top1(score: np.ndarray, y: np.ndarray, task: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -288,7 +292,8 @@ def main(argv=None) -> int:
 
     report = dict(smoke=bool(a.limit_tasks), columns=list(COLUMNS), n_splits=N_SPLITS,
                   data=dict(n_tasks=len(d["task_id"]), n_candidates=int(len(y)), positive_rate=float(y.mean()),
-                            n_groups=int(len(np.unique(row_group))), missing_values=int(d["missing"]),
+                            n_groups=int(len(np.unique(row_group))), empty_pools_skipped=d["empty_pools"],
+                            missing_values=int(d["missing"]),
                             nan_cells=d["nan_cells"],
                             tasks_per_fold=[int((task_fold == f).sum()) for f in range(N_SPLITS)],
                             candidates_per_fold=[int((folds == f).sum()) for f in range(N_SPLITS)]),

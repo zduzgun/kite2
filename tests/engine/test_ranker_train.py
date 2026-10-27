@@ -59,13 +59,14 @@ def test_task_matrix_missing_inf_and_kind():
 def test_load_joins_labels_and_checks_kind(tmp_path):
     _task(tmp_path, "aaaa_1", [_row(0), _row(1, kind="flip0")])
     _task(tmp_path, "bbbb_1", [_row(0)])
-    (tmp_path / "groups.tsv").write_text("id\tgroup\naaaa\t0\nbbbb\t1\n", encoding="utf-8")
+    _task(tmp_path, "abab_1", [])  # boş havuz atlanır
+    (tmp_path / "groups.tsv").write_text("id\tgroup\naaaa\t0\nbbbb\t1\nabab\t2\n", encoding="utf-8")
     _labels(tmp_path / "labels.jsonl", [("aaaa", 1, 0, "polish", 0), ("aaaa", 1, 1, "flip0", 1),
                                         ("bbbb", 1, 0, "polish", 1)])
     d = rt.load(tmp_path, tmp_path / "labels.jsonl", tmp_path / "groups.tsv")
     assert d["X"].shape == (3, len(rt.COLUMNS)) and d["T"].shape == (2, rt.TRUNK_DIM)
     assert d["y"].tolist() == [0, 1, 1] and d["task"].tolist() == [0, 0, 1]
-    assert d["task_group"].tolist() == [0, 1]
+    assert d["task_group"].tolist() == [0, 1] and d["empty_pools"] == 1
     _labels(tmp_path / "bad.jsonl", [("aaaa", 1, 0, "polish", 0), ("aaaa", 1, 1, "flip1", 1),
                                      ("bbbb", 1, 0, "polish", 1)])
     with pytest.raises(ValueError, match="tür uyuşmazlığı"):
