@@ -568,5 +568,5 @@ En yeni kayıt en üsttedir.
 
 - Bağımsız denetçi (Opus, yalnız makale ve SI): genel 55/100, JCIM için major revision (Google eski sürüme 83). Gerçek sayısal hatalar düzeltildi: KITE-GA Stage B 0.358 → 0.357 (1585/4434); Tablo S6 KITE-Judge Stage B ortak 0.476 → 0.477 (2113/4434; E/Z betiğinde çift yuvarlama); Tablo S3 ve SI havuz sayısı 4187/58351 → 4085/56924 (Stage B); Boltz-2 yapı döndüren 1916, yerleşen 1906; 58360 havuz pozu açıklaması; 0.376 paydası; Tablo 3 Part A yuvarlama notu; Limitations 4 ve 5.
 - Benchmark odaklı çerçeve: özet (224 kelime, 4 cümle), katkı sırası (BENCH_F başta), Discussion konum paragrafı (GNINA Vina-5 0.536, PB 0.671), Conclusions girişi, kapak mektubu. Belgeler 65 / 25 sayfa; yayin 123 dosya SHA ile aynı. Betik `artifacts/20261024T112736Z_kite1_makale_denetim/duzeltme_denetci_AB.py`, yedek `*.denetci_oncesi_yedek.md`.
-- Bekleyen: başlık kararı (kite-judge CITATION.cff ve README, Zenodo README ve açıklaması etkilenir).
+- Başlık kararı (27.10.2026, kullanıcı): mevcut başlık kalıyor; kite-judge ve Zenodo'da değişiklik gerekmedi (anlık görüntü `c9768e0` güncel). BENCH_F adı KITE tasarım belgesi DESIGN_F'ten geliyor ("F tasarımının benchmark'ı").
 
