@@ -136,7 +136,7 @@ A. Hemen, MN5 beklemeden (dizüstü)
    öğrenme hızı, EMA), T1 ve T2, seçim kuralı, dev bakış sayacı, dev değerlendirme akışı (dizüstünde `tools/kite2_run.py` ile
    `configs/kite2_v2.json` taslağı: `kite2_v1` artı `weights_cache` ve `weights_sha256`).
 7. **DDP / ölçekleme.** YAPILDI (A7, STATE): pilotta DDP yok, 8 bağımsız iş. Önceki tanım: İlk pilot tek GPU ile başlayabilir; 1 ile 4 düğüm ölçeklemesi Görev 3'te ölçülür, gerekirse `torchrun` desteği.
-8. **`tools/mn5/sync_to_mn5.sh`** (kod ağacı, `SYNC.json`, `env/laptop_boltz_freeze.txt`; `tools/truba/sync_to_truba.sh` örnek) ve
+8. **`tools/mn5/sync_to_mn5.sh`** YAPILDI (A8, STATE; `build_wheelhouse.sh`, yalnız yerelde sınandı). Önceki tanım: (kod ağacı, `SYNC.json`, `env/laptop_boltz_freeze.txt`; `tools/truba/sync_to_truba.sh` örnek) ve
    çevrimdışı tekerlek önbelleği hazırlığı (MN5 giriş düğümünün dış ağ erişimi doğrulanmadı).
 
 B. 16.11.2026 ve sonrası (MN5 hesabı açılınca)
