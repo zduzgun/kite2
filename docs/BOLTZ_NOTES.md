@@ -145,3 +145,120 @@ Kaldıraçlar, beklenen kazanç ve risk; önerilen uygulama sırası. Kazanç ta
 | 8 | **Sağlamlık** | Yok | Yanlış kayıt tahmini riski | Sessiz `__getitem__(0)` yedeği hata yapılmalı (`boltz/data/module/inferencev2.py:236`, `:299`) |
 
 Önerilen sıra: 1 ve 8 (risksiz altyapı) → 2 (en büyük hız kaldıracı, dev'de doğruluk etkisi ölçülür) → 3 (doğruluk) → 4 ve 5 (hız/doğruluk dengesi, dev'de tek tohumla tarama) → 6 → 7 (onayla). Bölüm 6'ya göre yalnız 1 ve fast ayarla 451 belirtece kadar vakalar 30 s'nin altına iniyor; 2 ile medyan hedefinin (< 30 s) rahat sağlanması beklenir. Doğruluk hedefi (Vina'dan iyi) için asıl belirsizlik 2 ve 3'ün etkisidir.
+
+## 8. Eğitim (Plan 5 Görev 0; okuma 28.10.2026)
+
+Kaynak: `third_party/boltz-2.2.1/` ve indirilen checkpoint'in hiperparametreleri
+(`~/kite2_wsl/cache/kite2/boltz2_conf/hparams.pt`, `fastload` önbelleği). Köken denetlendi: önbellek makbuzundaki
+`source_checkpoint_sha256` 090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1,
+`fastload.CKPT_SHA256` ile aynı; `hparams.pt` SHA256 bc713f0ff806b1d6053db44680900b8d79dca78dde7c1559535d45ec787f58e6.
+Aşağıdaki değerler kaynaktan ve bu checkpoint'ten okunmuştur, tahmin değildir.
+
+### 8.1 Eğitim hiperparametreleri checkpoint'in içindedir
+
+`hparams.pt` içindeki `training_args` (yayımlanan Boltz-2 ağırlığının kendi eğitim ayarları), doğrulandı:
+
+| Alan | Değer | Alan | Değer |
+|---|---|---|---|
+| `base_lr` | 0,0 | `max_lr` | 1e-3 |
+| `lr_scheduler` | `af3` | `lr_warmup_no_steps` | 1000 |
+| `lr_start_decay_after_n_steps` | 50000 | `lr_decay_every_n_steps` | 50000 |
+| `lr_decay_factor` | 0,95 | `weight_decay` | 0,003 (`weight_decay_exclude` true) |
+| `adam_beta_1` | 0,9 | `adam_beta_2` | 0,95 |
+| `adam_eps` | 1e-8 | `diffusion_multiplicity` | 32 |
+| `diffusion_loss_weight` | 4,0 | `confidence_loss_weight` | 0,3 |
+| `distogram_loss_weight` | 0,03 | `bfactor_loss_weight` | 0,001 |
+| `sampling_steps_random` | [20, 50, 200] | `recycling_steps` | 3 |
+
+`diffusion_loss_args`: `ligand_loss_weight` 10,0, `nucleotide_loss_weight` 5,0, `add_smooth_lddt_loss` true,
+`add_bond_loss` false, `filter_by_plddt` 0,0.
+Eğitim zamanı `diffusion_process_args`: `P_mean` -1,2, `P_std` 1,5, `coordinate_augmentation` true,
+`sigma_data` 16,0, `step_scale_random` [1,0 ... 1,5], `synchronize_sigmas` false. (Çıkarımda bu blok
+`Boltz2DiffusionParams` ile değiştirilir, bölüm 2.)
+EMA açık, `ema_decay` 0,999 (`boltz/model/optim/ema.py`, Lightning geri çağrısı; `configure_callbacks`
+`boltz2.py:1255`). Öğrenme hızı çizelgesi `AlphaFoldLRScheduler` (`boltz/model/optim/scheduler.py`): doğrusal
+ısınma, plato, üstel azalma.
+
+**Sonuç:** Plan 5'teki "eğitim yapılandırması kaynak anlık görüntüsünde belirsiz" riski kapandı. Hiperparametreler
+tahmin edilmeyecek, bu tablodan alınacak. Yalnız ince ayara özgü sapmalar (`# DEV_TUNED`) ayrıca işaretlenir.
+
+### 8.2 Yayımlanan ağırlık yapı eğitimiyle bitmemiştir
+
+`hparams.pt`: `structure_prediction_training = False`, `confidence_prediction = True`, `affinity_prediction = False`.
+`training_step` (`boltz2.py:793-905`) bu bayrak kapalıyken distogram, difüzyon ve bfactor kayıplarını tümüyle
+atlar (`:843-846`); yalnız güven kaybı kalır. `configure_optimizers` (`:1132-1146`) aynı bayrakla iki kip sunar:
+
+- `True`: `requires_grad` olan bütün parametreler (gövde dahil).
+- `False`: yalnız adında `out_token_feat_update` ya da `confidence_module` geçen parametreler.
+
+Yani yayımlanan checkpoint'in son aşaması güven başlığı eğitimidir; difüzyon modülü o aşamada donmuştur.
+
+**Plan 5 için SOURCE_GAP:** İstediğimiz kip ("yalnız `structure_module`, gövde ve güven donuk") kaynakta yoktur.
+Üçüncü bir parametre seçimi yazılacak ve `# SOURCE_GAP` ile işaretlenecektir. Gövde donuk olduğu için
+`s_inputs`, `s_trunk` ve `diffusion_conditioning` önbelleğe alınabilir (Plan 5 Görev 1); kaynakta buna
+hazır bir yol yoktur, ama `AtomDiffusion.forward` bu üçünü argüman olarak aldığından ek değişiklik gerekmez.
+
+### 8.3 Eğitim adımı tek adımlı gürültü gidermedir
+
+`AtomDiffusion.forward` (`diffusionv2.py:544-590`), çıkarımdaki `sample` döngüsünden tümüyle ayrıdır:
+
+1. `sigmas = noise_distribution(batch * multiplicity)`: log-normal, `sigma_data * exp(P_mean + P_std * N(0,1))`
+   (`:535-542`). Örnek başına bağımsız (`synchronize_sigmas` false).
+2. `center_random_augmentation` (`modules/utils.py:67-92`): maskeli ortalamaya merkezleme, rastgele döndürme,
+   N(0, 1 Å) öteleme. `coordinate_augmentation` true olduğu için eğitimde açıktır.
+3. **Bütün atomlara** aynı sigma ile gürültü: `noised = atom_coords + sigma * noise` (`:570-571`).
+4. Gürültü gidericiye **tek** çağrı (`preconditioned_network_forward`); örnekleyici döngüsü, FK yönlendirmesi ve
+   `alignment_reverse_diff` yoktur.
+
+**Maliyet sonucu:** Eğitim adımı başına difüzyon maliyeti bir ağ çağrısıdır (çıkarımdaki 30 adım değil). Gövde
+donuk ve önbellekliyse adım maliyeti yalnız `score_model` ileri ve geri geçişidir; `diffusion_multiplicity` 32
+ile tek kompleksten 32 gürültü örneği üretilir. Bu, Plan 5 bütçesinin neden ılımlı olabileceğinin teknik
+gerekçesidir; gerçek sayı Görev 3'te ölçülecektir.
+
+### 8.4 Kayıp ve üç müdahale noktası
+
+`AtomDiffusion.compute_loss` (`diffusionv2.py:593-693`), doğrulandı:
+
+- `align_weights = 1 + 5 * (DNA + RNA) + 10 * NONPOLYMER` (`:628-642`). Ligand ağırlığı zaten 10 katıdır.
+- Gerçek koordinatlar tahmine `weighted_rigid_align` ile hizalanır; maske `atom_resolved_mask`, yani
+  **çözülmüş bütün atomlar** (`:645-653`).
+- Ağırlıklı MSE yalnız `resolved_atom_mask` üzerinde (`:661-666`), ardından `loss_weight(sigma)` çarpanı
+  (`:669`, EDM: `(sigma^2 + sigma_data^2) / (sigma * sigma_data)^2`).
+- Yardımcı `smooth_lddt_loss` (`:676-684`).
+
+Plan 5'in T1 formülasyonu için gereken üç değişiklik (hepsi `# SOURCE_GAP`):
+
+| Nokta | Kaynak davranışı | Plan 5 (T1) |
+|---|---|---|
+| Hizalama maskesi (`:649`) | bütün çözülmüş atomlar | yalnız sabit (reseptör) atomlar; çıkarımdaki `align_x0` ile aynı |
+| MSE maskesi (`:665`) | bütün çözülmüş atomlar | yalnız ligand atomları |
+| Artırım (`:567`) | rastgele döndürme ve öteleme açık | kapalı; çerçeve reseptör çerçevesi (çıkarımla aynı, bölüm 2) |
+
+Üçüncü madde eğitim ile çıkarım arasındaki asıl uyumsuzluktur: çıkarımda `fixed_mask` verildiğinde artırım ve
+`alignment_reverse_diff` kapalıdır (`src/kite2/engine/sampler.py`), eğitimde ikisi de açıktır. Buna karşılık
+reseptörün gürültülenmesi iki tarafta aynıdır: eğitimde bütün atomlar `K + sigma * z` olur (`:570`), çıkarımda
+sabit atomlar her adımda aynı biçimde yazılır. Yani T1, eğitimi çıkarımın gördüğü koşula taşımaktır.
+
+### 8.5 Veri yolu: eğitim kendi veri modülünü ister
+
+`boltz/data/module/trainingv2.py`: `TrainingDataset`, `ValidationDataset`, `BoltzTrainingDataModule`,
+`collate` (`:125`). Bu yol Boltz'un kendi işlenmiş veri düzenini (manifest, npz, MSA, kalıp) bekler.
+
+KITE2'nin `featurize.featurize` çıktısı (`src/kite2/engine/featurize.py:72-123`) `Boltz2Featurizer.process`
+ile üretilir ve `training=False` ile çağrılır. Eğitim için iki fark Görev 1'de ele alınacaktır:
+
+1. `coords` alanı: çıkarımda yapıdaki koordinatlar reseptör için bilinen, ligand için kristal değildir
+   (`structure.py:262-263` yalnız `known_mask` atomlarını yazar). Eğitimde hedef kristal ligand koordinatlarıdır;
+   eğitim verisi yolu yapıyı kristal ligandla kurmalıdır. Bu, AGENTS.md'nin "kristal ligand arama girdisi olmaz"
+   kuralına aykırı değildir: eğitim hedefi ve değerlendirme serbesttir, motor girdisi değildir. Eğitim ve çıkarım
+   yolları ayrı tutulacak, eğitim yolu motora bağlanmayacaktır.
+2. `training=True` bayrağı öznitelikleyicide davranışı değiştirir (kırpma ve artırım); Görev 1'de hangi değerin
+   kullanıldığı ölçülerek kaydedilecektir. KITE2 kırpmayı kendisi yaptığı için `training=False` ile devam etmek
+   büyük olasılıkla doğrudur, ama bu bir karardır ve denetlenecektir.
+
+### 8.6 Plan 5 Görev 2 için özet
+
+Yazılacak eğitim betiği şunları kullanır: checkpoint'ten okunan `training_args` ve `diffusion_loss_args`
+(8.1), yeni parametre seçimi (8.2), `AtomDiffusion.forward` ile tek adımlı gürültü giderme (8.3), üç maske
+değişikliğiyle `compute_loss` (8.4), KITE2'nin kendi veri yolu (8.5). EMA ve `AlphaFoldLRScheduler` kaynaktan
+olduğu gibi alınır. Kaynak dosyaları değiştirilmez; `src/kite2/` içinde ayrı modül yazılır (ADR-K2-5 ince fork).
