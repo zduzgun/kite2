@@ -72,7 +72,9 @@ def test_config_sha_unchanged_for_v1():
     """Plan 4 alanları boşken özete girmez: `kite2_v1` özeti dev kapısı koşusunun `poses.sdf` değeriyle aynı."""
     v1 = load_config(ROOT / "configs/kite2_v1.json")
     assert config_sha(v1) == "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0"
-    doc = {k: v for k, v in asdict(EngineConfig()).items() if not k.startswith("ranker_")}
+    # Boşken özete girmeyen alanlar modülden okunur (Plan 4 ranker_*, Plan 5 weights_*).
+    from kite2.engine.config import OPTIONAL_FIELDS
+    doc = {k: v for k, v in asdict(EngineConfig()).items() if k not in OPTIONAL_FIELDS}
     assert config_sha(EngineConfig()) == hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()
 
 

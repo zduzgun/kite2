@@ -13,7 +13,13 @@ REFINE = ("none", "clash")
 RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt")
 RESCORE = ("none", "chemplp_flip", "learned")
 RANKER_FIELDS = ("ranker_model", "ranker_sha256")
+WEIGHTS_FIELDS = ("weights_cache", "weights_sha256")
+OPTIONAL_FIELDS = RANKER_FIELDS + WEIGHTS_FIELDS
 HEX = "0123456789abcdef"
+
+
+def _hex64(value: str) -> bool:
+    return len(value) == 64 and not set(value) - set(HEX)
 
 
 @dataclass(frozen=True)
@@ -43,15 +49,24 @@ class EngineConfig:
     # girmez (eski yapılandırmaların özeti ve `poses.sdf` dosyaları değişmesin).
     ranker_model: str = ""  # DEV_TUNED: ranker_model (Plan 4 Görev 5)
     ranker_sha256: str = ""  # DEV_TUNED: ranker_sha256 (Plan 4 Görev 5)
+    # Plan 5: ince ayarlı ağırlık önbelleği (`fastload` biçimi: state_dict.pt, hparams.pt, receipt.json; depo
+    # köküne göre yol) ve `state_dict.pt`'nin SHA256'sı. İkisi birlikte verilir; boşken Boltz-2 ağırlığı
+    # kullanılır ve `config_sha`'ya girmez (eski yapılandırmaların özeti ve `poses.sdf` dosyaları değişmesin).
+    weights_cache: str = ""  # DEV_TUNED: weights_cache (Plan 5 Görev 2)
+    weights_sha256: str = ""  # DEV_TUNED: weights_sha256 (Plan 5 Görev 2)
 
     def __post_init__(self):
         if self.rescore not in RESCORE:
             raise EngineError(f"{E_CONFIG}: rescore {self.rescore}")
         if self.rescore == "learned":
-            if not self.ranker_model or len(self.ranker_sha256) != 64 or set(self.ranker_sha256) - set(HEX):
+            if not self.ranker_model or not _hex64(self.ranker_sha256):
                 raise EngineError(f"{E_CONFIG}: rescore=learned ranker_model ve 64 haneli ranker_sha256 ister")
         elif self.ranker_model or self.ranker_sha256:
             raise EngineError(f"{E_CONFIG}: ranker_model yalnız rescore=learned ile")
+        if bool(self.weights_cache) != bool(self.weights_sha256):
+            raise EngineError(f"{E_CONFIG}: weights_cache ve weights_sha256 birlikte verilir")
+        if self.weights_sha256 and not _hex64(self.weights_sha256):
+            raise EngineError(f"{E_CONFIG}: weights_sha256 64 haneli onaltılık olmalı")
         if self.mode not in MODES:
             raise EngineError(f"{E_CONFIG}: mode {self.mode}")
         if self.guidance not in GUIDANCE:
@@ -85,7 +100,7 @@ def load_config(path: Path) -> EngineConfig:
 
 def config_sha(cfg: EngineConfig) -> str:
     doc = asdict(cfg)
-    for k in RANKER_FIELDS:  # Plan 4 öncesi yapılandırmaların özeti aynı kalır
+    for k in OPTIONAL_FIELDS:  # Plan 4 ve 5 öncesi yapılandırmaların özeti aynı kalır
         if not doc[k]:
             del doc[k]
     return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()

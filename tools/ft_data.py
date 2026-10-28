@@ -202,10 +202,12 @@ def cmd_targets(a) -> int:
 def load_targets(npz_path) -> dict:
     """`targets.npz` -> {id: (n_sym, n_atom, 3) float32}. Eğitim ve testler bunu kullanır."""
     d = np.load(npz_path, allow_pickle=False)
+    # Diziler bir kez okunur: sıkıştırılmış npz'de `d[ad]` her erişimde yeniden açılır.
+    flat, ids, n_sym, n_atom, offset = d["target"], d["ids"], d["n_sym"], d["n_atom"], d["offset"]
     out = {}
-    for i, pid in enumerate(d["ids"]):
-        ns, na, off = int(d["n_sym"][i]), int(d["n_atom"][i]), int(d["offset"][i])
-        out[str(pid)] = d["target"][off:off + ns * na * 3].reshape(ns, na, 3)
+    for i, pid in enumerate(ids):
+        ns, na, off = int(n_sym[i]), int(n_atom[i]), int(offset[i])
+        out[str(pid)] = flat[off:off + ns * na * 3].reshape(ns, na, 3)
     return out
 
 

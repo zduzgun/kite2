@@ -83,7 +83,10 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
             lap("load_ranker")
         if model is None:
             driver.require_cuda()
-            model = fastload.load_fast(settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
+            # Plan 5: ince ayarlı ağırlık yapılandırmadaysa oradan yüklenir (SHA256 denetimli); boşsa Boltz-2.
+            weights = fastload.resolve_cache(cfg.weights_cache, cfg.weights_sha256)
+            model = fastload.load_fast(cache_dir=weights, settings=cfg.inference_settings(),
+                                       use_kernels=cfg.use_kernels)
             lap("load_model")
         if canonicals is None:
             from boltz.data.mol import load_canonicals

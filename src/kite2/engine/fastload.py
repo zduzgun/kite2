@@ -20,6 +20,7 @@ import torch
 from kite2.engine.driver import EngineError, InferenceSettings, _predict_args, require_cuda
 
 E_WEIGHT_CACHE = "E_WEIGHT_CACHE"
+ROOT = Path(__file__).resolve().parents[3]
 CACHE_DIR = Path.home() / "kite2_wsl/cache/kite2/boltz2_conf"
 # BENCH_F ile aynı ağırlık (Plan 1 Görev 5 kaydı, `artifacts/20261020T182749Z_boltz_env`).
 CKPT_SHA256 = "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1"
@@ -164,6 +165,25 @@ def _skip_trunc_normal_init():
         yield
     finally:
         initialize.trunc_normal_init_ = original
+
+
+def resolve_cache(weights_cache: str = "", weights_sha256: str = "") -> Path:
+    """Plan 5: yapılandırmanın ağırlık önbelleği; boşsa Boltz-2 ağırlığı (`CACHE_DIR`).
+
+    Verilmişse `state_dict.pt`'nin SHA256'sı yapılandırmadakiyle karşılaştırılır; uyuşmazsa model yüklenmez.
+    Göreli yol depo köküne göredir (`ranker.resolve` ile aynı kural)."""
+    if not weights_cache:
+        return CACHE_DIR
+    p = Path(weights_cache)
+    if not p.is_absolute():
+        p = ROOT / p
+    state = p / "state_dict.pt"
+    if not state.is_file():
+        raise EngineError(f"{E_WEIGHT_CACHE}: eksik {state}")
+    got = _sha256(state)
+    if got != weights_sha256:
+        raise EngineError(f"{E_WEIGHT_CACHE}: ağırlık SHA256 {got} != yapılandırma {weights_sha256}")
+    return p
 
 
 def load_fast(cache_dir: Path = CACHE_DIR, use_kernels: bool = False,
