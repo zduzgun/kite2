@@ -18,6 +18,12 @@ Böylece vaka başına 27,5 MB (çıktıyı saklamak 52 MB olurdu) ve sayısal f
   ft_cache.py build  --ids IDS --cases CASES --out WORK/<damga>_ft_cache [--limit N]
   ft_cache.py verify --ids IDS --cases CASES --cache WORK/<damga>_ft_cache [--limit N]
 
+  ft_cache.py frame-scan --targets targets.npz --cases CASES --out artifacts/<damga>_ft_frame_scan \
+      --train train_ids_ok.txt --val val_ids_ok.txt [--workers N]
+
+`frame-scan`: bütün hedeflerde ligand ile sabit reseptör arasındaki en küçük uzaklık (`ft_train.check_frame`
+ölçütü); dışında kalanlar listeden çıkarılır (`*_ids_ok2.txt`).
+
 `verify`: önbellekten okunan tensörlerle yeniden kurulan koşullama, motorun `dock` yolundaki koşullamayla
 karşılaştırılır (Plan 5 Görev 1 eşdeğerlik denetimi). Fark varsa çıkış kodu 3.
 """
@@ -330,9 +336,121 @@ def cmd_check_targets(a) -> int:
     return 0 if not bad else 3
 
 
+def receptor_contact(rec: np.ndarray, target: np.ndarray) -> dict:
+    """Hedef ligand ile sabit reseptör atomları arasındaki en küçük uzaklık. `rec`: (n_rec, 3), `target`:
+    (n_sym, n_lig, 3). Simetri eşleşmeleri aynı kristal koordinatların permütasyonudur; tekil satırlar alınır.
+    `n_overlap`: en yakın reseptör atomu `FRAME_MIN` altında kalan ligand atomu sayısı (cevabın girdide olması)."""
+    from ft_train import FRAME_MAX, FRAME_MIN
+    tg = np.unique(target.reshape(-1, 3), axis=0)
+    d = np.linalg.norm(tg[:, None, :] - rec[None, :, :], axis=-1)  # (n_lig, n_rec)
+    near = d.min(axis=1)
+    j = int(d.min(axis=0).argmin())
+    dmin = float(near.min())
+    return dict(frame_dist=dmin, n_overlap=int((near < FRAME_MIN).sum()), closest_rec=j,
+                ok=bool(FRAME_MIN <= dmin <= FRAME_MAX))
+
+
+_SCAN = {}  # fork ile işçilere geçen salt okunur durum (cfg, canon, hedefler)
+
+
+def _scan_one(pid: str) -> dict:
+    from kite2.engine import crop, inputs as inp, structure
+    s = _SCAN
+    try:
+        ci = case_inputs(s["cases"] / pid)
+        kt = structure.build_target(ci, BUILD_SEED, s["mol_dir"], canonicals=s["canon"])
+        cropped, _ = crop.pocket_crop(kt, inp.load_box(ci.box_json), s["cfg"])
+    except Exception as e:  # noqa: BLE001
+        return dict(id=pid, error=f"{type(e).__name__}: {e}"[:150])
+    # featurize ile aynı sabit atomlar: kırpılmış hedefin known_mask ve known_coords'u (featurize.py:109-112)
+    known = np.nonzero(cropped.known_mask)[0]
+    r = receptor_contact(cropped.known_coords[known], s["targets"][pid])
+    st = cropped.target.structure
+    i = int(known[r.pop("closest_rec")])
+    res = int(np.searchsorted(st.residues["atom_idx"], i, side="right") - 1)
+    ch = int(np.searchsorted(st.chains["atom_idx"], i, side="right") - 1)
+    return dict(id=pid, frame_dist=round(r["frame_dist"], 3), n_overlap=r["n_overlap"], ok=r["ok"],
+                closest_res=str(st.residues["name"][res]), closest_mol_type=int(st.chains["mol_type"][ch]),
+                n_fixed=int(len(known)))
+
+
+def cmd_frame_scan(a) -> int:
+    """Bütün hedeflerde çerçeve taraması (GPU gerekmez; öznitelik üretilmez). Sabit atomlar eğitimdeki gibi
+    `structure.build_target` ve `crop.pocket_crop` ile kurulur; `ft_train.check_frame` ile aynı ölçüt
+    ([FRAME_MIN, FRAME_MAX] Å). Dışında kalanlar ve kurulamayanlar `--train`/`--val` listelerinden çıkarılır."""
+    import multiprocessing as mp
+
+    import ft_data as fd
+    from boltz.data.mol import load_canonicals
+    from ft_train import FRAME_MAX, FRAME_MIN
+    from kite2.engine.config import load_config
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=False)
+    targets = fd.load_targets(a.targets)
+    ids = sorted(targets)
+    if a.limit:
+        ids = ids[:a.limit]
+    _SCAN.update(cfg=load_config(CONFIG), canon=load_canonicals(a.mol_dir), targets=targets,
+                 cases=Path(a.cases), mol_dir=Path(a.mol_dir))
+    t0 = time.perf_counter()
+    rows = []
+    with mp.get_context("fork").Pool(a.workers) as pool:
+        for k, r in enumerate(pool.imap(_scan_one, ids, chunksize=8)):
+            rows.append(r)
+            if a.progress and (k + 1) % a.progress == 0:
+                print(f"{k + 1}/{len(ids)} ({time.perf_counter() - t0:.0f} s)", flush=True)
+    good = {r["id"] for r in rows if r.get("ok")}
+    done = [r for r in rows if "error" not in r]
+    bad = [r for r in done if not r["ok"]]
+    with (out / "frame_scan.tsv").open("w", encoding="utf-8", newline="\n") as f:
+        f.write("id\tframe_dist\tn_overlap\tclosest_res\tclosest_mol_type\tn_fixed\tok\terror\n")
+        for r in rows:
+            f.write("\t".join(str(r.get(c, "")) for c in ("id", "frame_dist", "n_overlap", "closest_res",
+                                                           "closest_mol_type", "n_fixed", "ok", "error")) + "\n")
+    lists = {}
+    for name, path in (("train", a.train), ("val", a.val)):
+        if not path:
+            continue
+        src = Path(path).read_text(encoding="utf-8").split()
+        kept = [i for i in src if i in good]
+        text = "".join(i + "\n" for i in kept)
+        (out / f"{name}_ids_ok2.txt").write_text(text, encoding="utf-8", newline="\n")
+        lists[name] = dict(source=str(path), source_sha256=sha256_file(path), n_source=len(src), n_kept=len(kept),
+                           removed=sorted(set(src) - good), sha256=fd.sha256_text(text))
+    dists = np.array([r["frame_dist"] for r in done])
+    rep = dict(n_scanned=len(ids), n_done=len(done), n_error=len(rows) - len(done), n_bad=len(bad),
+               rule=dict(lo=FRAME_MIN, hi=FRAME_MAX, atoms="kırpılmış hedefin sabit atomları (featurize ile aynı)",
+                         build_seed=BUILD_SEED, config=str(CONFIG), config_sha256=sha256_file(CONFIG)),
+               frame_dist=dict(min=float(dists.min()), p01=float(np.percentile(dists, 1)),
+                               median=float(np.median(dists)), p99=float(np.percentile(dists, 99)),
+                               max=float(dists.max())) if len(dists) else None,
+               bad=sorted(bad, key=lambda r: r["frame_dist"]),
+               errors=[r for r in rows if "error" in r][:50], lists=lists,
+               inputs=dict(targets=str(a.targets), targets_sha256=sha256_file(a.targets), cases=str(a.cases)),
+               env=dict(script_sha256=sha256_file(__file__), python=platform.python_version(),
+                        workers=a.workers, seconds=round(time.perf_counter() - t0, 1)))
+    (out / "frame_scan_report.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({k: rep[k] for k in ("n_scanned", "n_done", "n_error", "n_bad", "frame_dist")},
+                     ensure_ascii=False))
+    for name, v in lists.items():
+        print(f"{name}: {v['n_source']} -> {v['n_kept']} (çıkarılan {len(v['removed'])})")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    fs = sub.add_parser("frame-scan")
+    fs.add_argument("--targets", required=True)
+    fs.add_argument("--cases", required=True)
+    fs.add_argument("--out", required=True)
+    fs.add_argument("--train", default=None, help="süzülecek eğitim listesi (train_ids_ok.txt)")
+    fs.add_argument("--val", default=None, help="süzülecek doğrulama listesi (val_ids_ok.txt)")
+    fs.add_argument("--mol-dir", default=str(Path.home() / "kite2_wsl/cache/boltz/mols"))
+    fs.add_argument("--workers", type=int, default=8)
+    fs.add_argument("--limit", type=int, default=None, help="yalnız duman denemesi")
+    fs.add_argument("--progress", type=int, default=0)
     ck = sub.add_parser("check-targets")
     ck.add_argument("--targets", required=True)
     ck.add_argument("--cases", required=True)
@@ -353,6 +471,8 @@ def main(argv=None) -> int:
         else:
             p.add_argument("--cache", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "frame-scan":
+        return cmd_frame_scan(a)
     if a.cmd == "check-targets":
         return cmd_check_targets(a)
     return cmd_build(a) if a.cmd == "build" else cmd_verify(a)

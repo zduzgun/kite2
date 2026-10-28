@@ -76,3 +76,19 @@ def test_case_inputs_uses_prepared_layout(tmp_path):
     ci = fc.case_inputs(tmp_path)
     assert ci.receptor_pdb == tmp_path / "reseptor_hazirlanmis.pdb"
     assert ci.box_json == d / "box.json" and ci.query_sdf == d / "query.sdf"
+
+
+def test_receptor_contact_flags_overlap_and_detached_ligand():
+    """A2 çerçeve taraması: temas geçer; ligandın reseptörde kopyası (3g3m, 4x68) ve kopuk ligand elenir."""
+    import numpy as np
+    rng = np.random.default_rng(0)
+    rec = rng.normal(size=(50, 3)) * 8.0
+    lig = np.stack([rec[0] + [3.4, 0, 0], rec[0] + [4.4, 0, 0], rec[0] + [5.4, 0, 0]])
+    tg = np.stack([lig, lig[::-1]])  # iki simetri eşleşmesi, aynı koordinat kümesi
+    r = fc.receptor_contact(rec, tg)
+    assert r["ok"] and r["n_overlap"] == 0 and abs(r["frame_dist"] - 3.4) < 1e-6 and r["closest_rec"] == 0
+    copy = np.concatenate([rec, lig])  # hazırlanmış reseptörde ligandın kendisi
+    r = fc.receptor_contact(copy, tg)
+    assert not r["ok"] and r["frame_dist"] == 0.0 and r["n_overlap"] == 3
+    r = fc.receptor_contact(rec, tg + 40.0)
+    assert not r["ok"] and r["frame_dist"] > 6.0

@@ -1,0 +1,47 @@
+n_bad 41
+1h8y 0.0 1 SER 0 1589
+1i8j 0.0 2 LYS 0 1512
+1l6s 0.0 2 LYS 0 1503
+1l6y 0.0 1 LYS 0 1521
+1mwt 0.0 1 SER 0 1570
+2qcn 0.0 1 LYS 0 1507
+2qnz 0.0 1 CYS 0 1471
+2xzc 0.0 1 TYR 0 1456
+2zz6 0.0 1 LYS 0 1461
+3b1t 0.0 1 CYS 0 1607
+3b1u 0.0 1 CYS 0 1607
+3g3m 0.0 1 LYS 0 1499
+3s1y 0.0 1 SER 0 1511
+3s22 0.0 1 SER 0 1522
+3tjm 0.0 1 SER 0 1553
+3zeb 0.0 1 SER 0 1429
+4kqo 0.0 1 SER 0 1475
+4l0l 0.0 1 SER 0 1496
+4mvn 0.0 1 SER 0 1543
+4mz4 0.0 1 CYS 0 1524
+4nk3 0.0 1 SER 0 1465
+4ool 0.0 1 SER 0 1494
+4wef 0.0 1 TYR 0 1500
+4wm9 0.0 1 SER 0 1584
+4x68 0.0 1 SER 0 1526
+4x69 0.0 1 SER 0 1490
+5foo 0.0 1 GLU 0 1678
+5h6v 0.0 1 SER 0 1461
+5hlb 0.0 1 SER 0 1474
+5ne3 0.0 1 SER 0 1499
+5vfd 0.0 1 SER 0 1588
+6g9f 0.0 1 SER 0 1505
+6g9s 0.0 1 SER 0 1493
+6pnm 0.0 1 CYS 0 1611
+6pnn 0.0 1 CYS 0 1608
+6pno 0.0 1 CYS 0 1612
+6qw7 0.0 1 SER 0 1503
+6qw8 0.0 1 SER 0 1513
+5hk9 0.465 2 LEU 0 1620
+4i74 0.73 1 NI 3 1492
+4v04 0.755 1 GLY 0 1584
+mol_type Counter({0: 40, 3: 1})
+over 6: []
+0<d<1: [('5hk9', 0.465), ('4i74', 0.73), ('4v04', 0.755)]
+eski denetimle karsilastirilan 400 azami fark 0.0
+eski kotu: [('3g3m', 0.0, 0.0), ('4x68', 0.0, 0.0)]

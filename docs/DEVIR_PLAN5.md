@@ -90,9 +90,11 @@ Bağımsız denetim (`ft_cache.py check-targets`): 900 vakada eleman uyuşmazlı
 Boltz referans konformeriyle geometrik tutarlılık 0,99 ile 1,0.
 
 4.6 **Veri kalitesi.** (a) 253 kompleks motorun kuramadığı yapı (`E_RES_NUMBERING`), bölmeden düşürüldü. (b) 400 vakalık
-çerçeve denetiminde 2 kompleksin (`3g3m`, `4x68`) kristal ligandı sabit reseptör atomlarıyla aynı koordinatta (uzaklık 0,0 Å):
-hazırlanmış reseptörde ligandın kendisi ya da kopyası var, yani eğitimde cevap girdide. Eğitim koruması bunları atlıyor;
-tamamı taranıp listeden çıkarılmalı (bölüm 5, madde 2). (c) Boltz referans konformeri kullanılamayan ligand oranı yaklaşık %1,3
+çerçeve denetiminde 2 kompleksin (`3g3m`, `4x68`) kristal ligandı sabit reseptör atomlarıyla aynı koordinatta (uzaklık 0,0 Å).
+A2 tam taraması (`artifacts/20261028T175549Z_ft_frame_scan`) 41 vaka buldu ve listeden çıkardı (`train_ids_ok2.txt` 9.337,
+`val_ids_ok2.txt` 530). DÜZELTME: ilk yorum ("reseptörde ligandın kopyası var") yanlıştı. 38 vakada yalnız 1 ile 2 ligand atomu
+nükleofilik bir kalıntı atomuyla (SER OG, CYS SG, LYS NZ, TYR OH, GLU OE1) aynı konumda: kovalent bağlı ligandlar, kristal
+ligand dosyası bağlanma atomunu içeriyor. 3 vaka ağır çakışma (5hk9, 4i74, 4v04). (c) Boltz referans konformeri kullanılamayan ligand oranı yaklaşık %1,3
 (RDKit ETKDG başarısız, `ref_pos` rastgele).
 
 4.7 **Taban model doğru çerçevede mantıklı**: 20 kompleksta atom başına RMS hata σ 0,5 / 2 / 8 / 32 için 0,336 / 0,888 / 1,902 /
@@ -121,7 +123,8 @@ EZBERLEME testidir, genelleme kanıtı değildir, hiçbir Plan 5 kapısında say
 
 A. Hemen, MN5 beklemeden (dizüstü)
 1. **Push**: KITE2 için ve `kite-judge`'daki 7 commit için YAPILDI (bölüm 6). Bundan sonra her görevin commit'lerinden sonra `git push origin main` (KITE2); `kite-judge`'da yeni commit olursa kullanıcıya sor.
-2. **Tam çerçeve taraması.** 9.908 vakanın hepsinde hedef ligand ile sabit reseptör arasındaki en küçük uzaklığı hesapla,
+2. **Tam çerçeve taraması.** YAPILDI (28.10.2026, bölüm 4.6 ve STATE): 41 vaka çıkarıldı, eğitim listeleri artık
+   `artifacts/20261028T175549Z_ft_frame_scan/{train,val}_ids_ok2.txt`. Önceki tanım: 9.908 vakanın hepsinde hedef ligand ile sabit reseptör arasındaki en küçük uzaklığı hesapla,
    [1,0 6,0] Å dışındakileri çıkar (`train_ids_ok2.txt`, `val_ids_ok2.txt`, makbuzlu). Hızlı yol: `structure.build_target` ile
    `kt.known_coords[kt.known_mask]` ve hedef (yaklaşık 0,1 s/vaka); tam öznitelik yolu (`ft_cache.py check-targets --n 9908`)
    saatler sürer.
