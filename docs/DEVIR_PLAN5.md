@@ -162,7 +162,7 @@ Kullanıcı kararı (28.10.2026): "github da kite2 reposu açalım. oraya pushla
 - Hedef: `github.com/zduzgun/kite2`, ÖZEL (private), dal `main`. Uzak depo bu karardan önce yoktu; AGENTS.md ve ADR-K2-16 buna göre güncellendi.
 - İtilen: yalnız izlenen içerik (kod, test, belge, küçük JSON/TSV; yaklaşık 320 dosya, 7 MiB). Dışarıda: `data/`, `artifacts/`, `literature/`, `third_party/`, model ağırlıkları (PDBbind türevi; PDBbind+ sözleşmesi madde 2.4) ve `yayin/` (izlenmiyor, bana ait değil).
 - İlk itme öncesi denetim temizdi (ADR-K2-16 madde 3): geçmişte ikili dosya yok, en büyük nesne 3,8 MB, sır deseni yok, commit kimliği yalnız kullanıcının kendisi.
-- Sonuç: İTME_SONUCU_YER_TUTUCU
+- Sonuç (28.10.2026, 17:24 UTC): depo oluşturuldu (`gh repo create zduzgun/kite2 --private --source=. --remote=origin --push`) ve `main` itildi. Doğrulama: yerel HEAD = `origin/main` = 57b1b7f, GitHub API `private: true`, uzakta 138 commit, `git status` izleme eşit (`main...origin/main`). Bu belgenin ve STATE devir kaydının commit'i ikinci itmeyle gitti.
 - Kural: her plan görevinin commit'lerinden sonra `git push origin main` (düz itme; `--force` ve geçmiş yeniden yazma yok). Depoyu herkese açık yapmak, ikinci uzak depo eklemek ve ağırlık itmek ayrı kullanıcı kararı ve ADR ister.
 - Açık kalan: `kite-judge` (KITE1 makalesinin özel GitHub deposu) yerelde `origin/main`'in 7 commit önünde (90be585, 93589ae, 16ae959, 094f761, 8114473, c9768e0, dc74f8a; 34 dosya, +8.888/-22; son itme 26.10.2026). Bu istek yalnız KITE2 içindi; kite-judge itmesi için kullanıcıya ayrıca sorulur (ADR-K2-14 kapsamında, depo özel). Yerel klon: `artifacts/20261025T130822Z_kite_judge_github/push_klon`.
 
