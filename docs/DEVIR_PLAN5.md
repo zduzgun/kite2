@@ -135,7 +135,7 @@ A. Hemen, MN5 beklemeden (dizüstü)
 6. **Pilot protokolünü dondur**: YAPILDI (A6, ADR-K2-17, `artifacts/20261028T184340Z_plan5_pilot_freeze`). Önceki tanım: eşikler ADR-K2-15'te; yazılacak olanlar küçük ızgara (en çok 4 ayar:
    öğrenme hızı, EMA), T1 ve T2, seçim kuralı, dev bakış sayacı, dev değerlendirme akışı (dizüstünde `tools/kite2_run.py` ile
    `configs/kite2_v2.json` taslağı: `kite2_v1` artı `weights_cache` ve `weights_sha256`).
-7. **DDP / ölçekleme.** İlk pilot tek GPU ile başlayabilir; 1 ile 4 düğüm ölçeklemesi Görev 3'te ölçülür, gerekirse `torchrun` desteği.
+7. **DDP / ölçekleme.** YAPILDI (A7, STATE): pilotta DDP yok, 8 bağımsız iş. Önceki tanım: İlk pilot tek GPU ile başlayabilir; 1 ile 4 düğüm ölçeklemesi Görev 3'te ölçülür, gerekirse `torchrun` desteği.
 8. **`tools/mn5/sync_to_mn5.sh`** (kod ağacı, `SYNC.json`, `env/laptop_boltz_freeze.txt`; `tools/truba/sync_to_truba.sh` örnek) ve
    çevrimdışı tekerlek önbelleği hazırlığı (MN5 giriş düğümünün dış ağ erişimi doğrulanmadı).
 

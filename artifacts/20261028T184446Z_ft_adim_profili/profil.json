@@ -1,0 +1,30 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+ "ids": 20,
+ "results": {
+  "4": {
+   "n": 20,
+   "feats_median_s": 0.23136727450000194,
+   "step_median_s": 0.47952772150000555,
+   "share_median": 0.4805583796886834,
+   "share_of_sums": 0.48414825459967115,
+   "peak_mib": 3417
+  },
+  "8": {
+   "n": 20,
+   "feats_median_s": 0.253002968500013,
+   "step_median_s": 0.7071925359999938,
+   "share_median": 0.3616594090547731,
+   "share_of_sums": 0.3749377417471507,
+   "peak_mib": 3641
+  },
+  "16": {
+   "n": 20,
+   "feats_median_s": 0.2313396084999937,
+   "step_median_s": 1.1148960284999987,
+   "share_median": 0.21024476565864944,
+   "share_of_sums": 0.2218274378274374,
+   "peak_mib": 4091
+  }
+ }
+}

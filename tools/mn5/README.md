@@ -12,9 +12,13 @@ Proje kısaltması TURKITE2. Bu klasördeki betikler MN5'te hiç koşturulmadı.
 |---|---|---|
 | `probe_mn5.sh` | İlk girişte bilinmeyenleri ölçer (salt okuma: dosya sistemi, kota, SLURM, modüller, GPU, dış ağ) | koşulmadı |
 | `setup_mn5_env.sh` | `boltz_venv` karşılığını kurar, ağırlıkları SHA256 ile doğrular, hızlı yükleme önbelleğini üretir | koşulmadı |
+| `sync_to_mn5.sh` | `code`: kod ağacı (git HEAD), ince ayar verisi (`targets.npz`, `*_ids_ok2.txt`), `SYNC.json`, paket dökümü `env/laptop_boltz_freeze.txt`; `cases N`: eğitim ve doğrulama vakaları N parça arşiv (klasör adı kimlik listesinin özetiyle). `STAGE_ONLY=1` yalnız yerelde hazırlar ve SHA256 ile denetler | yerelde sınandı (A8), MN5'e aktarılmadı |
+| `build_wheelhouse.sh` | Çevrimdışı tekerlek önbelleği: `uv pip compile --format pylock.toml` ile hedef platform kilidi, tekerlekler kilitteki adresten indirilir ve SHA256 ile denetlenir; kurulum yapmaz. `LOCK_ONLY=1` yalnız kilit ve toplam boyut | A8'de yalnız kilit |
+| `ft_pilot_array.slurm` | Pilot eğitimi: 8 bağımsız tek GPU işi (`--array=0-7`), bağımsız değişkenler dondurulmuş protokolden (`ft_pilot_gate.py grid-args`), `--max-minutes` ve `--signal=B:USR1@600` ile kontrol noktası, çıkış 75'te kendini yeniden kuyruğa alır | taslak, koşulmadı |
 
-Aktarım betiği (`sync_to_mn5.sh`) henüz yazılmadı; `tools/truba/sync_to_truba.sh` ile aynı işi yapacak
-(kod ağacı, `SYNC.json` makbuzu ve dizüstü sürüm dökümü `env/laptop_boltz_freeze.txt`).
+Ölçekleme (A7, `artifacts/20261028T184446Z_ft_adim_profili/SONUC.md`): pilotta paralellik işler arasındadır; bir koşunun içinde
+DDP yoktur (etkin yığın boyutu dondurulmuş öğrenme hızı ızgarasının anlamını değiştirirdi). CPU öznitelik üretimi dizüstünde
+kompleks başına yaklaşık 0,23 s; Görev 3 ölçümünde adımın %30'unu aşarsa arka planda ön yükleme eklenir.
 
 ## Sıra
 

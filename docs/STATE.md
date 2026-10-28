@@ -785,3 +785,10 @@ En yeni kayıt en üsttedir.
 - Dev değerlendirme akışı (dizüstü, pilot ağırlıkları gelince): `ft_pilot_gate.py make-config --weights W --out RUN/config.json`; `kite2_run.py --ids splits/dev_ids.txt --config RUN/config.json --seed 20261201 --out RUN`; `pilot_report.py --runs RUN --arms ARM --out REP` (eval_venv); `ft_pilot_gate.py check --freeze F --rows REP/rows_ARM.tsv --arm ARM --look N --config RUN/config.json`. Akış dev'de denenmedi (her deneme bir bakış olurdu); `check` dondurulmuş F2c satırlarıyla sınandı: 111, geçmez (test).
 - Sınama ve doğrulama: motor testleri 142, değerlendirme testleri 35 geçti. Dev bakış sayacı: 0 / 12.
 - Sıradaki: A7 (ölçekleme hazırlığı), A8 (MN5 aktarımı ve çevrimdışı tekerlek önbelleği).
+
+## 28.10.2026: Plan 5 A7 tamam: adım profili ve ölçekleme kararı (pilotta DDP yok)
+
+- Ölçüm `artifacts/20261028T184446Z_ft_adim_profili` (`SONUC.md`, `profil.py`, çıkış 0; dizüstü, başka GPU işi yok, 20 eğitim kompleksi): CPU öznitelik üretimi kompleks başına yaklaşık 0,23 s ve çokluktan bağımsız; adım (öznitelik + ileri + geri) çokluk 4 / 8 / 16 için 0,48 / 0,71 / 1,11 s, CPU payı %48 / %36 / %21; GPU kısmı çoklukla doğrusal. Devir belgesindeki "CPU payı ölçülmedi" sorusu kapandı.
+- Karar (pilot): sekiz bağımsız tek GPU işi (`tools/mn5/ft_pilot_array.slurm`, dizi 0-7, `ft_pilot_gate.py grid-args`; `--max-minutes`, `--signal=B:USR1@600`, çıkış 75'te yeniden kuyruk, `--resume`). Koşu içinde DDP yok: etkin yığın boyutunu değiştirip dondurulmuş lr ızgarasının anlamını bozardı. Kaba maliyet (ölçülmedi, H100 varsayımı): sekiz koşu 50 ile 85 GPU-saat. Ön yükleme yalnız Görev 3 ölçümünde CPU payı %30'u aşarsa ve Görev 4 bütçesi bağlayıcıysa, dondurulmuş seçim tanımlarına dokunmadan eklenir.
+- `tools/mn5/README.md` güncellendi (yeni dosyalar ve ölçekleme notu). Dev bakış sayacı: 0.
+- Sıradaki: A8 (MN5 aktarım betiği ve çevrimdışı tekerlek önbelleği).
