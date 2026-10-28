@@ -7,6 +7,8 @@ seçilen poz olduğu gibi kalır). Havuz boşsa güven sırasının ilk örneği
 `tools/rescore_offline.py` F2c seçimiyle aynıdır (test: `tests/engine/test_rerank.py`).
 
 Çıktı sırası: her örnek için kendi en iyi adayı, ChemPLP puanına göre; seçilen ilk sırada.
+Plan 4 (`rescore="learned"`): `choose` verilirse boş olmayan havuzda seçimi o yapar (`kite2.engine.ranker`); havuz,
+son adım, geri dönüş ve çıktı sırası aynıdır.
 """
 import time
 
@@ -25,10 +27,11 @@ def _with_xyz(mol, heavy_xyz):
     return m
 
 
-def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | None = None) -> tuple[list, dict]:
+def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | None = None,
+                 choose=None) -> tuple[list, dict]:
     """`poses`: [(örnek, mol)] güven sırasıyla (ilk en iyi). Dönüş: ([(örnek, mol, props)] seçilen ilk, bilgi).
     `keep_pool` liste verilirse süzgeçten geçen bütün adaylar oluşma sırasıyla eklenir (Plan 4 Görev 3 öznitelik
-    kaydı; seçim değişmez)."""
+    kaydı; seçim değişmez). `choose(havuz) -> (sıra, bilgi)` verilirse boş olmayan havuzda seçimi o yapar."""
     from kite2.engine import filters, refine
     from kite2.engine.driver import EngineError
     from kite2.score.rescore import CasePaths, CaseScorer, flip_candidates
@@ -63,7 +66,11 @@ def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | No
     if keep_pool is not None:
         keep_pool.extend(pool)
 
-    if pool:
+    chooser = None
+    if pool and choose is not None:
+        i, chooser = choose(pool)
+        best = pool[i]
+    elif pool:
         best = min(pool, key=lambda c: c["score"])
     else:  # havuz boş: güven sırasının ilk örneği
         s, mol = poses[0]
@@ -81,8 +88,11 @@ def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | No
     ranked = [(best["sample"], rmol, {"KITE2_KIND": best["kind"] + "+clash", "KITE2_CHEMPLP": best["score"]})]
     ranked += [(c["sample"], c["mol"], {"KITE2_KIND": c["kind"], "KITE2_CHEMPLP": c["score"]})
                for s, c in sorted(by_sample.items(), key=lambda kv: kv[1]["score"]) if s != best["sample"]]
-    info = {"method": "chemplp_flip", "chosen": {"sample": best["sample"], "kind": best["kind"],
-                                                  "conf_rank": best["conf_rank"], "chemplp": best["score"]},
+    info = {"method": "chemplp_flip" if choose is None else "learned",
+            "chosen": {"sample": best["sample"], "kind": best["kind"], "conf_rank": best["conf_rank"],
+                       "chemplp": best["score"]},
             "refine": rinfo, "pool_size": len(pool), "per_sample": per_sample,
             "setup_s": round(t_setup, 4), "total_s": round(time.perf_counter() - t0, 4)}
+    if chooser is not None:
+        info["ranker"] = chooser
     return ranked, info

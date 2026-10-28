@@ -11,7 +11,9 @@ MODES = ("inpaint", "free_kabsch")
 GUIDANCE = ("none", "chiral", "physical")
 REFINE = ("none", "clash")
 RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt")
-RESCORE = ("none", "chemplp_flip")
+RESCORE = ("none", "chemplp_flip", "learned")
+RANKER_FIELDS = ("ranker_model", "ranker_sha256")
+HEX = "0123456789abcdef"
 
 
 @dataclass(frozen=True)
@@ -35,11 +37,21 @@ class EngineConfig:
     refine: str = "none"  # DEV_TUNED: refine (Plan 3 Görev 2)
     use_kernels: bool = False  # DEV_TUNED: use_kernels (Plan 3 Görev 3)
     # "chemplp_flip": Plan 3B F2c (ChemPLP cilası + ters çevirme adayları, seçilene çakışma gidericisi).
-    rescore: str = "none"  # DEV_TUNED: rescore (Plan 3B)
+    # "learned": Plan 4 öğrenilmiş sıralayıcı (aynı F2c havuzu, seçimi model yapar; `kite2.engine.ranker`).
+    rescore: str = "none"  # DEV_TUNED: rescore (Plan 3B, Plan 4)
+    # Plan 4: yalnız rescore="learned" ile; model demeti (depo köküne göre yol) ve SHA256'sı. Boşken config_sha'ya
+    # girmez (eski yapılandırmaların özeti ve `poses.sdf` dosyaları değişmesin).
+    ranker_model: str = ""  # DEV_TUNED: ranker_model (Plan 4 Görev 5)
+    ranker_sha256: str = ""  # DEV_TUNED: ranker_sha256 (Plan 4 Görev 5)
 
     def __post_init__(self):
         if self.rescore not in RESCORE:
             raise EngineError(f"{E_CONFIG}: rescore {self.rescore}")
+        if self.rescore == "learned":
+            if not self.ranker_model or len(self.ranker_sha256) != 64 or set(self.ranker_sha256) - set(HEX):
+                raise EngineError(f"{E_CONFIG}: rescore=learned ranker_model ve 64 haneli ranker_sha256 ister")
+        elif self.ranker_model or self.ranker_sha256:
+            raise EngineError(f"{E_CONFIG}: ranker_model yalnız rescore=learned ile")
         if self.mode not in MODES:
             raise EngineError(f"{E_CONFIG}: mode {self.mode}")
         if self.guidance not in GUIDANCE:
@@ -72,4 +84,8 @@ def load_config(path: Path) -> EngineConfig:
 
 
 def config_sha(cfg: EngineConfig) -> str:
-    return hashlib.sha256(json.dumps(asdict(cfg), sort_keys=True).encode()).hexdigest()
+    doc = asdict(cfg)
+    for k in RANKER_FIELDS:  # Plan 4 öncesi yapılandırmaların özeti aynı kalır
+        if not doc[k]:
+            del doc[k]
+    return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()

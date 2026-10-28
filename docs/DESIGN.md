@@ -157,3 +157,7 @@ Güç notu: nihai kümede (yaklaşık 1285 vaka) eşleşik farkın GA yarı geni
   - `SOURCE_GAP`: ağın `x0` önerisi önerilen sabit atomlar üzerinden `K`'ya katı hizalanır, sonra sabit atomlar `K` (Görev 5 ölçümüyle seçildi; hizalamasız biçim ligandı cepten iter).
   - Parçalama `ceil(mult/max)` (kaynaktaki hata düzeltmesi).
   - `guidance="chiral"`: `ChiralAtomPotential`, Boltz'un fiziksel yönlendirmedeki parametreleriyle (ağırlık 0,1, aralık 1, tampon 0,5236), FK kapalı.
+- Plan 4 Görev 5 (`src/kite2/engine/{config,ranker,rerank,dock}.py`):
+  - `DEV_TUNED`: `rescore="learned"`; `ranker_model` (joblib demeti, depo köküne göre yol) ve `ranker_sha256` (demet SHA256 denetiminden önce açılmaz). Boşken `config_sha`'ya girmez; eski yapılandırmaların özeti ve `poses.sdf` dosyaları değişmez.
+  - `SOURCE_GAP`: havuz F2c ile aynı (`rerank.chemplp_flip`); seçim modelin en yüksek olasılıklı adayı (eşitlikte küçük cand), seçilene F2c'deki son adım (çakışma gidericisi; süzgeci bozarsa seçilen poz kalır), havuz boşsa güven sırasının ilk örneği. Çevrimdışı dev karşılaştırmasında (`tools/ranker_dev_compare.py`) L adayları çakışma gidericisinden geçmeden etiketlendi; motorun sonucu Görev 6 dev kapısında ölçülür.
+  - `SOURCE_GAP`: tahmin tek iş parçacığıyla (`threadpool_limits(1)`; en çok 40 aday). Dolu çekirdeklerde OpenMP iş parçacıkları görev başına 4,95 s kaybettiriyordu; tek iş parçacığıyla 0,08 s (öznitelik + tahmin, etiketleme yükü altında).

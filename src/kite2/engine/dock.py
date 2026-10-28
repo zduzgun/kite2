@@ -50,7 +50,8 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
              mol_dir: Path = MOL_DIR, receptor=None, features: bool = False) -> int:
     """Görevi koşar, çıktıları `out_dir`'e yazar, çıkış kodunu döndürür. `model`, `canonicals` ve `receptor`
     (`structure.read_receptor` çıktısı) verilirse yeniden yüklenmez (tarama kipi). `features`: aday öznitelik
-    kaydı (`kite2.engine.features`; yalnız `rescore="chemplp_flip"`; seçim ve `poses.sdf` değişmez)."""
+    kaydı (`kite2.engine.features`; yalnız `rescore="chemplp_flip"` ya da `"learned"`; seçim ve `poses.sdf`
+    değişmez)."""
     from kite2.engine import base, crop, driver, fastload, featurize, filters, inputs as inp, kabsch, rank
     from kite2.engine import refine, rerank, sampler, structure, writer
     from kite2.engine.config import config_sha
@@ -72,10 +73,14 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
               "config_sha": config_sha(cfg), "boltz_source_sha256": _sha256(base.SOURCE_JSON),
               "inputs": {k: str(v) for k, v in asdict(inputs).items()}}
     try:
-        if features and cfg.rescore != "chemplp_flip":
-            raise EngineError("E_CONFIG: öznitelik kaydı yalnız rescore=chemplp_flip ile")
+        if features and cfg.rescore not in ("chemplp_flip", "learned"):
+            raise EngineError("E_CONFIG: öznitelik kaydı yalnız rescore=chemplp_flip ya da learned ile")
         base.verify_boltz_base()
         lap("verify_base")
+        if cfg.rescore == "learned":  # model tahminden önce doğrulanır (SHA256, sütunlar; önbellekli)
+            from kite2.engine import ranker
+            bundle = ranker.load_bundle(cfg.ranker_model, cfg.ranker_sha256)
+            lap("load_ranker")
         if model is None:
             driver.require_cuda()
             model = fastload.load_fast(settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
@@ -155,11 +160,22 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         keys = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_plddt", "fixed_x0_rmsd",
                 "pocket_ca_rmsd")
         meta = lambda s: {k: samples[s][k] for k in keys if k in samples[s]}  # noqa: E731
-        if cfg.rescore == "chemplp_flip":
+        if cfg.rescore in ("chemplp_flip", "learned"):
             rec_atoms = rec_atoms if rec_atoms is not None else refine.receptor_atoms(inputs.receptor_pdb)
             keep_pool = [] if features else None
+            choose = None
+            if cfg.rescore == "learned":  # Plan 4: aynı havuz, seçimi öğrenilmiş sıralayıcı yapar
+                from kite2.engine import features as fz
+                metrics, trunk = fz.sample_metrics(out, feats.query_tokens), fz.trunk_summary(out, feats.query_tokens)
+
+                def choose(pool):
+                    t = time.perf_counter()
+                    rows = fz.candidate_rows(pool, samples, metrics, {s: poses[s] for s in valid}, rec_atoms, box)
+                    i, p = ranker.choose(bundle, rows, trunk)
+                    return i, {"kind": bundle["kind"], "sha256": cfg.ranker_sha256, "p": p,
+                               "s": round(time.perf_counter() - t, 4)}
             reranked, result["rescore"] = rerank.chemplp_flip(kt.query_mol, inputs, [(s, poses[s]) for s in ranked],
-                                                              rec_atoms, keep_pool=keep_pool)
+                                                              rec_atoms, keep_pool=keep_pool, choose=choose)
             lap("rescore")
             out_poses = [(m, {"KITE2_SAMPLE": s, "KITE2_SCORE": p["KITE2_CHEMPLP"], **p, **meta(s)})
                          for s, m, p in reranked]
