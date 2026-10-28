@@ -1,0 +1,31 @@
+{
+ "n_requested": 20,
+ "n_written": 15,
+ "n_skipped": 5,
+ "n_fail": 0,
+ "bytes_per_case": {
+  "mean": 23812008,
+  "max": 33814406,
+  "total": 357180122
+ },
+ "seconds_per_case": {
+  "mean": 1.908,
+  "median": 1.801
+ },
+ "keys": [
+  "s_inputs",
+  "s_trunk",
+  "z_trunk"
+ ],
+ "build_seed": 20261101,
+ "config": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2/configs/kite2_v1.json",
+ "config_sha256": "df3ab4586dcb2960b0cb87a54aa0e5efa9bfea7fad3f02dbf23a5b42e936ada8",
+ "failures": [],
+ "env": {
+  "script_sha256": "284c4f34f7c2043dc81dd2dd286c6973c266966650104f87d614b066b8cf0647",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "seconds": 28.6
+ }
+}

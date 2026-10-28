@@ -1,0 +1,52 @@
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Failed to get GPU information from pynvml: Not Supported. Using default values for NVIDIA GeForce RTX 4070 Laptop GPU.
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/cuequivariance_ops_torch/triangle_attention.py:623: UserWarning: Generic kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warn_eager_only(
+GPU information: NVIDIA RTX A6000, 8, 6, 45, 84, 300, 2100
+10gs: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+13gs: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+16pk: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a0q: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a0t: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a4g: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a4m: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a4q: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a50: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a5v: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a85: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a86: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a8i: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1a9u: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1add: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1adl: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1af2: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1af6: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1agm: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+1agw: saklanan birebir True, rel_pos birebir True, koşullama azami fark 0.000e+00, karşılaştırılan tensör 5
+{"n": 20, "n_bad": 0, "bad": []}
+VERIFY_EXIT=0
