@@ -166,3 +166,82 @@ def test_check_frame_accepts_contact_rejects_shifted_and_overlapping():
 
 def test_grad_clip_and_frame_thresholds_are_documented_constants():
     assert ft.GRAD_CLIP == 10.0 and ft.FRAME_MIN < ft.FRAME_MAX
+
+
+def _toy(seed):
+    """Küçük eğitim düzeni: aynı nesne türleri (AdamW, AF3 zamanlayıcı, EMA, numpy RNG, torch üreteci)."""
+    import numpy as np
+    from boltz.model.optim.scheduler import AlphaFoldLRScheduler
+    torch.manual_seed(seed)
+    lin = torch.nn.Linear(4, 3)
+    named = [(f"structure_module.{n}", p) for n, p in lin.named_parameters()]
+    params = [p for _, p in named]
+    opt = torch.optim.AdamW(params, lr=1e-2, betas=(0.9, 0.95), weight_decay=0.003)
+    sched = AlphaFoldLRScheduler(opt, base_lr=0.0, max_lr=1e-2, warmup_no_steps=3, start_decay_after_n_steps=4,
+                                 decay_every_n_steps=2, decay_factor=0.5)
+    return dict(lin=lin, named=named, params=params, opt=opt, sched=sched, ema=ft.EMA(params, decay=0.9),
+                rng=np.random.default_rng(seed + 1), gen=torch.Generator().manual_seed(seed + 2))
+
+
+def _run(t, k, order):
+    for _ in range(k):
+        if not order:
+            order.extend(int(i) for i in t["rng"].permutation(5))
+        x = torch.randn(2, 4, generator=t["gen"]) + order.pop()
+        loss = t["lin"](x).pow(2).mean()
+        t["opt"].zero_grad()
+        loss.backward()
+        t["opt"].step()
+        t["sched"].step()
+        t["ema"].update(t["params"])
+
+
+def _ckpt_kw(t):
+    return {k: t[k] for k in ("named", "opt", "sched", "ema", "rng", "gen")}
+
+
+def test_checkpoint_resume_equals_uninterrupted_run(tmp_path):
+    """A3: 5 adım, kontrol noktası, başka başlangıçla yeni nesneler, devam 3 adım == kesintisiz 8 adım."""
+    sig = ft.run_signature(formulation="T1", seed=1, init=Path("x"))
+    a, order_a = _toy(0), []
+    _run(a, 8, order_a)
+    b, order_b = _toy(0), []
+    _run(b, 5, order_b)
+    p = tmp_path / "ckpt" / "last.pt"
+    ft.save_checkpoint(p, step=5, order=order_b, bad_ids={"3g3m"}, log=[{"step": 5}], signature=sig,
+                       resumed_at=[], **_ckpt_kw(b))
+    assert p.exists() and not p.with_suffix(".tmp").exists(), "atomik yazım"
+    c = _toy(99)  # farklı ağırlık ve RNG: hepsini kontrol noktası belirlemeli
+    st = ft.load_checkpoint(p, signature=sig, **_ckpt_kw(c))
+    assert st["step"] == 5 and st["bad_ids"] == {"3g3m"} and st["order"] == order_b and st["log"] == [{"step": 5}]
+    _run(c, 3, st["order"])
+    for (_, pa), (_, pc) in zip(a["named"], c["named"]):
+        assert torch.equal(pa, pc)
+    for sa, sc in zip(a["ema"].shadow, c["ema"].shadow):
+        assert torch.equal(sa, sc)
+    assert a["ema"].step == c["ema"].step == 8
+    assert a["opt"].param_groups[0]["lr"] == c["opt"].param_groups[0]["lr"]
+    assert st["order"] == order_a
+
+
+def test_checkpoint_rejects_changed_signature(tmp_path):
+    t = _toy(0)
+    p = tmp_path / "last.pt"
+    ft.save_checkpoint(p, step=1, order=[], bad_ids=set(), log=[], resumed_at=[],
+                       signature=ft.run_signature(formulation="T1", lr=1e-3), **_ckpt_kw(t))
+    with pytest.raises(SystemExit, match="E_RESUME: imza"):
+        ft.load_checkpoint(p, signature=ft.run_signature(formulation="T2", lr=1e-3), **_ckpt_kw(_toy(0)))
+    u = _toy(0)
+    u["ema"] = None
+    with pytest.raises(SystemExit, match="E_RESUME: EMA"):
+        ft.load_checkpoint(p, signature=ft.run_signature(formulation="T1", lr=1e-3), **_ckpt_kw(u))
+
+
+def test_stop_request_signal_and_deadline():
+    import signal as sg
+    s = ft.StopRequest(None)
+    assert s.reason() is None
+    s(sg.SIGTERM, None)
+    assert "SIGTERM" in s.reason()
+    assert ft.StopRequest(1e-9).reason() == "süre sınırı"
+    assert ft.EXIT_REQUEUE == 75

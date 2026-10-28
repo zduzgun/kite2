@@ -32,13 +32,22 @@ ligand ile reseptör arasındaki uzaklığı denetler; tutarsızsa kompleks atla
 
   ft_train.py --ids IDS --cases CASES --cache CACHE --targets targets.npz --out ARTIFACT --work WORK
 Çıktı: `--out` (küçük: rapor, günlük), `--work` altında `weights/` (2 GB; `fastload` biçimi).
+
+KONTROL NOKTASI VE DEVAM (MN5'te SLURM süre sınırı ve kesinti için): `--ckpt-every N` her N adımda
+`WORK/ckpt/last.pt` yazar (eğitilen parametreler, AdamW, zamanlayıcı, EMA, adım, karıştırma sırası, numpy ve
+torch RNG durumları, günlük; yaklaşık 4,5 GB, atomik yazım). SIGTERM ya da SIGUSR1 (SLURM `--signal`) ve
+`--max-minutes` aşımı: kontrol noktası yazılır, çıkış kodu 75 (yeniden kuyruğa alınabilir). `--resume` varsa
+oradan sürer; imza (formülasyon, çokluk, lr, ısınma, tohum, EMA, kimlik listesi, hedefler, başlangıç
+ağırlığı) değişmişse reddeder. Kontrol noktası yoksa `--resume` baştan başlar (SLURM betiği hep verebilir).
 """
 import argparse
 import hashlib
 import json
 import math
+import os
 import platform
 import shutil
+import signal
 import sys
 import time
 from pathlib import Path
@@ -56,6 +65,8 @@ DEFAULT_SEED = 20261201
 GRAD_CLIP = 10.0  # SOURCE_GAP 6: kaynaktan doğrulanmadı
 FRAME_MIN = 1.0  # Å: ligand-reseptör en küçük uzaklığı bunun altındaysa çarpışma, çerçeve yanlış
 FRAME_MAX = 6.0  # Å: üstündeyse ligand reseptörden kopuk, çerçeve yanlış
+CKPT_VERSION = 1
+EXIT_REQUEUE = 75  # EX_TEMPFAIL: kontrol noktası yazıldı, iş yarım; aynı komut `--resume` ile sürer
 
 
 class FrameError(RuntimeError):
@@ -230,6 +241,83 @@ class Batcher:
                           frame_dist=round(inp["frame_dist"], 3))
 
 
+def run_signature(**kw) -> dict:
+    """Devamda değişmemesi gereken ayarlar. `--steps` imzada değildir: aynı koşu uzatılabilir."""
+    return {k: (str(v) if isinstance(v, Path) else v) for k, v in sorted(kw.items())}
+
+
+def save_checkpoint(path: Path, *, step: int, named, opt, sched, ema, rng, gen, order, bad_ids, log,
+                    signature: dict, resumed_at: list) -> int:
+    """Eğitim durumunun tamamı; önce geçici dosyaya, sonra atomik yeniden adlandırma (yarım dosya kalmaz)."""
+    state = dict(version=CKPT_VERSION, step=step, signature=signature, resumed_at=list(resumed_at),
+                 params={n: p.detach().to("cpu") for n, p in named},
+                 opt=opt.state_dict(), sched=sched.state_dict(),
+                 ema=None if ema is None else dict(step=ema.step, shadow=[s.to("cpu") for s in ema.shadow]),
+                 np_rng=rng.bit_generator.state, gen=gen.get_state(), order=[int(i) for i in order],
+                 bad_ids=sorted(bad_ids), log=log, torch_cpu=torch.get_rng_state(),
+                 torch_cuda=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    torch.save(state, tmp)
+    os.replace(tmp, path)
+    return path.stat().st_size
+
+
+def load_checkpoint(path: Path, *, named, opt, sched, ema, rng, gen, signature: dict) -> dict:
+    """Durumu yerinde geri yükler; adım, sıra, atlanan kimlikler, günlük ve devam geçmişini döndürür."""
+    st = torch.load(path, map_location="cpu", weights_only=False)
+    if st.get("version") != CKPT_VERSION:
+        raise SystemExit(f"E_RESUME: kontrol noktası sürümü {st.get('version')} != {CKPT_VERSION}")
+    if st["signature"] != signature:
+        diff = {k: (st["signature"].get(k), signature.get(k)) for k in set(st["signature"]) | set(signature)
+                if st["signature"].get(k) != signature.get(k)}
+        raise SystemExit(f"E_RESUME: imza farklı (kayıtlı, şimdiki): {diff}")
+    if sorted(st["params"]) != sorted(n for n, _ in named):
+        raise SystemExit("E_RESUME: parametre adları farklı")
+    if (ema is None) != (st["ema"] is None):
+        raise SystemExit("E_RESUME: EMA durumu farklı")
+    with torch.no_grad():
+        for n, p in named:
+            p.copy_(st["params"][n].to(p))
+        if ema is not None:
+            ema.step = st["ema"]["step"]
+            for s, v in zip(ema.shadow, st["ema"]["shadow"]):
+                s.copy_(v.to(s))
+    opt.load_state_dict(st["opt"])  # durum parametrenin aygıtına taşınır
+    sched.load_state_dict(st["sched"])
+    rng.bit_generator.state = st["np_rng"]
+    gen.set_state(st["gen"])
+    torch.set_rng_state(st["torch_cpu"])
+    if st["torch_cuda"] is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(st["torch_cuda"])
+    return dict(step=st["step"], order=list(st["order"]), bad_ids=set(st["bad_ids"]), log=list(st["log"]),
+                resumed_at=list(st["resumed_at"]))
+
+
+def write_log(out: Path, log: list) -> None:
+    with (out / "train_log.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+        for r in log:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+class StopRequest:
+    """SIGTERM/SIGUSR1 ya da süre sınırı: döngü adım sonunda kontrol noktası yazıp çıkar."""
+
+    def __init__(self, max_minutes: float | None = None):
+        self.signal = None
+        self.deadline = time.monotonic() + max_minutes * 60 if max_minutes else None
+
+    def __call__(self, signum, frame):
+        self.signal = signum
+
+    def reason(self) -> str | None:
+        if self.signal is not None:
+            return f"sinyal {signal.Signals(self.signal).name}"
+        if self.deadline is not None and time.monotonic() >= self.deadline:
+            return "süre sınırı"
+        return None
+
+
 def save_weights(model, out: Path, src_cache: Path) -> dict:
     """`fastload` biçiminde ağırlık önbelleği: state_dict.pt, hparams.pt, receipt.json (SHA256 ve boyut)."""
     out.mkdir(parents=True, exist_ok=True)
@@ -271,11 +359,14 @@ def main(argv=None) -> int:
     ap.add_argument("--no-ema", action="store_true", help="EMA yerine ham ağırlıklar (yalnız sağlama koşuları)")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--log-every", type=int, default=10)
+    ap.add_argument("--ckpt-every", type=int, default=0, help="her N adımda WORK/ckpt/last.pt (0: yalnız durdurmada)")
+    ap.add_argument("--resume", action="store_true", help="WORK/ckpt/last.pt varsa oradan sür")
+    ap.add_argument("--max-minutes", type=float, default=None, help="aşılınca kontrol noktası ve çıkış 75")
     ap.add_argument("--mol-dir", default=str(Path.home() / "kite2_wsl/cache/boltz/mols"))
     a = ap.parse_args(argv)
 
     out, work = Path(a.out), Path(a.work)
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=a.resume)
     work.mkdir(parents=True, exist_ok=True)
     cfg = load_config(CONFIG)
     mol_dir = Path(a.mol_dir)
@@ -320,6 +411,31 @@ def main(argv=None) -> int:
           f"lr {lr}, ısınma {warmup}, çokluk {a.multiplicity}, kırpma {GRAD_CLIP}", flush=True)
     done = 0
     bad_ids = set()  # çerçeve denetimini geçemeyen kompleksler: bir kez sayılır, sonra atlanır
+    ckpt = work / "ckpt" / "last.pt"
+    signature = run_signature(formulation=a.formulation, multiplicity=a.multiplicity, lr=lr, warmup=warmup,
+                              seed=a.seed, ema=ema is not None, init=src_cache,
+                              ids_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
+                              targets_sha256=sha256_file(a.targets))
+    resumed_at = []
+    if a.resume and ckpt.exists():
+        st = load_checkpoint(ckpt, named=named, opt=opt, sched=sched, ema=ema, rng=rng, gen=gen,
+                             signature=signature)
+        done, order, bad_ids, log, resumed_at = st["step"], st["order"], st["bad_ids"], st["log"], st["resumed_at"]
+        resumed_at.append(done)
+        print(f"devam: {ckpt} adım {done}", flush=True)
+    elif a.resume:
+        print(f"devam: kontrol noktası yok ({ckpt}), baştan", flush=True)
+    stop = StopRequest(a.max_minutes)
+    for s in (signal.SIGTERM, signal.SIGUSR1):
+        signal.signal(s, stop)
+
+    def checkpoint(step: int) -> None:
+        nbytes = save_checkpoint(ckpt, step=step, named=named, opt=opt, sched=sched, ema=ema, rng=rng, gen=gen,
+                                 order=order, bad_ids=bad_ids, log=log, signature=signature,
+                                 resumed_at=resumed_at)
+        write_log(out, log)
+        print(f"kontrol noktası: adım {step}, {nbytes / 1e9:.2f} GB", flush=True)
+
     while done < a.steps:
         if not order:
             order = list(rng.permutation(len(ids)))
@@ -356,7 +472,15 @@ def main(argv=None) -> int:
         if not math.isfinite(rec["loss"]):
             print(f"DUR: kayip sonlu degil (adim {done})", flush=True)
             break
+        why = stop.reason()
+        if why or (a.ckpt_every and done % a.ckpt_every == 0 and done < a.steps):
+            checkpoint(done)
+        if why:
+            print(f"DUR: {why}; adım {done}/{a.steps}, devam için aynı komut --resume ile", flush=True)
+            return EXIT_REQUEUE
 
+    if a.ckpt_every:  # EMA ağırlıklara yazılmadan önce: koşu daha sonra --steps artırılıp sürdürülebilir
+        checkpoint(done)
     if ema is not None:
         ema.copy_to(params)
     model.eval()
@@ -368,7 +492,8 @@ def main(argv=None) -> int:
                   trainable_params=n_param, lr=lr, warmup=warmup, grad_clip=GRAD_CLIP,
                   loss=dict(first_k_median=float(np.median(losses[:k])) if losses else None,
                             last_k_median=float(np.median(losses[-k:])) if losses else None, k=k),
-                  n_oom=sum(1 for r in log if r.get("oom")),
+                  n_oom=sum(1 for r in log if r.get("oom")), resumed_at=resumed_at,
+                  checkpoint=dict(path=str(ckpt), every=a.ckpt_every) if a.ckpt_every else None,
                   n_frame_error=len(bad_ids), frame_error_ids=sorted(bad_ids)[:50],
                   weights=dict(dir=str(work / "weights"),
                                state_dict_sha256=receipt["files"]["state_dict.pt"]["sha256"]),
@@ -379,9 +504,7 @@ def main(argv=None) -> int:
                            torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
                            seconds=round(time.perf_counter() - t0, 1)))
     (out / "train_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
-    with (out / "train_log.jsonl").open("w", encoding="utf-8", newline="\n") as f:
-        for r in log:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    write_log(out, log)
     print(json.dumps({k2: report[k2] for k2 in ("formulation", "steps_done", "loss", "n_oom", "n_frame_error",
                                                 "weights")}, ensure_ascii=False))
     return 0
