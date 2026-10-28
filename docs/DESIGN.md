@@ -23,7 +23,7 @@ Hedefler (v1):
 - Tarama kipi: hedef başına hazırlık bir kez, ligandlar toplu; verimi raporlanır.
 - Önceden kayıtlı, sızıntı katmanlı, yeniden üretilebilir değerlendirme; mevcut BENCH_F rakip satırlarıyla eşleşik karşılaştırma, rakipler yeniden koşulmadan.
 
-Hedef dışı (v1): Boltz-2 ağırlıklarının yeniden eğitimi ya da ince ayarı (gerekirse v2, yalnız 01.06.2023 öncesi veriyle, örneğin `../PDBbind v2020.R1`); esnek reseptör; apo ya da çapraz docking; cep bulma; afinite tahmini; kovalent docking; grafik arayüz.
+Hedef dışı (v1): Boltz-2 ağırlıklarının yeniden eğitimi; esnek reseptör; apo ya da çapraz docking; cep bulma; afinite tahmini; kovalent docking; grafik arayüz.
 
 Anti-hedefler (teknik olarak çalışsa bile başarısızlık sayılır):
 - Ayarların nihai kümede yapılması ya da nihai küme sonucuna bakılarak bir şeyin değiştirilmesi.
@@ -68,7 +68,7 @@ Değişenler:
 ## 5. Yöntem
 
 Kararlaştırılan:
-- Taban: Boltz-2, sabit sürüm ve commit; ağırlıklar değiştirilmeden. Tek öğrenilmiş bileşen F2c aday havuzundan seçim yapan poz sıralayıcısıdır (ADR-K2-11, Plan 4).
+- Taban: Boltz-2, sabit sürüm ve commit. Ağırlıklar v1'de değiştirilmedi; ADR-K2-15 (Plan 5) ile difüzyon modülü, yalnız 01.06.2023 öncesi yayımlanmış ve BENCH_F'in 1512 vakasına karşı sızıntı süzgecinden geçmiş komplekslerle, sabit reseptör koşulunda ince ayarlanabilir (gövde, güven ve afinite modülleri donuk; `weights_cache` ve `weights_sha256` boşken v1 ile aynı). Aday havuzu ve seçim ADR-K2-8 sınırları içindedir (`rescore = chemplp_flip`). ADR-K2-11'in öngördüğü öğrenilmiş poz sıralayıcısı dev diliminde F2c'yi geçmediği için motora bağlanmadı (Plan 4 kapandı, 28.10.2026).
 - Girdiler: rakiplerle aynı dosyalar: `docking_girdileri/receptor.pdbqt` ve hazırlanmış reseptör (`reseptor_hazirlanmis.pdb`), `box.json`, `query.sdf` (ligand kimyası ve stereo buradan; SMILES buradan türetilir). Kristal ligand (`kristal_ligand.sdf`) yalnız değerlendirmede kullanılır.
 - Bilinen reseptör: protein atomları difüzyon boyunca hazırlanmış reseptörün koordinatlarında sabit tutulur (inpainting); yalnız ligand üretilir. Çıktı pozu hazırlanmış reseptörün koordinat çerçevesindedir; hizalama yapılmaz.
 - Protein dışı bileşenler (benim kararım; rakiplerle aynı girdi ilkesi): hazırlanmış reseptördeki su dışı HETATM bileşenleri (metal iyonları, kofaktörler, glikanlar) kırpma bölgesine düşüyorsa modele kendi CCD kodlarıyla ayrı varlıklar olarak verilir ve koordinatları proteinle birlikte sabit tutulur. Hazırlanmış reseptörde su yoktur (ADR-R04-1). CCD karşılığı bulunamayan bileşen görev hatası değildir; dışarıda bırakılır ve sayısı raporlanır.

@@ -1,6 +1,6 @@
 # KITE2 Plan 5: sabit reseptör koşulunda difüzyon ince ayarı ve adım damıtma (MareNostrum 5)
 
-Tarih: 28.10.2026. Durum: TASLAK. İskelet 28.10.2026'da kullanıcı tarafından uygun bulundu ("iskelet uygun"); bu tam metin onay bekliyor. Onayla ADR-K2-15 eklenir ve DESIGN bölüm 2 ile 5 (ince ayarın hedef dışı olması, "ağırlıklar değiştirilmeden") güncellenir.
+Tarih: 28.10.2026. Durum: ONAYLANDI 28.10.2026 (kullanıcı: "iskelet uygun"; "evet, onaylıyorum, eşiklerle başla"), ADR-K2-15. K2 eşikleri koşudan önce dondurulmuştur ve sonuca bakılarak değiştirilmez. DESIGN bölüm 2 ile 5 ADR-K2-15 ile güncellendi.
 Dayanak: `kite2_v1` dev kapısı (`artifacts/20261022T065252Z_dev_gate_kite2_v1`: 331/684 = Vina 331/684, beraberlik, `pass_exact` false; ortanca süre 26,5 s), Plan 4'ün olumsuz sonucu (`docs/STATE.md`, 28.10.2026), ADR-K2-2 (eğitim verisi yalnız 01.06.2023 öncesi), ADR-K2-9 (MN5), ADR-K2-10 (dev bakışları ve nihai küme).
 
 ## Neden
@@ -100,7 +100,7 @@ GPP: veri hazırlığı, önbellek ve CPU işleri en çok 2.000 çekirdek-saat (
 ## Kullanıcı kararları
 
 - K1 (karar, 28.10.2026, "iskelet uygun"): gövde donuk, yalnız difüzyon modülü eğitilir; pilot geçmezse plan durur ve kullanıcıyla konuşulur; ince ayar turları en çok üç. (Üç madde iskeletle birlikte açıkça sorulmuştu.)
-- K2 (önerilen, onayınızla dondurulur): pilot eşiği F2c'ye +6 vaka; tur ilerleme eşiği +3 vaka; damıtma toleransı en çok 3 vaka geri ve süre en az %25 düşük; dev bakış üst sınırı 12. Gerekçe: 228 vakada eşleşik fark GA yarı genişliği yaklaşık ±5 puandır (Plan 4 karşılaştırması); bu eşikler istatistiksel kanıt değil, harcamanın devamı için asgari işaretlerdir.
+- K2 (KARAR 28.10.2026, "evet, onaylıyorum, eşiklerle başla"; donduruldu, sonuca bakılarak değiştirilmez): pilot eşiği F2c'ye +6 vaka (≥ 117, eşitlik geçmez); tur ilerleme eşiği +3 vaka; damıtma toleransı en çok 3 vaka geri ve süre en az %25 düşük; dev bakış üst sınırı 12. Gerekçe: 228 vakada eşleşik fark GA yarı genişliği yaklaşık ±5 puandır (Plan 4 karşılaştırması); bu eşikler istatistiksel kanıt değil, harcamanın devamı için asgari işaretlerdir.
 - K3 (açık soru): 01.06.2023 sonrası yayımlanmış, BENCH_F'te olmayan ve sızıntı süzgecini geçen PDB yapıları eğitime alınsın mı? Taban modelin görmediği tek veri bu olabilir ve Plan 4 dersinin en doğrudan yanıtıdır; ama ADR-K2-2 kuralını değiştirir ve yeni sızıntı denetimi ister. Bu plan varsayılan olarak almaz; pilot olumsuz çıkarsa ayrıca sorulur.
 - K4 (açık soru): nihai kümenin koşulacağı ortam (dizüstü ya da MN5); Görev 6 geçerse sunulacak nihai küme planında karara bağlanır.
 
