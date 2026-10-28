@@ -1,0 +1,27 @@
+{
+ "n_total": 10161,
+ "n_train": 9626,
+ "n_val": 535,
+ "val_fraction_actual": 0.05265,
+ "n_groups_total": 1021,
+ "n_groups_train": 974,
+ "n_groups_val": 47,
+ "rule": {
+  "unit": "group",
+  "salt": "KITE2-FT-VAL-20261128:",
+  "val_fraction": 0.05,
+  "order": "sha256(salt + grup) artan; doğrulama sayısı hedefe ulaşana ya da ilk kez aşana kadar grup alınır"
+ },
+ "inputs": {
+  "groups": "artifacts/20261027T152935Z_train_groups/groups.tsv",
+  "groups_sha256": "be49406d03bfb1c287b5fc0b69f709aabe36289d1e0c5fc4831dba8744125fa6"
+ },
+ "outputs": {
+  "train_ids_sha256": "4055789a69f86a165b3b3ffe415088dce97efb1a43c4238a63bd4ed8aacd85f0",
+  "val_ids_sha256": "3abd65cef441838e7a8b18619c8ff686da27cda00ac57438dac6730be50e81fb"
+ },
+ "env": {
+  "script_sha256": "765fa6ed94f7434079d49281aa4a66a0ddd598937767978e33e102ebca1c886d",
+  "python": "3.11.17"
+ }
+}

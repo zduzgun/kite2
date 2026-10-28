@@ -1,0 +1,440 @@
+{
+ "n_requested": 10161,
+ "n_ok": 9908,
+ "n_fail": 253,
+ "n_truncated_sym": 103,
+ "max_sym_stored": 64,
+ "sym": {
+  "median": 2,
+  "p90": 12,
+  "max": 64,
+  "frac_single": 0.2859
+ },
+ "atoms": {
+  "median": 27,
+  "max": 58
+ },
+ "identity_order_frac": 0.9729,
+ "build_seed": 20261101,
+ "inputs": {
+  "ids": "artifacts/20261028T122236Z_ft_data/all_ids.txt",
+  "ids_sha256": "43f31a0959417135ba9253ab1ca5d4562e39f33540913d049c429faf4a8c925a",
+  "cases": "/home/zekeriya/kite2_wsl/work/20261022T134919Z_train_prep/cases",
+  "mol_dir": "/home/zekeriya/kite2_wsl/cache/boltz/mols"
+ },
+ "outputs": {
+  "targets_npz": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28",
+  "bytes": 3243081
+ },
+ "failures": [
+  {
+   "id": "1a4k",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1a4w",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1bcu",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1bhx",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1bju",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c1r",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c1u",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c1v",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c4u",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c4v",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c5n",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1c5q",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1d6w",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1d9i",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ent",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ets",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ett",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ezq",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1f0r",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1f0s",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1f0t",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1f0u",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1f8e",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1g30",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1g32",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1g36",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ghv",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ghw",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ghy",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ghz",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1gi7",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1gj4",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1gj5",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1k21",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1k22",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ktt",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1lpg",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1lpk",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1lpz",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1mu6",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1mu8",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1mue",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1nfw",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1nzq",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1o0d",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1o2g",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1o5g",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1oyq",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1oyt",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  },
+  {
+   "id": "1ppc",
+   "err": "EngineError: E_RES_NUMBERING: artmayan kalıntı numarası"
+  }
+ ],
+ "truncated": [
+  {
+   "id": "1bma",
+   "n_sym_all": 96
+  },
+  {
+   "id": "1eld",
+   "n_sym_all": 144
+  },
+  {
+   "id": "1ele",
+   "n_sym_all": 144
+  },
+  {
+   "id": "1hos",
+   "n_sym_all": 128
+  },
+  {
+   "id": "1idb",
+   "n_sym_all": 96
+  },
+  {
+   "id": "1kav",
+   "n_sym_all": 128
+  },
+  {
+   "id": "1nq7",
+   "n_sym_all": 72
+  },
+  {
+   "id": "1rne",
+   "n_sym_all": 96
+  },
+  {
+   "id": "1zpa",
+   "n_sym_all": 192
+  },
+  {
+   "id": "2agv",
+   "n_sym_all": 72
+  },
+  {
+   "id": "2aqu",
+   "n_sym_all": 144
+  },
+  {
+   "id": "2cne",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2cng",
+   "n_sym_all": 144
+  },
+  {
+   "id": "2fm0",
+   "n_sym_all": 288
+  },
+  {
+   "id": "2fm5",
+   "n_sym_all": 288
+  },
+  {
+   "id": "2g0h",
+   "n_sym_all": 288
+  },
+  {
+   "id": "2gv7",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2ha6",
+   "n_sym_all": 72
+  },
+  {
+   "id": "2hh5",
+   "n_sym_all": 96
+  },
+  {
+   "id": "2hhn",
+   "n_sym_all": 96
+  },
+  {
+   "id": "2hvc",
+   "n_sym_all": 432
+  },
+  {
+   "id": "2o4k",
+   "n_sym_all": 144
+  },
+  {
+   "id": "2pqz",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2pwc",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2pwr",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2r38",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2r3t",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2r3w",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2r43",
+   "n_sym_all": 128
+  },
+  {
+   "id": "2veu",
+   "n_sym_all": 96
+  },
+  {
+   "id": "2vev",
+   "n_sym_all": 96
+  },
+  {
+   "id": "2xye",
+   "n_sym_all": 288
+  },
+  {
+   "id": "2xyf",
+   "n_sym_all": 144
+  },
+  {
+   "id": "2yj9",
+   "n_sym_all": 96
+  },
+  {
+   "id": "2yjb",
+   "n_sym_all": 96
+  },
+  {
+   "id": "3b8z",
+   "n_sym_all": 96
+  },
+  {
+   "id": "3bgb",
+   "n_sym_all": 128
+  },
+  {
+   "id": "3bgc",
+   "n_sym_all": 128
+  },
+  {
+   "id": "3bqn",
+   "n_sym_all": 72
+  },
+  {
+   "id": "3c2u",
+   "n_sym_all": 72
+  },
+  {
+   "id": "3ckt",
+   "n_sym_all": 128
+  },
+  {
+   "id": "3cs7",
+   "n_sym_all": 96
+  },
+  {
+   "id": "3d91",
+   "n_sym_all": 96
+  },
+  {
+   "id": "3e2m",
+   "n_sym_all": 72
+  },
+  {
+   "id": "3ekw",
+   "n_sym_all": 144
+  },
+  {
+   "id": "3eky",
+   "n_sym_all": 144
+  },
+  {
+   "id": "3el1",
+   "n_sym_all": 144
+  },
+  {
+   "id": "3el9",
+   "n_sym_all": 144
+  },
+  {
+   "id": "3fal",
+   "n_sym_all": 144
+  },
+  {
+   "id": "3g8o",
+   "n_sym_all": 72
+  }
+ ],
+ "env": {
+  "script_sha256": "765fa6ed94f7434079d49281aa4a66a0ddd598937767978e33e102ebca1c886d",
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "seconds": 1146.6
+ }
+}
