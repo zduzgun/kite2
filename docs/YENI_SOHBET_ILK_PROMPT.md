@@ -18,7 +18,7 @@ KITE2 projesinde (D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE2) Plan
 Sonra durumu varsaymadan doğrula: git status -sb, git log --oneline -5, git remote -v (uzak github.com/zduzgun/kite2, özel; main ile origin/main eşit olmalı) ve testler (tests/engine, -m "not gpu": 126 geçmeli).
 
 Bana en çok 10 satırlık bir durum özeti ver: Plan 5 nerede, donmuş eşikler, dev bakış sayacı, sıradaki iş. Ardından DEVIR_PLAN5.md bölüm 5, "A" listesindeki sırayla ilerle:
-A1. kite-judge deposundaki 7 itilmemiş commit için bana sor (evet/hayır).
+A1. (YAPILDI, atla) kite-judge deposundaki 7 commit onayımla itildi; yeniden sorma. Ayrıntı DEVIR bölüm 6.
 A2. 9.908 vakanın tamamında çerçeve taraması; kristal ligandı sabit reseptör atomlarıyla çakışan vakaları (örneğin 3g3m, 4x68) eğitim ve doğrulama listesinden çıkar.
 A3. ft_train.py'ye kontrol noktası ve devam (resume).
 A4. T2 formülasyonu için kısa sağlama.
@@ -40,5 +40,5 @@ Kurallar (ayrıntı AGENTS.md ve DEVIR bölüm 7):
 ## Kullanım notları
 
 - İlk yanıtta modelin yaptığı doğrulamanın çıktısına bakın: `main` ile `origin/main` eşit değilse ya da test sayısı 126'dan azsa devam etmeden nedenini sorun.
-- A1 (kite-judge) kararı sizindir: o depo KITE1 makalesinin sürüm deposudur, 7 commit makale revizyonudur (ADR-K2-14 kapsamında, depo özel). K3 (2023 sonrası PDB yapılarının eğitime alınması) önbellek üretiminden önce, K4 (nihai küme koşu ortamı) nihai küme öncesinde karara bağlanmalıdır; model gerektiğinde sorar.
+- A1 (kite-judge) 28.10.2026'da onayınızla tamamlandı: 7 commit makale revizyonuydu, itildi, depo özel kaldı (ADR-K2-14 kapsamı). K3 (2023 sonrası PDB yapılarının eğitime alınması) önbellek üretiminden önce, K4 (nihai küme koşu ortamı) nihai küme öncesinde karara bağlanmalıdır; model gerektiğinde sorar.
 - Bu dosya ve `docs/DEVIR_PLAN5.md` iş ilerledikçe eskir; güncel durum her zaman `docs/STATE.md` son bölümleridir.

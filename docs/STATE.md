@@ -736,3 +736,10 @@ En yeni kayıt en üsttedir.
 - Komut ve sonuç: `gh repo create zduzgun/kite2 --private --source=. --remote=origin --push` (çıkış 0). Doğrulama: yerel HEAD = `origin/main` = 57b1b7f; GitHub API `private: true`; uzakta 138 commit; `git status` izleme eşit. `yayin/` izlenmiyor ve itilmedi (bana ait değil).
 - Açık: `kite-judge` (KITE1 makalesinin özel deposu) yerelde `origin/main`'in 7 commit önünde; bu istek yalnız KITE2 içindi, itme için kullanıcıya sorulacak. K3 ve K4 kararları bekliyor.
 - Sıradaki: `docs/DEVIR_PLAN5.md` bölüm 5, A listesi (A1 kite-judge sorusu, A2 tam çerçeve taraması, A3 kontrol noktası ve devam, A4 T2 sağlama, A5 normal yol duman testi, A6 pilot protokol dondurma, A7 ölçekleme, A8 MN5 aktarım betiği).
+
+## 28.10.2026: kite-judge deposuna 7 commit itildi (kullanıcı onayı: "evet iste")
+
+- Karar: KITE2 itmesinin ardından açık kalan soruya kullanıcı "evet iste" dedi. Kapsam yalnız `zduzgun/kite-judge` (KITE1 makalesinin özel sürüm deposu, ADR-K2-14); depo özel kaldı, herkese açılmadı.
+- İtme öncesi denetim (salt okuma, `artifacts/20261025T130822Z_kite_judge_github/push_klon`): çalışma ağacı temiz; `git fetch` sonrası uzakla ayrışma yok (0 geride, 7 önde); depo `PRIVATE`; 7 commit'in tümü kullanıcının kendi kimliğiyle. İtilecek fark 34 dosya, +8.888/-22. ADR-K2-14'ün dışarıda bıraktığı kategoriler yok (model ağırlığı, TRUBA betiği, LIPDock/RMSDpred, büyük arşiv); eklenen satırlarda sır ve parola deseni yok; ağaç 21,3 MiB, 5 MiB üstü dosya yok. İşaretlenen 5 `.gz` dosyası görev düzeyi sonuç tablolarıdır (en büyüğü 1 MB, 4.187 skor TSV'si ve günlükler; yapı ya da poz yok) ve uzakta aynı türden dosyalar zaten vardı (`task_level/*.jsonl.gz`).
+- Komut ve sonuç: `git push origin main` (düz itme, çıkış 0): `d1d3403..dc74f8a`. Doğrulama: yerel HEAD = `origin/main` = dc74f8a; ayrışma 0/0; GitHub API `visibility = private`, `pushed_at` 2026-10-28 17:40 UTC.
+- Sıradaki: `docs/DEVIR_PLAN5.md` bölüm 5, A listesi; A1 (kite-judge) tamamlandı, A2'den başlanır.

@@ -120,7 +120,7 @@ EZBERLEME testidir, genelleme kanıtı değildir, hiçbir Plan 5 kapısında say
 ## 5. Yapılacaklar (öncelik sırasıyla)
 
 A. Hemen, MN5 beklemeden (dizüstü)
-1. **Push**: KITE2 için yapıldı (bölüm 6). Sırada: `kite-judge`'daki 7 commit için kullanıcıya sor (bölüm 6, "Açık kalan"); bundan sonra her görevin commit'lerinden sonra `git push origin main`.
+1. **Push**: KITE2 için ve `kite-judge`'daki 7 commit için YAPILDI (bölüm 6). Bundan sonra her görevin commit'lerinden sonra `git push origin main` (KITE2); `kite-judge`'da yeni commit olursa kullanıcıya sor.
 2. **Tam çerçeve taraması.** 9.908 vakanın hepsinde hedef ligand ile sabit reseptör arasındaki en küçük uzaklığı hesapla,
    [1,0 6,0] Å dışındakileri çıkar (`train_ids_ok2.txt`, `val_ids_ok2.txt`, makbuzlu). Hızlı yol: `structure.build_target` ile
    `kt.known_coords[kt.known_mask]` ve hedef (yaklaşık 0,1 s/vaka); tam öznitelik yolu (`ft_cache.py check-targets --n 9908`)
@@ -147,12 +147,12 @@ B. 16.11.2026 ve sonrası (MN5 hesabı açılınca)
 5. Geçerse Görev 4 (en çok 3 tur), Görev 5 (damıtma), Görev 6 (dev kapısı, `pass_exact`), Görev 7 (ablasyonlar); `docs/PLAN5_FINETUNE.md`.
 
 C. Kullanıcı kararı bekleyenler
-- `kite-judge` deposundaki 7 commit'in itilmesi (bölüm 6). K3: 01.06.2023 sonrası yayımlanmış, BENCH_F'te olmayan PDB yapıları eğitime alınsın mı (varsayılan hayır; ADR gerekir).
+- K3: 01.06.2023 sonrası yayımlanmış, BENCH_F'te olmayan PDB yapıları eğitime alınsın mı (varsayılan hayır; ADR gerekir).
   K4: nihai küme koşu ortamı (dizüstü ya da MN5).
 
 D. Başka işler (KITE2 dışı, kullanıcı tetikler; unutma)
-- KITE1 JCIM gönderim günü: Zenodo "Publish" (kullanıcı), DOI doğrulama, `kite-judge` deposunu herkese açık yapma ve commit'lerin push'u
-  (onayla), kapak mektubunda `[DATE]`, ACS yükleme (kullanıcı). Türkçe taslağın geri çevirisi (`sozluk.md`).
+- KITE1 JCIM gönderim günü: Zenodo "Publish" (kullanıcı), DOI doğrulama, `kite-judge` deposunu herkese açık yapma
+  (onayla; 28.10.2026'da 7 commit zaten itildi, depo hâlâ özel), kapak mektubunda `[DATE]`, ACS yükleme (kullanıcı). Türkçe taslağın geri çevirisi (`sozluk.md`).
 - `KITE2/yayin/` izlenmeyen klasördür, benim oluşturduğum değil: dokunma.
 
 ## 6. Push: karar verildi ve uygulandı (ADR-K2-16)
@@ -164,7 +164,7 @@ Kullanıcı kararı (28.10.2026): "github da kite2 reposu açalım. oraya pushla
 - İlk itme öncesi denetim temizdi (ADR-K2-16 madde 3): geçmişte ikili dosya yok, en büyük nesne 3,8 MB, sır deseni yok, commit kimliği yalnız kullanıcının kendisi.
 - Sonuç (28.10.2026, 17:24 UTC): depo oluşturuldu (`gh repo create zduzgun/kite2 --private --source=. --remote=origin --push`) ve `main` itildi. Doğrulama: yerel HEAD = `origin/main` = 57b1b7f, GitHub API `private: true`, uzakta 138 commit, `git status` izleme eşit (`main...origin/main`). Bu belgenin ve STATE devir kaydının commit'i ikinci itmeyle gitti.
 - Kural: her plan görevinin commit'lerinden sonra `git push origin main` (düz itme; `--force` ve geçmiş yeniden yazma yok). Depoyu herkese açık yapmak, ikinci uzak depo eklemek ve ağırlık itmek ayrı kullanıcı kararı ve ADR ister.
-- Açık kalan: `kite-judge` (KITE1 makalesinin özel GitHub deposu) yerelde `origin/main`'in 7 commit önünde (90be585, 93589ae, 16ae959, 094f761, 8114473, c9768e0, dc74f8a; 34 dosya, +8.888/-22; son itme 26.10.2026). Bu istek yalnız KITE2 içindi; kite-judge itmesi için kullanıcıya ayrıca sorulur (ADR-K2-14 kapsamında, depo özel). Yerel klon: `artifacts/20261025T130822Z_kite_judge_github/push_klon`.
+- `kite-judge` (KITE1 makalesinin özel GitHub deposu): kullanıcı onayıyla ("evet iste", 28.10.2026) 7 commit itildi (`d1d3403..dc74f8a`: 90be585, 93589ae, 16ae959, 094f761, 8114473, c9768e0, dc74f8a; 34 dosya, +8.888/-22). İtme öncesi denetim: uzakla ayrışma yok (0 geride, 7 önde), depo ÖZEL, yasaklı kategori (ağırlık, TRUBA betiği, LIPDock/RMSDpred, büyük arşiv) yok, sır deseni yok; 5 küçük `.gz` dosyası görev düzeyi sonuç tablosu (en büyüğü 1 MB, 4.187 skor TSV'si; yapı ya da poz yok) ve uzakta benzerleri zaten var. Doğrulama: yerel HEAD = `origin/main` = dc74f8a, `pushed_at` 2026-10-28 17:40 UTC, görünürlük `private`. Yerel klon: `artifacts/20261025T130822Z_kite_judge_github/push_klon`. Bundan sonraki kite-judge itmeleri için kullanıcıya yine sorulur; depoyu herkese açmak gönderim günü adımıdır (kullanıcı onayıyla).
 
 ## 7. Kalıcı kurallar (özet; ayrıntı AGENTS.md ve hafızada)
 
