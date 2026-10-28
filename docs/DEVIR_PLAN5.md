@@ -26,9 +26,10 @@ yani neyin tetiklediği bilinmiyor.
 | Plan 4 (öğrenilmiş sıralayıcı) | Olumsuz kapandı: dev'de F2c 111, L1 97, L2 97, Boltz öznitelikleri çıkarılmış P1 95 (228 vaka). Eğitim CV'de +9 puan, dev'e taşınmadı. Motor `kite2_v1` kaldı; `rescore="learned"` kodu duruyor, kullanılmıyor |
 | Plan 5 (difüzyon ince ayarı + damıtma) | ONAYLANDI (ADR-K2-15, 28.10.2026). Eşikler donduruldu (aşağıda). Dev bakış sayacı **0 / 12** |
 | Görev 0, 1, 2 | Tamam (dizüstünde). Görev 2'de eğitim çerçevesi hatası bulundu ve düzeltildi (bölüm 4.1) |
-| Görev 3 (MN5 pilot) | MN5 hesabı bekleniyor |
+| A listesi (A1 ile A8) | TAMAM (28.10.2026 akşam, ikinci sohbet; ayrıntı STATE). Eğitim listeleri `ok2` (9.337 ve 530); kontrol noktası ve devam bit düzeyinde sınandı; dizüstünde `--ema-device cpu` şart (8 GB GPU taşması); pilot protokolü donduruldu (ADR-K2-17, `artifacts/20261028T184340Z_plan5_pilot_freeze`); pilotta DDP yok, 8 bağımsız iş; MN5 aktarım ve tekerlek kilidi yerelde sınandı |
+| Görev 3 (MN5 pilot) | MN5 hesabı bekleniyor (16.11.2026); B listesiyle başlar |
 | MN5 | Proje TURKITE2, 16.11.2026 ile 15.05.2027, ACC 9.500 GPU-saat (190 bin çekirdek-saat) ve GPP 10.000 çekirdek-saat, disk 200/2000/1000 GB. Tablo 28.10'da gönderildi. Dosyalar `../MN5_PROJECT` (başvuru belgeleri `BASVURU/`) |
-| Testler | `tests/engine -m "not gpu"` 126 geçti; GPU: `test_ft_weights.py` 2 geçti |
+| Testler | `tests/engine -m "not gpu"` 142 geçti, `tests/eval` 35 geçti (28.10.2026 akşam); GPU: `test_ft_weights.py` 2 geçti (Görev 2) |
 | Git | `main`; uzak `github.com/zduzgun/kite2` (ÖZEL, ADR-K2-16), düz push. Bugün 21+ commit. Sonuç: bölüm 6 |
 
 Donmuş Plan 5 eşikleri (ADR-K2-15, sonuca bakılarak değiştirilmez): pilot kapısı dev tek tohumda (20261201) başarı ≥ 117
