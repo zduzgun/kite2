@@ -2,7 +2,7 @@
 
 Yeni sohbet buradan sürer. Bu belge, önceki sohbetin (oturum 942b2037) yaptıklarını, bulgularını ve yapılacakları taşır.
 Hafızadaki `kite2-project.md` genel çerçeveyi, `docs/STATE.md` ayrıntılı kronolojiyi, bu belge ise "şimdi nereden devam
-edilir" bilgisini verir. Okuma sırası: `AGENTS.md`, bu belge, `docs/STATE.md` son iki bölüm, `docs/PLAN5_FINETUNE.md`,
+edilir" bilgisini verir. Okuma sırası: `AGENTS.md`, bu belge, `docs/STATE.md` (`## 28.10.2026: Plan 5 Görev 2 tamam` başlığından dosya sonuna), `docs/PLAN5_FINETUNE.md`,
 `docs/decisions/DECISIONS.md` (ADR-K2-15), gerekirse `docs/DESIGN.md` bölüm 9 (Plan 5 sapmaları) ve `docs/BOLTZ_NOTES.md` bölüm 8.
 
 ## 1. Neden yeni sohbet
@@ -14,7 +14,7 @@ yani neyin tetiklediği bilinmiyor.
 - Günlük sistemi kurulu: `node C:/Users/Zekeriya/.claude/refusal-log/refusal_log.js --list` (kancalar `~/.claude/settings.json`
   içinde, `Stop` ve `PostModelSwitch`). Ayrıntı: hafıza `refusal-log.md`.
 - `~/.claude/settings.json` içinde `switchModelsOnFlag: true`: süzgeç işaretleyince oturum kendiliğinden başka modele geçer.
-- Yeni oturumda önce `/model claude-opus-5-5`. Yanıt "stopped by a safety classifier" ile kesilirse geri çekilen içeriği
+- Yeni oturumda önce modeli seçin (Opus 5.5 önerilir: model seçici ya da `/model claude-opus-5-5`). Yanıt "stopped by a safety classifier" ile kesilirse geri çekilen içeriği
   yeniden üretme; daha kısa ve üst düzey yaz, işi küçük adımlara böl, tool çağrılarıyla ilerle.
 - Kalıcı iş (dosya, commit, STATE) kesilen yanıtta kaybolmasın diye her adımdan sonra hemen kaydedilir.
 

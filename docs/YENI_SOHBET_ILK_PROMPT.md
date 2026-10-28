@@ -1,6 +1,6 @@
 # Yeni sohbetin ilk istemi (28.10.2026)
 
-Aşağıdaki bloğu yeni sohbete olduğu gibi yapıştırın. Önerilen model: Opus 5.5 (`/model claude-opus-5-5`).
+Aşağıdaki bloğu yeni sohbete olduğu gibi yapıştırın. Önerilen model: Opus 5.5 (uygulamadaki model seçiciden ya da `/model claude-opus-5-5` ile). Yeni oturumu bu oturumla aynı proje klasöründe açın: hafıza dizini proje yoluna göre seçilir, farklı klasörde açılırsa otomatik hafıza gelmeyebilir (istem ve DEVIR yine de gerekli bilgiyi taşır).
 
 Önceki sohbette güvenlik süzgeci Opus 5.5'i defalarca Opus 5'e düşürdü; yeni sohbette de olabilir. Bu bir iş kaybı değildir: her adım commit'lenir ve GitHub'a itilir, durum `docs/DEVIR_PLAN5.md` ve `docs/STATE.md` içindedir. Düşme günlüğü: `node C:/Users/Zekeriya/.claude/refusal-log/refusal_log.js --list 10`.
 
@@ -12,7 +12,7 @@ KITE2 projesinde (D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE2) Plan
 Önce şunları SIRAYLA ve TAM oku (özetleyip geçme):
 1. AGENTS.md (çalışma kuralları)
 2. docs/DEVIR_PLAN5.md (durum, bulgular, yapılacaklar, açık kararlar, yollar, komutlar)
-3. docs/STATE.md (yalnız son iki bölüm: Plan 5 Görev 2 tamam ve devir kaydı)
+3. docs/STATE.md (yalnız "## 28.10.2026: Plan 5 Görev 2 tamam" başlığından dosyanın sonuna kadar: Görev 2 sonucu, devir kaydı, kite-judge itme kaydı)
 4. docs/PLAN5_FINETUNE.md ve docs/decisions/DECISIONS.md içinden ADR-K2-14, ADR-K2-15, ADR-K2-16
 
 Sonra durumu varsaymadan doğrula: git status -sb, git log --oneline -5, git remote -v (uzak github.com/zduzgun/kite2, özel; main ile origin/main eşit olmalı) ve testler (tests/engine, -m "not gpu": 126 geçmeli).
@@ -29,6 +29,7 @@ A8. tools/mn5/sync_to_mn5.sh ve çevrimdışı tekerlek önbelleği.
 MN5 hesabı 16.11.2026'da açılacak; ondan sonrası "B" listesidir (yoklama, ortam, gövde önbelleği, pilot).
 
 Kurallar (ayrıntı AGENTS.md ve DEVIR bölüm 7):
+- Çalışma klasörü KITE2 (yukarıdaki yol). git ve gh için Windows Git Bash, Python ve GPU işleri için WSL kullan (DEVIR bölüm 4.10 ve 8).
 - Türkçe yaz, em dash kullanma. Her görev sonunda docs/STATE.md'yi güncelle, Türkçe mesajla commit et ve git push origin main yap (düz itme; force yok, depo özel kalır, model ağırlığı itilmez).
 - Genel onayım: iş bitince sormadan sıradaki plan adımına geç. Durma noktaları: donmuş eşikler (sonuca bakıp değiştirme), kilitli holdout, paket kurulumu, silme, dış servis; bir kapı geçilmezse dur ve bana söyle.
 - Dev bakış sayacı 0/12; protokol dondurulmadan hiçbir dev değerlendirmesi yapılmaz. Eğitim MN5'te, bütün dev değerlendirmeleri dizüstünde.
