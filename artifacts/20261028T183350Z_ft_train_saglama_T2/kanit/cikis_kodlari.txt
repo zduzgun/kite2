@@ -1,0 +1,2 @@
+train cikis 0
+eval cikis 0

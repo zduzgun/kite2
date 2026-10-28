@@ -117,7 +117,7 @@ EZBERLEME testidir, genelleme kanıtı değildir, hiçbir Plan 5 kapısında say
   `ft_train.py --no-ema` EMA kopyasını ayırmaz. MN5 H100'de sorun beklenmez.
 - Test tuzakları: `poses.sdf` özellik başlığı `>  <KITE2_CONFIG_SHA>  (1) ` biçimindedir ve ağırlık alanları `config_sha`'yı
   değiştirir (iki yapılandırmanın dosyası bayt eşit olamaz); `artifacts/` `.gitignore`'dadır, kanıt dosyaları `git add -f` ile eklenir.
-- Adım süresi (yaklaşık 3,4 s dizüstünde) içinde CPU öznitelik üretiminin payı ÖLÇÜLMEDİ; Görev 3'te profil çıkarılmalı.
+- Adım süresi dizüstünde çokluk 4 ile 0,9 ile 1,1 s (A3, A4 ölçümü; eski "3,4 s" değeri bellek taşmalı koşulardandı). İçinde CPU öznitelik üretiminin payı: A7 ölçümü.
 
 ## 5. Yapılacaklar (öncelik sırasıyla)
 

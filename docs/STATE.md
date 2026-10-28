@@ -763,3 +763,10 @@ En yeni kayıt en üsttedir.
 - Komutlar: `bash artifacts/20261028T181225Z_ft_resume_sinama/kanit/kosu.sh O W` (çıkış 0), `kosu_sinyal.sh` (çıkış 0), `karsilastir.py` (çıkış 0); ölçüm `artifacts/20261028T181500Z_ema_bellek_olcum/ema_olcum.sh cuda|cpu`.
 - Sınır: MN5'te farklı çekirdeklerle bit eşitliği beklenmez. Kontrol noktası başına 4,4 GB; MN5 scratch'te sorun değil. Dev bakış sayacı: 0.
 - Sıradaki: A4 (T2 sağlaması).
+
+## 28.10.2026: Plan 5 A4 tamam: T2 formülasyonu sağlaması (ezberleme, kapı değil)
+
+- Koşu `artifacts/20261028T183350Z_ft_train_saglama_T2` (`SONUC.md`): T1 sağlamasıyla aynı ayar (4 kompleks, 120 adım, çokluk 4, lr 3e-4, ısınma 20, EMA'sız), formülasyon T2. Eğitim ve değerlendirme çıkışı 0; bellek ve çerçeve hatası 0; adım ortancası 0,86 s, tepe 6.452 MiB. Ağırlık SHA256 765010ae...f0f7 (`~/kite2_wsl/work/20261028T183350Z_ft_train_saglama_T2/weights`).
+- `ft_eval.py --formulation T2`, aynı gürültü (8 örnek), RMS hata Å, σ 0,5 / 2 / 8 / 32: taban 0,351 / 1,024 / 1,981 / 3,621; T1 sağlaması 0,351 / 0,600 / 0,805 / 0,963; T2 sağlaması 0,374 / 0,618 / 0,907 / 1,082. T2 döngüsü öğreniyor (σ 32'de %70 düşüş). σ 0,5'te T2 hafif kötü; tek koşu, yorum yok. Formülasyon seçimi pilotta dondurulmuş kuralla yapılır.
+- Adım süresi: dizüstünde çokluk 4 ile 0,9 ile 1,1 s (devir belgesindeki 3,4 s güncellendi). Görev 2'deki T1 sağlamasının 1.530 s sürmesi açıklanmadı.
+- Dev bakış sayacı: 0. Sıradaki: A5 (normal yol duman testi).

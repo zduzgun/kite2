@@ -1,0 +1,122 @@
+{
+ "args": {
+  "ids": "artifacts/20261028T183350Z_ft_train_saglama_T2/ids4.txt",
+  "cases": "/home/zekeriya/kite2_wsl/work/20261022T134919Z_train_prep/cases",
+  "cache": "/home/zekeriya/kite2_wsl/work/20261028T130000Z_ft_cache_deneme",
+  "targets": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "weights": [
+   "base",
+   "/home/zekeriya/kite2_wsl/work/20261028T163504Z_ft_train_saglama/weights",
+   "/home/zekeriya/kite2_wsl/work/20261028T183350Z_ft_train_saglama_T2/weights"
+  ],
+  "formulation": "T2",
+  "sigmas": "0.5,2.0,8.0,32.0",
+  "n_noise": 8,
+  "seed": 20261201,
+  "limit": null,
+  "mol_dir": "/home/zekeriya/kite2_wsl/cache/boltz/mols",
+  "out": "artifacts/20261028T183350Z_ft_train_saglama_T2/eval_T2_base_T1_T2.json"
+ },
+ "n": 4,
+ "results": {
+  "base": {
+   "by_sigma": {
+    "0.5": {
+     "rmsd_in": 0.8644531965255737,
+     "rmsd_out": 0.3506172299385071,
+     "ratio": 0.40559425950050354,
+     "weighted_loss": 0.4922099709510803,
+     "n": 32
+    },
+    "2.0": {
+     "rmsd_in": 3.425156831741333,
+     "rmsd_out": 1.0235627889633179,
+     "ratio": 0.29883673787117004,
+     "weighted_loss": 0.26601269841194153,
+     "n": 32
+    },
+    "8.0": {
+     "rmsd_in": 14.012714385986328,
+     "rmsd_out": 1.9811851978302002,
+     "ratio": 0.14138482511043549,
+     "weighted_loss": 0.07666200399398804,
+     "n": 32
+    },
+    "32.0": {
+     "rmsd_in": 55.0957145690918,
+     "rmsd_out": 3.6211748123168945,
+     "ratio": 0.0657251626253128,
+     "weighted_loss": 0.06402786821126938,
+     "n": 32
+    }
+   },
+   "skipped": 0
+  },
+  "/home/zekeriya/kite2_wsl/work/20261028T163504Z_ft_train_saglama/weights": {
+   "by_sigma": {
+    "0.5": {
+     "rmsd_in": 0.8644531965255737,
+     "rmsd_out": 0.3507162928581238,
+     "ratio": 0.40570884943008423,
+     "weighted_loss": 0.49248820543289185,
+     "n": 32
+    },
+    "2.0": {
+     "rmsd_in": 3.425156831741333,
+     "rmsd_out": 0.6000036001205444,
+     "ratio": 0.1751755028963089,
+     "weighted_loss": 0.09140734374523163,
+     "n": 32
+    },
+    "8.0": {
+     "rmsd_in": 14.012714385986328,
+     "rmsd_out": 0.8047837615013123,
+     "ratio": 0.057432398200035095,
+     "weighted_loss": 0.012649940326809883,
+     "n": 32
+    },
+    "32.0": {
+     "rmsd_in": 55.0957145690918,
+     "rmsd_out": 0.9634947180747986,
+     "ratio": 0.017487652599811554,
+     "weighted_loss": 0.004532822407782078,
+     "n": 32
+    }
+   },
+   "skipped": 0
+  },
+  "/home/zekeriya/kite2_wsl/work/20261028T183350Z_ft_train_saglama_T2/weights": {
+   "by_sigma": {
+    "0.5": {
+     "rmsd_in": 0.8644531965255737,
+     "rmsd_out": 0.37401166558265686,
+     "ratio": 0.4326569437980652,
+     "weighted_loss": 0.5600853562355042,
+     "n": 32
+    },
+    "2.0": {
+     "rmsd_in": 3.425156831741333,
+     "rmsd_out": 0.6181122064590454,
+     "ratio": 0.18046244978904724,
+     "weighted_loss": 0.0970081090927124,
+     "n": 32
+    },
+    "8.0": {
+     "rmsd_in": 14.012714385986328,
+     "rmsd_out": 0.9073920845985413,
+     "ratio": 0.0647549107670784,
+     "weighted_loss": 0.01608125865459442,
+     "n": 32
+    },
+    "32.0": {
+     "rmsd_in": 55.0957145690918,
+     "rmsd_out": 1.0820618867874146,
+     "ratio": 0.019639674574136734,
+     "weighted_loss": 0.00571708008646965,
+     "n": 32
+    }
+   },
+   "skipped": 0
+  }
+ }
+}
