@@ -1,0 +1,10 @@
+eğitilen parametre 279.6 M, vaka 4, formülasyon T1, lr 0.0003, ısınma 2, çokluk 4, kırpma 10.0
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:1548: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:242: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  check_backward_validity(args)
+adim     1  kayip     0.2300  grad     5.00  lr 1.50e-04  (3 s)
+adim     2  kayip     0.2687  grad     7.66  lr 3.00e-04  (3 s)
+adim     3  kayip     0.4624  grad    11.67  lr 3.00e-04  (4 s)
+{"formulation": "T1", "steps_done": 3, "loss": {"first_k_median": 0.22996407747268677, "last_k_median": 0.46237462759017944, "k": 1}, "n_oom": 0, "n_frame_error": 0, "weights": {"dir": "/home/zekeriya/kite2_wsl/work/20261028T181500Z_ema_bellek_olcum/cpu/weights", "state_dict_sha256": "5f986df84f01d267903ca8cd7fcc0ca43c72def6373c22ef5bc2f0263c69bc0c"}}
+cikis 0

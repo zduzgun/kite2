@@ -84,17 +84,18 @@ def sha256_file(path) -> str:
 class EMA:
     """`boltz/model/optim/ema.py` ile aynı matematik, Lightning'siz."""
 
-    def __init__(self, params, decay: float = 0.999):
+    def __init__(self, params, decay: float = 0.999, device=None):
+        """`device`: gölge kopyanın aygıtı (boşsa parametreninki). 8 GB dizüstü GPU'da "cpu": kopya GPU'ya sığmıyor."""
         self.decay = decay
         self.step = 0
-        self.shadow = [p.detach().clone().float() for p in params]
+        self.shadow = [p.detach().clone().float().to(device or p.device) for p in params]
 
     def update(self, params):
         self.step += 1
         d = min(self.decay, (1 + self.step) / (10 + self.step))
         with torch.no_grad():
             for s, p in zip(self.shadow, params):
-                s.mul_(d).add_(p.detach().float(), alpha=1 - d)
+                s.mul_(d).add_(p.detach().to(s.device, torch.float32), alpha=1 - d)
 
     def copy_to(self, params):
         with torch.no_grad():
@@ -356,7 +357,9 @@ def main(argv=None) -> int:
     ap.add_argument("--multiplicity", type=int, default=4, help="gürültü örneği (kaynak eğitimi 32)")
     ap.add_argument("--lr", type=float, default=None, help="boşsa checkpoint max_lr")
     ap.add_argument("--warmup", type=int, default=None, help="boşsa checkpoint lr_warmup_no_steps")
-    ap.add_argument("--no-ema", action="store_true", help="EMA yerine ham ağırlıklar (yalnız sağlama koşuları)")
+    ap.add_argument("--no-ema", action="store_true", help="EMA yerine ham ağırlıklar (pilot ızgarasının bir ekseni)")
+    ap.add_argument("--ema-device", choices=("cuda", "cpu"), default="cuda",
+                    help="EMA gölge kopyası; dizüstünde cpu (8 GB GPU'da kopya sığmıyor)")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--ckpt-every", type=int, default=0, help="her N adımda WORK/ckpt/last.pt (0: yalnız durdurmada)")
@@ -401,7 +404,7 @@ def main(argv=None) -> int:
                                  decay_every_n_steps=int(ta["lr_decay_every_n_steps"]),
                                  decay_factor=float(ta["lr_decay_factor"]))
     # --no-ema: EMA kopyası (parametre kadar GPU belleği, ~1,1 GB) hiç ayrılmaz; 8 GB dizüstü GPU'da pay açar.
-    ema = None if a.no_ema else EMA(params, decay=float(hp.get("ema_decay", 0.999)))
+    ema = None if a.no_ema else EMA(params, decay=float(hp.get("ema_decay", 0.999)), device=a.ema_device)
     batcher = Batcher(model, cfg, canon, mol_dir, Path(a.cache), targets, a.formulation)
 
     model.train()
@@ -442,6 +445,7 @@ def main(argv=None) -> int:
         pid = ids[int(order.pop())]
         if pid in bad_ids:
             continue
+        t_step = time.perf_counter()
         try:
             loss, info = batcher.step(pid, Path(a.cases), gen, a.multiplicity)
         except FrameError as e:
@@ -464,7 +468,7 @@ def main(argv=None) -> int:
         if ema is not None:
             ema.update(params)
         rec = dict(step=done, id=pid, loss=float(loss.detach()), grad_norm=float(gnorm),
-                   lr=float(opt.param_groups[0]["lr"]), **info)
+                   lr=float(opt.param_groups[0]["lr"]), sec=round(time.perf_counter() - t_step, 3), **info)
         log.append(rec)
         if done % a.log_every == 0 or done == 1:
             print(f"adim {done:5d}  kayip {rec['loss']:10.4f}  grad {rec['grad_norm']:8.2f}  "
@@ -486,10 +490,15 @@ def main(argv=None) -> int:
     model.eval()
     receipt = save_weights(model, work / "weights", src_cache)
     losses = [r["loss"] for r in log if "loss" in r]
+    secs = [r["sec"] for r in log if "sec" in r]
     k = max(1, len(losses) // 5)
     report = dict(formulation=a.formulation, steps_requested=a.steps, steps_done=len(losses),
                   n_cases=len(ids), multiplicity=a.multiplicity, seed=a.seed,
                   trainable_params=n_param, lr=lr, warmup=warmup, grad_clip=GRAD_CLIP,
+                  ema=ema is not None, ema_decay=ema.decay if ema is not None else None,
+                  ema_device=a.ema_device if ema is not None else None,
+                  seconds_per_step=dict(median=float(np.median(secs)), p90=float(np.percentile(secs, 90)),
+                                        n=len(secs)) if secs else None,
                   loss=dict(first_k_median=float(np.median(losses[:k])) if losses else None,
                             last_k_median=float(np.median(losses[-k:])) if losses else None, k=k),
                   n_oom=sum(1 for r in log if r.get("oom")), resumed_at=resumed_at,
@@ -502,6 +511,7 @@ def main(argv=None) -> int:
                               targets_sha256=sha256_file(a.targets)),
                   env=dict(script_sha256=sha256_file(__file__), python=platform.python_version(),
                            torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
+                           gpu_peak_mib=round(torch.cuda.max_memory_allocated() / 2 ** 20),
                            seconds=round(time.perf_counter() - t0, 1)))
     (out / "train_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     write_log(out, log)

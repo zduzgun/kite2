@@ -245,3 +245,14 @@ def test_stop_request_signal_and_deadline():
     assert "SIGTERM" in s.reason()
     assert ft.StopRequest(1e-9).reason() == "süre sınırı"
     assert ft.EXIT_REQUEUE == 75
+
+
+def test_ema_shadow_device_is_configurable():
+    p = [torch.nn.Parameter(torch.ones(3))]
+    e = ft.EMA(p, decay=0.5, device="cpu")
+    assert e.shadow[0].device.type == "cpu" and e.shadow[0].dtype == torch.float32
+    with torch.no_grad():
+        p[0].fill_(3.0)
+    e.update(p)
+    d = min(0.5, 2 / 11)
+    assert torch.allclose(e.shadow[0], torch.full((3,), d * 1.0 + (1 - d) * 3.0))
