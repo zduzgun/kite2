@@ -10,9 +10,9 @@ Eğitim betiği reseptör koordinatlarını `batch["coords"]`'tan aldı. Öznite
 yani aynı yapı başka bir konumda. Hedef ligand (kristal, reseptör çerçevesinde) bu çerçevede reseptörden 11 ile
 65 Å uzakta kalıyor. Doğru çerçevede (`fixed_coords`) en yakın ligand-reseptör uzaklığı 2,55 ile 2,80 Å.
 Koşu bu yüzden ligandı reseptörden kopuk bir düzenle eğitti. Kanıt: `ft_cerceve_denetimi.py` çıktısı
-(`artifacts/20261028T1xxxxZ_ft_train_saglama/`) ve `docs/STATE.md`.
+(`artifacts/20261028T163504Z_ft_train_saglama/`; çerçeve denetimi için `docs/BOLTZ_NOTES.md` ve `docs/DESIGN.md` bölüm 9) ve `docs/STATE.md`.
 
-Belirti, yani koşu sırasında görülmesi gereken ipucu: küçük sigmada (0,23 Å) ağırlıksız hata (0,87 Å) gürültünün
+Belirti, yani koşu sırasında görülmesi gereken ipucu: küçük sigmada (0,23 Å) ağırlıksız hata (yaklaşık 0,87 Å; kayıp bölü EDM ağırlığından türetilmiş tahmin) gürültünün
 kendisinden (yaklaşık 0,40 Å) büyüktü; taban modelle doğru çerçevede ölçülen hata gürültünün altındadır.
 
 ## Düzeltme

@@ -111,7 +111,7 @@ def test_weights_cache_wiring_does_not_change_output(tmp_path):
             if skip:
                 skip = False
                 continue
-            if ln.strip() == "> <KITE2_CONFIG_SHA>":
+            if ln.startswith(">") and "<KITE2_CONFIG_SHA>" in ln:  # RDKit biçimi: ">  <AD>  (1) "
                 skip = True
                 continue
             out.append(ln)

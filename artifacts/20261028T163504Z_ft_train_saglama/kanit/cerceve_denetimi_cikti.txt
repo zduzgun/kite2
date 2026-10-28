@@ -1,0 +1,35 @@
+
+== 10gs: sabit atom 1554, ligand 33
+   sabit atomlarda |fixed_coords - batch['coords']|: azami 22.9189, ortalama 15.3730 A
+   aralarindaki en iyi katı hizalama RMSD'si: 0.0000 A
+   batch['coords'] ligand atomlari (cikarimda): ilk 2 [[-16.989999771118164, -6.210000038146973, -22.920000076293945], [-16.989999771118164, -6.210000038146973, -22.920000076293945]]
+   hedef ligand -> reseptor (cerceve: fixed_coords    ) en yakin uzaklik: min   2.66  ortanca   3.56  maks   5.14 A
+   hedef ligand -> reseptor (cerceve: batch['coords'] ) en yakin uzaklik: min   6.64  ortanca  11.75  maks  15.49 A
+
+== 13gs: sabit atom 1500, ligand 28
+   sabit atomlarda |fixed_coords - batch['coords']|: azami 22.5388, ortalama 13.8134 A
+   aralarindaki en iyi katı hizalama RMSD'si: 0.0000 A
+   batch['coords'] ligand atomlari (cikarimda): ilk 2 [[-16.700000762939453, -2.200000047683716, -22.540000915527344], [-16.700000762939453, -2.200000047683716, -22.540000915527344]]
+   hedef ligand -> reseptor (cerceve: fixed_coords    ) en yakin uzaklik: min   2.80  ortanca   3.61  maks   4.29 A
+   hedef ligand -> reseptor (cerceve: batch['coords'] ) en yakin uzaklik: min   4.47  ortanca   8.76  maks  12.89 A
+
+== 16pk: sabit atom 1487, ligand 39
+   sabit atomlarda |fixed_coords - batch['coords']|: azami 44.4183, ortalama 20.9642 A
+   aralarindaki en iyi katı hizalama RMSD'si: 0.0001 A
+   batch['coords'] ligand atomlari (cikarimda): ilk 2 [[14.479999542236328, -44.41999816894531, -3.990000009536743], [14.479999542236328, -44.41999816894531, -3.990000009536743]]
+   hedef ligand -> reseptor (cerceve: fixed_coords    ) en yakin uzaklik: min   2.58  ortanca   3.76  maks   5.32 A
+   hedef ligand -> reseptor (cerceve: batch['coords'] ) en yakin uzaklik: min  14.39  ortanca  22.73  maks  32.68 A
+
+== 1a0q: sabit atom 1594, ligand 23
+   sabit atomlarda |fixed_coords - batch['coords']|: azami 50.9507, ortalama 28.9596 A
+   aralarindaki en iyi katı hizalama RMSD'si: 0.0000 A
+   batch['coords'] ligand atomlari (cikarimda): ilk 2 [[-16.049999237060547, -19.8799991607666, -50.95000076293945], [-16.049999237060547, -19.8799991607666, -50.95000076293945]]
+   hedef ligand -> reseptor (cerceve: fixed_coords    ) en yakin uzaklik: min   2.69  ortanca   3.56  maks   4.59 A
+   hedef ligand -> reseptor (cerceve: batch['coords'] ) en yakin uzaklik: min  37.66  ortanca  41.36  maks  46.50 A
+
+== 1af6: sabit atom 1524, ligand 23
+   sabit atomlarda |fixed_coords - batch['coords']|: azami 81.5841, ortalama 43.4810 A
+   aralarindaki en iyi katı hizalama RMSD'si: 0.0000 A
+   batch['coords'] ligand atomlari (cikarimda): ilk 2 [[-9.479999542236328, -39.380001068115234, -81.58000183105469], [-9.479999542236328, -39.380001068115234, -81.58000183105469]]
+   hedef ligand -> reseptor (cerceve: fixed_coords    ) en yakin uzaklik: min   2.55  ortanca   3.60  maks   5.66 A
+   hedef ligand -> reseptor (cerceve: batch['coords'] ) en yakin uzaklik: min  60.99  ortanca  64.53  maks  67.82 A
