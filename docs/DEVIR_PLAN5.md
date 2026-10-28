@@ -128,11 +128,11 @@ A. Hemen, MN5 beklemeden (dizüstü)
    [1,0 6,0] Å dışındakileri çıkar (`train_ids_ok2.txt`, `val_ids_ok2.txt`, makbuzlu). Hızlı yol: `structure.build_target` ile
    `kt.known_coords[kt.known_mask]` ve hedef (yaklaşık 0,1 s/vaka); tam öznitelik yolu (`ft_cache.py check-targets --n 9908`)
    saatler sürer.
-3. **Kontrol noktası ve devam (resume).** `ft_train.py` periyodik ağırlık, iyileştirici durumu, EMA, adım ve RNG yazmıyor.
+3. **Kontrol noktası ve devam (resume).** YAPILDI (A3, STATE). Önceki tanım: `ft_train.py` periyodik ağırlık, iyileştirici durumu, EMA, adım ve RNG yazmıyor.
    MN5'te SLURM süre sınırı ve kesinti için şart; `--resume` ekle ve test et.
-4. **T2 formülasyonu** için kısa sağlama (aynı 4 kompleks; `--formulation T2`, `ft_eval.py --formulation T2`).
-5. **Normal yolun duman testi**: EMA açık ve ısınma/öğrenme hızı varsayılanlarıyla kısa koşu (ağırlıkların sağlıklı yazıldığı).
-6. **Pilot protokolünü dondur** (`protocol_freeze.json`): eşikler ADR-K2-15'te; yazılacak olanlar küçük ızgara (en çok 4 ayar:
+4. **T2 formülasyonu** için kısa sağlama YAPILDI (A4, STATE). Önceki tanım: (aynı 4 kompleks; `--formulation T2`, `ft_eval.py --formulation T2`).
+5. **Normal yolun duman testi**: YAPILDI (A5, STATE). Önceki tanım: EMA açık ve ısınma/öğrenme hızı varsayılanlarıyla kısa koşu (ağırlıkların sağlıklı yazıldığı).
+6. **Pilot protokolünü dondur**: YAPILDI (A6, ADR-K2-17, `artifacts/20261028T184340Z_plan5_pilot_freeze`). Önceki tanım: eşikler ADR-K2-15'te; yazılacak olanlar küçük ızgara (en çok 4 ayar:
    öğrenme hızı, EMA), T1 ve T2, seçim kuralı, dev bakış sayacı, dev değerlendirme akışı (dizüstünde `tools/kite2_run.py` ile
    `configs/kite2_v2.json` taslağı: `kite2_v1` artı `weights_cache` ve `weights_sha256`).
 7. **DDP / ölçekleme.** İlk pilot tek GPU ile başlayabilir; 1 ile 4 düğüm ölçeklemesi Görev 3'te ölçülür, gerekirse `torchrun` desteği.
