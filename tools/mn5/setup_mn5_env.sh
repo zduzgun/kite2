@@ -61,7 +61,15 @@ grep -v -i -E '^(torch==|nvidia-|cuda-|cuequivariance)' "$FREEZE_LAPTOP" > "$CON
 PIP_ARGS=()
 [ "$OFFLINE" = "1" ] && PIP_ARGS+=(--offline --find-links "$MN5ROOT/wheels" --no-index)
 
-if [ ! -x "$PY" ]; then
+if [ ! -x "$PY" ] && [ "$OFFLINE" = "1" ]; then
+  # Çevrimdışı (A8, tools/mn5/build_wheelhouse.sh): Python taşınabilir kurulumu ve kilitlenmiş paket listesi önbellekten.
+  echo "[2/5] cevrimdisi: Python $PYVER ve $MN5ROOT/wheels/requirements.txt"
+  PYTAR="$MN5ROOT/wheels/cpython-$PYVER-linux-x86_64-gnu.tar.gz"
+  [ -f "$PYTAR" ] || { echo "HATA: $PYTAR yok (build_wheelhouse.sh uretir)"; exit 3; }
+  [ -d "$UV_PYTHON_INSTALL_DIR/cpython-$PYVER-linux-x86_64-gnu" ] || tar -xzf "$PYTAR" -C "$UV_PYTHON_INSTALL_DIR"
+  "$UV" venv --offline --python "$UV_PYTHON_INSTALL_DIR/cpython-$PYVER-linux-x86_64-gnu/bin/python3" "$ENVROOT/boltz_venv"
+  "$UV" pip install --python "$PY" "${PIP_ARGS[@]}" -r "$MN5ROOT/wheels/requirements.txt"
+elif [ ! -x "$PY" ]; then
   echo "[2/5] Python $PYVER, boltz_venv, torch $TORCH"
   "$UV" python install "$PYVER"
   "$UV" venv --python "$PYVER" "$ENVROOT/boltz_venv"
