@@ -458,6 +458,9 @@ def main(argv=None) -> int:
         except torch.cuda.OutOfMemoryError:
             torch.cuda.empty_cache()
             log.append(dict(step=done + 1, id=pid, oom=True))
+            n_oom = sum(1 for r in log if r.get("oom"))
+            if n_oom > max(20, a.steps // 10):  # her adım taşıyorsa döngü sonsuza dek dönmesin
+                raise SystemExit(f"DUR: bellek hatası çok sık ({n_oom}); çokluğu düşürün")
             continue
         done += 1
         opt.zero_grad(set_to_none=True)
@@ -512,6 +515,7 @@ def main(argv=None) -> int:
                   env=dict(script_sha256=sha256_file(__file__), python=platform.python_version(),
                            torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
                            gpu_peak_mib=round(torch.cuda.max_memory_allocated() / 2 ** 20),
+                           use_kernels=fc.use_kernels(cfg),
                            seconds=round(time.perf_counter() - t0, 1)))
     (out / "train_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     write_log(out, log)

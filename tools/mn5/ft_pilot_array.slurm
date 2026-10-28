@@ -7,11 +7,11 @@
 # SLURM ayrıca bitişten 10 dk önce SIGUSR1 gönderir (--signal). 75 ile çıkan görev kendini yeniden kuyruğa alır ve
 # --resume ile sürer (kontrol noktası yoksa baştan). İmza değişmişse ft_train.py devamı reddeder.
 #
-#   sbatch --array=0-7 --export=ALL,FREEZE=...,STEPS=...,RUN=... tools/mn5/ft_pilot_array.slurm
+#   sbatch -A HESAP -q QOS --array=0-7 --export=ALL,MN5ROOT=...,FREEZE=...,STEPS=...,RUN=...,CACHE=...,CASES=... \
+#     tools/mn5/ft_pilot_array.slurm
+# Hesap, QOS ve bölüm gönderim komutunda verilir (dosyada sabit değil; aynı dosya TRUBA provasında da koşar).
 #
 #SBATCH --job-name=kite2_pilot
-#SBATCH --account=CHANGE_ME
-#SBATCH --qos=CHANGE_ME
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gres=gpu:1

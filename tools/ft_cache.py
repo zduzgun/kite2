@@ -30,6 +30,7 @@ karşılaştırılır (Plan 5 Görev 1 eşdeğerlik denetimi). Fark varsa çık�
 import argparse
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
@@ -137,12 +138,18 @@ def cache_path(root: Path, pid: str) -> Path:
     return root / pid[:2] / f"{pid}.pt"
 
 
+def use_kernels(cfg) -> bool:
+    """`KITE2_NO_KERNELS=1`: cuEquivariance çekirdekleri kapalı (TRUBA ve CUDA 12 derlemesi; Plan 4'teki
+    `kite2_v1_nokernels.json` ile aynı sapma). Öznitelik ve kırpma ayarları değişmez."""
+    return bool(cfg.use_kernels) and os.environ.get("KITE2_NO_KERNELS") != "1"
+
+
 def load_model(cfg, cache_dir=None):
     """Boltz-2 modeli; `cache_dir` verilirse o ağırlık önbelleği (ince ayarlı ağırlık)."""
     from kite2.engine import driver, fastload
     driver.require_cuda()
     return fastload.load_fast(cache_dir=Path(cache_dir) if cache_dir else fastload.CACHE_DIR,
-                              settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
+                              settings=cfg.inference_settings(), use_kernels=use_kernels(cfg))
 
 
 def cmd_build(a) -> int:
@@ -192,6 +199,7 @@ def cmd_build(a) -> int:
                seconds_per_case=dict(mean=round(float(np.mean(secs)), 3) if secs else 0,
                                      median=round(float(np.median(secs)), 3) if secs else 0),
                keys=list(KEYS), build_seed=BUILD_SEED, config=str(CONFIG), config_sha256=sha256_file(CONFIG),
+               use_kernels=use_kernels(cfg),
                failures=fails[:50],
                env=dict(script_sha256=sha256_file(__file__), python=platform.python_version(),
                         torch=torch.__version__, gpu=torch.cuda.get_device_name(0),
@@ -336,6 +344,67 @@ def cmd_check_targets(a) -> int:
     return 0 if not bad else 3
 
 
+# Plan 5 B3 çapraz denetim ölçütü (28.10.2026, TRUBA provasından ve MN5 önbelleğinden ÖNCE yazıldı; sonuca bakılarak
+# değiştirilmez). Farklı donanım ve çekirdekte bayt eşitliği beklenmez; ölçü aşağı akış etkisidir: dizüstünde aynı
+# ağırlık, aynı kompleksler ve aynı gürültüyle `ft_eval.py` atom başına RMS hatası, iki önbellekle. Her sigmada bağıl
+# fark en çok CROSS_SIGMA_REL_TOL. Asıl karşılaştırma aynı çekirdek ayarındadır (TRUBA ve CUDA 12: dizüstü çekirdeksiz
+# önbellekle; MN5 CUDA 13 çekirdekli: dizüstü çekirdekli önbellekle). Tensör farkları yalnız betimleyicidir.
+CROSS_SIGMA_REL_TOL = 0.05
+
+
+def tensor_diff(a: dict, b: dict) -> dict:
+    """İki önbellek kaydı arasında tensör başına bağıl L2 fark ve azami mutlak fark (betimleyici)."""
+    out = {}
+    for k in KEYS:
+        x, y = a[k].float(), b[k].float()
+        if x.shape != y.shape:
+            out[k] = dict(shape_mismatch=[list(x.shape), list(y.shape)])
+            continue
+        d = x - y
+        out[k] = dict(rel_l2=float(d.norm() / x.norm().clamp(min=1e-12)), max_abs=float(d.abs().max()))
+    return out
+
+
+def eval_agreement(ea: dict, eb: dict, tol: float = CROSS_SIGMA_REL_TOL) -> dict:
+    """İki `ft_eval.py` çıktısı (aynı ağırlık, aynı gürültü, farklı önbellek): sigma başına bağıl hata farkı ve karar.
+    Bağımsız değişkenler (kimlikler hariç önbellek), kompleks sayısı ve atlanan kompleks de denetlenir."""
+    keys = ("ids", "targets", "formulation", "sigmas", "n_noise", "seed", "limit", "weights")
+    same_args = {k: ea["args"].get(k) == eb["args"].get(k) for k in keys}
+    w = ea["args"]["weights"][0]
+    ra, rb = ea["results"][w]["by_sigma"], eb["results"][w]["by_sigma"]
+    rel = {s: abs(rb[s]["rmsd_out"] - ra[s]["rmsd_out"]) / ra[s]["rmsd_out"] for s in ra}
+    skipped = (ea["results"][w]["skipped"], eb["results"][w]["skipped"])
+    ok = all(same_args.values()) and ea["n"] == eb["n"] and skipped == (0, 0) and set(ra) == set(rb)
+    return dict(rel_diff=rel, tol=tol, same_args=same_args, n=(ea["n"], eb["n"]), skipped=skipped,
+                passes=bool(ok and all(v <= tol for v in rel.values())))
+
+
+def cmd_compare(a) -> int:
+    """B3 çapraz denetimi: iki önbellek klasörü (tensörler, betimleyici) ve isteğe bağlı iki `ft_eval.py` çıktısı
+    (karar, `CROSS_SIGMA_REL_TOL`)."""
+    ids = [i for i in Path(a.ids).read_text(encoding="utf-8").split()
+           if cache_path(Path(a.a), i).exists() and cache_path(Path(a.b), i).exists()]
+    rows = {}
+    for pid in ids:
+        ta = torch.load(cache_path(Path(a.a), pid), map_location="cpu", weights_only=True)
+        tb = torch.load(cache_path(Path(a.b), pid), map_location="cpu", weights_only=True)
+        rows[pid] = tensor_diff(ta, tb)
+    summary = {k: dict(rel_l2_median=float(np.median([r[k]["rel_l2"] for r in rows.values() if "rel_l2" in r[k]])),
+                       rel_l2_max=float(np.max([r[k]["rel_l2"] for r in rows.values() if "rel_l2" in r[k]])))
+               for k in KEYS} if rows else {}
+    rep = dict(a=str(a.a), b=str(a.b), n_common=len(ids), tensors=summary, rows=rows)
+    if a.eval_a and a.eval_b:
+        ea = json.loads(Path(a.eval_a).read_text(encoding="utf-8"))
+        eb = json.loads(Path(a.eval_b).read_text(encoding="utf-8"))
+        rep["eval"] = eval_agreement(ea, eb)
+        rep["eval"]["files"] = [str(a.eval_a), str(a.eval_b)]
+    rep["script_sha256"] = sha256_file(__file__)
+    print(json.dumps({k: rep[k] for k in rep if k != "rows"}, indent=1, ensure_ascii=False))
+    if a.out:
+        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
+    return 0 if rep.get("eval", {}).get("passes", True) else 3
+
+
 def receptor_contact(rec: np.ndarray, target: np.ndarray) -> dict:
     """Hedef ligand ile sabit reseptör atomları arasındaki en küçük uzaklık. `rec`: (n_rec, 3), `target`:
     (n_sym, n_lig, 3). Simetri eşleşmeleri aynı kristal koordinatların permütasyonudur; tekil satırlar alınır.
@@ -441,6 +510,13 @@ def cmd_frame_scan(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    cp = sub.add_parser("compare")
+    cp.add_argument("--a", required=True, help="başvuru önbelleği (dizüstü)")
+    cp.add_argument("--b", required=True, help="denetlenen önbellek (TRUBA ya da MN5)")
+    cp.add_argument("--ids", required=True)
+    cp.add_argument("--eval-a", default=None, help="ft_eval.py --cache A çıktısı")
+    cp.add_argument("--eval-b", default=None, help="ft_eval.py --cache B çıktısı (aynı ağırlık ve gürültü)")
+    cp.add_argument("--out", default=None)
     fs = sub.add_parser("frame-scan")
     fs.add_argument("--targets", required=True)
     fs.add_argument("--cases", required=True)
@@ -471,6 +547,8 @@ def main(argv=None) -> int:
         else:
             p.add_argument("--cache", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "compare":
+        return cmd_compare(a)
     if a.cmd == "frame-scan":
         return cmd_frame_scan(a)
     if a.cmd == "check-targets":

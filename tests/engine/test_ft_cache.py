@@ -92,3 +92,33 @@ def test_receptor_contact_flags_overlap_and_detached_ligand():
     assert not r["ok"] and r["frame_dist"] == 0.0 and r["n_overlap"] == 3
     r = fc.receptor_contact(rec, tg + 40.0)
     assert not r["ok"] and r["frame_dist"] > 6.0
+
+
+def test_cross_check_tolerance_is_pre_registered():
+    assert fc.CROSS_SIGMA_REL_TOL == 0.05
+
+
+def test_tensor_diff_relative_and_shape_mismatch():
+    import torch
+    a = {k: torch.ones(1, 4, 3) for k in fc.KEYS}
+    b = {k: torch.ones(1, 4, 3) * 1.1 for k in fc.KEYS}
+    d = fc.tensor_diff(a, b)
+    assert all(abs(d[k]["rel_l2"] - 0.1) < 1e-5 for k in fc.KEYS)
+    b["z_trunk"] = torch.ones(1, 5, 3)
+    assert "shape_mismatch" in fc.tensor_diff(a, b)["z_trunk"]
+
+
+def _ev(outs, n=20, skipped=0, **args):
+    a = {"ids": "ids.txt", "targets": "t.npz", "formulation": "T1", "sigmas": "0.5,2.0", "n_noise": 8,
+         "seed": 20261201, "limit": None, "weights": ["base"], "cache": "X"}
+    a.update(args)
+    return {"args": a, "n": n, "results": {"base": {"skipped": skipped, "by_sigma": {
+        "0.5": {"rmsd_out": outs[0]}, "2.0": {"rmsd_out": outs[1]}}}}}
+
+
+def test_eval_agreement_decision():
+    assert fc.eval_agreement(_ev([0.35, 1.00]), _ev([0.36, 1.04], cache="Y"))["passes"]
+    assert not fc.eval_agreement(_ev([0.35, 1.00]), _ev([0.35, 1.06]))["passes"], "%6 fark geçmez"
+    assert not fc.eval_agreement(_ev([0.35, 1.00]), _ev([0.35, 1.00], n_noise=4))["passes"], "farklı gürültü"
+    assert not fc.eval_agreement(_ev([0.35, 1.00]), _ev([0.35, 1.00], skipped=1))["passes"]
+    assert not fc.eval_agreement(_ev([0.35, 1.00]), _ev([0.35, 1.00], n=19))["passes"]
