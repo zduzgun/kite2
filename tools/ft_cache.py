@@ -131,10 +131,12 @@ def cache_path(root: Path, pid: str) -> Path:
     return root / pid[:2] / f"{pid}.pt"
 
 
-def load_model(cfg):
+def load_model(cfg, cache_dir=None):
+    """Boltz-2 modeli; `cache_dir` verilirse o ağırlık önbelleği (ince ayarlı ağırlık)."""
     from kite2.engine import driver, fastload
     driver.require_cuda()
-    return fastload.load_fast(settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
+    return fastload.load_fast(cache_dir=Path(cache_dir) if cache_dir else fastload.CACHE_DIR,
+                              settings=cfg.inference_settings(), use_kernels=cfg.use_kernels)
 
 
 def cmd_build(a) -> int:
@@ -242,9 +244,102 @@ def cmd_verify(a) -> int:
     return 0 if not bad else 3
 
 
+def neighbor_consistency(ref_pos: np.ndarray, target: np.ndarray, near: float = 2.7, lo: float = 0.9,
+                         hi: float = 3.1) -> float:
+    """Boltz referans konformerinde birbirine yakın atom çiftleri (1-2 ve 1-3, `near` Å altı) kristal hedefte de
+    yakın mı? `target`: (n_sym, n_lig, 3) Boltz atom sırasında. Atom sırası yanlışsa oran düşer. Simetri
+    eşleşmelerinin her biri sağlamalıdır; en kötüsü döner. Çift yoksa 1,0."""
+    iu = np.triu_indices(len(ref_pos), k=1)
+    d_ref = np.linalg.norm(ref_pos[iu[0]] - ref_pos[iu[1]], axis=1)
+    sel = (d_ref > 0.5) & (d_ref < near)
+    if not sel.any():
+        return 1.0
+    worst = 1.0
+    for t in target:
+        d_t = np.linalg.norm(t[iu[0][sel]] - t[iu[1][sel]], axis=1)
+        worst = min(worst, float(((d_t > lo) & (d_t < hi)).mean()))
+    return worst
+
+
+def cmd_check_targets(a) -> int:
+    """Hedeflerin Boltz atom sırasında doğruluğunu bağımsız denetler (GPU gerekmez).
+    1. Boltz `ref_element` ile sorgu molekülünün `ligand_atom_order` ile sıralanmış elementleri aynı mı?
+    2. Boltz referans konformerindeki yakın çiftler kristal hedefte de yakın mı (`neighbor_consistency`)?
+    Referans konformeri kullanılabilir değilse (bağ uzunlukları makul değil: RDKit ETKDG başarısız, rastgele
+    koordinat) 2. denetim o vaka için atlanır ve ayrıca sayılır."""
+    import ft_data as fd
+    from boltz.data.mol import load_canonicals
+    from kite2.engine.config import load_config
+
+    cfg = load_config(CONFIG)
+    cases, mol_dir = Path(a.cases), Path(a.mol_dir)
+    targets = fd.load_targets(a.targets)
+    ids = sorted(targets)
+    rng = np.random.default_rng(a.seed)
+    ids = [ids[i] for i in rng.choice(len(ids), size=min(a.n, len(ids)), replace=False)]
+    canon = load_canonicals(mol_dir)
+    rows, bad = [], []
+    for pid in ids:
+        try:
+            kt, feats = build_feats(cases / pid, cfg, canon, mol_dir)
+        except Exception as e:  # noqa: BLE001
+            rows.append(dict(id=pid, error=f"{type(e).__name__}: {e}"[:100]))
+            continue
+        q = feats.query_atoms.numpy()
+        order = np.asarray(kt.ligand_atom_order, dtype=np.int64)
+        ref_pos = feats.batch["ref_pos"][0, q].float().numpy()
+        ref_el = feats.batch["ref_element"][0, q].argmax(-1).numpy()
+        el_q = np.array([kt.query_mol.GetAtomWithIdx(int(o)).GetAtomicNum() for o in order])
+        inv = np.argsort(order)
+        bond_d = np.array([np.linalg.norm(ref_pos[inv[b.GetBeginAtomIdx()]] - ref_pos[inv[b.GetEndAtomIdx()]])
+                           for b in kt.query_mol.GetBonds()])
+        ref_ok = bool(len(bond_d) and bond_d.min() > 0.9 and bond_d.max() < 2.1)
+        cons = neighbor_consistency(ref_pos, targets[pid]) if ref_ok else None
+        el_ok = bool(np.array_equal(ref_el, el_q))
+        identity = bool(np.array_equal(order, np.arange(len(order))))
+        # 3. Çerçeve: hedef ligand `fixed_coords` (reseptör çerçevesi) içinde reseptörle temas ediyor mu?
+        fixed = feats.fixed_mask[0].numpy()
+        rec = feats.fixed_coords[0].numpy()[fixed]
+        tg = targets[pid].reshape(-1, 3)
+        fd_min = float(np.linalg.norm(tg[:, None, :] - rec[None, :, :], axis=-1).min())
+        frame_ok = 1.0 <= fd_min <= 6.0
+        ok = el_ok and frame_ok and (cons is None or cons >= 0.95)
+        rows.append(dict(id=pid, identity=identity, element_ok=el_ok, ref_ok=ref_ok, consistency=cons,
+                         frame_dist=round(fd_min, 3), frame_ok=frame_ok))
+        if not ok:
+            bad.append(pid)
+    done = [r for r in rows if "error" not in r]
+    checked = [r for r in done if r["consistency"] is not None]
+    rep = dict(n_sampled=len(ids), n_done=len(done), n_error=len(rows) - len(done),
+               n_non_identity=sum(1 for r in done if not r["identity"]),
+               element_mismatch=sum(1 for r in done if not r["element_ok"]),
+               ref_conformer_unusable=sum(1 for r in done if not r["ref_ok"]),
+               n_geometry_checked=len(checked),
+               consistency=dict(min=min((r["consistency"] for r in checked), default=None),
+                                mean=round(float(np.mean([r["consistency"] for r in checked])), 4) if checked else None,
+                                below_0_95=sum(1 for r in checked if r["consistency"] < 0.95)),
+               non_identity_consistency=[round(r["consistency"], 3) for r in checked if not r["identity"]],
+               frame=dict(bad=sum(1 for r in done if not r["frame_ok"]),
+                          min=min((r["frame_dist"] for r in done), default=None),
+                          max=max((r["frame_dist"] for r in done), default=None)),
+               bad=bad[:20], seed=a.seed, targets=str(a.targets), script_sha256=sha256_file(__file__))
+    print(json.dumps(rep, indent=1, ensure_ascii=False))
+    if a.out:
+        Path(a.out).write_text(json.dumps(dict(report=rep, rows=rows), indent=1, ensure_ascii=False),
+                               encoding="utf-8")
+    return 0 if not bad else 3
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ck = sub.add_parser("check-targets")
+    ck.add_argument("--targets", required=True)
+    ck.add_argument("--cases", required=True)
+    ck.add_argument("--mol-dir", default=str(Path.home() / "kite2_wsl/cache/boltz/mols"))
+    ck.add_argument("--n", type=int, default=300)
+    ck.add_argument("--seed", type=int, default=20261128)
+    ck.add_argument("--out", default=None)
     for name in ("build", "verify"):
         p = sub.add_parser(name)
         p.add_argument("--ids", required=True)
@@ -258,6 +353,8 @@ def main(argv=None) -> int:
         else:
             p.add_argument("--cache", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "check-targets":
+        return cmd_check_targets(a)
     return cmd_build(a) if a.cmd == "build" else cmd_verify(a)
 
 

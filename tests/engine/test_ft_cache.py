@@ -29,6 +29,43 @@ def test_config_is_v1_and_exists():
     assert fc.CONFIG.name == "kite2_v1.json" and fc.CONFIG.is_file()
 
 
+def _chain(n=8):
+    """Düz zikzak zincir: 1-2 uzaklığı yaklaşık 1,46 Å, 1-3 yaklaşık 2,5 Å, 1-4 en az 3,8 Å. Yakın çift eşiği
+    (2,7 Å) yalnız 1-2 ve 1-3 çiftlerini seçer; komşuluk bozulursa belirgin biçimde fark edilir."""
+    import numpy as np
+    i = np.arange(n)
+    return np.stack([1.25 * i, 0.75 * (i % 2), 0.2 * np.sin(i)], axis=1)
+
+
+# Komşulukları bilerek bozan permütasyon (adım 3): ref çifti (k, l) hedefte orijinal (perm[k], perm[l]) olur.
+_BREAK = [0, 3, 6, 1, 4, 7, 2, 5]
+
+
+def test_neighbor_consistency_is_one_for_rigid_copy_and_low_for_scrambled():
+    import numpy as np
+    ref = _chain()
+    th = 0.7
+    rot = np.array([[np.cos(th), -np.sin(th), 0], [np.sin(th), np.cos(th), 0], [0, 0, 1]])
+    target = (ref @ rot.T + np.array([5.0, -3.0, 2.0]))[None]  # katı kopya, farklı çerçeve
+    assert fc.neighbor_consistency(ref, target) == 1.0
+    assert fc.neighbor_consistency(ref, target[:, _BREAK, :]) < 0.6, "atom sırası bozulunca komşuluk korunmaz"
+
+
+def test_neighbor_consistency_takes_worst_symmetry_alternative():
+    import numpy as np
+    ref = _chain()
+    ok = ref[None] + 1.0
+    bad = ok[:, _BREAK, :].copy()
+    assert fc.neighbor_consistency(ref, ok) == 1.0
+    assert fc.neighbor_consistency(ref, np.concatenate([ok, bad])) < 0.6, "en kötü simetri eşleşmesi döner"
+
+
+def test_neighbor_consistency_no_close_pairs_is_one():
+    import numpy as np
+    ref = np.array([[0.0, 0, 0], [10.0, 0, 0], [0, 10.0, 0]])  # birbirine uzak, yakın çift yok
+    assert fc.neighbor_consistency(ref, ref[None]) == 1.0
+
+
 def test_case_inputs_uses_prepared_layout(tmp_path):
     """Girdi yolları BENCH_F vaka düzeniyle aynı olmalı (eğitim vakaları da bu düzende hazırlandı)."""
     d = tmp_path / "docking_girdileri"

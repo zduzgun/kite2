@@ -16,6 +16,14 @@ Hiperparametreler checkpoint'ten okunur (`hparams.pt` -> `training_args`, `diffu
     Sabit bir eşleşme seçmek simetrik gruplarda fiziksel olarak aynı pozu cezalandırır.
  5. EMA: `boltz/model/optim/ema.py` Lightning geri çağrısıdır; aynı matematik (decay 0,999, ısınma
     `min(decay, (1+adım)/(10+adım))`) burada Trainer'sız uygulanır.
+ 6. Gradyan kırpma: global norm 10,0. Boltz eğitim yapılandırması paket anlık görüntüsünde yok; değer AF3 ve
+    Boltz-1 yapılandırmasından anımsanan değerdir ve kaynaktan DOĞRULANMADI.
+
+ÇERÇEVE (Plan 5 Görev 2 duman koşusunda bulunan hata): reseptör koordinatları `feats.fixed_coords`'tan alınır,
+`batch["coords"]`'tan DEĞİL. Öznitelikleyici `batch["coords"]`'u kaydırır (ölçüm, 5 kompleks: sabit atomlarda
+22 ile 82 Å fark, kristal ligand reseptörden 11 ile 65 Å uzakta kalır); `fixed_coords` ise çıkarımda örnekleyicinin
+kullandığı reseptör çerçevesidir ve hedefler (kristal koordinatlar) bu çerçevededir. `check_frame` her adımda
+ligand ile reseptör arasındaki uzaklığı denetler; tutarsızsa kompleks atlanır ve sayılır.
 
 İki formülasyon (Plan 5, önceden yazıldı; pilotta karşılaştırılır, eşitlikte T1):
   T1  çıkarımla eşleşen: bütün atomlar `x + sigma * z` ile gürültülenir (çıkarımda sabit atomlar her adımda
@@ -23,12 +31,14 @@ Hiperparametreler checkpoint'ten okunur (`hparams.pt` -> `training_args`, `diffu
   T2  temiz reseptör: yalnız ligand gürültülenir, sabit atomlar gürültüsüz.
 
   ft_train.py --ids IDS --cases CASES --cache CACHE --targets targets.npz --out ARTIFACT --work WORK
+Çıktı: `--out` (küçük: rapor, günlük), `--work` altında `weights/` (2 GB; `fastload` biçimi).
 """
 import argparse
 import hashlib
 import json
 import math
 import platform
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -43,6 +53,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 FORMULATIONS = ("T1", "T2")
 CONFIG = ROOT / "configs/kite2_v1.json"
 DEFAULT_SEED = 20261201
+GRAD_CLIP = 10.0  # SOURCE_GAP 6: kaynaktan doğrulanmadı
+FRAME_MIN = 1.0  # Å: ligand-reseptör en küçük uzaklığı bunun altındaysa çarpışma, çerçeve yanlış
+FRAME_MAX = 6.0  # Å: üstündeyse ligand reseptörden kopuk, çerçeve yanlış
+
+
+class FrameError(RuntimeError):
+    """Ligand hedefi ile reseptör aynı çerçevede değil."""
 
 
 def sha256_file(path) -> str:
@@ -95,13 +112,40 @@ def center_on_fixed(coords: torch.Tensor, fixed: torch.Tensor) -> tuple[torch.Te
     return coords - mean, mean
 
 
+def training_coords(fixed_coords: torch.Tensor, fixed: torch.Tensor, lig_idx: torch.Tensor,
+                    target0: torch.Tensor) -> torch.Tensor:
+    """Gerçek koordinatlar (1, M, 3): sabit atomlar `feats.fixed_coords` (reseptör çerçevesi), ligand kristal
+    hedefin ilk simetri eşleşmesi, diğer atomlar (dolgu) sıfır. `batch["coords"]` KULLANILMAZ (modül belgesi)."""
+    coords = fixed_coords.float().clone()
+    coords[:, ~fixed[0], :] = 0.0
+    coords[:, lig_idx, :] = target0.unsqueeze(0).to(coords)
+    return coords
+
+
+def check_frame(fixed_coords: torch.Tensor, fixed: torch.Tensor, targets: torch.Tensor,
+                lo: float = FRAME_MIN, hi: float = FRAME_MAX) -> float:
+    """Hedef ligandın (bütün simetri eşleşmeleri) sabit reseptör atomlarına en küçük uzaklığı [lo, hi] içinde mi?
+    Yanlış çerçevede ligand ya reseptörün içine girer ya da ondan onlarca Å uzakta kalır. Uzaklığı döndürür."""
+    rec = fixed_coords[0][fixed[0]].float()
+    worst = None
+    for s in range(targets.shape[0]):  # her simetri eşleşmesi ayrı denetlenir (gerçek veride hepsi aynı kümedir)
+        d = float(torch.cdist(targets[s].to(rec), rec).min())
+        if not lo <= d <= hi:
+            raise FrameError(f"E_FRAME: ligand-reseptör en küçük uzaklık {d:.2f} Å (eşleşme {s}), "
+                             f"beklenen [{lo}, {hi}]")
+        worst = d if worst is None else min(worst, d)
+    return worst
+
+
 def ligand_loss(denoised: torch.Tensor, coords: torch.Tensor, targets: torch.Tensor,
-                lig_idx: torch.Tensor, fixed: torch.Tensor, sigma: torch.Tensor, sigma_data: float):
+                lig_idx: torch.Tensor, fixed: torch.Tensor, sigma: torch.Tensor, sigma_data: float,
+                reduce: bool = True):
     """SOURCE_GAP 3 ve 4: hizalama yalnız sabit atomlarda, MSE yalnız ligandda, simetrilerin en küçüğü.
 
     Her simetri eşleşmesi için gerçek koordinatlar ayrı kurulur ve tahmine hizalanır; hizalamayı yalnız sabit
     atomlar belirlediği için dönüşüm eşleşmeden bağımsızdır, ligand hedefi onunla taşınır.
-    `targets`: (n_sym, n_lig, 3), `denoised` ve `coords`: (B, M, 3) aynı çerçevede."""
+    `targets`: (n_sym, n_lig, 3), `denoised` ve `coords`: (B, M, 3) aynı çerçevede.
+    `reduce` false ise (örnek başına ağırlıksız MSE, ağırlıklı kayıp) döner: değerlendirme için."""
     from boltz.model.loss.diffusionv2 import weighted_rigid_align
 
     w = fixed.float()
@@ -114,6 +158,8 @@ def ligand_loss(denoised: torch.Tensor, coords: torch.Tensor, targets: torch.Ten
         mse = ((pred - aligned[:, lig_idx, :]) ** 2).sum(dim=-1).mean(dim=-1)  # (B,)
         best = mse if best is None else torch.minimum(best, mse)
     weight = (sigma ** 2 + sigma_data ** 2) / ((sigma * sigma_data) ** 2)
+    if not reduce:
+        return best, best * weight
     return (best * weight).mean()
 
 
@@ -128,19 +174,17 @@ class Batcher:
         self.module = model.structure_module
         self.sigma_data = float(self.module.sigma_data)
 
-    def prepare(self, pid: str, cases: Path):
+    def inputs(self, pid: str, cases: Path) -> dict:
+        """Bir kompleksin gürültüsüz girdileri: koşullama, merkezlenmiş gerçek koordinatlar ve hedefler."""
         from kite2.engine import driver
         _, feats = self.fc.build_feats(Path(cases) / pid, self.cfg, self.canon, self.mol_dir)
         batch = driver.to_device(feats.batch)
         stored = torch.load(self.fc.cache_path(self.cache, pid), map_location="cuda", weights_only=True)
-        return feats, batch, stored
-
-    def step(self, pid: str, cases: Path, gen: torch.Generator, multiplicity: int):
-        feats, batch, stored = self.prepare(pid, cases)
         fixed = feats.fixed_mask.cuda()  # (1, M)
+        fixed_coords = feats.fixed_coords.cuda()  # (1, M, 3) reseptör çerçevesi
         lig_idx = torch.as_tensor(np.asarray(feats.query_atoms), device="cuda", dtype=torch.long)
         tgt = torch.as_tensor(self.targets[pid], device="cuda", dtype=torch.float32)  # (n_sym, n_lig, 3)
-
+        dist = check_frame(fixed_coords, fixed, tgt)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             rel = self.model.rel_pos(batch)
             q, c, to_keys, aeb, adb, ttb = self.model.diffusion_conditioning(
@@ -148,36 +192,42 @@ class Batcher:
                 relative_position_encoding=rel, feats=batch)
         cond = {"q": q, "c": c, "to_keys": to_keys, "atom_enc_bias": aeb,
                 "atom_dec_bias": adb, "token_trans_bias": ttb}
-
-        # gerçek koordinatlar: reseptör bilinen (önbellekteki yapıdan), ligand kristal hedefi.
-        coords = batch["coords"].float().clone()
-        if coords.dim() == 4:  # (B, K, M, 3) konformer boyutu
-            coords = coords[:, 0]
-        coords[:, lig_idx, :] = tgt[0].unsqueeze(0)
+        coords = training_coords(fixed_coords, fixed, lig_idx, tgt[0])
         coords, mean = center_on_fixed(coords, fixed)
-        tgt_c = tgt - mean[0]  # hedefler aynı çerçeveye taşınır
+        return dict(batch=batch, stored=stored, cond=cond, fixed=fixed, lig_idx=lig_idx, coords=coords,
+                    tgt=tgt - mean[0], frame_dist=dist)
 
-        m = multiplicity
-        coords_m = coords.repeat_interleave(m, 0)
-        fixed_m = fixed.repeat_interleave(m, 0)
-        sigma = (self.sigma_data * (self.module.P_mean + self.module.P_std
-                                    * torch.randn((m,), device="cuda", generator=gen)).exp())
-        noise = torch.randn(coords_m.shape, device="cuda", generator=gen)
+    def noise(self, inp: dict, sigma: torch.Tensor, noise: torch.Tensor) -> torch.Tensor:
+        """Formülasyona göre gürültülü koordinatlar; `sigma` (m,), `noise` (m, M, 3)."""
+        coords_m = inp["coords"].repeat_interleave(sigma.shape[0], 0)
         ps = sigma.view(-1, 1, 1)
         if self.formulation == "T1":
-            noised = coords_m + ps * noise
-        else:  # T2: reseptör gürültüsüz
-            noised = coords_m.clone()
-            noised[:, lig_idx, :] = coords_m[:, lig_idx, :] + ps * noise[:, lig_idx, :]
+            return coords_m + ps * noise
+        noised = coords_m.clone()  # T2: reseptör gürültüsüz
+        lig = inp["lig_idx"]
+        noised[:, lig, :] = coords_m[:, lig, :] + ps * noise[:, lig, :]
+        return noised
 
+    def denoise(self, inp: dict, noised: torch.Tensor, sigma: torch.Tensor) -> torch.Tensor:
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            denoised = self.module.preconditioned_network_forward(
+            return self.module.preconditioned_network_forward(
                 noised, sigma,
-                network_condition_kwargs=dict(s_inputs=stored["s_inputs"], s_trunk=stored["s_trunk"],
-                                              feats=batch, multiplicity=m, diffusion_conditioning=cond))
-        loss = ligand_loss(denoised.float(), coords_m, tgt_c, lig_idx, fixed_m, sigma, self.sigma_data)
-        return loss, dict(n_atom=int(coords.shape[1]), n_lig=int(lig_idx.numel()), n_sym=int(tgt.shape[0]),
-                          sigma_median=float(sigma.median()))
+                network_condition_kwargs=dict(s_inputs=inp["stored"]["s_inputs"], s_trunk=inp["stored"]["s_trunk"],
+                                              feats=inp["batch"], multiplicity=sigma.shape[0],
+                                              diffusion_conditioning=inp["cond"]))
+
+    def step(self, pid: str, cases: Path, gen: torch.Generator, multiplicity: int):
+        inp = self.inputs(pid, cases)
+        m = multiplicity
+        sigma = (self.sigma_data * (self.module.P_mean + self.module.P_std
+                                    * torch.randn((m,), device="cuda", generator=gen)).exp())
+        noise = torch.randn((m,) + tuple(inp["coords"].shape[1:]), device="cuda", generator=gen)
+        denoised = self.denoise(inp, self.noise(inp, sigma, noise), sigma)
+        loss = ligand_loss(denoised.float(), inp["coords"].repeat_interleave(m, 0), inp["tgt"], inp["lig_idx"],
+                           inp["fixed"].repeat_interleave(m, 0), sigma, self.sigma_data)
+        return loss, dict(n_atom=int(inp["coords"].shape[1]), n_lig=int(inp["lig_idx"].numel()),
+                          n_sym=int(inp["tgt"].shape[0]), sigma_median=float(sigma.median()),
+                          frame_dist=round(inp["frame_dist"], 3))
 
 
 def save_weights(model, out: Path, src_cache: Path) -> dict:
@@ -185,7 +235,6 @@ def save_weights(model, out: Path, src_cache: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     state = {k: v.detach().to("cpu") for k, v in model.state_dict().items()}
     torch.save(state, out / "state_dict.pt")
-    import shutil
     shutil.copy2(src_cache / "hparams.pt", out / "hparams.pt")
     files = {}
     for name in ("state_dict.pt", "hparams.pt"):
@@ -203,6 +252,7 @@ def main(argv=None) -> int:
     import ft_cache as fc
     import ft_data as fd
     from boltz.data.mol import load_canonicals
+    from kite2.engine import fastload
     from kite2.engine.config import load_config
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
@@ -210,19 +260,23 @@ def main(argv=None) -> int:
     ap.add_argument("--cases", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--targets", required=True)
-    ap.add_argument("--out", required=True, help="ağırlık ve rapor (artifacts/<damga>_ft_train)")
+    ap.add_argument("--out", required=True, help="rapor ve günlük (artifacts/<damga>_ft_train)")
+    ap.add_argument("--work", required=True, help="ağırlıklar buraya (~/kite2_wsl/work/<damga>_ft_train/weights)")
+    ap.add_argument("--init", default=None, help="başlangıç ağırlık önbelleği; boşsa Boltz-2")
     ap.add_argument("--formulation", choices=FORMULATIONS, default="T1")
     ap.add_argument("--steps", type=int, default=100)
     ap.add_argument("--multiplicity", type=int, default=4, help="gürültü örneği (kaynak eğitimi 32)")
     ap.add_argument("--lr", type=float, default=None, help="boşsa checkpoint max_lr")
     ap.add_argument("--warmup", type=int, default=None, help="boşsa checkpoint lr_warmup_no_steps")
+    ap.add_argument("--no-ema", action="store_true", help="EMA yerine ham ağırlıklar (yalnız sağlama koşuları)")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--mol-dir", default=str(Path.home() / "kite2_wsl/cache/boltz/mols"))
     a = ap.parse_args(argv)
 
-    out = Path(a.out)
+    out, work = Path(a.out), Path(a.work)
     out.mkdir(parents=True, exist_ok=False)
+    work.mkdir(parents=True, exist_ok=True)
     cfg = load_config(CONFIG)
     mol_dir = Path(a.mol_dir)
     ids = [i for i in Path(a.ids).read_text(encoding="utf-8").split()
@@ -238,14 +292,13 @@ def main(argv=None) -> int:
     gen = torch.Generator(device="cuda")
     gen.manual_seed(a.seed)
     canon = load_canonicals(mol_dir)
-    from kite2.engine import fastload
-    src_cache = fastload.CACHE_DIR  # taban Boltz-2 ağırlığı; ince ayar buradan başlar
-    model = fc.load_model(cfg)
+    src_cache = Path(a.init) if a.init else fastload.CACHE_DIR
+    model = fc.load_model(cfg, src_cache)
     named = trainable_parameters(model)
     params = [p for _, p in named]
     n_param = sum(p.numel() for p in params)
 
-    hp = torch.load(src_cache / "hparams.pt", map_location="cpu", weights_only=False)
+    hp = torch.load(fastload.CACHE_DIR / "hparams.pt", map_location="cpu", weights_only=False)
     ta = dict(hp["training_args"])
     lr = a.lr if a.lr is not None else float(ta["max_lr"])
     warmup = a.warmup if a.warmup is not None else int(ta["lr_warmup_no_steps"])
@@ -256,54 +309,70 @@ def main(argv=None) -> int:
                                  start_decay_after_n_steps=int(ta["lr_start_decay_after_n_steps"]),
                                  decay_every_n_steps=int(ta["lr_decay_every_n_steps"]),
                                  decay_factor=float(ta["lr_decay_factor"]))
-    ema = EMA(params, decay=float(hp.get("ema_decay", 0.999)))
+    # --no-ema: EMA kopyası (parametre kadar GPU belleği, ~1,1 GB) hiç ayrılmaz; 8 GB dizüstü GPU'da pay açar.
+    ema = None if a.no_ema else EMA(params, decay=float(hp.get("ema_decay", 0.999)))
     batcher = Batcher(model, cfg, canon, mol_dir, Path(a.cache), targets, a.formulation)
 
     model.train()
     log, t0, order = [], time.perf_counter(), []
     rng = np.random.default_rng(a.seed)
     print(f"eğitilen parametre {n_param / 1e6:.1f} M, vaka {len(ids)}, formülasyon {a.formulation}, "
-          f"lr {lr}, çokluk {a.multiplicity}", flush=True)
-    for step in range(1, a.steps + 1):
+          f"lr {lr}, ısınma {warmup}, çokluk {a.multiplicity}, kırpma {GRAD_CLIP}", flush=True)
+    done = 0
+    bad_ids = set()  # çerçeve denetimini geçemeyen kompleksler: bir kez sayılır, sonra atlanır
+    while done < a.steps:
         if not order:
             order = list(rng.permutation(len(ids)))
         pid = ids[int(order.pop())]
+        if pid in bad_ids:
+            continue
         try:
             loss, info = batcher.step(pid, Path(a.cases), gen, a.multiplicity)
+        except FrameError as e:
+            bad_ids.add(pid)
+            log.append(dict(step=done + 1, id=pid, frame_error=str(e)))
+            print(f"ATLANDI {pid}: {e}", flush=True)
+            if len(bad_ids) > max(5, len(ids) // 10):  # tekil kompleks sayısı; tur sayısına bağlı değil
+                raise SystemExit("DUR: çerçeve hatası çok sık, veri ya da kod bozuk")
+            continue
         except torch.cuda.OutOfMemoryError:
             torch.cuda.empty_cache()
-            log.append(dict(step=step, id=pid, oom=True))
+            log.append(dict(step=done + 1, id=pid, oom=True))
             continue
+        done += 1
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        gnorm = torch.nn.utils.clip_grad_norm_(params, 10.0)
+        gnorm = torch.nn.utils.clip_grad_norm_(params, GRAD_CLIP)
         opt.step()
         sched.step()
-        ema.update(params)
-        rec = dict(step=step, id=pid, loss=float(loss.detach()), grad_norm=float(gnorm),
+        if ema is not None:
+            ema.update(params)
+        rec = dict(step=done, id=pid, loss=float(loss.detach()), grad_norm=float(gnorm),
                    lr=float(opt.param_groups[0]["lr"]), **info)
         log.append(rec)
-        if step % a.log_every == 0 or step == 1:
-            print(f"adim {step:5d}  kayip {rec['loss']:10.4f}  grad {rec['grad_norm']:8.2f}  "
+        if done % a.log_every == 0 or done == 1:
+            print(f"adim {done:5d}  kayip {rec['loss']:10.4f}  grad {rec['grad_norm']:8.2f}  "
                   f"lr {rec['lr']:.2e}  ({time.perf_counter() - t0:.0f} s)", flush=True)
         if not math.isfinite(rec["loss"]):
-            print(f"DUR: kayip sonlu degil (adim {step})", flush=True)
+            print(f"DUR: kayip sonlu degil (adim {done})", flush=True)
             break
 
-    ema.copy_to(params)
+    if ema is not None:
+        ema.copy_to(params)
     model.eval()
-    receipt = save_weights(model, out / "weights", src_cache)
+    receipt = save_weights(model, work / "weights", src_cache)
     losses = [r["loss"] for r in log if "loss" in r]
     k = max(1, len(losses) // 5)
     report = dict(formulation=a.formulation, steps_requested=a.steps, steps_done=len(losses),
                   n_cases=len(ids), multiplicity=a.multiplicity, seed=a.seed,
-                  trainable_params=n_param, lr=lr, warmup=warmup,
-                  loss=dict(first_k_mean=float(np.mean(losses[:k])) if losses else None,
-                            last_k_mean=float(np.mean(losses[-k:])) if losses else None, k=k),
+                  trainable_params=n_param, lr=lr, warmup=warmup, grad_clip=GRAD_CLIP,
+                  loss=dict(first_k_median=float(np.median(losses[:k])) if losses else None,
+                            last_k_median=float(np.median(losses[-k:])) if losses else None, k=k),
                   n_oom=sum(1 for r in log if r.get("oom")),
-                  weights=dict(dir=str(out / "weights"),
+                  n_frame_error=len(bad_ids), frame_error_ids=sorted(bad_ids)[:50],
+                  weights=dict(dir=str(work / "weights"),
                                state_dict_sha256=receipt["files"]["state_dict.pt"]["sha256"]),
-                  training_args_source=str(src_cache / "hparams.pt"),
+                  init=str(src_cache), training_args_source=str(fastload.CACHE_DIR / "hparams.pt"),
                   inputs=dict(ids=str(a.ids), cache=str(a.cache), targets=str(a.targets),
                               targets_sha256=sha256_file(a.targets)),
                   env=dict(script_sha256=sha256_file(__file__), python=platform.python_version(),
@@ -313,8 +382,8 @@ def main(argv=None) -> int:
     with (out / "train_log.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for r in log:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(json.dumps({k2: report[k2] for k2 in ("formulation", "steps_done", "loss", "n_oom", "weights")},
-                     ensure_ascii=False))
+    print(json.dumps({k2: report[k2] for k2 in ("formulation", "steps_done", "loss", "n_oom", "n_frame_error",
+                                                "weights")}, ensure_ascii=False))
     return 0
 
 

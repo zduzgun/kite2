@@ -1,0 +1,35 @@
+{
+ "formulation": "T1",
+ "steps_requested": 200,
+ "steps_done": 200,
+ "n_cases": 20,
+ "multiplicity": 2,
+ "seed": 20261201,
+ "trainable_params": 279623168,
+ "lr": 0.001,
+ "warmup": 1000,
+ "loss": {
+  "first_k_mean": 2.5945367820560934,
+  "last_k_mean": 1.3731317512691021,
+  "k": 40
+ },
+ "n_oom": 0,
+ "weights": {
+  "dir": "artifacts/20261028T151452Z_ft_train_duman/weights",
+  "state_dict_sha256": "17a2f538b288553e2ab8d2f939a04c1803c7b510eb17eb365c88c7e0b722ea00"
+ },
+ "training_args_source": "/home/zekeriya/kite2_wsl/cache/kite2/boltz2_conf/hparams.pt",
+ "inputs": {
+  "ids": "artifacts/20261028T122236Z_ft_data/train_ids_ok.txt",
+  "cache": "/home/zekeriya/kite2_wsl/work/20261028T130000Z_ft_cache_deneme",
+  "targets": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28"
+ },
+ "env": {
+  "script_sha256": "8a71662f040b344836870d76e0a5146293733a0275422539e2eebb926cbb250d",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "seconds": 3812.2
+ }
+}

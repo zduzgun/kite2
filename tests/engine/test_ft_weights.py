@@ -101,8 +101,26 @@ def test_weights_cache_wiring_does_not_change_output(tmp_path):
     assert _cli(case, p_def, tmp_path / "a") == 0
     assert _cli(case, p_ft, tmp_path / "b") == 0
     assert _cli(case, p_ft, tmp_path / "c") == 0
-    a = (tmp_path / "a/poses.sdf").read_bytes()
-    assert a == (tmp_path / "b/poses.sdf").read_bytes(), "aynı ağırlık, aynı çıktı"
+
+    def sans_config_sha(path: Path) -> bytes:
+        """`poses.sdf` her pozun özelliklerine `KITE2_CONFIG_SHA` yazar; ağırlık alanları yapılandırma özetini
+        değiştirdiği için iki yapılandırmanın dosyaları bu değer dışında karşılaştırılır."""
+        lines = path.read_text(encoding="utf-8").split("\n")
+        out, skip = [], False
+        for ln in lines:
+            if skip:
+                skip = False
+                continue
+            if ln.strip() == "> <KITE2_CONFIG_SHA>":
+                skip = True
+                continue
+            out.append(ln)
+        return "\n".join(out).encode()
+
+    assert sans_config_sha(tmp_path / "a/poses.sdf") == sans_config_sha(tmp_path / "b/poses.sdf"), \
+        "aynı ağırlık, yapılandırma özeti dışında aynı çıktı"
+    assert (tmp_path / "a/poses.sdf").read_bytes() != (tmp_path / "b/poses.sdf").read_bytes(), \
+        "yapılandırma özeti farklı olduğundan dosyalar bayt eşit olmamalı"
     assert (tmp_path / "b/poses.sdf").read_bytes() == (tmp_path / "c/poses.sdf").read_bytes(), "belirlenimci"
     # yapılandırma özeti ağırlık verilince değişir, çıktıya da yazılır
     ra = json.loads((tmp_path / "a/result.json").read_text(encoding="utf-8"))

@@ -126,3 +126,43 @@ def test_only_structure_module_is_trainable():
 
 def test_formulations_are_the_two_written_in_plan():
     assert ft.FORMULATIONS == ("T1", "T2")
+
+
+def test_training_coords_comes_from_fixed_coords_and_target():
+    """Çerçeve hatası (duman koşusu): reseptör `fixed_coords`'tan, ligand hedeften, kalan atomlar sıfır."""
+    n_atom, n_lig = 9, 3
+    fixed, lig = _fixed(n_atom, n_lig)
+    fixed[0, 5] = False  # bilinmeyen (ligand olmayan, sabit olmayan) bir atom
+    fixed_coords = torch.arange(n_atom * 3, dtype=torch.float32).reshape(1, n_atom, 3) + 100.0
+    target0 = torch.full((n_lig, 3), -7.0)
+    out = ft.training_coords(fixed_coords, fixed, lig, target0)
+    assert torch.equal(out[0, fixed[0]], fixed_coords[0, fixed[0]]), "sabit atomlar fixed_coords'tan"
+    assert torch.equal(out[0, lig], target0), "ligand kristal hedeften"
+    assert torch.equal(out[0, 5], torch.zeros(3)), "sabit olmayan ve ligand olmayan atom sıfır"
+    assert not torch.equal(fixed_coords, out), "girdi değiştirilmez, kopya döner"
+    assert float(fixed_coords[0, 5].abs().sum()) > 0
+
+
+def test_check_frame_accepts_contact_rejects_shifted_and_overlapping():
+    torch.manual_seed(0)
+    n_rec = 40
+    rec = torch.randn(n_rec, 3) * 8.0
+    fixed = torch.ones(1, n_rec + 3, dtype=torch.bool)
+    fixed[0, n_rec:] = False
+    coords = torch.zeros(1, n_rec + 3, 3)
+    coords[0, :n_rec] = rec
+    near = rec[0] + torch.tensor([3.4, 0.0, 0.0])  # temas uzaklığı
+    good = torch.stack([near, near + 1.0, near + 2.0]).unsqueeze(0)
+    assert 1.0 <= ft.check_frame(coords, fixed, good) <= 6.0
+    with pytest.raises(ft.FrameError, match="E_FRAME"):  # duman koşusundaki hata: ligand onlarca Å uzakta
+        ft.check_frame(coords, fixed, good + 40.0)
+    with pytest.raises(ft.FrameError, match="E_FRAME"):  # reseptörün içine girmiş
+        ft.check_frame(coords, fixed, (rec[0] + 0.2).expand(1, 3, 3).clone())
+    # bütün simetri eşleşmeleri denetlenir: biri kopuksa hata
+    both = torch.cat([good, good + 40.0])
+    with pytest.raises(ft.FrameError):
+        ft.check_frame(coords, fixed, both)
+
+
+def test_grad_clip_and_frame_thresholds_are_documented_constants():
+    assert ft.GRAD_CLIP == 10.0 and ft.FRAME_MIN < ft.FRAME_MAX
