@@ -1,0 +1,49 @@
+== baslangic akya1 Tesla V100-SXM2-16GB, 565.57.01, 16384 MiB 2026-10-28T20:11:27Z
+{"git_head": "463fb6b597655e83cecdea583ad9a85b56d6b0df", "mode": "code", "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28", "utc": "2026-10-28T19:38:38Z"}
+2e5f370d2126d1ff9120a24be6a3f30e548701153ce5fa4d12003ceb7c2d217b  tools/ft_train.py
+35e21080d912701a58fc665a39b2836b7a7294e82d3a739517b57ed69f3be8e5  tools/ft_cache.py
+1438c7dc4f7dbcda601f07ef8b7b723eb3b06033dab8f9a06bab90bf74a4a77f  tools/ft_eval.py
+8d00ef6808826f1eea1cc88515f6f23e034e4a47a93e63829a99596673a5f79a  /tmp/slurmd/job6866438/slurm_script
+== 1 vakalar 2026-10-28T20:11:27Z
+acilan 140 / 140
+== 2 onbellek 2026-10-28T20:12:35Z
+20/140 yazilan 20 atlanan 0 hata 0 (68 s)
+40/140 yazilan 40 atlanan 0 hata 0 (135 s)
+60/140 yazilan 60 atlanan 0 hata 0 (203 s)
+80/140 yazilan 80 atlanan 0 hata 0 (269 s)
+100/140 yazilan 100 atlanan 0 hata 0 (336 s)
+120/140 yazilan 120 atlanan 0 hata 0 (399 s)
+140/140 yazilan 140 atlanan 0 hata 0 (462 s)
+{"n_requested": 140, "n_written": 140, "n_skipped": 0, "n_fail": 0, "bytes_per_case": {"mean": 25828273, "max": 33814406, "total": 3615958344}, "seconds_per_case": {"mean": 3.296, "median": 3.238}}
+onbellek cikis 0
+== 3 maliyet 2026-10-28T20:20:43Z
+eğitilen parametre 279.6 M, vaka 140, formülasyon T1, lr 0.001, ısınma 1000, çokluk 32, kırpma 10.0
+/arf/home/zduzgun/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:1548: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/arf/home/zduzgun/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:242: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  check_backward_validity(args)
+adim     1  kayip     0.0439  grad     2.42  lr 1.00e-06  (6 s)
+adim    20  kayip     0.1195  grad     4.30  lr 2.00e-05  (73 s)
+adim    40  kayip     0.0519  grad     2.94  lr 4.00e-05  (145 s)
+adim    60  kayip     0.1194  grad     2.05  lr 6.00e-05  (217 s)
+adim    80  kayip     0.1011  grad     5.13  lr 8.00e-05  (289 s)
+adim   100  kayip     0.0943  grad     2.16  lr 1.00e-04  (360 s)
+kontrol noktası: adım 100, 4.41 GB
+adim   120  kayip     0.2680  grad     2.21  lr 1.20e-04  (438 s)
+adim   140  kayip     0.1859  grad     5.24  lr 1.40e-04  (510 s)
+adim   160  kayip     0.1972  grad     8.88  lr 1.60e-04  (580 s)
+adim   180  kayip     0.0394  grad     3.14  lr 1.80e-04  (650 s)
+adim   200  kayip     0.0519  grad     4.33  lr 2.00e-04  (722 s)
+kontrol noktası: adım 200, 4.41 GB
+{"formulation": "T1", "steps_done": 200, "loss": {"first_k_median": 0.15730994939804077, "last_k_median": 0.14220575243234634, "k": 40}, "n_oom": 0, "n_frame_error": 0, "weights": {"dir": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/work_m32/weights", "state_dict_sha256": "afb7f413173490ba1c9307d6ce083aa09d3dce28808bf2d1e5dd605404b1e948"}}
+egitim cikis 0
+== 4 ft_eval 2026-10-28T20:33:13Z
+kompleks 20, gürültü örneği 4, formülasyon T1, tohum 20261201
+  sigma    girdi           base       work_m32
+    0.5    0.865    0.316 (0.37)    0.317 (0.37)
+    2.0    3.429    0.836 (0.24)    0.763 (0.22)
+    8.0   13.982    1.692 (0.12)    1.485 (0.11)
+   32.0   55.842    3.886 (0.07)    2.926 (0.05)
+(sütunlar: atom başına RMS hata Å, parantez içinde çıktı/girdi oranı; <1 gürültüyü azaltır)
+eval cikis 0
+== bitti 2026-10-28T20:34:26Z

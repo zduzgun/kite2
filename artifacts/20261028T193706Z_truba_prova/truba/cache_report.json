@@ -1,0 +1,32 @@
+{
+ "n_requested": 140,
+ "n_written": 140,
+ "n_skipped": 0,
+ "n_fail": 0,
+ "bytes_per_case": {
+  "mean": 25828273,
+  "max": 33814406,
+  "total": 3615958344
+ },
+ "seconds_per_case": {
+  "mean": 3.296,
+  "median": 3.238
+ },
+ "keys": [
+  "s_inputs",
+  "s_trunk",
+  "z_trunk"
+ ],
+ "build_seed": 20261101,
+ "config": "/arf/scratch/zduzgun/Studies/kite2/KITE2/configs/kite2_v1.json",
+ "config_sha256": "df3ab4586dcb2960b0cb87a54aa0e5efa9bfea7fad3f02dbf23a5b42e936ada8",
+ "use_kernels": false,
+ "failures": [],
+ "env": {
+  "script_sha256": "35e21080d912701a58fc665a39b2836b7a7294e82d3a739517b57ed69f3be8e5",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu126",
+  "gpu": "Tesla V100-SXM2-16GB",
+  "seconds": 461.5
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "a": "/home/zekeriya/kite2_wsl/work/20261028T193706Z_ft_cache_dizustu_cekirdeksiz",
+ "b": "/home/zekeriya/kite2_wsl/work/20261028T193706Z_ft_cache_truba",
+ "n_common": 20,
+ "tensors": {
+  "s_inputs": {
+   "rel_l2_median": 7.966251359903254e-05,
+   "rel_l2_max": 0.0003099159512203187
+  },
+  "s_trunk": {
+   "rel_l2_median": 0.0016092868754640222,
+   "rel_l2_max": 0.003637216053903103
+  },
+  "z_trunk": {
+   "rel_l2_median": 0.005080393748357892,
+   "rel_l2_max": 0.016999531537294388
+  }
+ },
+ "eval": {
+  "rel_diff": {
+   "0.5": 0.0001839863288802405,
+   "2.0": 0.0033296560050368996,
+   "8.0": 0.007037826517407291,
+   "32.0": 0.007996568268126177
+  },
+  "tol": 0.05,
+  "same_args": {
+   "ids": true,
+   "targets": true,
+   "formulation": true,
+   "sigmas": true,
+   "n_noise": true,
+   "seed": true,
+   "limit": true,
+   "weights": true
+  },
+  "n": [
+   20,
+   20
+  ],
+  "skipped": [
+   0,
+   0
+  ],
+  "passes": true,
+  "files": [
+   "artifacts/20261028T193706Z_truba_prova/eval_dizustu_cekirdeksiz.json",
+   "artifacts/20261028T193706Z_truba_prova/eval_truba_cekirdeksiz.json"
+  ]
+ },
+ "script_sha256": "35e21080d912701a58fc665a39b2836b7a7294e82d3a739517b57ed69f3be8e5"
+}

@@ -1,0 +1,88 @@
+{
+ "args": {
+  "ids": "artifacts/20261028T193706Z_truba_prova/ids_val20.txt",
+  "cases": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/cases",
+  "cache": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/cache",
+  "targets": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "weights": [
+   "base",
+   "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/work_m32/weights"
+  ],
+  "formulation": "T1",
+  "sigmas": "0.5,2.0,8.0,32.0",
+  "n_noise": 4,
+  "seed": 20261201,
+  "limit": null,
+  "mol_dir": "/arf/home/zduzgun/kite2_wsl/cache/boltz/mols",
+  "out": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/eval_val.json"
+ },
+ "n": 20,
+ "results": {
+  "base": {
+   "by_sigma": {
+    "0.5": {
+     "rmsd_in": 0.8646979331970215,
+     "rmsd_out": 0.3157988488674164,
+     "ratio": 0.36521291732788086,
+     "weighted_loss": 0.39930519461631775,
+     "n": 80
+    },
+    "2.0": {
+     "rmsd_in": 3.4293742179870605,
+     "rmsd_out": 0.8363641500473022,
+     "ratio": 0.2438824474811554,
+     "weighted_loss": 0.1776086986064911,
+     "n": 80
+    },
+    "8.0": {
+     "rmsd_in": 13.98235034942627,
+     "rmsd_out": 1.6922051906585693,
+     "ratio": 0.12102437019348145,
+     "weighted_loss": 0.055928878486156464,
+     "n": 80
+    },
+    "32.0": {
+     "rmsd_in": 55.84231185913086,
+     "rmsd_out": 3.8855321407318115,
+     "ratio": 0.06958043575286865,
+     "weighted_loss": 0.07371757179498672,
+     "n": 80
+    }
+   },
+   "skipped": 0
+  },
+  "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/work_m32/weights": {
+   "by_sigma": {
+    "0.5": {
+     "rmsd_in": 0.8646979331970215,
+     "rmsd_out": 0.31679975986480713,
+     "ratio": 0.36637043952941895,
+     "weighted_loss": 0.40184035897254944,
+     "n": 80
+    },
+    "2.0": {
+     "rmsd_in": 3.4293742179870605,
+     "rmsd_out": 0.7631853222846985,
+     "ratio": 0.2225436121225357,
+     "weighted_loss": 0.1478881537914276,
+     "n": 80
+    },
+    "8.0": {
+     "rmsd_in": 13.98235034942627,
+     "rmsd_out": 1.4852677583694458,
+     "ratio": 0.10622446984052658,
+     "weighted_loss": 0.04308633506298065,
+     "n": 80
+    },
+    "32.0": {
+     "rmsd_in": 55.84231185913086,
+     "rmsd_out": 2.9255692958831787,
+     "ratio": 0.052389830350875854,
+     "weighted_loss": 0.041791774332523346,
+     "n": 80
+    }
+   },
+   "skipped": 0
+  }
+ }
+}
