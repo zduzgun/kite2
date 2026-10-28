@@ -770,3 +770,10 @@ En yeni kayıt en üsttedir.
 - `ft_eval.py --formulation T2`, aynı gürültü (8 örnek), RMS hata Å, σ 0,5 / 2 / 8 / 32: taban 0,351 / 1,024 / 1,981 / 3,621; T1 sağlaması 0,351 / 0,600 / 0,805 / 0,963; T2 sağlaması 0,374 / 0,618 / 0,907 / 1,082. T2 döngüsü öğreniyor (σ 32'de %70 düşüş). σ 0,5'te T2 hafif kötü; tek koşu, yorum yok. Formülasyon seçimi pilotta dondurulmuş kuralla yapılır.
 - Adım süresi: dizüstünde çokluk 4 ile 0,9 ile 1,1 s (devir belgesindeki 3,4 s güncellendi). Görev 2'deki T1 sağlamasının 1.530 s sürmesi açıklanmadı.
 - Dev bakış sayacı: 0. Sıradaki: A5 (normal yol duman testi).
+
+## 28.10.2026: Plan 5 A5 tamam: normal yolun duman testi (EMA açık, kaynak lr ve ısınma)
+
+- Koşu `artifacts/20261028T183812Z_ft_train_normal_duman` (`SONUC.md`): 20 eğitim kompleksi, T1, 40 adım, çokluk 4, `max_lr` 1e-3 ve ısınma 1.000 (checkpoint'ten), EMA açık (0,999, gölge CPU'da), kontrol noktası her 20 adımda. Çıkış kodları eğitim, `make-config`, denetim ve değerlendirme 0. Adım ortancası 1,04 s, tepe 6.482 MiB.
+- Bağımsız denetim (`kanit/agirlik_denetim.py`): 5.102 tensör sonlu; değişen 720 tensörün hepsi `structure_module` içinde (660 parametre + 60 paylaşılan parametre takma adı), gövde, güven ve afinite bit düzeyinde aynı; yazılan ağırlık EMA gölgesine eşit; `make-config` yapılandırması `fastload.resolve_cache`'ten geçti, yanlış SHA256 reddedildi.
+- Sabit gürültülü ölçüm (4 kompleks): taban ile 40 adım sonrası σ 32'de 4,127 ve 3,873 Å, küçük sigmalarda aynı; ısınmanın başında bozulma yok. Kapı değildir.
+- Dev bakış sayacı: 0. Sıradaki: A6 (pilot protokolünü dondur).

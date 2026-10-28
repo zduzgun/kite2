@@ -1,0 +1,17 @@
+{
+ "state_dict": 720,
+ "unique_params": 660,
+ "alias_params": 60,
+ "buffers": 1,
+ "unexplained": 0,
+ "buffer_examples": [
+  "zero"
+ ],
+ "alias_examples": [
+  "score_model.atom_attention_decoder.atom_decoder.diffusion_transformer.layers.0.output_projection.0.bias",
+  "score_model.atom_attention_decoder.atom_decoder.diffusion_transformer.layers.0.output_projection.0.weight",
+  "score_model.atom_attention_decoder.atom_decoder.diffusion_transformer.layers.1.output_projection.0.bias",
+  "score_model.atom_attention_decoder.atom_decoder.diffusion_transformer.layers.1.output_projection.0.weight",
+  "score_model.atom_attention_decoder.atom_decoder.diffusion_transformer.layers.2.output_projection.0.bias"
+ ]
+}

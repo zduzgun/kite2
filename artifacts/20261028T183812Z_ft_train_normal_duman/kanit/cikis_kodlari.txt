@@ -1,0 +1,4 @@
+train cikis 0
+make-config cikis 0
+denetim cikis 0
+eval cikis 0

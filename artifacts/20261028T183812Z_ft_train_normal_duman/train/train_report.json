@@ -1,0 +1,53 @@
+{
+ "formulation": "T1",
+ "steps_requested": 40,
+ "steps_done": 40,
+ "n_cases": 20,
+ "multiplicity": 4,
+ "seed": 20261201,
+ "trainable_params": 279623168,
+ "lr": 0.001,
+ "warmup": 1000,
+ "grad_clip": 10.0,
+ "ema": true,
+ "ema_decay": 0.999,
+ "ema_device": "cpu",
+ "seconds_per_step": {
+  "median": 1.041,
+  "p90": 3.0564000000000004,
+  "n": 40
+ },
+ "loss": {
+  "first_k_median": 0.1907116323709488,
+  "last_k_median": 0.05816395580768585,
+  "k": 8
+ },
+ "n_oom": 0,
+ "resumed_at": [],
+ "checkpoint": {
+  "path": "/home/zekeriya/kite2_wsl/work/20261028T183812Z_ft_train_normal_duman/ckpt/last.pt",
+  "every": 20
+ },
+ "n_frame_error": 0,
+ "frame_error_ids": [],
+ "weights": {
+  "dir": "/home/zekeriya/kite2_wsl/work/20261028T183812Z_ft_train_normal_duman/weights",
+  "state_dict_sha256": "72c3f8cf300137fe37a334ecc0e9147ad2f77e728baf847ecd7e8f341c4dd851"
+ },
+ "init": "/home/zekeriya/kite2_wsl/cache/kite2/boltz2_conf",
+ "training_args_source": "/home/zekeriya/kite2_wsl/cache/kite2/boltz2_conf/hparams.pt",
+ "inputs": {
+  "ids": "artifacts/20261028T183812Z_ft_train_normal_duman/ids.txt",
+  "cache": "/home/zekeriya/kite2_wsl/work/20261028T130000Z_ft_cache_deneme",
+  "targets": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28"
+ },
+ "env": {
+  "script_sha256": "254c219f4e160f911fd142282bd8fd3e0c1be97614d79e06b4f7e4ddead6c6ce",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "gpu_peak_mib": 6482,
+  "seconds": 64.1
+ }
+}

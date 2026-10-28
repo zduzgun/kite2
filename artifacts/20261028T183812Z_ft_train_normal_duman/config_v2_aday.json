@@ -1,0 +1,20 @@
+{
+    "rank_by": "confidence_score",
+    "max_parallel_samples": 5,
+    "sampling_steps": 30,
+    "recycling_steps": 1,
+    "step_scale": 1.5,
+    "refine": "none",
+    "pocket_condition": true,
+    "diffusion_samples": 10,
+    "crop_max_atoms": 2048,
+    "guidance": "physical",
+    "crop_max_tokens": 256,
+    "crop_max_tokens_protein": 200,
+    "mode": "inpaint",
+    "use_kernels": true,
+    "crop_neighborhood": 10,
+    "rescore": "chemplp_flip",
+    "weights_cache": "/home/zekeriya/kite2_wsl/work/20261028T183812Z_ft_train_normal_duman/weights",
+    "weights_sha256": "72c3f8cf300137fe37a334ecc0e9147ad2f77e728baf847ecd7e8f341c4dd851"
+}

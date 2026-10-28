@@ -117,7 +117,7 @@ EZBERLEME testidir, genelleme kanıtı değildir, hiçbir Plan 5 kapısında say
   `ft_train.py --no-ema` EMA kopyasını ayırmaz. MN5 H100'de sorun beklenmez.
 - Test tuzakları: `poses.sdf` özellik başlığı `>  <KITE2_CONFIG_SHA>  (1) ` biçimindedir ve ağırlık alanları `config_sha`'yı
   değiştirir (iki yapılandırmanın dosyası bayt eşit olamaz); `artifacts/` `.gitignore`'dadır, kanıt dosyaları `git add -f` ile eklenir.
-- Adım süresi dizüstünde çokluk 4 ile 0,9 ile 1,1 s (A3, A4 ölçümü; eski "3,4 s" değeri bellek taşmalı koşulardandı). İçinde CPU öznitelik üretiminin payı: A7 ölçümü.
+- Adım süresi dizüstünde çokluk 4 ile 0,9 ile 1,1 s (A3, A4 ölçümü; eski "3,4 s" değeri büyük olasılıkla EMA açık, bellek taşmalı ilk koşudandı, kanıtlanmadı). İçinde CPU öznitelik üretiminin payı: A7 ölçümü.
 
 ## 5. Yapılacaklar (öncelik sırasıyla)
 
@@ -224,5 +224,5 @@ Süzgeç günlüğü: `node C:/Users/Zekeriya/.claude/refusal-log/refusal_log.js
 
 - Eğitim kümesi: PDBbind v2020.R1, 10.161 hazırlanmış kompleks, 1.021 MMseqs2 grubu; hedefi olan 9.908; eğitim 9.374, doğrulama 534.
 - Dev: 228 vaka (`splits/dev_ids.txt`), tohumlar 20261201/02/03; Vina dev oranı 0,48392 (331/684). Kilitli küme 1.284 vaka.
-- Eğitilen parametre: 279,6 M (`structure_module`). Önbellek 23,8 MB/vaka. Adım süresi dizüstünde yaklaşık 3,4 s (çokluk 4).
+- Eğitilen parametre: 279,6 M (`structure_module`). Önbellek 23,8 MB/vaka. Adım süresi dizüstünde 0,9 ile 1,1 s (çokluk 4; A3, A4).
 - Plan 5 bütçesi (MN5 ACC GPU-saat, üst sınırlar): Görev 1 önbellek 50, pilot 500, üç tur 6.000, damıtma 2.000, yedek 950.

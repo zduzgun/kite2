@@ -1,0 +1,17 @@
+{
+ "n_tensors": 5102,
+ "same_keys": true,
+ "finite": true,
+ "n_changed": 720,
+ "n_trainable": 660,
+ "n_changed_outside_structure_module": 0,
+ "outside_examples": [],
+ "max_abs_diff_vs_base": 0.0005025565624237061,
+ "ema_step": 40,
+ "ckpt_step": 40,
+ "ema_written_to_weights": true,
+ "raw_params_differ_from_ema": true,
+ "resolve_cache": "/home/zekeriya/kite2_wsl/work/20261028T183812Z_ft_train_normal_duman/weights",
+ "wrong_sha_rejected": true,
+ "ok": true
+}
