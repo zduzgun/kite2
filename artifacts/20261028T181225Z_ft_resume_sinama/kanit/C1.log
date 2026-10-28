@@ -1,0 +1,25 @@
+eğitilen parametre 279.6 M, vaka 4, formülasyon T1, lr 0.0003, ısınma 4, çokluk 4, kırpma 10.0
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:1548: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:242: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  check_backward_validity(args)
+adim     1  kayip     0.2300  grad     5.00  lr 7.50e-05  (3 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     2  kayip     0.2687  grad     7.66  lr 1.50e-04  (5 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     3  kayip     0.4696  grad    12.39  lr 2.25e-04  (6 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     4  kayip     0.2313  grad    12.32  lr 3.00e-04  (6 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     5  kayip     0.1384  grad     6.84  lr 3.00e-04  (7 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     6  kayip     0.0689  grad     5.62  lr 3.00e-04  (9 s)
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+adim     7  kayip     0.5952  grad    31.75  lr 3.00e-04  (10 s)
+kontrol noktası: adım 7, 4.41 GB
+DUR: sinyal SIGUSR1; adım 7/16, devam için aynı komut --resume ile

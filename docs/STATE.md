@@ -753,3 +753,13 @@ En yeni kayıt en üsttedir.
 - Sınır: bağlanma atomunu ligand dosyasına koymayan kovalent vakalar 1 Å üstünde kalır ve listede durur; bu tarama onları ayırmaz. Dev ve kilitli küme taranmadı.
 - Testler: `tests/engine -m "not gpu"` (aşağıda A3 ile birlikte raporlanır). Dev bakış sayacı: 0.
 - Sıradaki: A3 (kontrol noktası ve devam).
+
+## 28.10.2026: Plan 5 A3 tamam: kontrol noktası ve devam (resume); 8 GB GPU taşmasının nedeni bulundu
+
+- Kod (`tools/ft_train.py`): `--ckpt-every N` her N adımda `WORK/ckpt/last.pt` (parametreler, AdamW, zamanlayıcı, EMA, adım, karıştırma sırası, numpy ve torch RNG, günlük; atomik yazım, 4,41 GB). SIGTERM ya da SIGUSR1 ve `--max-minutes`: kontrol noktası ve çıkış 75. `--resume`: imza (formülasyon, çokluk, lr, ısınma, tohum, EMA, kimlik listesi ve hedef SHA256'sı, başlangıç ağırlığı) değişmişse reddeder; kontrol noktası yoksa baştan başlar. `--steps` imzada değil: koşu uzatılabilir (son kontrol noktası EMA ağırlıklara yazılmadan önce alınır). Rapor alanları: `ema`, `ema_decay`, `ema_device`, `seconds_per_step`, `env.gpu_peak_mib`; günlükte adım başına `sec`.
+- `--ema-device cpu` (`EMA(device=...)`): ölçüm `artifacts/20261028T181500Z_ema_bellek_olcum/OLCUM.md`. EMA kopyası GPU'dayken 8 GB GPU doluyor, Windows sayaçlarında WSL sürecinin 900 MiB paylaşımlı (sistem) belleği görünüyor, ilk adım 63 s ve koşu takılıyor; kopya CPU'dayken adım ortancası 0,9 s, tepe 6.446 MiB. Görev 2'deki 46 dakikalık duraklamanın büyük olasılıkla nedeni budur (aynı bellek ve güç tablosu). `nvidia-smi` WSL içinden taşmayı göstermez. İlk A3 sınaması bu yüzden takıldı ve durduruldu (`artifacts/20261028T180217Z_ft_resume_sinama/DURDURULDU.md`).
+- Sınama (`artifacts/20261028T181225Z_ft_resume_sinama/SONUC.md`): 4 kompleks, 16 adım, EMA açık (CPU). Kesintisiz A ve A2, süre sınırıyla kesilip sürdürülen B (adım 15), SIGUSR1 ile kesilip sürdürülen C (adım 7): dördünün son ağırlıkları 720/720 tensör bit düzeyinde aynı; kompleks ve sigma dizisi aynı. Çıkış kodları A 0, A2 0, B 75 ve 0, C 75 ve 0.
+- Birim testleri (`tests/engine/test_ft_train.py`): kesintisiz koşuyla bit düzeyinde eşitlik (AdamW, AF3 zamanlayıcı, EMA, RNG), imza ve EMA uyuşmazlığının reddi, durdurma isteği, EMA aygıtı. `tests/engine -m "not gpu"`: 138 geçti.
+- Komutlar: `bash artifacts/20261028T181225Z_ft_resume_sinama/kanit/kosu.sh O W` (çıkış 0), `kosu_sinyal.sh` (çıkış 0), `karsilastir.py` (çıkış 0); ölçüm `artifacts/20261028T181500Z_ema_bellek_olcum/ema_olcum.sh cuda|cpu`.
+- Sınır: MN5'te farklı çekirdeklerle bit eşitliği beklenmez. Kontrol noktası başına 4,4 GB; MN5 scratch'te sorun değil. Dev bakış sayacı: 0.
+- Sıradaki: A4 (T2 sağlaması).

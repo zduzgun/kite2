@@ -1,0 +1,10 @@
+eğitilen parametre 279.6 M, vaka 4, formülasyon T1, lr 0.0003, ısınma 4, çokluk 4, kırpma 10.0
+devam: /home/zekeriya/kite2_wsl/work/20261028T181225Z_ft_resume_sinama/B/ckpt/last.pt adım 15
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:1548: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+/home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:242: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  check_backward_validity(args)
+adim    16  kayip     0.3375  grad     8.24  lr 3.00e-04  (5 s)
+kontrol noktası: adım 16, 4.41 GB
+{"formulation": "T1", "steps_done": 16, "loss": {"first_k_median": 0.26873454451560974, "last_k_median": 0.3374622166156769, "k": 3}, "n_oom": 0, "n_frame_error": 0, "weights": {"dir": "/home/zekeriya/kite2_wsl/work/20261028T181225Z_ft_resume_sinama/B/weights", "state_dict_sha256": "be3e30616d02e764d8e9244585b679c1c3bb580f5f13c0645f2be9d3c98e6755"}}

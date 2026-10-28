@@ -1,0 +1,44 @@
+{
+ "A_A2": {
+  "pair": "A-A2",
+  "steps": [
+   16,
+   16
+  ],
+  "same_id_sigma_sequence": true,
+  "max_abs_loss_diff": 0.0,
+  "tensors_equal": "720/720",
+  "max_abs_weight_diff": 0.0,
+  "max_abs_weight": 7.173940658569336
+ },
+ "A_B": {
+  "pair": "A-B",
+  "steps": [
+   16,
+   16
+  ],
+  "same_id_sigma_sequence": true,
+  "max_abs_loss_diff": 0.0,
+  "tensors_equal": "720/720",
+  "max_abs_weight_diff": 0.0,
+  "max_abs_weight": 7.173940658569336
+ },
+ "A_C": {
+  "pair": "A-C",
+  "steps": [
+   16,
+   16
+  ],
+  "same_id_sigma_sequence": true,
+  "max_abs_loss_diff": 0.0,
+  "tensors_equal": "720/720",
+  "max_abs_weight_diff": 0.0,
+  "max_abs_weight": 7.173940658569336
+ },
+ "B_resumed_at": [
+  15
+ ],
+ "C_resumed_at": [
+  7
+ ]
+}

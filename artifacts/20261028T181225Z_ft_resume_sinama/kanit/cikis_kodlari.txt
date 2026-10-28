@@ -1,0 +1,6 @@
+A cikis 0
+A2 cikis 0
+B cikis 75
+B cikis 0
+C1 cikis 75
+C2 cikis 0
