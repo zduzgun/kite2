@@ -1,0 +1,56 @@
+{
+ "formulation": "T1",
+ "steps_requested": 50,
+ "steps_done": 50,
+ "n_cases": 120,
+ "multiplicity": 32,
+ "seed": 20261201,
+ "trainable_params": 279623168,
+ "lr": 0.0001,
+ "warmup": 1000,
+ "grad_clip": 10.0,
+ "ema": true,
+ "ema_decay": 0.999,
+ "ema_device": "cuda",
+ "seconds_per_step": {
+  "median": 3.567,
+  "p90": 4.0366,
+  "n": 50
+ },
+ "loss": {
+  "first_k_median": 0.15235581994056702,
+  "last_k_median": 0.11397582292556763,
+  "k": 10
+ },
+ "n_oom": 0,
+ "resumed_at": [
+  32
+ ],
+ "checkpoint": {
+  "path": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/pilot_prova/work/task_0/ckpt/last.pt",
+  "every": 500
+ },
+ "n_frame_error": 0,
+ "frame_error_ids": [],
+ "weights": {
+  "dir": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/pilot_prova/work/task_0/weights",
+  "state_dict_sha256": "492600bc4e248e83906a8787ab6ca0b666cfa8b42203e29e5536c9057a73ffcb"
+ },
+ "init": "/arf/home/zduzgun/kite2_wsl/cache/kite2/boltz2_conf",
+ "training_args_source": "/arf/home/zduzgun/kite2_wsl/cache/kite2/boltz2_conf/hparams.pt",
+ "inputs": {
+  "ids": "artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt",
+  "cache": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/cache",
+  "targets": "artifacts/20261028T122236Z_ft_data/targets.npz",
+  "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28"
+ },
+ "env": {
+  "script_sha256": "2e5f370d2126d1ff9120a24be6a3f30e548701153ce5fa4d12003ceb7c2d217b",
+  "python": "3.11.17",
+  "torch": "2.14.1+cu126",
+  "gpu": "Tesla V100-SXM2-16GB",
+  "gpu_peak_mib": 9613,
+  "use_kernels": false,
+  "seconds": 89.7
+ }
+}

@@ -38,10 +38,10 @@ Ek bilgi, karar değil (`karsilastirma_cekirdek_etkisi.json`): dizüstü çekird
 her sigmada %0,5'in altında, `z_trunk` ortanca %0,56. Yani donanım farkı (V100 ve dizüstü) ile çekirdek farkı aynı
 büyüklükte ve ikisi de eşiğin yaklaşık onda biri.
 
-## İş 2 (kesip sürdürme, MN5 dizi şablonu): BEKLİYOR
+## İş 2 (kesip sürdürme, MN5 dizi şablonu): GEÇTİ
 
 `tools/mn5/ft_pilot_array.slurm` aynen, dizi öğesi 0 (dondurulmuş protokolden T1, lr 1e-4, EMA açık), `STEPS=50`,
-`LIMIT_MIN=2`, `-p debug -C akya-cuda -c 10 -t 00:40:00`: iş 6866750. Sonuç bu bölüme eklenecek.
+`LIMIT_MIN=2`, `-p debug -C akya-cuda -c 10 -t 00:40:00`: iş 6866750 (akya1). İlk koşu süre sınırında adım 32 kontrol noktasıyla 75 çıktı ve `scontrol requeue` ile kendini yeniden kuyruğa aldı; ikinci koşu `--resume` ile adım 32den sürüp 50de çıkış 0 ile bitti (`resumed_at` [32], bellek ve çerçeve hatası 0; `truba/is2_ozet.txt`, `truba/is2_train_report.json`). Bağımsız değişkenler dondurulmuş protokolden geldi (`grid-args`, freeze SHA256 14ef085c...). Ölçüt karşılandı. Not: TRUBA `sacct` `Restarts` alanını tanımıyor (yalnız özet komutu).
 
 ## MN5 için çıkarımlar
 

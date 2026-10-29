@@ -1,0 +1,20 @@
+sacct: error: Invalid field requested: "Restarts"
+task 0 host akya1 gpu Tesla V100-SXM2-16GB, 565.57.01
+git {"git_head": "463fb6b597655e83cecdea583ad9a85b56d6b0df", "mode": "code", "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28", "utc": "2026-10-28T19:38:38Z"}
+args --formulation T1 --lr 0.0001 --warmup 1000 --multiplicity 32 --seed 20261201 --ids artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt --steps 50
+2e5f370d2126d1ff9120a24be6a3f30e548701153ce5fa4d12003ceb7c2d217b  tools/ft_train.py
+14ef085c62784154bff453c1af83a0e897339cab5f79638d39ab5a9837a56261  /arf/scratch/zduzgun/Studies/kite2/KITE2/artifacts/20261028T184340Z_plan5_pilot_freeze/protocol_freeze.json
+task 0 cikis 75 2026-10-29T00:03:23Z
+task 0 host akya1 gpu Tesla V100-SXM2-16GB, 565.57.01
+git {"git_head": "463fb6b597655e83cecdea583ad9a85b56d6b0df", "mode": "code", "targets_sha256": "ae401117fe3d4bdf7c70cb8b93c4f7d2d9e2f7f5c3caac14b27b368af8b96e28", "utc": "2026-10-28T19:38:38Z"}
+args --formulation T1 --lr 0.0001 --warmup 1000 --multiplicity 32 --seed 20261201 --ids artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt --steps 50
+2e5f370d2126d1ff9120a24be6a3f30e548701153ce5fa4d12003ceb7c2d217b  tools/ft_train.py
+14ef085c62784154bff453c1af83a0e897339cab5f79638d39ab5a9837a56261  /arf/scratch/zduzgun/Studies/kite2/KITE2/artifacts/20261028T184340Z_plan5_pilot_freeze/protocol_freeze.json
+task 0 cikis 0 2026-10-29T03:49:23Z
+devam: /arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/pilot_prova/work/task_0/ckpt/last.pt adım 32
+adim    40  kayip     0.1957  grad     4.42  lr 4.00e-06  (40 s)
+adim    50  kayip     0.1392  grad     4.14  lr 5.00e-06  (75 s)
+kontrol noktası: adım 50, 4.41 GB
+{"formulation": "T1", "steps_done": 50, "loss": {"first_k_median": 0.15235581994056702, "last_k_median": 0.11397582292556763, "k": 10}, "n_oom": 0, "n_frame_error": 0, "weights": {"dir": "/arf/scratch/zduzgun/Studies/kite2/kite2_wsl/work/20261028T193706Z_truba_prova/pilot_prova/work/task_0/weights", "state_dict_sha256": "492600bc4e248e83906a8787ab6ca0b666cfa8b42203e29e5536c9057a73ffcb"}}
+
+[exited with code 0]
