@@ -146,6 +146,14 @@ B. 16.11.2026 ve sonrası (MN5 hesabı açılınca)
 2. `setup_mn5_env.sh` (üç değişken: `MN5ROOT`, `TORCH`/`TORCH_INDEX`, `OFFLINE`); ACC'de kısa duman işi.
 3. Gövde önbelleğini MN5'te üret (yaklaşık 236 GB, yaklaşık 5 GPU-saat; Görev 1 payı en çok 50) ve 20 vakalık dizüstü önbelleğiyle
    çapraz denetle (mimari farkı nedeniyle bayt eşitliği beklenmez; ölçüt Plan 4 Görev 2'deki gibi yazılır, koşudan önce).
+3a. **Pilottan önce, dev'e bakmadan: ızgara değişikliği (kullanıcı, 29.10.2026: "MN5 açılınca orda yaparız").** Öneri:
+   EMA her koşuda açık, formülasyon başına 4 koşu {3e-5 EMA açık, 1e-4 EMA açık, 3e-4 EMA açık, 1e-4 EMA kapalı (kontrol)};
+   şimdiki ADR-K2-17 ızgarası {1e-4, 3e-4} x EMA {açık, kapalı}. Gerekçe: kaynak tepe lr 1e-3, ince ayar genelde 3 ila 30 kat
+   altı; ızgarada 1e-4 altı yok; A4'te hızlı ezberleme; EMA ekseni büyük olasılıkla belli bir soruya iki koşu harcıyor.
+   GPU-saat, iş sayısı (8) ve dev bakışı (en çok 2) değişmez. Sınır: 3e-5 aynı adım bütçesinde yakınsamayabilir; düşük uçta
+   kazanç yoksa "bu bütçede yetmedi" diye okunur. Uygulama: karar kullanıcıyla kesinleşir, ADR-K2-18, `ft_pilot_gate.py`
+   ızgarası ve testleri, protokolün yeniden dondurulması (yeni SHA256), `ft_pilot_array.slurm` 8 öğe denetimi. Karar
+   verilmeden pilot başlatılmaz.
 4. **Görev 3 pilot**: maliyet ölçümü (GPU-saat/epoch, bellek, ölçekleme), T1 ve T2, dev'de tek tohum tek bakış, kapı ≥ 117.
    Ağırlık aktarımı: MN5'ten dizüstüne (2 GB/aday) kullanıcı erişimiyle. Pilot geçmezse DUR ve kullanıcıyla konuş.
 5. Geçerse Görev 4 (en çok 3 tur), Görev 5 (damıtma), Görev 6 (dev kapısı, `pass_exact`), Görev 7 (ablasyonlar); `docs/PLAN5_FINETUNE.md`.
