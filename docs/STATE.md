@@ -820,3 +820,10 @@ En yeni kayıt en üsttedir.
 - Kullanıcı sordu, öneri verildi: EMA her koşuda açık; formülasyon başına {3e-5, 1e-4, 3e-4} EMA açık ve 1e-4 EMA kapalı (kontrol). Şimdiki ADR-K2-17 ızgarası {1e-4, 3e-4} x EMA {açık, kapalı} değişmedi; protokol dondurulmuş hâliyle duruyor.
 - Kullanıcı: "MN5 açılınca orda yaparız ... plana kaydet." `docs/DEVIR_PLAN5.md` B listesine madde 3a olarak eklendi (pilottan önce, dev'e bakmadan; ADR-K2-18, `ft_pilot_gate.py`, yeniden dondurma). Karar verilmeden pilot başlatılmaz.
 - Değişen dosyalar: `docs/DEVIR_PLAN5.md`, `docs/STATE.md`. Kod ve test değişmedi. Dev bakış sayacı: 0 / 12.
+
+## 01.11.2026: Disk temizliği (kullanıcı onayıyla)
+
+- Kullanıcı: "tamam silelim bunları". Hepsi 28.10.2026 sınamalarının ağırlık ve kontrol noktalarıydı; raporları ve SHA256'ları `artifacts/` altında kalır, hiçbiri sonraki işin girdisi değildi.
+- Dizüstü (`~/kite2_wsl/work`, 103 GB'tan 65 GB'a): `20261028T181225Z_ft_resume_sinama`, `20261028T183812Z_ft_train_normal_duman`, `20261028T151452Z_ft_train_duman_GECERSIZ`, `20261028T181500Z_ema_bellek_olcum`, `20261028T163504Z_ft_train_saglama`, `20261028T183350Z_ft_train_saglama_T2`, `truba_sync.WGNb` silindi.
+- TRUBA (`.../kite2_wsl/work/20261028T193706Z_truba_prova`, 16 GB'tan 153 MB'a): `work_m32`, `pilot_prova`, `cache` silindi; `cases` ve küçük JSON'lar kaldı.
+- Korunanlar: `train_prep` (MN5'e gidecek vakalar), `pdbbind_extract`, üç `ft_cache_*` (MN5 çapraz denetimi için), `cache/uv`. Dev bakış sayacı: 0 / 12.
