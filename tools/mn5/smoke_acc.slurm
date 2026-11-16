@@ -3,7 +3,7 @@
 # Denetler: GPU ve sürücü, torch CUDA derlemesi, cuEquivariance çekirdekleri (yükleme ve model bayrağı), hızlı yükleme
 # önbelleğiyle model yükleme, motor testlerinin veri gerektirmeyen kısmı. Hız ölçümü değildir (ölçümler yalnız dizüstünde).
 # Kullanım ($MN5ROOT/KITE2 içinde; hesap ve QOS izlenen dosyaya yazılmaz, ADR-K2-16):
-#   mkdir -p logs && sbatch -A "$MN5_ACCOUNT" -q acc_debug -t 00:30:00 tools/mn5/smoke_acc.slurm
+#   mkdir -p logs && sbatch -A "$MN5_ACCOUNT" -p acc -q acc_debug -t 00:30:00 tools/mn5/smoke_acc.slurm
 #SBATCH -J kite2_duman
 #SBATCH -N 1
 #SBATCH -n 1
@@ -13,6 +13,8 @@
 set -uo pipefail
 cd "${SLURM_SUBMIT_DIR:?}"
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK PYTHONPATH=src:tools
+# Triton çekirdek başlatıcısı C derleyicisi ister; dizüstünde zig cc (fastload.KERNEL_CC), MN5'te sistem gcc'si (RHEL 9).
+export CC="${CC:-$(command -v gcc)}"
 PY=$HOME/kite2_wsl/boltz_venv/bin/python
 step() { echo "== $1 $(date -u +%FT%TZ)"; }
 step "baslangic $(hostname)"
@@ -31,8 +33,13 @@ PYEOF
 echo "torch cikis $?"
 
 step "2 cekirdek ve motor testleri"
-"$PY" -m pytest tests/engine/test_kernels.py tests/engine/test_fastload.py -q -p no:cacheprovider -m "gpu or not gpu" -rs
+# data/bench_f MN5'e aktarılmaz (dev ve holdout değerlendirmesi yalnız dizüstünde): bu girdiyi isteyen testler dışarıda.
+# İlk duman işinde (16.11.2026) dışarıdaki 23 hatanın hepsi eksik bench_f girdisiydi (STATE).
+"$PY" -m pytest tests/engine/test_kernels.py tests/engine/test_fastload.py -q -p no:cacheprovider -m "gpu or not gpu" -rs \
+  --deselect tests/engine/test_fastload.py::test_fast_model_and_prediction_identical
 echo "pytest (cekirdek, fastload) cikis $?"
-"$PY" -m pytest tests/engine -q -p no:cacheprovider -m "not gpu" -rs
-echo "pytest (motor, gpu disi) cikis $?"
+NEEDS_BENCH_F=(crop dock driver features ranker refine rerank screen structure)
+"$PY" -m pytest tests/engine -q -p no:cacheprovider -m "not gpu" -rs \
+  $(printf -- '--ignore=tests/engine/test_%s.py ' "${NEEDS_BENCH_F[@]}")
+echo "pytest (motor, gpu disi, bench_f gerektirmeyen) cikis $?"
 step "bitti"

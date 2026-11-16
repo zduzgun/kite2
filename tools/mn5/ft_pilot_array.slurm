@@ -35,6 +35,8 @@ LIMIT_MIN="${LIMIT_MIN:-1380}"  # 24 sa - 60 dk pay: kontrol noktası yazımı v
 PY="$HOME/kite2_wsl/boltz_venv/bin/python"
 cd "$CODE"
 export PYTHONPATH=src:tools
+# Triton çekirdek başlatıcısı C derleyicisi ister; MN5'te sistem gcc'si (B2 duman işi, 16.11.2026).
+export CC="${CC:-$(command -v gcc)}"
 ARGS=$("$PY" tools/ft_pilot_gate.py grid-args --freeze "$FREEZE" --task "$K")
 OUT="$RUN/task_$K"
 WORK="$RUN/work/task_$K"
