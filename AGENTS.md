@@ -30,7 +30,7 @@ Bu dosya her oturumun başında okunur. Kullanıcı Türkçe iletişim kurar; a�
 
 ## Ortam ve yürütme
 
-- WSL2 Ubuntu 24.04. Proje yolu WSL'de `/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2`.
+- WSL2 Ubuntu 24.04. Proje yolu WSL'de `/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2` (16.11.2026 taşıması; eski yol `.../DOCKING_ALGORITHM_PROJECT/KITE2` STATE geçmişinde ve bazı `tools/` betiklerinde geçer).
 - İki ortam: `~/kite2_wsl/eval_venv` (değerlendirme, `tools/wsl/setup_eval_env.sh`) ve `~/kite2_wsl/boltz_venv` (Boltz-2, `tools/wsl/setup_boltz_env.sh`). Testler:
   - `PYTHONPATH=src:tools ~/kite2_wsl/eval_venv/bin/python -m pytest tests/eval -q`
   - `PYTHONPATH=src:tools ~/kite2_wsl/boltz_venv/bin/python -m pytest tests/boltz -q`

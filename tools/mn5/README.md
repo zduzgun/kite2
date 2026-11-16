@@ -1,7 +1,11 @@
 # MareNostrum 5 ortamı (Plan 5)
 
-Durum: TASLAK, 28.10.2026 (Plan 5 Görev 0). Hesap henüz açılmadı; tahsis dönemi 16.11.2026 ile 15.05.2027.
-Proje kısaltması TURKITE2. Bu klasördeki betikler MN5'te hiç koşturulmadı.
+Durum: hesap 16.11.2026'da açıldı; tahsis dönemi 16.11.2026 ile 15.05.2027. Proje kısaltması TURKITE2.
+B1 yoklaması koşuldu (16.11.2026, `artifacts/20261116T102234Z_mn5_yoklama/`); diğer betikler MN5'te henüz koşturulmadı.
+
+Bağlantı: dizüstü WSL'de ayrı anahtar `~/.ssh/mn5_ed25519` (TRUBA anahtarı yeniden kullanılmaz), `~/.ssh/config` içinde
+`mn5` (ACC giriş düğümü) ve `mn5g` (GPP giriş düğümü) takma adları. Kullanıcı adı, proje (SLURM hesap) kodu ve düğüm adları
+yalnız `~/.ssh/config`'te ve `artifacts/` altındaki yoklama çıktısındadır; izlenen dosyalara yazılmaz (ADR-K2-16).
 
 İlgili kayıtlar: `docs/PLAN5_FINETUNE.md` (Görev 0 ve 3), ADR-K2-9 (MN5 onaylı ortam, koşullar),
 `tools/truba/` (aynı düzenin TRUBA'da çalışan karşılığı; bu betikler ondan türetildi).
@@ -10,7 +14,7 @@ Proje kısaltması TURKITE2. Bu klasördeki betikler MN5'te hiç koşturulmadı.
 
 | Dosya | Ne yapar | Durum |
 |---|---|---|
-| `probe_mn5.sh` | İlk girişte bilinmeyenleri ölçer (salt okuma: dosya sistemi, kota, SLURM, modüller, GPU, dış ağ) | koşulmadı |
+| `probe_mn5.sh` | İlk girişte bilinmeyenleri ölçer (salt okuma: dosya sistemi, kota, SLURM, modüller, GPU, dış ağ) | koşuldu (B1, 16.11.2026; `sinfo` izni yok, eksikler ek yoklamayla tamamlandı) |
 | `setup_mn5_env.sh` | `boltz_venv` karşılığını kurar, ağırlıkları SHA256 ile doğrular, hızlı yükleme önbelleğini üretir | koşulmadı |
 | `sync_to_mn5.sh` | `code`: kod ağacı (git HEAD), ince ayar verisi (`targets.npz`, `*_ids_ok2.txt`), `SYNC.json`, paket dökümü `env/laptop_boltz_freeze.txt`; `cases N`: eğitim ve doğrulama vakaları N parça arşiv (klasör adı kimlik listesinin özetiyle). `STAGE_ONLY=1` yalnız yerelde hazırlar ve SHA256 ile denetler | yerelde sınandı (A8), MN5'e aktarılmadı |
 | `build_wheelhouse.sh` | Çevrimdışı tekerlek önbelleği: `uv pip compile --format pylock.toml` ile hedef platform kilidi, tekerlekler kilitteki adresten indirilir ve SHA256 ile denetlenir; kurulum yapmaz. `LOCK_ONLY=1` yalnız kilit ve toplam boyut | A8'de yalnız kilit |
@@ -27,18 +31,27 @@ kompleks başına yaklaşık 0,23 s; Görev 3 ölçümünde adımın %30'unu aş
 3. Kod aktarılır, `setup_mn5_env.sh` koşulur, `ORTAM.json` makbuzu projeye kopyalanır.
 4. ACC'de kısa bir duman işi; ardından Plan 5 Görev 2 eğitim dumanı.
 
-## Yoklama sonrası kararlar (hesap açılınca doldurulacak)
+## Yoklama sonrası kararlar (B1, 16.11.2026)
 
-Bunların hiçbiri şu an doğrulanmamıştır; betikler bu belirsizliği varsayarak yazıldı.
+Kaynak: `artifacts/20261116T102234Z_mn5_yoklama/` (`mn5_yoklama_acc.txt`: `probe_mn5.sh`; `mn5_ek_yoklama_acc.txt`:
+`ek_yoklama.sh`, ikisi de salt okuma, ACC giriş düğümünde). Yer tutucular: `<proje>` SLURM hesap ve grup kodu, `<kullanıcı>`
+MN5 kullanıcı adı (değerleri yalnız yoklama çıktısında).
 
 | Soru | Neden önemli | Yanıt |
 |---|---|---|
-| `MN5ROOT` hangi dosya sistemi? | Ağır G/Ç ve 2 TB scratch kotası oraya yazılmalı (AGENTS.md disk düzeni) | |
-| ACC GPU modeli, sürücü ve CUDA sürümü | CUDA 13 destekleniyorsa dizüstüyle aynı torch ve cuEquivariance çekirdekleri; desteklenmiyorsa CUDA 12 derlemesi ve `use_kernels=false` | |
-| Giriş düğümünde dış ağ var mı? | Yoksa `OFFLINE=1`: tekerlekler ve ağırlıklar dizüstünde indirilip aktarılacak | |
-| SLURM bölüm adları, QOS ve iş sınırları | İş betikleri ve kuyruk stratejisi | |
-| Dosya sayısı kotası | TRUBA'da bu kotaya takılmıştık (yaklaşık 1 milyon dosya); eğitim havuzu çok sayıda küçük dosya üretir | |
-| Modül sistemi ne sunuyor? | GCC (çekirdek derlemesi) ve varsa hazır CUDA | |
+| `MN5ROOT` hangi dosya sistemi? | Ağır G/Ç ve 2 TB scratch kotası oraya yazılmalı (AGENTS.md disk düzeni) | GPFS. Grup kotaları: scratch 1,95 TB (sert sınır 2,05), projects 200 GB, home 80 GB (kullanıcı). `/gpfs/scratch/<proje>` ve `/gpfs/projects/<proje>` grup klasörleri var (setgid, grup yazabilir), kullanıcı alt klasörü yok; `$SCRATCH` tanımsız. **Karar:** `MN5ROOT=/gpfs/scratch/<proje>/<kullanıcı>/kite2` (B2'de oluşturulur). Scratch yedeklenmez; silme (purge) politikası doğrulanmadı, kalıcı küçük çıktılar (rapor, makbuz, seçilen ağırlık) `/gpfs/projects/<proje>` altına da kopyalanır. |
+| ACC GPU modeli, sürücü ve CUDA sürümü | CUDA 13 destekleniyorsa dizüstüyle aynı torch ve cuEquivariance çekirdekleri; desteklenmiyorsa CUDA 12 derlemesi ve `use_kernels=false` | NVIDIA H100, 64 GB (65.247 MiB), hesaplama yeteneği 9.0; sürücü 595.91.07, sürücünün desteklediği CUDA 13.2. Düğüm başına 4 GPU, 80 çekirdek (bölümde 1.120 düğüm, 4.480 GPU). **Karar:** dizüstüyle aynı `TORCH=2.14.1` (cu130), `TORCH_INDEX` boş, cuEquivariance çekirdekleri açık; B2 duman işinde doğrulanır. Giriş düğümü GPU'ları başka kullanıcılarla paylaşımlı: orada GPU işi koşulmaz. |
+| Giriş düğümünde dış ağ var mı? | Yoksa `OFFLINE=1`: tekerlekler ve ağırlıklar dizüstünde indirilip aktarılacak | Yok: pypi.org ve download.pytorch.org bağlantı zaman aşımı, astral.sh ad çözümü yok. **Karar:** `OFFLINE=1`; `build_wheelhouse.sh` ile tekerlekler, `uv` ikilisi ve uv'nin yönettiği Python 3.11.17 dizüstünde hazırlanıp aktarılır; Boltz ağırlıkları dizüstü önbelleğinden SHA256 ile. |
+| SLURM bölüm adları, QOS ve iş sınırları | İş betikleri ve kuyruk stratejisi | `sinfo` izni yok (`scontrol show partition` çalışıyor). Bölüm `acc`. Hesabın QOS'ları: `acc_ehpc` (en çok 3 gün, kullanıcı başına çalışan iş sınırı tanımsız, en çok 366 bekleyen iş), `acc_debug` (2 saat, aynı anda 1 iş ve en çok 1 gönderim), `acc_interactive` (2 saat, yalnız etkileşimli giriş düğümü bölümü); GPP'de `gp_*` eşleri. **Karar:** pilot ve eğitim `acc_ehpc` ile; hesap ve QOS `ft_pilot_array.slurm`'a yazılmaz, `sbatch -A "$MN5_ACCOUNT" -q acc_ehpc` ile verilir (hesap kodu izlenen dosyaya girmez). GPU başına 20 çekirdek (betikteki `--cpus-per-task=20`) düğüm oranıyla uyumlu. Kısa sınamalar `acc_debug`. |
+| Dosya sayısı kotası | TRUBA'da bu kotaya takılmıştık (yaklaşık 1 milyon dosya); eğitim havuzu çok sayıda küçük dosya üretir | `bsc_quota` dosya sayısını gösteriyor (şu an scratch 1, projects 15) ama dosya sınırı sütunu yok; `mmlsquota` kullanıcıya açık değil. **Karar:** sınır bilinmiyor sayılır; vakalar `sync_to_mn5.sh cases N` ile arşiv parçaları olarak aktarılır ve scratch'te açılır, venv sayımı B2'de `bsc_quota` ile izlenir. |
+| Modül sistemi ne sunuyor? | GCC (çekirdek derlemesi) ve varsa hazır CUDA | Lmod 8.7. `cuda/11.8` ile `cuda/13.3` arası (13.2 dahil), `cudnn` yalnız CUDA 11/12 derlemeleri, `python/3.11.5-gcc` ve 3.12/3.13/3.14, `nvidia-hpc-sdk` 23.9 ile 26.5, `gcc/16.2.0_nvptx-tools-cuda13.2`, `cmake/4.1.2-gcc`, `mkl`. Sistem `python3` 3.9.21; `nvcc` modülsüz yok. **Karar:** ortam modüle bağlanmaz (uv ile Python 3.11.17 ve torch tekerleği kendi CUDA çalışma kitaplıklarını getirir); derleme gerekirse `cuda/13.2` modülü. |
+
+İşletim sistemi RHEL 9.6, glibc 2.34 (`mn5_ek_yoklama2_acc.txt`): `build_wheelhouse.sh` varsayılanı
+`x86_64-manylinux_2_28` uyumlu, değişiklik gerekmez.
+
+Ek gözlemler: giriş düğümünde 160 mantıksal çekirdek (Xeon Platinum 8460Y+), 503 GB bellek. MN5 `~/.ssh` izinleri BSC
+koşuluna uygun (grup ve diğerleri için yazma kapalı). Dönem başında bütçe ACC 190 bin çekirdek-saat (9.500 GPU-saat), GPP
+10 bin çekirdek-saat, kullanım 0.
 
 ## Kurallar (ADR-K2-9)
 

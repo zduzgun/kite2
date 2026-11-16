@@ -141,7 +141,7 @@ A. Hemen, MN5 beklemeden (dizüstü)
    çevrimdışı tekerlek önbelleği hazırlığı (MN5 giriş düğümünün dış ağ erişimi doğrulanmadı).
 
 B. 16.11.2026 ve sonrası (MN5 hesabı açılınca)
-1. `tools/mn5/probe_mn5.sh` → çıktı `artifacts/<damga>_mn5_yoklama/`; `tools/mn5/README.md` "yoklama sonrası kararlar" tablosunu doldur
+1. YAPILDI (16.11.2026, `artifacts/20261116T102234Z_mn5_yoklama/`, STATE). Önceki tanım: `tools/mn5/probe_mn5.sh` → çıktı `artifacts/<damga>_mn5_yoklama/`; `tools/mn5/README.md` "yoklama sonrası kararlar" tablosunu doldur
    (scratch yolu, ACC GPU/sürücü/CUDA sürümü, dış ağ, SLURM bölümleri, dosya sayısı kotası, modüller).
 2. `setup_mn5_env.sh` (üç değişken: `MN5ROOT`, `TORCH`/`TORCH_INDEX`, `OFFLINE`); ACC'de kısa duman işi.
 3. Gövde önbelleğini MN5'te üret (yaklaşık 236 GB, yaklaşık 5 GPU-saat; Görev 1 payı en çok 50) ve 20 vakalık dizüstü önbelleğiyle
@@ -200,7 +200,7 @@ Kullanıcı kararı (28.10.2026): "github da kite2 reposu açalım. oraya pushla
 ## 8. Yollar ve komutlar
 
 Yollar
-- Proje: `D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE2` (WSL: `/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2`).
+- Proje: `D:\BULUT_DEPO\PROJE\2026\DOCKING_ALGORITHM_PROJECT\KITE_project\KITE2` (16.11.2026 taşıması; WSL: `/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2`).
 - Eğitim verisi: `artifacts/20261028T122236Z_ft_data/` (`train_ids_ok.txt` 9.374, `val_ids_ok.txt` 534, `targets.npz`, raporlar,
   `targets_order_check.json`, `targets_frame_check.json`). Vaka klasörleri `~/kite2_wsl/work/20261022T134919Z_train_prep/cases` (10.161 vaka, 38 GB).
 - 20 vakalık gövde önbelleği: `~/kite2_wsl/work/20261028T130000Z_ft_cache_deneme` (469 MB).
@@ -212,7 +212,7 @@ Yollar
 
 Komutlar (WSL; Windows Git Bash'ten `MSYS_NO_PATHCONV=1 wsl -e bash -lc '...'`)
 ```bash
-cd /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2
+cd /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2
 export PY=~/kite2_wsl/boltz_venv/bin/python
 # Testler (GPU yokken)
 PYTHONPATH=src:tools $PY -m pytest tests/engine -q -m "not gpu" -p no:cacheprovider
