@@ -10,7 +10,7 @@
 #   TORCH=2.14.1+cu126 TORCH_INDEX=https://download.pytorch.org/whl/cu126 OUT=... bash tools/mn5/build_wheelhouse.sh
 #   LOCK_ONLY=1 ...    yalnız kilit ve toplam boyut; indirme yok (sınama)
 set -euo pipefail
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 OUT="${OUT:?cikti klasoru, ornek ~/kite2_wsl/work/<damga>_mn5_wheels}"
 TORCH="${TORCH:-2.14.1}"
 TORCH_INDEX="${TORCH_INDEX:-}"

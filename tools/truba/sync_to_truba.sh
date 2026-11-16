@@ -5,7 +5,7 @@
 # boltz_venv paket listesi. Hedef: $TROOT/KITE2 (her aktarımda yeni klasör değil; SYNC.json commit'i kaydeder).
 #   bash tools/truba/sync_to_truba.sh IDS_FILE
 set -euo pipefail
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 HOST="${HOST:-truba}"
 TROOT="${TROOT:-/arf/scratch/zduzgun/Studies/kite2}"
 IDS="${1:?IDS_FILE}"

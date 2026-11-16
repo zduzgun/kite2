@@ -6,7 +6,7 @@
 # `git archive` ile `kite-judge-v2.0.0` etiketinden çıkarılır. Var olan ortamı yeniden kurmaz, yalnız pinleri doğrular.
 set -euo pipefail
 
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 KITE="${KITE:-$PROJECT/../KITE}"
 ENVROOT="${ENVROOT:-$HOME/kite2_wsl}"
 UV="$ENVROOT/uv/uv"

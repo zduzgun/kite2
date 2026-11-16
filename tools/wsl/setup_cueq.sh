@@ -7,7 +7,7 @@
 # Kayıt: $PROJECT/artifacts/<damga>_cueq_env/{setup.log, packages.txt, import_check.txt}
 set -euo pipefail
 ENVROOT="${ENVROOT:-$HOME/kite2_wsl}"
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 UV="$ENVROOT/uv/uv"
 export UV_CACHE_DIR="$ENVROOT/cache/uv"
 PY="$ENVROOT/boltz_venv/bin/python"

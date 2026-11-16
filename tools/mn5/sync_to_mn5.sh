@@ -12,7 +12,7 @@
 # code: $MN5ROOT/KITE2 (her aktarımda üzerine; SYNC.json commit'i kaydeder). cases: $MN5ROOT/data/<ad>/mn5_shards_<N>_<özet>/shard_<i>.tar.gz;
 # i. parça = sıralı kimlik listesinin [i::N] dilimi (pool_run.shard kuralı); iş düğümünde yerel diske açılır.
 set -euo pipefail
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 HOST="${HOST:-mn5}"
 STAGE_ONLY="${STAGE_ONLY:-0}"
 MODE="${1:?code ya da cases}"

@@ -64,10 +64,13 @@ PIP_ARGS=()
 if [ ! -x "$PY" ] && [ "$OFFLINE" = "1" ]; then
   # Çevrimdışı (A8, tools/mn5/build_wheelhouse.sh): Python taşınabilir kurulumu ve kilitlenmiş paket listesi önbellekten.
   echo "[2/5] cevrimdisi: Python $PYVER ve $MN5ROOT/wheels/requirements.txt"
-  PYTAR="$MN5ROOT/wheels/cpython-$PYVER-linux-x86_64-gnu.tar.gz"
+  # build_wheelhouse.sh arşivi küçük sürümle adlandırır (cpython-3.11-...); tam sürüm (3.11.17) venv'den sonra denetlenir.
+  PYMINOR="${PYVER%.*}"
+  PYTAR="$MN5ROOT/wheels/cpython-$PYMINOR-linux-x86_64-gnu.tar.gz"
   [ -f "$PYTAR" ] || { echo "HATA: $PYTAR yok (build_wheelhouse.sh uretir)"; exit 3; }
-  [ -d "$UV_PYTHON_INSTALL_DIR/cpython-$PYVER-linux-x86_64-gnu" ] || tar -xzf "$PYTAR" -C "$UV_PYTHON_INSTALL_DIR"
-  "$UV" venv --offline --python "$UV_PYTHON_INSTALL_DIR/cpython-$PYVER-linux-x86_64-gnu/bin/python3" "$ENVROOT/boltz_venv"
+  [ -d "$UV_PYTHON_INSTALL_DIR/cpython-$PYMINOR-linux-x86_64-gnu" ] || tar -xzf "$PYTAR" -C "$UV_PYTHON_INSTALL_DIR"
+  "$UV" venv --offline --python "$UV_PYTHON_INSTALL_DIR/cpython-$PYMINOR-linux-x86_64-gnu/bin/python3" "$ENVROOT/boltz_venv"
+  "$PY" -c "import platform,sys; v=platform.python_version(); sys.exit(0 if v=='$PYVER' else f'HATA: Python {v}, beklenen $PYVER')"
   "$UV" pip install --python "$PY" "${PIP_ARGS[@]}" -r "$MN5ROOT/wheels/requirements.txt"
 elif [ ! -x "$PY" ]; then
   echo "[2/5] Python $PYVER, boltz_venv, torch $TORCH"
@@ -110,6 +113,11 @@ for line in "${WEIGHTS[@]}"; do
   fi
   echo "$sha  $f" | sha256sum -c - || { echo "HATA: $name SHA256 uyusmuyor"; exit 4; }
 done
+# Motor ligand sözlüğünü açılmış klasörden okur (src/kite2/engine/dock.py MOL_DIR); çevrim içi kipte download_boltz2 açar,
+# çevrimdışı kipte burada açılır.
+[ -d "$BOLTZ_CACHE/mols" ] || tar -xf "$BOLTZ_CACHE/mols.tar" -C "$BOLTZ_CACHE"
+[ -d "$BOLTZ_CACHE/mols" ] || { echo "HATA: $BOLTZ_CACHE/mols acilmadi"; exit 4; }
+echo "mols dosya sayisi: $(find "$BOLTZ_CACHE/mols" -type f | wc -l)"
 
 echo "[5/5] hizli yukleme onbellegi"
 PYTHONPATH="$CODE/src:$CODE/tools" "$PY" -c "

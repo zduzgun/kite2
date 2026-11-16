@@ -9,7 +9,7 @@
 set -uo pipefail
 OUT=$1; W=$2; BUDGET=$3; PAR=${4:-6}
 SEED=20261201
-cd /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2
+cd "$(dirname "${BASH_SOURCE[0]}")/.."  # depo kökü
 export XDG_CONFIG_HOME=~/kite2_wsl/cache/xdg/config XDG_DATA_HOME=~/kite2_wsl/cache/xdg/data XDG_CACHE_HOME=~/kite2_wsl/cache/xdg/cache
 export B=~/kite2_wsl/bin/boltz-api/0.43.0/boltz-api
 mkdir -p "$OUT" "$W/runs" "$W/logs"

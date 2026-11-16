@@ -6,7 +6,7 @@
 # KITE'de saklanan tekerleklerden SHA256 doğrulanarak kurulur. Proje verisi hiçbir yere gönderilmez.
 set -euo pipefail
 
-PROJECT="${PROJECT:-/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE2}"
+PROJECT="${PROJECT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"  # depo kökü, betiğin konumundan
 ENVROOT="${ENVROOT:-$HOME/kite2_wsl}"
 UV_VERSION=0.12.22
 PYVER=3.13.15
