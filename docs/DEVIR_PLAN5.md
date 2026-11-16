@@ -143,7 +143,7 @@ A. Hemen, MN5 beklemeden (dizüstü)
 B. 16.11.2026 ve sonrası (MN5 hesabı açılınca)
 1. YAPILDI (16.11.2026, `artifacts/20261116T102234Z_mn5_yoklama/`, STATE). Önceki tanım: `tools/mn5/probe_mn5.sh` → çıktı `artifacts/<damga>_mn5_yoklama/`; `tools/mn5/README.md` "yoklama sonrası kararlar" tablosunu doldur
    (scratch yolu, ACC GPU/sürücü/CUDA sürümü, dış ağ, SLURM bölümleri, dosya sayısı kotası, modüller).
-2. `setup_mn5_env.sh` (üç değişken: `MN5ROOT`, `TORCH`/`TORCH_INDEX`, `OFFLINE`); ACC'de kısa duman işi.
+2. YAPILDI (16.11.2026, `artifacts/20261116T102956Z_mn5_b2/`, STATE). Önceki tanım: `setup_mn5_env.sh` (üç değişken: `MN5ROOT`, `TORCH`/`TORCH_INDEX`, `OFFLINE`); ACC'de kısa duman işi.
 3. Gövde önbelleğini MN5'te üret (yaklaşık 236 GB, yaklaşık 5 GPU-saat; Görev 1 payı en çok 50) ve 20 vakalık dizüstü önbelleğiyle
    çapraz denetle (mimari farkı nedeniyle bayt eşitliği beklenmez; ölçüt Plan 4 Görev 2'deki gibi yazılır, koşudan önce).
 3a. **Pilottan önce, dev'e bakmadan: ızgara değişikliği (kullanıcı, 29.10.2026: "MN5 açılınca orda yaparız").** Öneri:

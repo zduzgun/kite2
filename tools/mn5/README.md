@@ -15,10 +15,11 @@ yalnız `~/.ssh/config`'te ve `artifacts/` altındaki yoklama çıktısındadır
 | Dosya | Ne yapar | Durum |
 |---|---|---|
 | `probe_mn5.sh` | İlk girişte bilinmeyenleri ölçer (salt okuma: dosya sistemi, kota, SLURM, modüller, GPU, dış ağ) | koşuldu (B1, 16.11.2026; `sinfo` izni yok, eksikler ek yoklamayla tamamlandı) |
-| `setup_mn5_env.sh` | `boltz_venv` karşılığını kurar, ağırlıkları SHA256 ile doğrular, hızlı yükleme önbelleğini üretir | koşulmadı |
-| `sync_to_mn5.sh` | `code`: kod ağacı (git HEAD), ince ayar verisi (`targets.npz`, `*_ids_ok2.txt`), `SYNC.json`, paket dökümü `env/laptop_boltz_freeze.txt`; `cases N`: eğitim ve doğrulama vakaları N parça arşiv (klasör adı kimlik listesinin özetiyle). `STAGE_ONLY=1` yalnız yerelde hazırlar ve SHA256 ile denetler | yerelde sınandı (A8), MN5'e aktarılmadı |
-| `build_wheelhouse.sh` | Çevrimdışı tekerlek önbelleği: `uv pip compile --format pylock.toml` ile hedef platform kilidi, tekerlekler kilitteki adresten indirilir ve SHA256 ile denetlenir; kurulum yapmaz. `LOCK_ONLY=1` yalnız kilit ve toplam boyut | A8'de yalnız kilit |
-| `ft_pilot_array.slurm` | Pilot eğitimi: 8 bağımsız tek GPU işi (`--array=0-7`), bağımsız değişkenler dondurulmuş protokolden (`ft_pilot_gate.py grid-args`), `--max-minutes` ve `--signal=B:USR1@600` ile kontrol noktası, çıkış 75'te kendini yeniden kuyruğa alır | taslak, koşulmadı |
+| `setup_mn5_env.sh` | `boltz_venv` karşılığını kurar, ağırlıkları SHA256 ile doğrular, hızlı yükleme önbelleğini üretir | koşuldu (B2, 16.11.2026, `OFFLINE=1`, çıkış 0) |
+| `sync_to_mn5.sh` | `code`: kod ağacı (git HEAD), ince ayar verisi (`targets.npz`, `*_ids_ok2.txt`), `SYNC.json`, paket dökümü `env/laptop_boltz_freeze.txt`; `cases N`: eğitim ve doğrulama vakaları N parça arşiv (klasör adı kimlik listesinin özetiyle). `STAGE_ONLY=1` yalnız yerelde hazırlar ve SHA256 ile denetler | `code` MN5'e aktarıldı (B2); `cases` henüz aktarılmadı |
+| `build_wheelhouse.sh` | Çevrimdışı tekerlek önbelleği: `uv pip compile --format pylock.toml` ile hedef platform kilidi, tekerlekler kilitteki adresten indirilir ve SHA256 ile denetlenir; kurulum yapmaz. `LOCK_ONLY=1` yalnız kilit ve toplam boyut | B2'de tam kip: 112 dosya, 3,2 GB, MN5'e aktarıldı |
+| `ft_pilot_array.slurm` | Pilot eğitimi: 8 bağımsız tek GPU işi (`--array=0-7`), bağımsız değişkenler dondurulmuş protokolden (`ft_pilot_gate.py grid-args`), `--max-minutes` ve `--signal=B:USR1@600` ile kontrol noktası, çıkış 75'te kendini yeniden kuyruğa alır | taslak, koşulmadı; `CC` sistem gcc'si (B2) |
+| `smoke_acc.slurm` | ACC ortam duman işi: GPU ve torch, cuEquivariance çekirdekli model yükleme, `data/bench_f` gerektirmeyen motor testleri; veri ve eğitim yok | koşuldu (B2, iş 2, geçti) |
 
 Ölçekleme (A7, `artifacts/20261028T184446Z_ft_adim_profili/SONUC.md`): pilotta paralellik işler arasındadır; bir koşunun içinde
 DDP yoktur (etkin yığın boyutu dondurulmuş öğrenme hızı ızgarasının anlamını değiştirirdi). CPU öznitelik üretimi dizüstünde
@@ -30,6 +31,12 @@ kompleks başına yaklaşık 0,23 s; Görev 3 ölçümünde adımın %30'unu aş
 2. Aşağıdaki "Yoklama sonrası kararlar" doldurulur ve `setup_mn5_env.sh` başındaki üç değişken ayarlanır.
 3. Kod aktarılır, `setup_mn5_env.sh` koşulur, `ORTAM.json` makbuzu projeye kopyalanır.
 4. ACC'de kısa bir duman işi; ardından Plan 5 Görev 2 eğitim dumanı.
+
+Adım 1 ile 4 tamam (B1 ve B2, 16.11.2026; ayrıntı STATE ve `artifacts/20261116T102956Z_mn5_b2/`). MN5 düzeni:
+`$MN5ROOT/KITE2` (kod, `SYNC.json`), `$MN5ROOT/kite2_wsl` (dizüstüyle aynı ağaç; MN5 ev dizininde `~/kite2_wsl` buna
+bağlantı), `$MN5ROOT/wheels` (tekerlek önbelleğine bağlantı), `$MN5ROOT/weights` (Boltz-2 ağırlıklarının SHA256 denetimli
+kopyası). Çekirdek derleyicisi: dizüstünde zig cc, MN5'te `CC=$(command -v gcc)` (RHEL 9 gcc 11.5; Triton'un C başlatıcısını
+derler, çekirdeklerin kendisini değil). Hızlı yükleme önbelleği (`state_dict.pt`) dizüstündekiyle bayt eşit.
 
 ## Yoklama sonrası kararlar (B1, 16.11.2026)
 
