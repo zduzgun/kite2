@@ -868,3 +868,14 @@ En yeni kayıt en üsttedir.
 - Guvenlik suzgeci bu turda yaniti uc kez kesti; is kucuk adimlara bolunerek tamamlandi.
 - Yapilmayan: MN5 koduna yeni izgaranin esitlenmesi, pilot adim suresi olcumu (200 adim), 8 pilot isi. Dev bakis sayaci 0/12.
 - Siradaki: B4 pilot. Onbellek ve vakalar MN5te hazir (B3 kaydi).
+
+## 16.11.2026: Plan 5 B4 başladı: adım süresi ölçüldü, 8 pilot işi kuyruğa verildi
+
+- Kod MN5'e eşitlendi (`sync_to_mn5.sh code`, 300 dosya, 6,0 MB; `SYNC.json` git HEAD `da9f487`). Dondurulmuş protokol MN5'e kopyalandı, uzak SHA256 `e5513ce7...` yerelle aynı.
+- Adım süresi ölçümü (`acc_debug`, 1 H100, iş 49108422_0, çıkış 0, 4 dk 48 s): aynı düzende (`ft_pilot_array.slurm` görev 0, çokluk 32, ısınma 1000) 200/200 adım, **ortanca 0,914 s/adım**, p90 1,157 s, OOM 0, çerçeve hatası 0. Kayıp 0,12273 -> 0,12342 (ısınma 1.000 adım, düşmemesi beklenen).
+- Adım sayısı (dondurulmuş `train.steps_rule`): `min(floor(40x3600/0,914), 4x9337) = min(157549, 37348) = 37348`; epoch sınırı bağladı. Koşu başına yaklaşık 9,5 saat (SLURM 24 saat), sekiz koşu toplam yaklaşık 76 GPU-saat (sınır 40/koşu, pilot bütçesi 500).
+- Gönderim: `sbatch -A <hesap> -p acc -q acc_ehpc --array=0-7 ... STEPS=37348` -> dizi işi **49109238_[0-7]**. `grid-args` çıktısı ADR-K2-18 ızgarasıyla birebir (0-3 T1, 4-7 T2; lr 3e-5/1e-4/3e-4 EMA açık, 1e-4 EMA kapalı).
+- Makbuz: `artifacts/20261116T133500Z_plan5_pilot/OLCUM.md` (git'e eklendi; kullanıcı adı ve proje kodu içermez). İş günlükleri MN5'te `$MN5ROOT/runs/20261116T133500Z_plan5_pilot`.
+- Bütçe okuma: `ssh mn5 bsc_acct` resmi sayaç (ACC 190 khours, günde bir güncelleniyor, bugün 0 gösteriyor); anlık döküm `sacct ... CPUTimeRAW` ile. 16.11.2026 toplamı 121,5 çekirdek-saat (yaklaşık 6,1 GPU-saat eşdeğeri; KITE3'ün bir işi dahil). Önbellek işleri GPU başına 40 çekirdek istemişti, pilot 20 istiyor.
+- Dev bakış sayacı 0/12. Dev bakışı kullanıcı onayı olmadan başlatılmaz.
+- Sıradaki: koşular bitince doğrulama bölmesinde (`val_ids_ok2.txt`, 530) `ft_eval.py` ve `ft_pilot_gate.py select` (T1 ve T2, dev'e bakmadan), sonra DUR ve kullanıcıya sor.
