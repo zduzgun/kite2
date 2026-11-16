@@ -1,0 +1,123 @@
+{
+ "created_utc": "2026-11-16T12:18:26+00:00",
+ "plan_ref": "docs/PLAN5_FINETUNE.md Görev 3; ADR-K2-15 (K1, K2)",
+ "gate": {
+  "metric": "dev 228 vaka, tohum 20261201: status ok, RMSD <= 2 Å (mapped), PoseBusters geçerli; satırı olmayan görev başarısız",
+  "seed": 20261201,
+  "dev_n_cases": 228,
+  "f2c_count": 111,
+  "f2c_rows": "artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201/rows_kite2_v1.tsv",
+  "min_count": 117,
+  "rule": "en iyi formülasyonun sayısı >= 117 ise geçer (Görev 4); değilse DUR",
+  "formulation_choice": "büyük sayı; eşitlikte T1"
+ },
+ "dev_looks": {
+  "limit_total": 12,
+  "pilot": {
+   "T1": 1,
+   "T2": 2
+  },
+  "counter_before_pilot": 0,
+  "order": "T1 sonra T2; seçimde elenen formülasyon bakış harcamaz"
+ },
+ "formulations": [
+  "T1",
+  "T2"
+ ],
+ "grid": [
+  {
+   "lr": 3e-05,
+   "ema": true
+  },
+  {
+   "lr": 0.0001,
+   "ema": true
+  },
+  {
+   "lr": 0.0003,
+   "ema": true
+  },
+  {
+   "lr": 0.0001,
+   "ema": false
+  }
+ ],
+ "train": {
+  "multiplicity": 32,
+  "warmup": 1000,
+  "ema_decay": 0.999,
+  "seed": 20261201,
+  "gpu_hours_per_run": 40,
+  "max_epochs": 4,
+  "steps_rule": "adım = en küçük(taban(40 x 3600 / ölçülen adım süresi s), 4 x |train_ids_ok2|); her koşu tek GPU, adımda bir kompleks; adım süresi pilot eğitimden önce aynı düzende (çokluk 32) 200 adımla ölçülür ve makbuza yazılır; 8 koşunun hepsi aynı adım sayısıyla koşar"
+ },
+ "select": {
+  "tool": "tools/ft_eval.py",
+  "ids": "val_ids_ok2.txt",
+  "sigmas": [
+   0.5,
+   2.0,
+   8.0,
+   32.0
+  ],
+  "n_noise": 4,
+  "seed": 20261201,
+  "score": "sigma başına ratio (çıktı/girdi RMS) ortalaması, her sigma eşit ağırlık; küçük iyi",
+  "tie": "küçük öğrenme hızı, sonra EMA açık"
+ },
+ "broken_run": [
+  "eğitim tamamlanmadı (steps_done < steps_requested) ya da kayıp sonlu değil",
+  "n_frame_error > 0 (A2 sonrası listede çerçeve hatası beklenmez)",
+  "doğrulamada atlanan kompleks var (skipped > 0)",
+  "doğrulama skoru tabanın skorundan küçük değil (ince ayar tutulan bölmede gürültü gidermeyi iyileştirmedi)"
+ ],
+ "dev_eval_flow": [
+  "ft_pilot_gate.py make-config --weights W --out RUN/config.json",
+  "kite2_run.py --ids splits/dev_ids.txt --config RUN/config.json --seed 20261201 --out RUN",
+  "pilot_report.py --runs RUN --arms ARM --out REP (eval_venv)",
+  "ft_pilot_gate.py check --freeze F --rows REP/rows_ARM.tsv --arm ARM --look N --config RUN/config.json",
+  "dizüstü, başka GPU işi yokken; motor ayarları kite2_v1 ile aynı, yalnız ağırlık alanları"
+ ],
+ "data": {
+  "train_ids": "artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt",
+  "val_ids": "artifacts/20261028T175549Z_ft_frame_scan/val_ids_ok2.txt",
+  "n_train": 9337,
+  "n_val": 530
+ },
+ "frozen_sha256": {
+  "tools/dev_gate.py": "3f13c33bab9b3c64c7b5ae292dff1d8ee2f1e6244a820a03a6e3e2336de770ad",
+  "tools/kite2_run.py": "b3d44f84b645052cfc9af043f71d0d14264880a45aeaf187f8ec6b55e49d2dc3",
+  "tools/pilot_report.py": "6ad27b0a7008ff54051703244b6a7c08fcd5d89fa9d0d9dd4ee307cd7cbb8e5d",
+  "src/kite2/eval/compare.py": "ea20adef8337a6675758a9692625a7f5ab4ff9d0fbce419e6a95c3e113c17840",
+  "src/kite2/eval/kite2_rows.py": "168f46805af7ab9fdaab9e15678e8a492bb1c9709e3d67250dee5a904817a4c5",
+  "src/kite2/eval/rmsd.py": "10996089d5ace4046896b1d61576efbe9d1c8963e4b62443cc1f4a5ea97b570d",
+  "src/kite2/eval/pb.py": "aba40a5b63ccc74aea73a06a77bca42b531913bcd11ebf85430de1e5b93ae870",
+  "src/kite2/eval/baselines.py": "09aa617296e86e916deeb9d68219f36fe2fe6fc5c9af6cf954d6f6c79d48e13a",
+  "src/legacy_eval/evalkit.py": "3c74b200dc609dc6adcdebfd06c8e6ee4625f33a213988c395a671b241c2f07a",
+  "src/legacy_eval/f3_mapping.py": "cda846c4557440faf69601721f605a6e8a08d70dede43d71e5cc6d7a244ef63c",
+  "src/legacy_eval/errors.py": "331f22d104dcbde550aafdecaa658fb808d8a0f902067999144ad288457abea3",
+  "splits/dev_ids.txt": "af56a0ca022d6d4aeb9da1cd523102fbf715281660e4ba06a15c1e4f68ce8741",
+  "baselines/bench_f/results/tum_gorevler.tsv": "36488c47344904bf181342f406f0bd9bbbb3210fa87cac9ea33d00f3f9dc6be6",
+  "configs/kite2_v1.json": "df3ab4586dcb2960b0cb87a54aa0e5efa9bfea7fad3f02dbf23a5b42e936ada8",
+  "tools/ft_pilot_gate.py": "62f20a210f0441ddfa3e0e7989380780be7c1f757c3622530e377b3e1bfc2a64",
+  "tools/ft_eval.py": "1438c7dc4f7dbcda601f07ef8b7b723eb3b06033dab8f9a06bab90bf74a4a77f",
+  "artifacts/20261022T065252Z_dev_gate_kite2_v1/report_s20261201/rows_kite2_v1.tsv": "361c78453b8f0d8cb2d4967fa61f0b3d318da9e61f4dc0a444733f84fa663145",
+  "artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt": "b9ef21b13e1a01c5d75437d083b329faa2efaba868624ba0acef21190447e925",
+  "artifacts/20261028T175549Z_ft_frame_scan/val_ids_ok2.txt": "d74c20f9d1026dbe7668ba471b19eed2cc7d21e233793927195fa7ae09a087d6"
+ },
+ "ft_train_source_sha256": {
+  "training_coords": "3c3444aae1cf4b035a538d1350873439e9e7c56f79c89449d3cfd282a29b3def",
+  "check_frame": "679a39c83330f0c3457c975d56e6ff58365781bbaeb02f1b5570901728a59cab",
+  "center_on_fixed": "fdc5c9b164160fc46edbf9a95d9248ea05e886828213bb4f96b9f67ca43b5350",
+  "ligand_loss": "b37df95d734ba9f3e1e8881e4a39c357362b76ca808e5e73dbe29ce80c9038ae",
+  "Batcher.__init__": "7de5f47a621bd4b6921fab2f3a27b577f66aeb92f377908161d8223e11cd4e5e",
+  "Batcher.inputs": "08f7cf50765eefb34ff882b11d4ac785fe5a4aeeac7f4dcccaf529f5a1256c5b",
+  "Batcher.noise": "ab344c58b07f710f5036f7fca52cd9424622112d1dd65c4a9d2ffc2796e70581",
+  "Batcher.denoise": "f7d6af98d97135d0084d545c8919f839208117436d23c7f09a72af7d10e211f1"
+ },
+ "recorded_sha256": {
+  "tools/ft_train.py": "2e5f370d2126d1ff9120a24be6a3f30e548701153ce5fa4d12003ceb7c2d217b",
+  "tools/ft_cache.py": "35e21080d912701a58fc665a39b2836b7a7294e82d3a739517b57ed69f3be8e5",
+  "tools/ft_data.py": "7579ea1466e952460f2490d604ab3ebe060d98c597f29dd541322a826955c744"
+ }
+}
