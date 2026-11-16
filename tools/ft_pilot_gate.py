@@ -45,8 +45,10 @@ BASE_CONFIG = ROOT / "configs/kite2_v1.json"
 DATA = ROOT / "artifacts/20261028T175549Z_ft_frame_scan"
 TRAIN_IDS = DATA / "train_ids_ok2.txt"
 VAL_IDS = DATA / "val_ids_ok2.txt"
-# DEV_TUNED: pilot ızgarası (Plan 5 Görev 3; en çok 4 ayar, öğrenme hızı ve EMA). Gerekçe docs/STATE.md (A6).
-GRID = ({"lr": 1e-4, "ema": True}, {"lr": 3e-4, "ema": True}, {"lr": 1e-4, "ema": False}, {"lr": 3e-4, "ema": False})
+# DEV_TUNED: pilot ızgarası (Plan 5 Görev 3; en çok 4 ayar, öğrenme hızı ve EMA). ADR-K2-18 (kullanıcı, 16.11.2026,
+# dev'e ve pilot sonucuna bakılmadan): EMA her ayarda açık, öğrenme hızı üç düzey (kaynak tepe 1e-3'ün 3 ile 30 kat altı),
+# 1e-4 EMA kapalı kontrol. Önceki ızgara (ADR-K2-17): {1e-4, 3e-4} x EMA {açık, kapalı}.
+GRID = ({"lr": 3e-5, "ema": True}, {"lr": 1e-4, "ema": True}, {"lr": 3e-4, "ema": True}, {"lr": 1e-4, "ema": False})
 TRAIN = {
     "multiplicity": 32,  # kaynak `diffusion_multiplicity`; bellek yetmezse 16 (sapma makbuza yazılır)
     "warmup": 1000,  # kaynak `lr_warmup_no_steps`

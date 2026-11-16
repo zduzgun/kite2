@@ -18,6 +18,11 @@ def test_thresholds_are_adr_k2_15():
     assert len(pg.GRID) <= 4 and {tuple(sorted(g)) for g in pg.GRID} == {("ema", "lr")}
 
 
+def test_grid_is_adr_k2_18():
+    # ADR-K2-18 (16.11.2026): EMA açık üç öğrenme hızı ve 1e-4 EMA kapalı kontrol
+    assert [(g["lr"], g["ema"]) for g in pg.GRID] == [(3e-5, True), (1e-4, True), (3e-4, True), (1e-4, False)]
+
+
 @pytest.mark.skipif(not pg.F2C_ROWS.exists(), reason="dondurulmuş kite2_v1 satırları yok")
 def test_f2c_count_from_frozen_rows_is_111():
     assert pg.success_count(pg.read_rows(pg.F2C_ROWS), pg.dev_ids(), pg.F2C_ARM) == 111
@@ -115,7 +120,8 @@ def test_grid_args_cover_two_formulations_times_grid():
     tasks = [pg.grid_args(doc, k) for k in range(8)]
     assert len({" ".join(t) for t in tasks}) == 8
     assert [t[t.index("--formulation") + 1] for t in tasks] == ["T1"] * 4 + ["T2"] * 4
-    assert sum("--no-ema" in t for t in tasks) == 4
+    assert sum("--no-ema" in t for t in tasks) == 2  # formülasyon başına bir kontrol (ADR-K2-18)
+    assert sorted(t[t.index("--lr") + 1] for t in tasks) == sorted(["3e-05", "0.0001", "0.0003", "0.0001"] * 2)
     assert all(t[t.index("--multiplicity") + 1] == "32" and t[t.index("--warmup") + 1] == "1000" for t in tasks)
     with pytest.raises(SystemExit, match="E_TASK"):
         pg.grid_args(doc, 8)
