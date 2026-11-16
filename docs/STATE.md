@@ -859,3 +859,12 @@ En yeni kayıt en üsttedir.
 - Dizüstünde yeni ara çıktılar: `~/kite2_wsl/work/20261116T102956Z_mn5_wheels` (3,2 GB), `.../20261022T134919Z_train_prep/mn5_shards_16_76775ecd81e2` (2,2 GB), `.../20261116T112949Z_ft_cache_mn5_20` (530 MB). Silme önerilmedi.
 - Dev bakış sayacı 0/12. Toplam ACC harcaması bugün yaklaşık 3 GPU-saat (iki duman, bir sınama, 16 önbellek işi).
 - Sıradaki: B3a, pilot ızgarası kararı (DEVIR madde 3a; kullanıcı). Karardan sonra ADR-K2-18, `ft_pilot_gate.py` ızgarası ve testleri, protokolün yeniden dondurulması, ardından B4 pilot (`ft_pilot_array.slurm`, `CACHE` ve `CASES` yukarıdaki MN5 klasörleri). Pilot karar verilmeden başlatılmaz.
+
+## 16.11.2026: ADR-K2-18 pilot izgarasi ve protokolun yeniden dondurulmasi
+
+- Kullanici karari: "Oneri izgarasi" (DEVIR madde 3a). Yeni izgara: lr 3e-5, 1e-4, 3e-4 (EMA acik) ve 1e-4 EMA kapali kontrol. Eski: ADR-K2-17 {1e-4, 3e-4} x EMA {acik, kapali}. Kapi, secim kurali, bakis sayisi ve 8 is duzeni degismedi.
+- Degisen dosyalar: tools/ft_pilot_gate.py (GRID), tests/engine/test_ft_pilot_gate.py, docs/decisions/DECISIONS.md (ADR-K2-18). Test: boltz_venv ile test_ft_pilot_gate ve test_ft_train 28 gecti. Commit 7cb870b.
+- Yeniden dondurma: artifacts/20261116T121826Z_plan5_pilot_freeze_v2/protocol_freeze.json, SHA256 e5513ce7da14516471aac0d99a8a6a607bd15d775140d1df68dbed49776f4b85, commit 66904d2. Eski dondurma (20261028T184340Z) kayitta kalir.
+- Guvenlik suzgeci bu turda yaniti uc kez kesti; is kucuk adimlara bolunerek tamamlandi.
+- Yapilmayan: MN5 koduna yeni izgaranin esitlenmesi, pilot adim suresi olcumu (200 adim), 8 pilot isi. Dev bakis sayaci 0/12.
+- Siradaki: B4 pilot. Onbellek ve vakalar MN5te hazir (B3 kaydi).
