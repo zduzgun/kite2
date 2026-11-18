@@ -903,3 +903,13 @@ En yeni kayıt en üsttedir.
 - Rapor: `artifacts/20261118T0100Z_plan5_tani/TANI.md` (git'e eklendi), araç `tani.py`, ham çıktı `tani_cikti.txt`. Eğitim günlükleri aynı klasörde `log/` altında, git'e eklenmez (ADR-K2-16).
 - Öneriler (uygulanmadı, karar kullanıcının): (1) patlayan adımları atla ve görev 0 ayarıyla tek doğrulama koşusu, (2) patlamanın sayısal kaynağını bul (kayıp hesabını float32'ye al ya da ağırlığı sınırla; patlayan adımların sigma dağılımını günlüğe yaz), (3) T2'yi sorgula, (4) ölçütü değiştirmek son çare ve yeni dondurma + ADR ister, (5) eğitim bölmesinde ölçüm.
 - Sıradaki: kullanıcının kararı. Görev 4'e (asıl eğitim) geçilmedi.
+
+## 18.11.2026: B4 tanı doğrulaması kuyruğa verildi (patlayan adımları atlama)
+
+- Kullanıcı onayı tek doğrulama koşusu için alındı (başka oturum üzerinden iletildi: "Onay veriyorum").
+- `tools/ft_train.py` içine `--skip-spike` eklendi (varsayılan 0 = kapalı, commit 34ccb78). Eşiği aşan adımda optimizasyon adımı ve EMA güncellemesi atlanır; adım sayacı ve lr takvimi yine ilerler, böylece veri sırası ve öğrenme hızı pilot koşusuyla birebir aynı kalır. Seçenek `run_signature` içine girdi, devamda sessizce değişemez. Günlüğe adım başına `spike` alanı, rapora `skip_spike` ve `n_spike` eklendi.
+- Dondurulmuş tanımlara (`ligand_loss`, `Batcher.noise/denoise`, `training_coords`, ...) dokunulmadı: protokol yalnız bu işlevlerin kaynağını denetliyor, eğitim döngüsünün değişebileceği dondurma belgesinde yazılı. `ft_pilot_gate.py select` E_FREEZE vermiyor; `test_ft_train` ve `test_ft_pilot_gate` 30 test geçti (iki yeni test eklendi).
+- **Eşik 50 seçildi, ilkeli gerekçeyle:** tek kararlı koşu olan görev 0'ın gördüğü en büyük gradyan 46,9. Yani eşik, kararlı koşuda hiçbir adımı atlamayacak en küçük yuvarlak değer. Atlanacak adım oranı: görev 1'de %7,9, görev 4'te %12,6.
+- **Koşulan ayar görev 4'ün ayarı (T2, lr 3e-5, EMA), görev 0'ınki değil.** Gerekçe: görev 0 hiç patlamadığı için onun ayarıyla atlamalı koşu pilotun birebir aynısını üretir ve hiçbir bilgi getirmez (tanı raporundaki 1. öneri bu noktayı atlıyordu). Görev 4 en çok bozulan koşu (+%35,74) ve en çok patlayan (3.440 olay, en büyük 342.011); kararsızlık belirleyiciyse etki en net orada görülür. Kontrol zaten ölçülü: aynı ayarın atlamasız hali görev 4'ün kendisi.
+- İş `49183887` (`acc_ehpc`, tek GPU, 37.348 adım, yaklaşık 8,3 GPU-saat), çıktı kökü `$MN5ROOT/runs/20261118T0400Z_plan5_dogrulama`. Betik `tools/mn5/ft_dogrulama.slurm`. Bu koşu pilot değildir ve seçime girmez; dondurulmuş ızgara, eşik ve seçim kuralı değişmedi.
+- Dev bakış sayacı 0/12. Koşu bitince doğrulama bölmesinde `ft_eval.py` ile ölçülüp görev 4 ve tabanla karşılaştırılacak, sonra kullanıcıya sorulacak.
