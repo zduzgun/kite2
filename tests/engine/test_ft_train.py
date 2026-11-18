@@ -256,3 +256,27 @@ def test_ema_shadow_device_is_configurable():
     e.update(p)
     d = min(0.5, 2 / 11)
     assert torch.allclose(e.shadow[0], torch.full((3,), d * 1.0 + (1 - d) * 3.0))
+
+
+def test_skip_spike_is_in_run_signature_and_off_by_default():
+    """Atlama eşiği devamda sessizce değişemez; imzada olmalı ve varsayılanı kapalı olmalı."""
+    a = ft.main.__globals__["argparse"].ArgumentParser()
+    assert ft.run_signature(skip_spike=0.0) != ft.run_signature(skip_spike=50.0)
+    src = Path(ft.__file__).read_text(encoding="utf-8")
+    assert '"--skip-spike", type=float, default=0.0' in src, "varsayılan kapalı olmalı"
+    assert "skip_spike=a.skip_spike" in src, "imzaya girmeli"
+    del a
+
+
+def test_skip_spike_blocks_optimizer_and_ema_update():
+    """Eşik aşılınca ne optimizasyon adımı atılır ne de EMA güncellenir; takvim yine ilerler."""
+    import re
+    src = Path(ft.__file__).read_text(encoding="utf-8")
+    govde = src[src.index("gnorm = torch.nn.utils.clip_grad_norm_"):src.index("log.append(rec)")]
+    assert re.search(r"atlandi = a\.skip_spike > 0 and float\(gnorm\) > a\.skip_spike", govde)
+    assert "if atlandi:" in govde and "opt.zero_grad(set_to_none=True)" in govde
+    # takvim her durumda ilerler (veri sırası ve lr pilot koşusuyla aynı kalsın)
+    assert re.search(r"sched\.step\(\)", govde.split("if atlandi:")[1].split("rec = dict")[0])
+    # EMA yalnız uygulanan adımlarda güncellenir
+    assert "if ema is not None and not atlandi:" in govde
+    assert "spike=atlandi" in govde

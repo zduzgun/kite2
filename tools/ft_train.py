@@ -361,6 +361,9 @@ def main(argv=None) -> int:
     ap.add_argument("--ema-device", choices=("cuda", "cpu"), default="cuda",
                     help="EMA gölge kopyası; dizüstünde cpu (8 GB GPU'da kopya sığmıyor)")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    ap.add_argument("--skip-spike", type=float, default=0.0,
+                    help="gradyan normu bu eşiği aşarsa adım uygulanmaz (0: kapalı). Kırpma büyüklük bilgisini "
+                         "silip patolojik örneğin yönünde normal boyda adım attırıyor; B4 tanısına bakın")
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--ckpt-every", type=int, default=0, help="her N adımda WORK/ckpt/last.pt (0: yalnız durdurmada)")
     ap.add_argument("--resume", action="store_true", help="WORK/ckpt/last.pt varsa oradan sür")
@@ -416,7 +419,7 @@ def main(argv=None) -> int:
     bad_ids = set()  # çerçeve denetimini geçemeyen kompleksler: bir kez sayılır, sonra atlanır
     ckpt = work / "ckpt" / "last.pt"
     signature = run_signature(formulation=a.formulation, multiplicity=a.multiplicity, lr=lr, warmup=warmup,
-                              seed=a.seed, ema=ema is not None, init=src_cache,
+                              seed=a.seed, ema=ema is not None, init=src_cache, skip_spike=a.skip_spike,
                               ids_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
                               targets_sha256=sha256_file(a.targets))
     resumed_at = []
@@ -466,12 +469,19 @@ def main(argv=None) -> int:
         opt.zero_grad(set_to_none=True)
         loss.backward()
         gnorm = torch.nn.utils.clip_grad_norm_(params, GRAD_CLIP)
-        opt.step()
+        # Patlayan adımı uygulama: kırpma normu eşiğe indirir ama yönü patolojik örnek belirler, büyüklük
+        # bilgisi tamamen silinir. Adım yine sayılır ve takvim ilerler, böylece veri sırası ve lr aynı kalır.
+        atlandi = a.skip_spike > 0 and float(gnorm) > a.skip_spike
+        if atlandi:
+            opt.zero_grad(set_to_none=True)
+        else:
+            opt.step()
         sched.step()
-        if ema is not None:
+        if ema is not None and not atlandi:
             ema.update(params)
         rec = dict(step=done, id=pid, loss=float(loss.detach()), grad_norm=float(gnorm),
-                   lr=float(opt.param_groups[0]["lr"]), sec=round(time.perf_counter() - t_step, 3), **info)
+                   lr=float(opt.param_groups[0]["lr"]), sec=round(time.perf_counter() - t_step, 3),
+                   spike=atlandi, **info)
         log.append(rec)
         if done % a.log_every == 0 or done == 1:
             print(f"adim {done:5d}  kayip {rec['loss']:10.4f}  grad {rec['grad_norm']:8.2f}  "
@@ -498,6 +508,7 @@ def main(argv=None) -> int:
     report = dict(formulation=a.formulation, steps_requested=a.steps, steps_done=len(losses),
                   n_cases=len(ids), multiplicity=a.multiplicity, seed=a.seed,
                   trainable_params=n_param, lr=lr, warmup=warmup, grad_clip=GRAD_CLIP,
+                  skip_spike=a.skip_spike or None, n_spike=sum(1 for r in log if r.get("spike")),
                   ema=ema is not None, ema_decay=ema.decay if ema is not None else None,
                   ema_device=a.ema_device if ema is not None else None,
                   seconds_per_step=dict(median=float(np.median(secs)), p90=float(np.percentile(secs, 90)),
