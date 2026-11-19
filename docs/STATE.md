@@ -923,3 +923,11 @@ En yeni kayıt en üsttedir.
 - Bilinen sınır, kullanıcıya söylendi ve kabul edildi: BSC debug kuyruğunu hata ayıklama işleri için tanımlıyor; 9 saatlik bir eğitimi oraya zincirlemek amacının dışında ve BSC'nin yazılı kuralı doğrulanmadı. Zincir sürerken ikinci bir debug işi gönderilmeyecek (değerlendirme dahil).
 - Koşu ayarı değişmedi: T2, lr 3e-5, EMA, `--skip-spike 50`, 37.348 adım, tohum 20261201. Pilot değildir, seçime girmez. Dev bakış sayacı 0/12.
 - Sıradaki: ilk devir sonrası kontrol noktası, yeniden kuyruğa alma ve `--resume` denetimi; koşu bitince doğrulama bölmesinde ölçüm, görev 4 ve tabanla karşılaştırma, sonra kullanıcıya sorma.
+
+## 19.11.2026: Doğrulama koşusu acc_ehpc kuyruğuna geri taşındı (iş 49244871)
+
+- Kullanıcı kararı: "Normal kuyruğa taşı". Debug zinciri (49228434) USR1 ile temiz durduruldu, kontrol noktası adım 32.222/37.348 (4,42 GB), ardından iptal edildi.
+- Yeni gönderim: aynı betik, argüman ve çıktı klasörü; `-q acc_ehpc -t 04:00:00 LIMIT_MIN=225`. Kalan 5.126 adım yaklaşık 80 dakikalık hesap. İmza `--steps` ve `--max-minutes` içermediği için `--resume` bozulmaz.
+- Kuyruk bilgisi (BSC belgesi ve MN5 ayarları): öncelik = QOS (ağırlık 1.000.000) + adil paylaşım (100.000) + bekleme (100.000, 10 günde dolar) + iş büyüklüğü (10.000). `acc_debug` QOS puanı `acc_ehpc`'nin yaklaşık 100 katı, bu yüzden debug dakikalar içinde başlıyor; normal kuyrukta bekleme günlerce sürebilir. Adil paylaşım çürümüyor (`PriorityDecayHalfLife=0`).
+- Eğitim günlüğü: atlanan adım oranı epoch 2'de %12-19, epoch 3 başında %36-54, adım 24.897-28.008 aralığında %98,2 (ortanca kayıp 0,1972). Pilotun görev 4 koşusuyla aynı çöküş; atlama çöküşü engellemedi. Dev bakış sayacı 0/12.
+- Sıradaki: iş bitince doğrulama bölmesinde ölçüm, görev 4 ve tabanla karşılaştırma; sonra kullanıcıya sor.
