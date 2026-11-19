@@ -913,3 +913,13 @@ En yeni kayıt en üsttedir.
 - **Koşulan ayar görev 4'ün ayarı (T2, lr 3e-5, EMA), görev 0'ınki değil.** Gerekçe: görev 0 hiç patlamadığı için onun ayarıyla atlamalı koşu pilotun birebir aynısını üretir ve hiçbir bilgi getirmez (tanı raporundaki 1. öneri bu noktayı atlıyordu). Görev 4 en çok bozulan koşu (+%35,74) ve en çok patlayan (3.440 olay, en büyük 342.011); kararsızlık belirleyiciyse etki en net orada görülür. Kontrol zaten ölçülü: aynı ayarın atlamasız hali görev 4'ün kendisi.
 - İş `49183887` (`acc_ehpc`, tek GPU, 37.348 adım, yaklaşık 8,3 GPU-saat), çıktı kökü `$MN5ROOT/runs/20261118T0400Z_plan5_dogrulama`. Betik `tools/mn5/ft_dogrulama.slurm`. Bu koşu pilot değildir ve seçime girmez; dondurulmuş ızgara, eşik ve seçim kuralı değişmedi.
 - Dev bakış sayacı 0/12. Koşu bitince doğrulama bölmesinde `ft_eval.py` ile ölçülüp görev 4 ve tabanla karşılaştırılacak, sonra kullanıcıya sorulacak.
+
+## 19.11.2026: Doğrulama koşusu acc_debug zincirine taşındı (iş 49228434)
+
+- Kullanıcı onayı başka oturum üzerinden iletildi: "Evet, debug'a taşı".
+- Neden: `49183887` `acc_ehpc`'de 27 saati aştı, hâlâ PENDING ve tahmini başlangıç 21.11 12:00'ye kadar itilmişti (Reason=Priority; pilot sonrası adil paylaşım çarpanı 0,56). Hesaba bu aralıkta hiç ACC işi verilmedi. Koşu 8,3-9 GPU-saat, beklemek kazanç getirmiyordu.
+- Yeni gönderim: aynı betik, aynı argümanlar ve aynı çıktı klasörü (`runs/20261118T0400Z_plan5_dogrulama`), `-q acc_debug -t 02:00:00 LIMIT_MIN=105`. `ft_dogrulama.slurm` zaten `--ckpt-every 500 --resume --max-minutes` ile 75'te kontrol noktası yazıp `scontrol requeue $SLURM_JOB_ID` yapıyor; aynı iş numarasıyla sürdüğü için debug'ın tek iş sınırına (MaxJobsPU=1) takılmıyor. 5-6 devir, toplam 10-11 saat beklenir.
+- Gönderim PENDING görüldükten sonra `49183887` iptal edildi; iki iş aynı kontrol noktası klasörüne yazmasın diye. Gönderim reddedilseydi eski işe dokunulmayacaktı (betikte koruma var).
+- Bilinen sınır, kullanıcıya söylendi ve kabul edildi: BSC debug kuyruğunu hata ayıklama işleri için tanımlıyor; 9 saatlik bir eğitimi oraya zincirlemek amacının dışında ve BSC'nin yazılı kuralı doğrulanmadı. Zincir sürerken ikinci bir debug işi gönderilmeyecek (değerlendirme dahil).
+- Koşu ayarı değişmedi: T2, lr 3e-5, EMA, `--skip-spike 50`, 37.348 adım, tohum 20261201. Pilot değildir, seçime girmez. Dev bakış sayacı 0/12.
+- Sıradaki: ilk devir sonrası kontrol noktası, yeniden kuyruğa alma ve `--resume` denetimi; koşu bitince doğrulama bölmesinde ölçüm, görev 4 ve tabanla karşılaştırma, sonra kullanıcıya sorma.
