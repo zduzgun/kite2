@@ -2,6 +2,10 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 20.11.2026 ADR-K2-19: Atlamalı doğrulama koşusu pilot adayı olarak sabitlendi (dev bakışından önce)
+
+Kullanıcı kararı: "Evet, ADR hazırla" (20.11.2026), doğrulama ölçümü ve gürültü kontrolünden sonra. Aday: T2, lr 3e-5, EMA açık, `--skip-spike 50`, 37.348 adım, tohum 20261201 koşusunun ağırlığı; `state_dict.pt` SHA256 `fed706a43b835c95570c976c734e8c657cc6df2e807e11db415db51d83199363` (2.085.935.749 bayt; MN5'te makbuzla dosya özeti eşleşti). Dayanak: doğrulama bölmesinde tabana göre -%5,2, -%5,5, -%5,1 (üç ölçüm tohumu), kayıt `artifacts/20261120T0800Z_plan5_dogrulama_olcum/SONUC.md`. Sınır: koşu pilot sonucu görüldükten sonra tasarlandı (ızgara dışı, post hoc); doğrulama genellemesi yalnız ölçüm gürültüsü için sınandı. Dev kuralı değişmedi: kapı >= 117 (F2c 111 + 6), sayım `ft_pilot_gate.py make-config` ve `check` ile, yalnız bu ağırlıkla; `weights_sha256` yukarıdaki değerle eşleşmelidir (araç bunu zorlamaz, bakıştan önce elle denetlenir). Bakış: pilotun iki dev bakışından biri, tek bakış (`check --look 1`, T1 adayı elendiği için T1 bakışı kullanılmaz). Aday sonuca bakılarak değiştirilmez. Şu an: ağırlık dizüstüne alınmadı, dev'e bakılmadı (sayaç 0/12); ağırlık aktarımı ve bakışın kendisi ayrı kullanıcı onayı ister. `protocol_freeze.json` (v2) ve eşikler değişmedi.
+
 ## 16.11.2026 ADR-K2-18: Pilot ızgarası güncellendi
 
 Kullanıcı kararı: "Öneri ızgarası" (öneri DEVIR madde 3a). Yeni ızgara (`tools/ft_pilot_gate.py` `GRID`): öğrenme hızı 3e-5, 1e-4 ve 3e-4, üçünde EMA açık; ayrıca 1e-4 EMA kapalı. Eski ızgara (ADR-K2-17): {1e-4, 3e-4} x EMA {açık, kapalı}. Diğer kurallar (kapı, seçim, bakış sayısı, 8 iş, adım kuralı) değişmedi. Karar dev'e ve pilot sonucuna bakılmadan verildi; protokol yeniden donduruldu (yeni klasör STATE'te).

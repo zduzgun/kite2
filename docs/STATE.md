@@ -954,3 +954,10 @@ En yeni kayıt en üsttedir.
 - Sınır: yalnız ölçüm gürültüsü sınandı; aynı kompleks kümesi, tek eğitim koşusu. Dev kapısı ölçülmedi, bakış sayacı 0/12. Koşu pilot sonrası tasarlandı (post hoc).
 - Kayıt: `artifacts/20261120T0800Z_plan5_dogrulama_olcum/SONUC.md` (git'e eklenen tek dosya).
 - Sıradaki: kullanıcı kararı (ADR ile adayı sabitleyip dev bakışı, ya da önce patlamanın sayısal kaynağını giderip yeniden eğitmek).
+
+## 20.11.2026: ADR-K2-19: atlamalı doğrulama koşusu pilot adayı olarak sabitlendi (dev'e bakılmadı)
+
+- Kullanıcı kararı: "Evet, ADR hazırla". `docs/decisions/DECISIONS.md` en üstte ADR-K2-19: aday T2, lr 3e-5, EMA, `--skip-spike 50`; ağırlık `state_dict.pt` SHA256 `fed706a4...9363` (MN5'te makbuz ve dosya özeti eşleşti, 2.085.935.749 bayt).
+- Dev kuralı aynı (kapı >= 117), tek bakış (`check --look 1`), aday sonuca bakılarak değişmez. Araç `weights_sha256` eşleşmesini zorlamıyor; bakıştan önce elle denetlenecek.
+- Yapılmadı: ağırlık dizüstüne alınmadı, dev'e bakılmadı (sayaç 0/12), `protocol_freeze.json` yeniden üretilmedi.
+- Sıradaki (ayrı kullanıcı onayı ister): ağırlığı MN5'ten dizüstüne almak (2,1 GB, SHA256 denetimiyle), `make-config`, dev koşusu, `check --look 1`.
