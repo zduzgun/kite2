@@ -65,7 +65,7 @@ Sigma bilgisi (Fourier zaman gömmesi) `s` içine büyük ölçüde bu iki kanal
 
 ## 6. Bilinmeyenler (sınanmadı)
 
-1. Gradyanın 1e4-1e5 kat büyümesi **sayısal mı** (bf16 altında büyük kanalların LayerNorm ve çarpımları) **yoksa eniyileme kaynaklı mı** (Adam'ın koordinat başına ölçekten bağımsız adımı, yüksek eğrilikli koordinatlarda kararsız)? İkisi de bu veriyle uyumlu.
+1. ~~Gradyanın büyümesi sayısal mı, eniyileme kaynaklı mı?~~ **Çözüldü, bölüm 8: sayısal değil.**
 2. Neden T2 daha kötü (4/4 T2 koşusu patlıyor, T1 lr 3e-5 hiç patlamıyor)? Olası: T2'de reseptör gürültüsüz olduğundan sigma bilgisi ağırlıklı olarak bu kanallardan geçiyor (varsayım).
 3. Patlamanın başlama anı ve tetikleyicisi.
 
@@ -77,3 +77,33 @@ Tek kısa GPU işi (acc_debug, tahmini 15-30 dk, 0,5 GPU-saatten az): görev 4 k
 - (b) de patlıyorsa: **eniyileme**. Çözüm: bu koordinatlar için öğrenme hızı ölçeği ya da dondurma (ucuz), sonra tek doğrulama koşusu.
 
 Her iki durumda yeni aday yeni ADR ve pilotun kalan tek dev bakışı ister; bu tanı hiçbir kuralı, eşiği ya da seçili adayı değiştirmez.
+
+## 8. Gradyan sondası sonuçları (iş 49273436, acc_debug, 6 dk 7 sn; çıktı `gradprobe.jsonl`, özet `gradprobe_oku_cikti.txt`)
+
+Düzenek: 24 sabit eğitim örneği (görev 4 günlüğünün son 24 adımının kimlikleri, sabit sigma ve gürültü çekimi, T2, çokluk 32, parça 8), `opt.step` yok. İlk deneme (iş 49272931) benim kanal dizini hatamla 107 sn'de düştü, ölçüm üretmedi; aynı günlükte `None of the inputs have requires_grad=True` uyarısı `single_conditioner` bulgusunu (bölüm 5) doğruladı.
+
+| Durum | Kip | Gradyan normu ortanca (p10 - p90) | en büyük | > 50 | > 1000 |
+|---|---|---|---|---|---|
+| taban | bf16 | 4,45 (2,3 - 6,0) | 11,1 | 0 | 0 |
+| taban | fp32 | 4,50 | 11,5 | 0 | 0 |
+| görev 4 son ham | bf16 | 18,1 (10,7 - 65,7) | 160,9 | 7 | 0 |
+| görev 4 son ham | fp32 | 18,6 | 142,1 | 6 | 0 |
+| atlamalı koşu son ham | bf16 | 27.426 (12.928 - 46.426) | 142.970 | 24 | 24 |
+| atlamalı koşu son ham | `s` yolu fp32 | 37.026 | 121.367 | 24 | 24 |
+| atlamalı koşu son ham | fp32 (autocast ve TF32 kapalı) | 30.912 | 455.276 | 24 | 24 |
+
+**Sonuç 1: sayısal (bf16) değil.** Aynı örnekte fp32 / bf16 gradyan normu oranı ortancası taban 1,03, görev 4 0,995, atlamalı koşu 0,975 (`s_fp32` de aynı). Atlamalı koşunun son ham ağırlıklarında gradyan tam fp32'de de tabanın yaklaşık 7.000 katı. Tek tek örneklerde oran bu keskin durumda 0,2 ile 9,8 arasında dağılıyor (işlev o kadar duyarlı ki kayan nokta gürültüsü tek örneğin gradyanını on katına kadar değiştirebiliyor), ama büyüklük düzeyini durum belirliyor.
+
+**Sonuç 2: büyüme yukarı akışta, çıktıda değil.** Grup gradyan normu ortancası (bf16), taban -> atlamalı koşu: atom çözücü 2,96 -> 3,64 (x1,2); atom kodlayıcı 0,40 -> 11.369 (x28.000); `tt.adaln.trans` 0,75 -> 19.276; `s_to_a_linear` 0,72 -> 9.706; `tt.adaln.attn` 2,74 -> 6.590; `tt.gate.trans` 0,14 -> 4.607; `tt.gate.attn` 0,16 -> 1.061. Çıktıya yakın kayıp sinyali normal (kayıp ortancası 0,15 -> 0,32), token dönüştürücüden geriye geçen sinyal 3 ile 4 mertebe büyüyor. Bu, derin kalıntı yığınının geri geçişinde kazancın katman başına 1'in üstüne çıkmasıyla (24 katman, örneğin 1,5^24 ~ 1,7e4) uyumlu; katman başına profil ölçülmedi.
+
+**Sonuç 3: büyük kanallar ölçüldü.** Ortalama |aktivasyon|, ilk geçiş: `s[259]` 393,5 ve `s[601]` 349,5 (kanal ortancası 0,86; yaklaşık 450 kat), bütün durumlarda aynı çünkü `single_conditioner` donuk. AdaLN'in LayerNorm'ı bu iki kanalı normalleştirilmiş `s`'in neredeyse tamamı yapıyor; bu kanallara bağlı `s_norm`, `s_scale`, `s_bias` katsayılarının payı gradyan normunun %90-94'ü, taban dahil her durumda. Kalıntı akışında: katman 23 çıktısı kanal 168 / 610 / 224 ortalama |a|: taban 10,5 / 17,8 / 10,8; görev 4 son ham 148 / 148 / 154; atlamalı koşu 51,5 / 42,0 / 26,2. Katman 11 kanal 168: taban 3,3, atlamalı koşu 50,0. Yani çöken durumlarda kalıntı akışındaki büyük kanallar bir mertebe büyüyor.
+
+Kod okumasıyla birlikte (`transformersv2.py`: `b = self.output_projection(s) * b` ve `a = self.output_projection(s) * self.b_to_a(b)`): geçit doğrusalları **ham** `s`'i, yani 400 kat büyük iki kanalı da okuyor. Bu kanallara bağlı ağırlıkların bir birimlik değişimi geçit öncesi değeri 400 birim değiştiriyor.
+
+### Çıkarım (varsayım H*, nedensellik kanıtlanmadı)
+
+Adam her koordinatı ölçekten bağımsız aynı `lr` büyüklüğünde itiyor. `s`'in kanal 259 ve 601'ini okuyan ağırlıklar (48 geçit doğrusalının, `s_norm`, `s_scale`, `s_bias`'ın bu sütunları) için 3e-5 ile birkaç bin adımda biriken küçük bir kayma, işlev uzayında 400 kat büyüyor; geçitler ve kalıntı büyük kanalları kayıyor, geri geçiş kazancı patlıyor. Tutarlı gözlemler: (a) patlama başlangıcı `lr x adım` birikimi 0,35-0,58 civarında sabit (görev 4: 3e-5 x 11.525 = 0,35; görev 5: 1e-4 x 5.809 = 0,58; görev 6: 3e-4 x 1.471 = 0,44; T1'de görev 1 ve 2 için 1,28 ve 1,23, yani T1 yaklaşık 2-3 kat geç, bu T1 ile T2 farkıyla uyumlu ama açıklamıyor); (b) bozulan durum tabana yalnız %2,5 uzaklıkta; (c) atlamalı koşu normal adımlarla da oraya gidiyor; (d) fp32 farkı yok. Açıklanmayan: T2'nin neden daha kötü olduğu.
+
+## 9. Önerilen sonraki adım: nedensellik sınaması (kullanıcı onayı ister)
+
+H*'ı çürütebilecek ya da doğrulayacak tek ucuz deney: aynı eğitimi (T2, lr 3e-4, tohum 20261201, görev 6 ayarı: ilk patlama adım 1.471) iki kolda 3.000 adım koşmak, ikinci kolda `s`'in 259 ve 601 kanallarını okuyan ağırlıkları donmuş (ya da `lr` ölçeği 1/400) tutmak; ölçüt patlama oranı (grad > 100) ve ortanca gradyan. Maliyet yaklaşık 2 x 50 dakika GPU (acc_debug; ikisi tek işte sığmaz, iki iş), `ft_train.py`'ye bir seçenek (`--freeze-massive`, imzaya girer, varsayılan kapalı). Katman başına gradyan profilini de aynı işte ölçmek ucuz (sondaya eklenir). Her sonuçta yeni aday yeni ADR ve pilotun kalan tek dev bakışı ister; bu tanı hiçbir kuralı değiştirmez.

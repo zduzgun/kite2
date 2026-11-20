@@ -1,0 +1,49 @@
+olcum 216 oom/cerceve 0
+
+durum  kip     n  ortanca      p10      p90       max   >50 >1000  kayip_ort  buyuk-kanal payi
+base  bf16     24      4.45     2.27       6.0      11.1    0     0    0.1528  0.922
+base  s_fp32   24      4.53     2.26       6.3      11.2    0     0    0.1474  0.921
+base  fp32     24      4.50     2.22       6.1      11.5    0     0    0.1470  0.924
+task4 bf16     24     18.07    10.70      65.7     160.9    7     0    0.2670  0.901
+task4 s_fp32   24     19.19     9.91      61.5     153.8    8     0    0.2592  0.901
+task4 fp32     24     18.59    10.98      56.8     142.1    6     0    0.2582  0.902
+skip  bf16     24  27425.66 12927.54   46426.1  142970.0   24    24    0.3214  0.927
+skip  s_fp32   24  37025.71 12367.68   84154.1  121366.6   24    24    0.3372  0.938
+skip  fp32     24  30912.47  8284.16   67526.3  455276.2   24    24    0.3122  0.940
+
+eslesik oran fp32/bf16 (ayni ornek): grad_norm
+  base: fp32/bf16 ortanca 1.027 min 0.908 max 1.635
+  task4: fp32/bf16 ortanca 0.995 min 0.688 max 1.336
+  skip: fp32/bf16 ortanca 0.975 min 0.200 max 9.806
+
+grup gradyan normu ortancalari (bf16)
+                grup               base              task4               skip
+  a_norm                          0.577        0.862        0.488
+  atom_dec                        2.961        7.591        3.641
+  atom_enc                        0.396        1.566    11368.638
+  s_to_a_linear                   0.721        4.706     9705.844
+  tt.adaln.attn                   2.743        7.759     6589.533
+  tt.adaln.trans                  0.752        9.430    19276.139
+  tt.attn_qkvo                    0.634        2.848     1895.433
+  tt.gate.attn                    0.158        4.945     1061.228
+  tt.gate.trans                   0.135       10.724     4607.381
+  tt.transition_other             0.281        3.014     2346.174
+
+sigma_min ile grad_norm (bf16) Spearman, durum basina
+  base: sigma_min -0.01; sigma_median -0.41; n_lig -0.61; kayip +0.44
+  task4: sigma_min +0.31; sigma_median -0.02; n_lig +0.36; kayip +0.68
+  skip: sigma_min -0.42; sigma_median +0.19; n_lig +0.04; kayip +0.23
+
+kanal buyuklukleri (ortalama |aktivasyon|, ilk gecis, bf16): s[259], s[601], s ortanca; a katman 0/11/23 [168],[610],[224], ortanca
+  base: s[259] 393.52 s[601] 349.47 ortanca 0.861 max 393.52
+     a0: [168] 2.64 [610] 12.04 [224] 1.71 ortanca 1.040 max 41.34
+     a11: [168] 3.25 [610] 2.40 [224] 1.93 ortanca 1.617 max 139.74
+     a23: [168] 10.54 [610] 17.80 [224] 10.82 ortanca 3.651 max 1046.36
+  task4: s[259] 393.52 s[601] 349.47 ortanca 0.861 max 393.52
+     a0: [168] 2.50 [610] 11.86 [224] 1.51 ortanca 0.988 max 40.21
+     a11: [168] 2.01 [610] 2.68 [224] 2.83 ortanca 1.756 max 139.09
+     a23: [168] 148.17 [610] 147.96 [224] 153.54 ortanca 7.949 max 829.57
+  skip: s[259] 393.52 s[601] 349.47 ortanca 0.861 max 393.52
+     a0: [168] 2.60 [610] 11.95 [224] 1.57 ortanca 1.050 max 40.25
+     a11: [168] 49.95 [610] 22.65 [224] 13.20 ortanca 4.600 max 133.04
+     a23: [168] 51.52 [610] 42.00 [224] 26.22 ortanca 10.662 max 1064.58
