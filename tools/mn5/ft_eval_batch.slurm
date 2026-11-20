@@ -31,18 +31,24 @@ export PYTHONPATH=src:tools
 export CC="${CC:-$(command -v gcc)}"
 mkdir -p "$EVAL"
 RC=0
+# SEEDS (bosluklu liste, varsayilan dondurulmus 20261201): gurultu kontrolu icin; varsayilan disindaki tohumlarda cikti ve
+# makbuz adlari "_s<tohum>" son eki alir, boylece dondurulmus secim ciktilari ve adlari degismez.
+SEEDS="${SEEDS:-20261201}"
+for SEED in $SEEDS; do
 for SPEC in $SPECS; do
   FORM="${SPEC%%:*}"; T="${SPEC##*:}"
   if [ "$T" = "base" ]; then NAME=base; W=base; else NAME="task_$T"; W="$RUN/work/task_$T/weights"; fi
-  OUT="$EVAL/eval_${FORM}_${NAME}.json"
-  if [ -s "$OUT" ]; then echo "ATLANDI $SPEC (cikti var)"; continue; fi
-  { echo "spec $SPEC form $FORM weights $NAME host $(hostname) is $SLURM_JOB_ID"
-    echo "git $(cat SYNC.json)"; sha256sum tools/ft_eval.py; } >> "$EVAL/receipt_eval_${FORM}_${NAME}.txt"
+  SUF=""; [ "$SEED" != "20261201" ] && SUF="_s${SEED}"
+  OUT="$EVAL/eval_${FORM}_${NAME}${SUF}.json"
+  if [ -s "$OUT" ]; then echo "ATLANDI $SPEC tohum $SEED (cikti var)"; continue; fi
+  { echo "spec $SPEC form $FORM weights $NAME seed $SEED host $(hostname) is $SLURM_JOB_ID"
+    echo "git $(cat SYNC.json)"; sha256sum tools/ft_eval.py; } >> "$EVAL/receipt_eval_${FORM}_${NAME}${SUF}.txt"
   "$PY" tools/ft_eval.py --ids artifacts/20261028T175549Z_ft_frame_scan/val_ids_ok2.txt \
     --cases "$CASES" --cache "$CACHE" --targets artifacts/20261028T122236Z_ft_data/targets.npz \
-    --weights "$W" --formulation "$FORM" --sigmas 0.5,2.0,8.0,32.0 --n-noise 4 --seed 20261201 --out "$OUT"
+    --weights "$W" --formulation "$FORM" --sigmas 0.5,2.0,8.0,32.0 --n-noise 4 --seed "$SEED" --out "$OUT"
   R=$?
-  echo "spec $SPEC cikis $R $(date -u +%FT%TZ)" >> "$EVAL/receipt_eval_${FORM}_${NAME}.txt"
+  echo "spec $SPEC tohum $SEED cikis $R $(date -u +%FT%TZ)" >> "$EVAL/receipt_eval_${FORM}_${NAME}${SUF}.txt"
   [ "$R" -eq 0 ] || RC=$R
+done
 done
 exit $RC
