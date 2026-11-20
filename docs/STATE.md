@@ -938,3 +938,11 @@ En yeni kayıt en üsttedir.
 - Yeni gönderim: aynı betik, argüman ve çıktı klasörü; `-q acc_debug -t 02:00:00 LIMIT_MIN=105`. Kalan 5.126 adım (kontrol noktası 32.222/37.348) yaklaşık 80 dakikalık hesap, tek devire sığar. Debug gönderimi kabul edildikten sonra eski iş iptal edildi.
 - Debug sınırı: hesapta aynı anda tek iş. BSC'nin yazılı kuralı (üretim koşusu debug'da serbest mi) doğrulanmadı; kullanıcı bilerek seçti.
 - Sıradaki: iş bitince doğrulama bölmesinde ölçüm (`ft_eval_batch.slurm`, koşu bitene kadar ikinci debug işi gönderilmez), görev 4 ve tabanla karşılaştırma; sonra kullanıcıya sor. Dev bakış sayacı 0/12.
+
+## 20.11.2026: Doğrulama koşusu bitti ve ölçüldü: tabandan iyi (-%5,2)
+
+- Eğitim tamam: 37.348/37.348 adım, çerçeve ve bellek hatası 0. Debug zinciri 49228434, kalan kısım 49258454. Ölçüm işi 49260175 (acc_debug, 8 dk 29 sn).
+- Doğrulama bölmesi (dondurulmuş ölçüm, 530 kompleks): ortalama ratio 0,1785; taban 0,1882, görev 4 0,2555. Taban farkı -%5,2; dört sigmada da tabandan iyi (-%0,9, -%8,1, -%10,3, -%8,5). Seçim kuralının "tabandan iyi" koşulu sağlanıyor; pilotta hiçbir aday sağlayamamıştı.
+- Günlük: atlanan 16.532 adım (%44). 24.000'den sonra yalnız 179 adım uygulandı; ham ağırlıkla kayıp 0,29'a çıktı, EMA (yalnız uygulanan adımlarda güncellenir) sağlıklı kaldı. Hipotez, ham ağırlık ölçülmedi.
+- Sınırlar: dev'e bakılmadı (sayaç 0/12), kapı ölçülmedi; koşu pilot sonrası tasarlandı (post hoc), aday yapmak yeni ADR ve dondurma ister. Kayıt: `artifacts/20261120T0800Z_plan5_dogrulama_olcum/SONUC.md`.
+- Sıradaki: kullanıcı kararı (ADR ile aday yapıp dev bakışı, ya da önce patlamanın sayısal kaynağını gidermek).
