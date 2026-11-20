@@ -973,3 +973,9 @@ En yeni kayıt en üsttedir.
 - Kullanıcı son onayı: "Evet, dev'e bak" (20.11.2026). Bakış sayacı bu kayıtla 1/12 sayılır, sonuç ne olursa olsun.
 - Koşu: `tools/kite2_run.py --ids splits/dev_ids.txt --config <aday config.json> --seed 20261201` (228 vaka, tek tohum), `pilot_report.py`, sonra `ft_pilot_gate.py check --look 1` (dondurulmuş v2 belgesi, kapı >= 117, F2c 111). Aday, kural ve eşikler sonuca bakılarak değiştirilmez.
 - Başlamadan: ağırlık SHA256 ADR özetiyle elle denetlenir, canlı süreç ve commit edilmemiş değişiklik denetimi yapılır, betik SHA256'sı koşu klasörüne yazılır. Sonuç bu dosyaya ayrı kayıtla eklenecek.
+
+## 20.11.2026: Dev bakışı 1, ilk deneme altyapı hatasıyla düştü; yeniden koşuluyor (sayaç 1/12'de kalır)
+
+- İlk deneme (`artifacts/20261120T100725Z_plan5_dev_bakis1`): 192 vakanın tamamı model yüklenirken `E_WEIGHT_CACHE: değişmiş state_dict.pt` ile düştü; çıkarım hiç çalışmadı, dev başarı bilgisi üretilmedi. Koşu elle durduruldu, `check` çalıştırılmadı. Nedeni: tar akışı dosya mtime'ını saniyeye yuvarladı, `fastload.check_weight_cache` boyut ve `mtime_ns`'yi makbuzla karşılaştırıyor.
+- Düzeltme: yalnız mtime makbuzdaki değere ayarlandı; `state_dict.pt` içeriği değişmedi, SHA256 hâlâ ADR-K2-19 ile aynı. Dev verisine dokunmadan `resolve_cache`, `check_weight_cache` ve `load_fast` sınandı (model GPU'da kuruldu, 506.724.992 parametre).
+- Yeniden koşu aynı planlı bakış 1'dir (yeni klasör, aynı betik); sayaç 1/12'de kalır, çünkü ilk denemeden dev sonucu görülmedi. Aday, kural ve eşikler değişmedi.
