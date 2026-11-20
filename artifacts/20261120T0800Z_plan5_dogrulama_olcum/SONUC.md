@@ -26,7 +26,7 @@ Görev 4 tabana göre +%35,7; atlamalı koşu görev 4'e göre -%30,1. Seçim ku
 ## Sınırlar
 
 - Yalnız doğrulama bölmesi; dev kapısı (>= 117) ölçülmedi. Ortalama ratio iyileşmesinin dev başarı sayısına karşılığı bilinmiyor.
-- Sigma 0,5 iyileşmesi (-%0,9) küçük; ölçümün gürültü düzeyi (tekrar, başka tohum) bu koşu için ölçülmedi.
+- Sigma 0,5 iyileşmesi (-%0,9) küçük; ölçüm gürültüsü sonradan iki ek tohumla sınandı, sonuç aşağıdaki "Gürültü kontrolü" bölümünde (fark üç tohumda da aynı).
 - Koşu pilot sonucu görüldükten sonra tasarlandı (post hoc). Aday olarak kullanılması yeni ADR ve dondurma ister.
 - Ham `eval_T2_dogrulama.json` ve `train_report.json` aynı klasörde, yol bilgisi içerdiği için git'e eklenmez (ADR-K2-16).
 
