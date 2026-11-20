@@ -107,3 +107,25 @@ Adam her koordinatı ölçekten bağımsız aynı `lr` büyüklüğünde itiyor.
 ## 9. Önerilen sonraki adım: nedensellik sınaması (kullanıcı onayı ister)
 
 H*'ı çürütebilecek ya da doğrulayacak tek ucuz deney: aynı eğitimi (T2, lr 3e-4, tohum 20261201, görev 6 ayarı: ilk patlama adım 1.471) iki kolda 3.000 adım koşmak, ikinci kolda `s`'in 259 ve 601 kanallarını okuyan ağırlıkları donmuş (ya da `lr` ölçeği 1/400) tutmak; ölçüt patlama oranı (grad > 100) ve ortanca gradyan. Maliyet yaklaşık 2 x 50 dakika GPU (acc_debug; ikisi tek işte sığmaz, iki iş), `ft_train.py`'ye bir seçenek (`--freeze-massive`, imzaya girer, varsayılan kapalı). Katman başına gradyan profilini de aynı işte ölçmek ucuz (sondaya eklenir). Her sonuçta yeni aday yeni ADR ve pilotun kalan tek dev bakışı ister; bu tanı hiçbir kuralı değiştirmez.
+
+## 10. Nedensellik sınaması sonucu (iş 49274594, acc_debug, 54 dk 35 sn; `donuk_karsilastir_cikti.txt`)
+
+Düzenek: pilot görev 6 ayarı (T2, lr 3e-4, ısınma 1000, çokluk 32, tohum 20261201, EMA açık, aynı kimlik listesi), 3.600 adım, tek fark `--freeze-massive` (kod 4d337dd). Kontrol pilot görev 6'nın günlüğü. Her adımda aynı kompleks ve aynı sigma ortancası (3.600 / 3.600), yani veri ve gürültü çekimi birebir aynı; adım 1 kaybı iki kolda aynı (0,0205).
+
+| Pencere | Kontrol: grad > 100 (> 1000) / en büyük | Donuk kol: grad > 100 (> 1000) / en büyük (tam norm) |
+|---|---|---|
+| 1-1.000 | 0 (0) / 14,0 | 0 (0) / 14,2 |
+| 1.001-1.500 | 1 (0) / 122,9 | 0 (0) / 10,3 |
+| 1.501-2.000 | 8 (0) / 381,8 | 0 (0) / 11,8 |
+| 2.001-2.500 | 4 (0) / 647,0 | 0 (0) / 75,9 |
+| 2.501-3.000 | 63 (36) / 22.563 | 0 (0) / 49,8 |
+| 3.001-3.600 | 5 (0) / 404 | 0 (0) / 34,0 |
+| Toplam | 81, ilk patlama adım 1.471 | **0**, patlama yok |
+
+- Patlama içeren 100 adımlık blok: kontrolde 12 / 36, donuk kolda **0 / 36**. Kırpılan adım (tam norm > 10): 485 ve 108. Son 720 adımda ortanca kayıp 0,616 (kontrol çöküyor) ve 0,180 (donuk kol; başlangıç 0,143). Ortanca gradyan 6,63 ve 2,40.
+- Dondurma kesin ve seçici: son kontrol noktasında (EMA kopyasından önce, ham parametreler) donuk 222.820 öğe (195 tensör, parametrelerin %0,08'i) tabanla bit düzeyinde aynı; aynı tensörlerin donuk olmayan 85.340.060 öğesinin 85.340.022'si değişmiş. (`train_report.json`'daki `max_abs_change` 4,05e-6 EMA kopyasından sonra ölçülür; EMA gölgesinin fp32 yuvarlama birikimidir, donukluk kaybı değil.)
+- Maskelenmiş / tam gradyan normu oranı ortancası 0,80: gradyan enerjisinin yaklaşık %20'si (norm olarak; kare payı daha yüksek) donuk öğelerden geliyordu.
+
+**Yorum:** `s`'in kanal 259 ve 601'ini okuyan %0,08'lik ağırlık kümesini dondurmak, aynı veri ve gürültüyle pilot görev 6'nın 81 patlamasını 0'a indirdi. H* bu düzenekte **nedensel olarak doğrulandı**: bu koşuldaki kararsızlığın gerekli bileşeni bu koordinatların Adam ile hareket etmesi.
+
+**Sınırlar:** tek koşu, tek tohum, yalnız T2 lr 3e-4 ve 3.600 adım. Görev 6'nın kendi kararsızlığı da yaklaşık 18.000. adımda dinmişti; donuk kolun 3.600 adımın ötesinde ve T2 lr 3e-5'te (37.348 adım, görev 4 ve atlamalı koşu ayarı) kararlı kalıp kalmayacağı ölçülmedi. Kümenin içinde hangi alt küme (geçit sütunları, AdaLN `s_norm`/`s_scale`/`s_bias`, `s_to_a_linear`) belirleyici, ayrılmadı. **Doğrulama bölmesinde model kalitesi ölçülmedi**: kararlı eğitimin taban Boltz-2'den iyi bir model üretip üretmediği ve `s` koşullamasının uyum yeteneğini kaybetmenin bedeli bilinmiyor.
