@@ -129,3 +129,9 @@ Düzenek: pilot görev 6 ayarı (T2, lr 3e-4, ısınma 1000, çokluk 32, tohum 2
 **Yorum:** `s`'in kanal 259 ve 601'ini okuyan %0,08'lik ağırlık kümesini dondurmak, aynı veri ve gürültüyle pilot görev 6'nın 81 patlamasını 0'a indirdi. H* bu düzenekte **nedensel olarak doğrulandı**: bu koşuldaki kararsızlığın gerekli bileşeni bu koordinatların Adam ile hareket etmesi.
 
 **Sınırlar:** tek koşu, tek tohum, yalnız T2 lr 3e-4 ve 3.600 adım. Görev 6'nın kendi kararsızlığı da yaklaşık 18.000. adımda dinmişti; donuk kolun 3.600 adımın ötesinde ve T2 lr 3e-5'te (37.348 adım, görev 4 ve atlamalı koşu ayarı) kararlı kalıp kalmayacağı ölçülmedi. Kümenin içinde hangi alt küme (geçit sütunları, AdaLN `s_norm`/`s_scale`/`s_bias`, `s_to_a_linear`) belirleyici, ayrılmadı. **Doğrulama bölmesinde model kalitesi ölçülmedi**: kararlı eğitimin taban Boltz-2'den iyi bir model üretip üretmediği ve `s` koşullamasının uyum yeteneğini kaybetmenin bedeli bilinmiyor.
+
+## 11. Donuk koşunun doğrulama kalitesi (20.11.2026, sayaç 1/12)
+
+Donuk koşunun EMA ağırlığı doğrulama bölmesinde (530 kompleks, dondurulmuş `ft_eval.py` ölçümü, üç ölçüm tohumu) tabandan **kötü** çıktı: ortalama çıktı/girdi oranı tabana göre +%11,7 / +%11,0 / +%11,4. Sigma 0,5 +%12,1, sigma 2 +%19,2, sigma 8 +%3,2, yalnız sigma 32 -%1,4. Eğitim kaybı donuk ve kontrol kolda ilk 1.000 adımda aynı (0,146 ve 0,148) ve her ikisinde 0,123'ten 0,16'ya yükseliyor; donuk kolun son 720 adımı 0,180. Yükseliş patlamadan bağımsız.
+
+**Yorum:** bölüm 10'daki kararlılık, bu ayarda (T2, lr 3e-4, 3.600 adım) tabandan iyi bir model getirmedi; kararlılık gerekli ama yeterli değil. Donmanın kalite bedeli ayrılamadı (3.600. adımda donmasız ağırlık yok). lr 3e-4'ün payı sınanmadı. Aday ayarda (lr 3e-5, 37.348 adım) donmanın etkisi ölçülmedi. Ayrıntı: `artifacts/20261120T1830Z_plan5_donuk_olcum/SONUC.md`.
