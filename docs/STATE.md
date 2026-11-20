@@ -967,3 +967,9 @@ En yeni kayıt en üsttedir.
 - Kullanıcı onayı: "Evet, ağırlığı al". MN5'ten dizüstüne tar akışıyla aktarıldı (6 dk 34 sn), hedef `~/kite2_wsl/work/20261120T1000Z_plan5_aday_atlamali/weights` (git dışı; `hparams.pt`, `receipt.json`, `state_dict.pt` 2.085.935.749 bayt).
 - `state_dict.pt` SHA256 `fed706a4...9363`, ADR-K2-19'daki değerle aynı. `ft_pilot_gate.py make-config` çıkış 0, `config_errors` boş, `load_config` geçerli, `weights_sha256` ADR özetiyle aynı. Yapılandırma aynı klasörde `config.json` (git dışı).
 - Dev'e bakılmadı, sayaç 0/12. Sıradaki (kullanıcının son onayı ister): `tools/kite2_run.py --ids splits/dev_ids.txt --config <config.json> --seed 20261201`, `pilot_report.py`, `ft_pilot_gate.py check --look 1`; önce canlı süreç denetimi.
+
+## 20.11.2026: Dev bakışı 1 başlatılıyor (ADR-K2-19 adayı); sayaç 0 -> 1 (koşudan önce yazıldı)
+
+- Kullanıcı son onayı: "Evet, dev'e bak" (20.11.2026). Bakış sayacı bu kayıtla 1/12 sayılır, sonuç ne olursa olsun.
+- Koşu: `tools/kite2_run.py --ids splits/dev_ids.txt --config <aday config.json> --seed 20261201` (228 vaka, tek tohum), `pilot_report.py`, sonra `ft_pilot_gate.py check --look 1` (dondurulmuş v2 belgesi, kapı >= 117, F2c 111). Aday, kural ve eşikler sonuca bakılarak değiştirilmez.
+- Başlamadan: ağırlık SHA256 ADR özetiyle elle denetlenir, canlı süreç ve commit edilmemiş değişiklik denetimi yapılır, betik SHA256'sı koşu klasörüne yazılır. Sonuç bu dosyaya ayrı kayıtla eklenecek.
