@@ -1,0 +1,37 @@
+1) Sekiz koşuda aynı adımda aynı kompleks ve aynı sigma ortancası mı?
+  görev 4 ve 5: 37348/37348 adımda ikisi de aynı
+  görev 4 ve 6: 37348/37348 adımda ikisi de aynı
+  görev 1 ve 2: 37348/37348 adımda ikisi de aynı
+  görev 0 ve 4: 37348/37348 adımda ikisi de aynı
+  görev 1 ve 4: 37348/37348 adımda ikisi de aynı
+
+2) Aynı örnek, farklı durum: patlama adımlarının çakışması (grad > 100)
+  görev 1 ve 3: ortak 1789, bağımsızlıkta beklenen 85.7
+  görev 4 ve 5: ortak 47, bağımsızlıkta beklenen 106.4
+  görev 4 ve 6: ortak 17, bağımsızlıkta beklenen 46.8
+  görev 5 ve 6: ortak 7, bağımsızlıkta beklenen 15.7
+  görev 1 ve 2: ortak 46, bağımsızlıkta beklenen 30.5
+
+3) Zamansal öbekleşme
+  görev 1: taban oran 0.048; patlamadan sonraki adım patlıyor 0.420; 10 adım içinde yeni patlama 0.890 (bağımsızlıkta 0.388)
+  görev 2: taban oran 0.017; patlamadan sonraki adım patlıyor 0.313; 10 adım içinde yeni patlama 0.794 (bağımsızlıkta 0.158)
+  görev 4: taban oran 0.092; patlamadan sonraki adım patlıyor 0.735; 10 adım içinde yeni patlama 0.940 (bağımsızlıkta 0.620)
+  görev 5: taban oran 0.031; patlamadan sonraki adım patlıyor 0.468; 10 adım içinde yeni patlama 0.810 (bağımsızlıkta 0.270)
+  görev 6: taban oran 0.014; patlamadan sonraki adım patlıyor 0.474; 10 adım içinde yeni patlama 0.756 (bağımsızlıkta 0.128)
+
+4) 3000 adımlık pencerelerde patlama % / ortanca grad / ortanca kayıp
+  görev 0: 0%/3.8/0.133 | 0%/3.4/0.127 | 0%/3.3/0.126 | 0%/3.1/0.122 | 0%/3.1/0.120 | 0%/3.0/0.115 | 0%/2.9/0.110 | 0%/3.0/0.115 | 0%/2.9/0.113 | 0%/2.9/0.104 | 0%/2.8/0.105 | 0%/2.9/0.106 | 0%/2.9/0.106
+  görev 1: 0%/3.5/0.145 | 0%/3.0/0.152 | 0%/2.5/0.153 | 0%/2.2/0.141 | 0%/3.1/0.149 | 13%/11.1/0.225 | 12%/7.9/0.211 | 14%/7.5/0.208 | 19%/11.9/0.213 | 0%/2.3/0.138 | 0%/1.9/0.131 | 0%/1.8/0.129 | 0%/1.7/0.127
+  görev 2: 0%/3.3/0.185 | 0%/3.0/0.205 | 1%/1.9/0.183 | 1%/2.5/0.212 | 0%/2.0/0.198 | 1%/2.4/0.199 | 1%/2.4/0.176 | 2%/2.9/0.202 | 10%/3.9/0.223 | 4%/2.0/0.188 | 0%/1.6/0.162 | 0%/1.3/0.156 | 0%/1.3/0.155
+  görev 4: 0%/3.8/0.124 | 0%/3.3/0.115 | 0%/3.1/0.112 | 13%/3.1/0.116 | 4%/3.0/0.106 | 26%/4.0/0.122 | 14%/3.2/0.107 | 3%/3.8/0.109 | 21%/18.4/0.175 | 24%/29.1/0.253 | 1%/6.1/0.164 | 3%/18.1/0.280 | 10%/28.8/0.314
+  görev 5: 0%/3.3/0.134 | 1%/2.7/0.128 | 14%/3.3/0.148 | 5%/3.2/0.146 | 0%/2.7/0.134 | 1%/2.1/0.124 | 0%/2.2/0.118 | 1%/3.2/0.135 | 0%/2.0/0.112 | 2%/2.3/0.122 | 4%/2.0/0.119 | 7%/2.0/0.119 | 9%/2.5/0.125
+  görev 6: 3%/4.0/0.186 | 6%/4.8/0.366 | 1%/1.7/0.183 | 1%/1.7/0.165 | 4%/2.2/0.177 | 1%/1.8/0.154 | 1%/1.8/0.148 | 0%/1.5/0.138 | 0%/1.5/0.137 | 0%/1.4/0.129 | 0%/1.4/0.128 | 0%/1.3/0.126 | 0%/1.3/0.128
+
+5) Görev 4, adım 12000-24000: patlayan (grad > 1000) ile patlamayan adımların özellikleri
+  sigma_median  patlayan ortanca     4.658  patlamayan ortanca     4.522
+  n_atom        patlayan ortanca  1600.000  patlamayan ortanca  1600.000
+  n_lig         patlayan ortanca    27.000  patlamayan ortanca    27.000
+  n_sym         patlayan ortanca     2.000  patlamayan ortanca     2.000
+  frame_dist    patlayan ortanca     2.672  patlamayan ortanca     2.677
+  loss          patlayan ortanca     0.242  patlamayan ortanca     0.105
+  Spearman(log grad, kayıp) = +0.536; sigma_median -0.123; n_lig -0.123
