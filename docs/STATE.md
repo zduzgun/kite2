@@ -931,3 +931,10 @@ En yeni kayıt en üsttedir.
 - Kuyruk bilgisi (BSC belgesi ve MN5 ayarları): öncelik = QOS (ağırlık 1.000.000) + adil paylaşım (100.000) + bekleme (100.000, 10 günde dolar) + iş büyüklüğü (10.000). `acc_debug` QOS puanı `acc_ehpc`'nin yaklaşık 100 katı, bu yüzden debug dakikalar içinde başlıyor; normal kuyrukta bekleme günlerce sürebilir. Adil paylaşım çürümüyor (`PriorityDecayHalfLife=0`).
 - Eğitim günlüğü: atlanan adım oranı epoch 2'de %12-19, epoch 3 başında %36-54, adım 24.897-28.008 aralığında %98,2 (ortanca kayıp 0,1972). Pilotun görev 4 koşusuyla aynı çöküş; atlama çöküşü engellemedi. Dev bakış sayacı 0/12.
 - Sıradaki: iş bitince doğrulama bölmesinde ölçüm, görev 4 ve tabanla karşılaştırma; sonra kullanıcıya sor.
+
+## 20.11.2026: Doğrulama koşusunun kalan kısmı acc_debug kuyruğuna döndü (iş 49258454)
+
+- Kullanıcı kararı: "Evet, debug'a dön". `acc_ehpc` işi 49244871 yaklaşık 11 saat sırada kaldı (SLURM tahmini 29.11); iptal edildi.
+- Yeni gönderim: aynı betik, argüman ve çıktı klasörü; `-q acc_debug -t 02:00:00 LIMIT_MIN=105`. Kalan 5.126 adım (kontrol noktası 32.222/37.348) yaklaşık 80 dakikalık hesap, tek devire sığar. Debug gönderimi kabul edildikten sonra eski iş iptal edildi.
+- Debug sınırı: hesapta aynı anda tek iş. BSC'nin yazılı kuralı (üretim koşusu debug'da serbest mi) doğrulanmadı; kullanıcı bilerek seçti.
+- Sıradaki: iş bitince doğrulama bölmesinde ölçüm (`ft_eval_batch.slurm`, koşu bitene kadar ikinci debug işi gönderilmez), görev 4 ve tabanla karşılaştırma; sonra kullanıcıya sor. Dev bakış sayacı 0/12.
