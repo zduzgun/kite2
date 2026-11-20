@@ -1,0 +1,15 @@
+{
+ "arm": "kite2_v2",
+ "look": 1,
+ "seed": 20261201,
+ "n_cases": 228,
+ "count": 115,
+ "f2c_count": 111,
+ "min_count": 117,
+ "passes": false,
+ "frozen_files_changed": [],
+ "config_errors": [],
+ "weights_sha256": "fed706a43b835c95570c976c734e8c657cc6df2e807e11db415db51d83199363",
+ "rows": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/artifacts/20261120T103407Z_plan5_dev_bakis1/report_s20261201/rows_kite2_v2.tsv",
+ "rows_sha256": "5f5f03ba6aa7e622d762580a56317961a4b7ffa3d6f0eac5385d70273019ce9e"
+}

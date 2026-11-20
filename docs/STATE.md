@@ -979,3 +979,12 @@ En yeni kayıt en üsttedir.
 - İlk deneme (`artifacts/20261120T100725Z_plan5_dev_bakis1`): 192 vakanın tamamı model yüklenirken `E_WEIGHT_CACHE: değişmiş state_dict.pt` ile düştü; çıkarım hiç çalışmadı, dev başarı bilgisi üretilmedi. Koşu elle durduruldu, `check` çalıştırılmadı. Nedeni: tar akışı dosya mtime'ını saniyeye yuvarladı, `fastload.check_weight_cache` boyut ve `mtime_ns`'yi makbuzla karşılaştırıyor.
 - Düzeltme: yalnız mtime makbuzdaki değere ayarlandı; `state_dict.pt` içeriği değişmedi, SHA256 hâlâ ADR-K2-19 ile aynı. Dev verisine dokunmadan `resolve_cache`, `check_weight_cache` ve `load_fast` sınandı (model GPU'da kuruldu, 506.724.992 parametre).
 - Yeniden koşu aynı planlı bakış 1'dir (yeni klasör, aynı betik); sayaç 1/12'de kalır, çünkü ilk denemeden dev sonucu görülmedi. Aday, kural ve eşikler değişmedi.
+
+## 20.11.2026: Dev bakışı 1 sonucu: kapı GEÇİLMEDİ (115/228, kapı 117, F2c 111); sayaç 1/12
+
+- Aday (ADR-K2-19, `weights_sha256` `fed706a4...9363`, ADR ile aynı) dev diliminde 228 vakadan **115** başarı (≤ 2 Å ve PB geçerli). `ft_pilot_gate.py check --look 1`: `passes` false, çıkış 3, `frozen_files_changed` ve `config_errors` boş. Kapıya 2 eksik, F2c tabanının 4 üstü.
+- Durumlar: ok 211, E_INPUT_MISSING 15 (taban ile aynı), E_NO_VALID_SAMPLE 2 (taban 4). RMSD ortancası 1,692 Å. Koşu 2 sa 00 dk (UTC 10:34-12:34), rapor ve kapı 12:40.
+- Betimleyici (kapıyı değiştirmez): taban ile eşleşik 92 ortak, 23 yalnız aday, 19 yalnız taban; McNemar p = 0,644, fark gürültüden ayrılmıyor. Vina farkı +0,013 (GA -0,057, 0,083), GNINA farkı -0,022. Katmanlar: new_target 48/48, known_target_new_ligand 39/40, similar 24/27 (taban/aday).
+- Bakış sayacı 1/12; pilotun en çok 2 bakışından 1 kullanıldı. Aday, kural ve eşikler sonuçtan sonra değiştirilmedi.
+- Kayıt: `artifacts/20261120T103407Z_plan5_dev_bakis1/` (`SONUC.md`, `check.json`, `report_s20261201/`, `git_head.txt`, `dev_bakis1.sh`; git'e `-f` ile yalnız bunlar). İlk deneme `..T100725Z..` geçersizdi (IPTAL.md).
+- Sıradaki: kullanıcı kararı. Bu aday için otomatik sonraki adım yok; yeni aday yeni ADR ve yeni bakış ister (pilotta 1 bakış hakkı kaldı). Konuşulan yön: patlamanın sayısal kaynağını (bf16 `1/sigma^2`, kayıp float32, patlayan adımların log sigma'sı) giderip yeniden eğitmek.
