@@ -280,3 +280,68 @@ def test_skip_spike_blocks_optimizer_and_ema_update():
     # EMA yalnız uygulanan adımlarda güncellenir
     assert "if ema is not None and not atlandi:" in govde
     assert "spike=atlandi" in govde
+
+
+def _named_for_massive():
+    P = "structure_module.score_model."
+    shapes = {
+        "token_transformer.layers.0.adaln.s_norm.weight": (768,),
+        "token_transformer.layers.0.adaln.s_scale.weight": (768, 768),
+        "token_transformer.layers.0.adaln.s_scale.bias": (768,),
+        "token_transformer.layers.0.adaln.s_bias.weight": (768, 768),
+        "token_transformer.layers.0.output_projection_linear.weight": (768, 768),
+        "token_transformer.layers.0.output_projection_linear.bias": (768,),
+        "token_transformer.layers.0.transition.adaln.s_norm.weight": (768,),
+        "token_transformer.layers.0.transition.output_projection.0.weight": (768, 768),
+        "token_transformer.layers.0.pair_bias_attn.proj_q.weight": (768, 768),
+        "token_transformer.layers.0.transition.swish_gate.0.weight": (3072, 768),
+        "s_to_a_linear.0.weight": (768,), "s_to_a_linear.0.bias": (768,), "s_to_a_linear.1.weight": (768, 768),
+        "atom_attention_encoder.atom_encoder.layers.0.adaln.s_norm.weight": (128,),
+        "single_conditioner.single_embed.weight": (768, 768),
+    }
+    return [(P + n, torch.nn.Parameter(torch.zeros(*sh))) for n, sh in shapes.items()]
+
+
+def test_massive_masks_pick_only_the_two_channels_that_read_s():
+    named = _named_for_massive()
+    got = {n.replace("structure_module.score_model.", ""): int(m.sum()) for n, _, m in ft.massive_masks(named)}
+    assert got == {
+        "token_transformer.layers.0.adaln.s_norm.weight": 2,
+        "token_transformer.layers.0.adaln.s_scale.weight": 2 * 768,
+        "token_transformer.layers.0.adaln.s_bias.weight": 2 * 768,
+        "token_transformer.layers.0.output_projection_linear.weight": 2 * 768,
+        "token_transformer.layers.0.transition.adaln.s_norm.weight": 2,
+        "token_transformer.layers.0.transition.output_projection.0.weight": 2 * 768,
+        "s_to_a_linear.0.weight": 2, "s_to_a_linear.0.bias": 2, "s_to_a_linear.1.weight": 2 * 768,
+    }, "atom düzeyi AdaLN (128), q/k/v/o, geçiş ağırlıkları ve single_conditioner donmamalı"
+    for n, p, m in ft.massive_masks(named):  # 2B maskeler sütunları seçer (girdi kanalı), satırları değil
+        if m.dim() == 2:
+            assert bool(m[:, 259].all()) and bool(m[:, 601].all()) and not bool(m[:, 0].any())
+
+
+def test_freeze_massive_survives_adamw_weight_decay_only_with_restore():
+    """AdamW ağırlık sönümü sıfır gradyanlı öğeyi de küçültür; adım sonrası geri yükleme donukluğu kesinleştirir."""
+    torch.manual_seed(0)
+    w = torch.nn.Parameter(torch.ones(8))
+    m = torch.zeros(8, dtype=torch.bool)
+    m[[2, 5]] = True
+    init = w.detach()[m].clone()
+    opt = torch.optim.AdamW([w], lr=1e-2, weight_decay=0.1)
+    for _ in range(5):
+        opt.zero_grad()
+        (w * torch.arange(8.0)).sum().backward()
+        w.grad[m] = 0.0
+        opt.step()
+    assert not torch.equal(w.detach()[m], init), "geri yükleme olmadan sönüm donuk öğeyi oynatır"
+    with torch.no_grad():
+        w[m] = init
+    assert torch.equal(w.detach()[m], init)
+    assert not torch.equal(w.detach()[~m], torch.ones(6)), "donuk olmayanlar öğrenmeye devam eder"
+
+
+def test_freeze_massive_is_off_by_default_and_signed_only_when_on():
+    src = Path(ft.__file__).read_text(encoding="utf-8")
+    assert '"--freeze-massive", action="store_true"' in src
+    assert '**({"freeze_massive": True} if a.freeze_massive else {})' in src, "yalnız açıkken imzaya girer"
+    kosu = src[src.index("gfull = None"):src.index("log.append(rec)")]
+    assert "p.grad[m] = 0.0" in kosu and "p[m] = v" in kosu and 'rec["grad_norm_full"] = gfull' in kosu

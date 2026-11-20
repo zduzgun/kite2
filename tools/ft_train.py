@@ -18,6 +18,9 @@ Hiperparametreler checkpoint'ten okunur (`hparams.pt` -> `training_args`, `diffu
     `min(decay, (1+adım)/(10+adım))`) burada Trainer'sız uygulanır.
  6. Gradyan kırpma: global norm 10,0. Boltz eğitim yapılandırması paket anlık görüntüsünde yok; değer AF3 ve
     Boltz-1 yapılandırmasından anımsanan değerdir ve kaynaktan DOĞRULANMADI.
+ 7. `--freeze-massive` (varsayılan kapalı, B4 tanı 2 nedensellik sınaması): `s`'in kanal 259 ve 601'ini okuyan ağırlıklar
+    donar. `docs/DESIGN.md` bölüm 9'a yazıldı; yanında `single_conditioner`'ın gradyan almaması (etkinleştirme kontrol
+    noktası yolu) kaydı var.
 
 ÇERÇEVE (Plan 5 Görev 2 duman koşusunda bulunan hata): reseptör koordinatları `feats.fixed_coords`'tan alınır,
 `batch["coords"]`'tan DEĞİL. Öznitelikleyici `batch["coords"]`'u kaydırır (ölçüm, 5 kompleks: sabit atomlarda
@@ -63,6 +66,7 @@ FORMULATIONS = ("T1", "T2")
 CONFIG = ROOT / "configs/kite2_v1.json"
 DEFAULT_SEED = 20261201
 GRAD_CLIP = 10.0  # SOURCE_GAP 6: kaynaktan doğrulanmadı
+MASSIVE_CHANNELS = (259, 601)  # `s` (768) içinde taban Boltz-2 ağırlıklarında aykırı kanallar (TANI2.md bölüm 4)
 FRAME_MIN = 1.0  # Å: ligand-reseptör en küçük uzaklığı bunun altındaysa çarpışma, çerçeve yanlış
 FRAME_MAX = 6.0  # Å: üstündeyse ligand reseptörden kopuk, çerçeve yanlış
 CKPT_VERSION = 1
@@ -114,6 +118,30 @@ def trainable_parameters(model):
     if not named:
         raise RuntimeError("eğitilecek parametre yok")
     return named
+
+
+def massive_masks(named) -> list:
+    """`--freeze-massive` (SOURCE_GAP 7, B4 tanı 2 varsayımı H*): `s`'in büyük kanallarını (259, 601) okuyan ağırlıklar.
+    Dönüş: [(ad, parametre, maske)]. Kapsam yalnız token dönüştürücü ve `s_to_a_linear`: `adaln.s_norm.weight` ve
+    `s_to_a_linear.0` (LayerNorm ağırlık ve bias) bu kanal ÖĞELERİ; `adaln.s_scale.weight`, `adaln.s_bias.weight`,
+    ham `s`'i okuyan geçitler (`output_projection_linear.weight`, `transition.output_projection.0.weight`) ve
+    `s_to_a_linear.1.weight` bu kanal SÜTUNLARI (girdi kanalı)."""
+    out = []
+    for n, p in named:
+        s = n.replace("structure_module.score_model.", "")
+        if not s.startswith(("token_transformer.layers.", "s_to_a_linear.")):
+            continue
+        m = None
+        if s.endswith("adaln.s_norm.weight") or s.startswith(("s_to_a_linear.0.weight", "s_to_a_linear.0.bias")):
+            m = torch.zeros_like(p, dtype=torch.bool)
+            m[list(MASSIVE_CHANNELS)] = True
+        elif s.endswith(("adaln.s_scale.weight", "adaln.s_bias.weight", "output_projection_linear.weight",
+                         "transition.output_projection.0.weight", "s_to_a_linear.1.weight")):
+            m = torch.zeros_like(p, dtype=torch.bool)
+            m[:, list(MASSIVE_CHANNELS)] = True
+        if m is not None:
+            out.append((n, p, m))
+    return out
 
 
 def center_on_fixed(coords: torch.Tensor, fixed: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -364,6 +392,9 @@ def main(argv=None) -> int:
     ap.add_argument("--skip-spike", type=float, default=0.0,
                     help="gradyan normu bu eşiği aşarsa adım uygulanmaz (0: kapalı). Kırpma büyüklük bilgisini "
                          "silip patolojik örneğin yönünde normal boyda adım attırıyor; B4 tanısına bakın")
+    ap.add_argument("--freeze-massive", action="store_true",
+                    help="`s` kanal 259 ve 601'i okuyan ağırlıklar donar (gradyan sıfırlanır, her adımdan sonra eski "
+                         "değerine döner); B4 tanı 2 nedensellik sınaması, varsayılan kapalı")
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--ckpt-every", type=int, default=0, help="her N adımda WORK/ckpt/last.pt (0: yalnız durdurmada)")
     ap.add_argument("--resume", action="store_true", help="WORK/ckpt/last.pt varsa oradan sür")
@@ -420,6 +451,7 @@ def main(argv=None) -> int:
     ckpt = work / "ckpt" / "last.pt"
     signature = run_signature(formulation=a.formulation, multiplicity=a.multiplicity, lr=lr, warmup=warmup,
                               seed=a.seed, ema=ema is not None, init=src_cache, skip_spike=a.skip_spike,
+                              **({"freeze_massive": True} if a.freeze_massive else {}),
                               ids_sha256=hashlib.sha256("\n".join(ids).encode()).hexdigest(),
                               targets_sha256=sha256_file(a.targets))
     resumed_at = []
@@ -431,6 +463,15 @@ def main(argv=None) -> int:
         print(f"devam: {ckpt} adım {done}", flush=True)
     elif a.resume:
         print(f"devam: kontrol noktası yok ({ckpt}), baştan", flush=True)
+    frozen, frozen_init = [], []
+    if a.freeze_massive:
+        frozen = massive_masks(named)
+        frozen_init = [p.detach()[m].clone() for _, p, m in frozen]
+        n_fz = sum(int(m.sum()) for _, _, m in frozen)
+        print(f"donuk (kanal {MASSIVE_CHANNELS}): {len(frozen)} tensör, {n_fz} öğe ({100 * n_fz / n_param:.4f}% parametre)",
+              flush=True)
+        if not frozen:
+            raise SystemExit("E_FREEZE: donacak tensör bulunamadı")
     stop = StopRequest(a.max_minutes)
     for s in (signal.SIGTERM, signal.SIGUSR1):
         signal.signal(s, stop)
@@ -468,6 +509,12 @@ def main(argv=None) -> int:
         done += 1
         opt.zero_grad(set_to_none=True)
         loss.backward()
+        gfull = None
+        if frozen:
+            gfull = float(torch.nn.utils.clip_grad_norm_(params, float("inf")))  # donuk öğeler dahil, yalnız günlük için
+            for _, p, m in frozen:
+                if p.grad is not None:
+                    p.grad[m] = 0.0
         gnorm = torch.nn.utils.clip_grad_norm_(params, GRAD_CLIP)
         # Patlayan adımı uygulama: kırpma normu eşiğe indirir ama yönü patolojik örnek belirler, büyüklük
         # bilgisi tamamen silinir. Adım yine sayılır ve takvim ilerler, böylece veri sırası ve lr aynı kalır.
@@ -476,12 +523,18 @@ def main(argv=None) -> int:
             opt.zero_grad(set_to_none=True)
         else:
             opt.step()
+            if frozen:  # AdamW ağırlık sönümü donuk öğeleri de oynatır: eski değere dön
+                with torch.no_grad():
+                    for (_, p, m), v in zip(frozen, frozen_init):
+                        p[m] = v
         sched.step()
         if ema is not None and not atlandi:
             ema.update(params)
         rec = dict(step=done, id=pid, loss=float(loss.detach()), grad_norm=float(gnorm),
                    lr=float(opt.param_groups[0]["lr"]), sec=round(time.perf_counter() - t_step, 3),
                    spike=atlandi, **info)
+        if gfull is not None:
+            rec["grad_norm_full"] = gfull
         log.append(rec)
         if done % a.log_every == 0 or done == 1:
             print(f"adim {done:5d}  kayip {rec['loss']:10.4f}  grad {rec['grad_norm']:8.2f}  "
@@ -509,6 +562,11 @@ def main(argv=None) -> int:
                   n_cases=len(ids), multiplicity=a.multiplicity, seed=a.seed,
                   trainable_params=n_param, lr=lr, warmup=warmup, grad_clip=GRAD_CLIP,
                   skip_spike=a.skip_spike or None, n_spike=sum(1 for r in log if r.get("spike")),
+                  freeze_massive=dict(channels=list(MASSIVE_CHANNELS), tensors=len(frozen),
+                                      elements=sum(int(m.sum()) for _, _, m in frozen),
+                                      max_abs_change=max([float((p.detach()[m] - v).abs().max())
+                                                          for (_, p, m), v in zip(frozen, frozen_init)] or [0.0]))
+                  if frozen else None,
                   ema=ema is not None, ema_decay=ema.decay if ema is not None else None,
                   ema_device=a.ema_device if ema is not None else None,
                   seconds_per_step=dict(median=float(np.median(secs)), p90=float(np.percentile(secs, 90)),

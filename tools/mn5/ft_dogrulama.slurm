@@ -9,7 +9,7 @@
 #
 #   sbatch -A HESAP -q QOS --export=ALL,MN5ROOT=...,STEPS=...,RUN=...,CACHE=...,CASES=...,\
 #     FORM=T2,LR=3e-5,SKIP=50,NAME=t2_lr3e-5_skip50 tools/mn5/ft_dogrulama.slurm
-#   NOEMA=1 verilirse --no-ema eklenir.
+#   NOEMA=1 verilirse --no-ema eklenir. FREEZE=1 verilirse --freeze-massive eklenir (s kanal 259 ve 601 okuyan ağırlıklar donar).
 #
 #SBATCH --job-name=kite2_dog
 #SBATCH --nodes=1
@@ -44,6 +44,7 @@ WORK="$RUN/work/$NAME"
 mkdir -p "$RUN/work"
 EXTRA=""
 [ "$NOEMA" = "1" ] && EXTRA="--no-ema"
+[ "${FREEZE:-0}" = "1" ] && EXTRA="$EXTRA --freeze-massive"   # B4 tanı 2 nedensellik sınaması (varsayılan kapalı)
 ARGS="--formulation $FORM --lr $LR --warmup 1000 --multiplicity 32 --seed 20261201 \
 --ids artifacts/20261028T175549Z_ft_frame_scan/train_ids_ok2.txt $EXTRA --skip-spike $SKIP"
 { echo "$NAME host $(hostname) gpu $(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader | head -1)"
