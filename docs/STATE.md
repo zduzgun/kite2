@@ -946,3 +946,11 @@ En yeni kayıt en üsttedir.
 - Günlük: atlanan 16.532 adım (%44). 24.000'den sonra yalnız 179 adım uygulandı; ham ağırlıkla kayıp 0,29'a çıktı, EMA (yalnız uygulanan adımlarda güncellenir) sağlıklı kaldı. Hipotez, ham ağırlık ölçülmedi.
 - Sınırlar: dev'e bakılmadı (sayaç 0/12), kapı ölçülmedi; koşu pilot sonrası tasarlandı (post hoc), aday yapmak yeni ADR ve dondurma ister. Kayıt: `artifacts/20261120T0800Z_plan5_dogrulama_olcum/SONUC.md`.
 - Sıradaki: kullanıcı kararı (ADR ile aday yapıp dev bakışı, ya da önce patlamanın sayısal kaynağını gidermek).
+
+## 20.11.2026: Gürültü kontrolü: atlamalı koşunun doğrulama üstünlüğü üç ölçüm tohumunda sürdü
+
+- İş 49261098 (acc_debug, 28 dk 23 sn, dört ölçüm, çıkış 0). `ft_eval_batch.slurm`'a `SEEDS` seçeneği eklendi (varsayılan 20261201, çıktı adları değişmez; commit 22038e6).
+- Aynı 530 doğrulama kompleksinde ortalama ratio farkı (atlamalı koşu, tabana göre): tohum 20261201 -%5,2; 20261202 -%5,5; 20261203 -%5,1. Her tohumda dört sigmanın hepsi negatif; sigma 0,5 farkı küçük ama tutarlı (-%0,8 ile -%0,9).
+- Sınır: yalnız ölçüm gürültüsü sınandı; aynı kompleks kümesi, tek eğitim koşusu. Dev kapısı ölçülmedi, bakış sayacı 0/12. Koşu pilot sonrası tasarlandı (post hoc).
+- Kayıt: `artifacts/20261120T0800Z_plan5_dogrulama_olcum/SONUC.md` (git'e eklenen tek dosya).
+- Sıradaki: kullanıcı kararı (ADR ile adayı sabitleyip dev bakışı, ya da önce patlamanın sayısal kaynağını giderip yeniden eğitmek).

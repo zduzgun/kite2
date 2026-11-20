@@ -29,3 +29,18 @@ Görev 4 tabana göre +%35,7; atlamalı koşu görev 4'e göre -%30,1. Seçim ku
 - Sigma 0,5 iyileşmesi (-%0,9) küçük; ölçümün gürültü düzeyi (tekrar, başka tohum) bu koşu için ölçülmedi.
 - Koşu pilot sonucu görüldükten sonra tasarlandı (post hoc). Aday olarak kullanılması yeni ADR ve dondurma ister.
 - Ham `eval_T2_dogrulama.json` ve `train_report.json` aynı klasörde, yol bilgisi içerdiği için git'e eklenmez (ADR-K2-16).
+
+## Gürültü kontrolü (aynı 530 doğrulama kompleksi, iki ek ölçüm tohumu; iş 49261098)
+
+| tohum | taban | atlamalı koşu | fark |
+|---|---|---|---|
+| 20261201 (dondurulmuş) | 0,1882 | 0,1785 | -%5,2 |
+| 20261202 | 0,1889 | 0,1786 | -%5,5 |
+| 20261203 | 0,1878 | 0,1783 | -%5,1 |
+
+Sigma bazında da her tohumda negatif: 0,5 için -%0,8 ile -%0,9; 2 için -%7,6 ile -%8,1; 8 için -%9,0 ile -%11,4; 32 için -%8,5 ile -%11,5.
+Ölçüm tohumları arasındaki oynama yaklaşık 0,3 puan; sigma 0,5 farkı (-%0,9) üç tohumda da aynı işaret ve büyüklükte.
+
+Sınır: bu kontrol yalnız ölçüm gürültüsünü (gürültü örnekleri) sınar. Aynı 530 kompleks, tek eğitim koşusu ve tek eğitim tohumu;
+başka kompleks kümesine ya da yeni eğitim tohumuna genelleme gösterilmedi. Dev kapısı hâlâ ölçülmedi (sayaç 0/12).
+Ham ölçüm dosyaları `gurultu/` altında, yol bilgisi içerdiği için git'e eklenmez.
