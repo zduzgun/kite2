@@ -167,6 +167,8 @@ class Probe(ft.Batcher):
                 continue
             g = p.grad.detach().float()
             groups[group_of(n)] = groups.get(group_of(n), 0.0) + float(g.pow(2).sum())
+            if "token_transformer" not in n:  # atom düzeyi AdaLN'lerin `s` boyutu 128: 259 ve 601 dışarıda kalır
+                continue
             if n.endswith("adaln.s_norm.weight"):
                 gm = g[list(MASSIVE_IN)].pow(2).sum(); other += float(g.pow(2).sum() - gm); mass += float(gm)
             elif n.endswith("adaln.s_scale.weight") or n.endswith("adaln.s_bias.weight"):
