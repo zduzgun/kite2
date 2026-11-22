@@ -57,3 +57,8 @@ Eq. 3: `s = minimizedAffinity + minimizedRMSD − CNN_VS − 0,5 × CNNaffinity 
 - Aynı paneldeki önceki PB'ye duyarlı seçim ve KITE2 birleşimi analizleri de aynı 213 vakada yapıldı; bu çalışma yeni bir hipotez değil, dış bir kuralın sınamasıdır.
 
 Maliyet: TRUBA CPU, yaklaşık 65 çekirdek-saat (DEV20 ölçümünden: vaka başına yaklaşık 1.100 iş parçacığı-saniyesi); yerelde analiz (PB ve RMSD) CPU saatler değil dakikalar.
+
+## Koşudan önce düzeltme notu (22.11.2026, minimizasyon başlamadan)
+
+Yukarıdaki maliyet tahmini ("yaklaşık 65 çekirdek-saat") yanlıştı: DEV20 ölçümündeki 1.386 sn, dört eşzamanlı sürecin vaka sürelerinin TOPLAMIdır (vaka başına yaklaşık 69 sn, dört iş parçacığı). 215 vaka için gerçek tahmin yaklaşık 17 iş parçacığı-saati (dizüstünde dört süreçle yaklaşık bir saat). Önceki mesajlarda yerel tahmini "yaklaşık 4 saat" demiştim; o da yanlıştı. Yöntem, kurallar ve karar kuralı bu düzeltmeden etkilenmez; TRUBA kullanımı kullanıcı önerisiyle sürer (dört parça, her biri 8 çekirdek, tahmini yarım saat civarı).
+Hazırlanan girdi: 215 vaka (213 + V1 için 2 DEV20), 28.715 Apex pozu, 1.970 KITE2 pozu; `eq3_hazirla.py`, iş betiği `tools/truba/eq3_min.slurm` (yol ve kullanıcı adı içermez).
