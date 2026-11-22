@@ -1,0 +1,19 @@
+vaka 213; PB hesaplanan poz 2130; PB hatasi (None) 0
+
+== basari (RMSD <= 2 A ve PB gecerli) ==
+P0 (birinci poz, mevcut): 131/213 (61.5%)
+P1: 136/213 (63.8%), kazanilan 5, kaybedilen 0, net +5, p = 0.0625
+P2: 135/213 (63.4%), kazanilan 4, kaybedilen 0, net +4, p = 0.1250
+(onkayitli esik: net >= +6 ve p < 0.025)
+
+== betimleyiciler ==
+ilk 10 pozda PB gecerli poz yok: 4 vaka
+ilk PB gecerli pozun sirasi: 1 -> 203, 2 -> 5, 3 -> 0, 4-10 -> 1; ortanca 1
+birinci poz PB gecersiz: 10 vaka; bunlarin 7 tanesinde birinci poz <= 2 A idi
+P1: birinci pozdan farkli secim 6 vaka; kazanilan ['10qh', '8jt3', '8oxe', '8urk', '9jac']; kaybedilen []
+P2: birinci pozdan farkli secim 5 vaka; kazanilan ['8jt3', '8oxe', '8urk', '9jac']; kaybedilen []
+
+PB dusme nedenleri (ilk 10 pozdaki butun basarisizliklar): {'minimum_distance_to_protein': 49, 'non-aromatic_ring_non-flatness': 40, 'internal_energy': 13, 'internal_steric_clash': 9}
+birinci pozun dusme nedenleri: {'minimum_distance_to_protein': 7, 'non-aromatic_ring_non-flatness': 4}
+
+yalniz RMSD <= 2 A (PB'siz): P0 138, P1 139, P2 139

@@ -1,0 +1,12 @@
+vaka 213 PB cagrisi 2130
+  20/213
+  40/213
+  60/213
+  80/213
+  100/213
+  120/213
+  140/213
+  160/213
+  180/213
+  200/213
+yazildi /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/artifacts/20261122T1810Z_apex_pb_secim/pb10.json
