@@ -1,0 +1,28 @@
+KITE2 dev vaka 228, Apex F_Bench kaydi 1396, ortak 213; Apex'te olmayan KITE2 dev vakasi 15
+Apex birimi: kite3+qvina2+gnina+kite_ga. Ortak vakalarda 'ilk 300' (Apex mod secimine katilan) sayisi: 44
+
+== Apex (ortak 213 vaka) ==
+havuzda <= 2 A poz: 189/213 (88.7%)
+birinci poz (<= 2 A ve PB): 131/213 (61.5%)
+birinci poz yanlis ama havuzda dogru poz var (secim kaybi): 58
+havuzda hic dogru poz yok: 24
+
+== KITE2 + Apex, tohum basina (ortak vakalar) ==
+tohum | K2 poz var | K2 havuz<=2 | K2 top1 | birlesik havuz | kurtarilan | K2'den kazanilabilir top1 | iki top1'in birlesimi
+20261201 | 209/213 (98.1%) | 140/213 (65.7%) | 111/213 (52.1%) | 196/213 (92.0%) | +7 vaka | +29 vaka | 160/213 (75.1%)
+20261202 | 211/213 (99.1%) | 138/213 (64.8%) | 110/213 (51.6%) | 194/213 (91.1%) | +5 vaka | +23 vaka | 154/213 (72.3%)
+20261203 | 210/213 (98.6%) | 133/213 (62.4%) | 110/213 (51.6%) | 194/213 (91.1%) | +5 vaka | +23 vaka | 154/213 (72.3%)
+
+== kurtarilan vakalar (Apex havuzunda dogru poz yok, KITE2 havuzunda var) ==
+20261201 7 8C8J 8C8V 8IUI 8V1X 9AWY 9DM6 9SH7
+20261202 5 8C8J 8V1X 9AWY 9DM6 9SH7
+20261203 5 8C8J 8C8V 8V1X 9AWY 9DM6
+her uc tohumda kurtarilan: 4 (8C8J 8V1X 9AWY 9DM6); en az bir tohumda: 7
+
+== kahin-secici ust siniri (secici yok sayilir) ==
+tohum 20261201: Apex birinci poz 131/213 -> en fazla 160/213 (iki birinci pozdan dogruyu secen kahin; +29); havuz kapsami 189/213 -> 196/213 (+7)
+tohum 20261202: Apex birinci poz 131/213 -> en fazla 154/213 (iki birinci pozdan dogruyu secen kahin; +23); havuz kapsami 189/213 -> 194/213 (+5)
+tohum 20261203: Apex birinci poz 131/213 -> en fazla 154/213 (iki birinci pozdan dogruyu secen kahin; +23); havuz kapsami 189/213 -> 194/213 (+5)
+
+Uyari: bu sayilar ust sinirdir. Apex'in kendi sirasi, Eq. 3 ya da bir ChemPLP/CNN secici KITE2 pozunu birinci secmezse kazanc olusmaz.
+Iki ayri degerlendirici (KITE3 grafik RMSD, KITE2 mapped_rmsd) kullanildi; sinira yakin vakalarda <= 2 A karari farkli cikabilir.
