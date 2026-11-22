@@ -1,0 +1,44 @@
+vaka 213; toplam poz 28447; atom sirasi tutarsiz (yogunluk kurali R0'a duser) 3
+
+== A1 kayip anatomisi (R0 = uc CNN ortalamasi) ==
+havuzda <= 2 A poz 189/213 (88.7%); R0 birinci poz <= 2 A 138/213 (64.8%); havuzda doguru poz yok 24; secim kaybi 51
+(a) secilen (yanlis) pozun RMSD'si: {'2-3 A': 25, '3-5 A': 16, '>=5 A': 10}
+(b) en iyi dogru pozun CNN sirasi: ortanca 4, 1. ceyrek 2, 3. ceyrek 9, en buyuk 65; sira 2: 16, 2-3: 24, 2-5: 34, 2-10: 41, >10: 10
+    skor farki (birinci eksi en iyi dogru): ortanca 0.037, ortalama 0.094, <0.05: 28, <0.1: 36, >0.3: 4
+(c) havuzdaki dogru poz sayisi: ortanca 7, en az 1; dogru poz orani ortanca 0.053
+(d) motor: secilen yanlis poz {'qvina2': 12, 'kite3': 16, 'gnina': 18, 'kite_ga': 5} | en iyi dogru poz {'kite_ga': 10, 'kite3': 15, 'gnina': 21, 'qvina2': 5}
+    tum vakalarda R0 birinci pozun motoru: {'kite_ga': 23, 'gnina': 79, 'qvina2': 57, 'kite3': 54}
+
+== A2 CNN sirasina gore ilk k pozdan en az biri dogru (vaka) ==
+k= 1: 138/213 (64.8%)
+k= 2: 154/213 (72.3%)
+k= 3: 162/213 (76.1%)
+k= 5: 172/213 (80.8%)
+k=10: 179/213 (84.0%)
+
+== A3 tek sinyal kurallari (RMSD <= 2 A, R0'a gore eslesik; Bonferroni esigi 0.0083) ==
+R0: 138/213
+R1: 127/213, kazanilan 11, kaybedilen 22, net -11, p = 0.0801
+R2: 135/213, kazanilan 12, kaybedilen 15, net -3, p = 0.7011
+R3: 119/213, kazanilan 7, kaybedilen 26, net -19, p = 0.0013
+R4: 135/213, kazanilan 4, kaybedilen 7, net -3, p = 0.5488
+R5: 125/213, kazanilan 17, kaybedilen 30, net -13, p = 0.0789
+R6: 74/213, kazanilan 15, kaybedilen 79, net -64, p = 0.0000
+(her kuralin tavani = havuzda dogru poz olan vaka 189/213)
+yedi kuraldan en az biri dogru secen vaka 164/213 (kural kumesi kahini; kazanc degil)
+
+== A4 katmanlama: secim kaybi burulma sayisina gore (havuzda dogru poz olan vakalar) ==
+burulma ucte birleri: <= 7, 8-12, > 12
+dusuk   vaka  77, havuzda dogru  69, R0 dogru  49, secim kaybi  20 (havuzda dogru olanlarin %29'i)
+orta    vaka  76, havuzda dogru  69, R0 dogru  52, secim kaybi  17 (havuzda dogru olanlarin %25'i)
+yuksek  vaka  60, havuzda dogru  51, R0 dogru  37, secim kaybi  14 (havuzda dogru olanlarin %27'i)
+secim kaybi, R0 birinci pozun motoruna gore (havuzda dogru olan vakalar icinde):
+  gnina    birinci poz motoru: 75 vaka, bunlarin 18 tanesi yanlis (24%)
+  kite3    birinci poz motoru: 39 vaka, bunlarin 16 tanesi yanlis (41%)
+  kite_ga  birinci poz motoru: 21 vaka, bunlarin 5 tanesi yanlis (24%)
+  qvina2   birinci poz motoru: 54 vaka, bunlarin 12 tanesi yanlis (22%)
+
+== ek: KITE2 havuzunda seçim kaybi (ayni 213 vaka, RMSD <= 2 A, PB'siz) ==
+tohum 20261201: KITE2 havuzunda dogru 140/213, KITE2 birinci poz dogru 115/213, secim kaybi 25
+tohum 20261202: KITE2 havuzunda dogru 138/213, KITE2 birinci poz dogru 114/213, secim kaybi 24
+tohum 20261203: KITE2 havuzunda dogru 133/213, KITE2 birinci poz dogru 113/213, secim kaybi 20
