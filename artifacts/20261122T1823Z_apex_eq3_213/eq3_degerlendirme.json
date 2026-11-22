@@ -1,0 +1,17 @@
+{
+ "n": 213,
+ "r0": 131,
+ "success": {
+  "E3PB": 133,
+  "E3": 133,
+  "MC": 123,
+  "MA": 101,
+  "UNION_E3PB": 134
+ },
+ "verdict": "gosterilmis fark yok",
+ "primary": {
+  "win": 16,
+  "loss": 14,
+  "p": 0.855535551905632
+ }
+}

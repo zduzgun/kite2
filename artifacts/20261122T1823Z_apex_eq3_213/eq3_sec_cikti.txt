@@ -1,0 +1,10 @@
+V1 (DEV20 yeniden uretim):
+  3kku: poz 132, ozellik basina en buyuk mutlak fark ['0.00e+00', '0.00e+00', '7.87e-06', '2.86e-06', '1.43e-06'], Eq. 3 en buyuk fark 1.47e-05, ayni Eq. 3 secimi True
+  5a3q: poz 136, ozellik basina en buyuk mutlak fark ['0.00e+00', '0.00e+00', '5.25e-06', '2.38e-06', '8.19e-07'], Eq. 3 en buyuk fark 9.60e-06, ayni Eq. 3 secimi True
+V1 esik (<= 1e-3): GECTI
+vaka 213 secimler.json SHA256 c495234dbec5c8f3788cfb19d724dd1247e6f133515fc6961d4e7213d437eee1
+E3PB: Apex birinci pozdan farkli secim 116 vaka
+E3: Apex birinci pozdan farkli secim 117 vaka
+MC: Apex birinci pozdan farkli secim 127 vaka
+MA: Apex birinci pozdan farkli secim 171 vaka
+UNION_E3PB: KITE2 pozu secilen vaka 18

@@ -1,0 +1,19 @@
+secimler.json SHA256 dogrulandi: c495234dbec5c8f3788cfb19d724dd1247e6f133515fc6961d4e7213d437eee1
+
+R0 (Apex arsiv birinci poz, <= 2 A ve PB): 131/213 (beklenen 131)
+
+== basari (<= 2 A ve PB), R0'a gore eslesik, McNemar ==
+E3PB: 133/213 (62.4%), kazanilan 16, kaybedilen 14, net +2, p = 0.8555  (BIRINCIL)
+E3: 133/213 (62.4%), kazanilan 16, kaybedilen 14, net +2, p = 0.8555
+MC: 123/213 (57.7%), kazanilan 7, kaybedilen 15, net -8, p = 0.1338
+MA: 101/213 (47.4%), kazanilan 14, kaybedilen 44, net -30, p = 0.0001
+
+ONKAYITLI KARAR (net >= +/-6 ve p < 0,05): gosterilmis fark yok
+
+== betimleyiciler ==
+havuz kapsami (<= 2 A poz olan vaka): minimizasyon oncesi 189/213, sonrasi 193/213; yeni 5 ['8b5s', '8bi6', '8frk', '9awy', '9d9i']; kaybolan 1 ['9shr']
+yalniz RMSD <= 2 A (PB'siz, minimize koordinat): E3PB 136, E3 137, MC 130, MA 107; R0 138
+E3PB secilen pozun minimizasyon ONCESI koordinatlarinda <= 2 A: 135/213 (PB'siz)
+E3PB birinci poz basarisiz iken havuzda (minimize) dogru poz var: 60 vaka (R0: 58 = 51 secim + 7 PB)
+E3PB birinci pozdan farkli secim: 116/213 vaka
+UNION_E3PB (Apex + KITE2 tohum 201, 209 vaka): 134/209; R0'a gore kazanilan 18, kaybedilen 13, p = 0.4731; E3PB'ye gore kazanilan 3, kaybedilen 0, p = 0.2500; KITE2 pozu secilen vaka 18
