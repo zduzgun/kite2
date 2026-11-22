@@ -1,0 +1,37 @@
+=== tohum 20261201: n taban 530, kisa donuk 8k 530 (atlanan 0)
+ sigma    taban   kisa8k    kisa/t
+   0.5   0.3467   0.3392     -2.2%
+   2.0   0.2229   0.2048     -8.1%
+   8.0   0.1190   0.1080     -9.2%
+  32.0   0.0643   0.0580     -9.7%
+   ort   0.1882   0.1775     -5.7%
+=== tohum 20261202: n taban 530, kisa donuk 8k 530 (atlanan 0)
+ sigma    taban   kisa8k    kisa/t
+   0.5   0.3465   0.3390     -2.2%
+   2.0   0.2214   0.2037     -8.0%
+   8.0   0.1230   0.1106    -10.1%
+  32.0   0.0648   0.0571    -11.9%
+   ort   0.1889   0.1776     -6.0%
+=== tohum 20261203: n taban 530, kisa donuk 8k 530 (atlanan 0)
+ sigma    taban   kisa8k    kisa/t
+   0.5   0.3461   0.3394     -1.9%
+   2.0   0.2227   0.2064     -7.3%
+   8.0   0.1193   0.1088     -8.8%
+  32.0   0.0633   0.0560    -11.5%
+   ort   0.1878   0.1776     -5.4%
+
+ozet (ortalama oran, taban'a gore fark):
+  tohum 20261201: kisa donuk 8k -5.7%  (taban 0.1882, kisa 0.1775)
+  tohum 20261202: kisa donuk 8k -6.0%  (taban 0.1889, kisa 0.1776)
+  tohum 20261203: kisa donuk 8k -5.4%  (taban 0.1878, kisa 0.1776)
+her tohumda kisa donuk tabandan iyi: True
+tohumlar arasi ortalama fark -5.7%, en kucuk -6.0%, en buyuk -5.4%
+
+=== ayni tohumda (20261201) diger kosularla yan yana ===
+ sigma          taban    kisa8k_3e-5 donuk3600_3e-4    kontrol3600    atlamali37k     gorev4_37k
+   0.5         0.3467         0.3392         0.3887         0.7663         0.3435         0.3715
+   2.0         0.2229         0.2048         0.2658         0.7358         0.2050         0.2584
+   8.0         0.1190         0.1080         0.1227         0.3235         0.1067         0.2427
+  32.0         0.0643         0.0580         0.0633         0.1695         0.0588         0.1493
+   ort         0.1882         0.1775         0.2102         0.4988         0.1785         0.2555
+/taban          +0.0%          -5.7%         +11.7%        +165.0%          -5.2%         +35.7%

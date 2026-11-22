@@ -141,3 +141,11 @@ Donuk koşunun EMA ağırlığı doğrulama bölmesinde (530 kompleks, dondurulm
 Bölüm 11'in açık sorusu için aynı eğitim (T2, lr 3e-4, tohum 20261201, 3.600 adım, EMA) donmasız koşuldu. Kontrol pilot görev 6'nın ilk 3.600 adımıyla bit düzeyinde aynı çıktı (kayıp farkı 0; 81 patlama, ilki adım 1.471; donuk koşuda 0). Doğrulama bölmesinde (530 kompleks, dondurulmuş ölçüm, üç tohum) tabandan **+%165,0 / +%163,9 / +%164,9 kötü**; donuk koşu +%11,7 / +%11,0 / +%11,4. Dört sigmanın hepsinde ve her tohumda kontrol tabandan kötü, donuk kontrolden 2,4 kat iyi.
 
 **Yorum:** donma bu ayarda kalite kaybettirmiyor, çöküşü önlüyor; bölüm 11'deki "donmanın kalite bedeli" sorusu kazanç olarak kapandı. Donuk koşudaki kalan +%11,7'nin payı (lr 3e-4, kısa koşu, olası donma etkisi) ayrılamadı, çünkü bu ayarda kararlı donmasız referans yok. Kontrol, kayıp yükselirken (adım 3.001-3.600 ortanca 0,570) alınmış bir kesittir; aynı koşu 37.348 adımda +%2,6'da bitti. Ayrıntı: `artifacts/20261122T1140Z_plan5_donmasiz_kontrol/SONUC.md`.
+
+## 13. Kısa donuk koşu, aday ayarda (22.11.2026, sayaç 1/12)
+
+Aday ayarın (T2, lr 3e-5, EMA) ilk 8.000 adımı donma açık, skip-spike 0 koşuldu (ön kayıt `artifacts/20261122T1225Z_plan5_donuk_kisa/ONKAYIT.md`). Doğrulama bölmesinde (530 kompleks, dondurulmuş ölçüm, üç tohum) tabandan **-%5,7 / -%6,0 / -%5,4 iyi**; dört sigmanın hepsinde ve her tohumda taban aşıldı. Karşılaştırma: atlamalı 37k adayı -%5,2, donuk lr 3e-4 +%11,7, donmasız kontrol +%165, görev 4 +%35,7.
+
+Eğitim günlüğünde donmaya rağmen tam norm > 100 olan **29 adım** var, hepsi adım 6.367-6.479 arasında (donmuş sonrası norm 21 adımda 100'ü aştı, en büyük 485); dalga kendiliğinden söndü. Aynı veri sırasında donmasız görev 4'te ilk 8.000 adımda patlama yoktu (ilk patlama adım 11.525). Rapordaki `n_spike 0` yalnız skip-spike ile atlananları sayar, yanıltıcıdır.
+
+**Yorum:** ön kaydın kuralı gereği aday ayarda donmuş eğitim erken aşamada tabandan iyi; ama (i) donma lr 3e-5'te patlamayı tümüyle önlemiyor (bölüm 10'daki "0 patlama" lr 3e-4 ve 3.600 adım için), (ii) vekil kazancı -%5,7, dev'de 115/228 alan atlamalı adayın vekil kazancıyla (-%5,2) aynı düzeyde, yani kapıyı (117) öngörmüyor, (iii) 11.000. adım sonrası rejim sınanmadı. Ayrıntı: `artifacts/20261122T1225Z_plan5_donuk_kisa/SONUC.md`.
