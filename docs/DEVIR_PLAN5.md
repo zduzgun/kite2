@@ -18,6 +18,8 @@ yani neyin tetiklediği bilinmiyor.
   yeniden üretme; daha kısa ve üst düzey yaz, işi küçük adımlara böl, tool çağrılarıyla ilerle.
 - Kalıcı iş (dosya, commit, STATE) kesilen yanıtta kaybolmasın diye her adımdan sonra hemen kaydedilir.
 
+> **22.11.2026 notu: Plan 5 DURDURULDU** (kullanıcı kararı, ADR-K2-20). Bu belge 28.10.2026 akşamının devridir ve tarihsel kayıttır; aşağıdaki "yapılacaklar" artık geçerli değil. Güncel durum `docs/STATE.md` son bölümleri (B4 tanı 2, bölüm A-F) ve `docs/decisions/DECISIONS.md` ADR-K2-20'dedir. Motor `kite2_v1` kalır.
+
 ## 2. Bir bakışta durum
 
 | Konu | Durum |

@@ -1,6 +1,6 @@
 # KITE2 Plan 5: sabit reseptör koşulunda difüzyon ince ayarı ve adım damıtma (MareNostrum 5)
 
-Tarih: 28.10.2026. Durum: ONAYLANDI 28.10.2026 (kullanıcı: "iskelet uygun"; "evet, onaylıyorum, eşiklerle başla"), ADR-K2-15. K2 eşikleri koşudan önce dondurulmuştur ve sonuca bakılarak değiştirilmez. DESIGN bölüm 2 ile 5 ADR-K2-15 ile güncellendi.
+Tarih: 28.10.2026. Durum: **DURDURULDU 22.11.2026** (kullanıcı: "Plan 5'i durdur", ADR-K2-20; motor `kite2_v1` kalır, kalan işler yapılmayacak). Önceki durum: ONAYLANDI 28.10.2026 (kullanıcı: "iskelet uygun"; "evet, onaylıyorum, eşiklerle başla"), ADR-K2-15. K2 eşikleri koşudan önce dondurulmuştur ve sonuca bakılarak değiştirilmez. DESIGN bölüm 2 ile 5 ADR-K2-15 ile güncellendi.
 Dayanak: `kite2_v1` dev kapısı (`artifacts/20261022T065252Z_dev_gate_kite2_v1`: 331/684 = Vina 331/684, beraberlik, `pass_exact` false; ortanca süre 26,5 s), Plan 4'ün olumsuz sonucu (`docs/STATE.md`, 28.10.2026), ADR-K2-2 (eğitim verisi yalnız 01.06.2023 öncesi), ADR-K2-9 (MN5), ADR-K2-10 (dev bakışları ve nihai küme).
 
 ## Neden
