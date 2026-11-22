@@ -1,0 +1,36 @@
+kayit: kontrol 3600 gorev6 3600 donuk 3600
+
+== eslesme (ayni adimda ayni kompleks ve sigma) ==
+kontrol/gorev6: ayni id 3600/3600, ayni sigma_median 3600/3600
+kontrol/donuk: ayni id 3600/3600, ayni sigma_median 3600/3600
+
+== kontrol ile pilot gorev 6 kayip farki (bit duzeyi tekrar uretim sinamasi) ==
+ortanca goreli fark 0.00e+00  en buyuk 0.00e+00  ilk adim >1e-3 fark: None
+  adim 1-500: ortanca 0.00e+00, en buyuk 0.00e+00
+  adim 501-1500: ortanca 0.00e+00, en buyuk 0.00e+00
+  adim 1501-2500: ortanca 0.00e+00, en buyuk 0.00e+00
+  adim 2501-3600: ortanca 0.00e+00, en buyuk 0.00e+00
+
+== patlama (tam gradyan norm > 100) ==
+kontrol: 81 patlama, ilk adim 1471
+gorev6: 81 patlama, ilk adim 1471
+donuk: 0 patlama, ilk adim -
+kontrol ve gorev 6 ortak patlama adimi: 81
+
+== pencere ortancalari: kayip ve tam gradyan ==
+pencere        kayip: kontrol  gorev6  donuk | tam grad: kontrol gorev6 donuk | patlama: kontrol gorev6 donuk
+    1-  200      0.1231  0.1231  0.1233   |    4.70    4.70    4.70   |    0    0    0
+  201-  500      0.1407  0.1407  0.1393   |    4.17    4.17    4.39   |    0    0    0
+  501- 1000      0.1599  0.1599  0.1591   |    3.50    3.50    3.86   |    0    0    0
+ 1001- 1500      0.1923  0.1923  0.1708   |    3.29    3.29    3.32   |    1    1    0
+ 1501- 2000      0.2101  0.2101  0.1753   |    4.26    4.26    3.45   |    8    8    0
+ 2001- 2500      0.1911  0.1911  0.2172   |    3.65    3.65    4.68   |    4    4    0
+ 2501- 3000      0.2750  0.2750  0.2036   |    8.46    8.46    2.87   |   63   63    0
+ 3001- 3600      0.5704  0.5704  0.1779   |    6.23    6.23    2.36   |    5    5    0
+
+== son 720 adim ve geneli ==
+kontrol: ilk 200 ortanca kayip 0.1231, son 720 0.6160, son 200 0.5216, ortanca tam grad (son 720) 6.63, kirpilan (tam norm > 10) 485
+gorev6: ilk 200 ortanca kayip 0.1231, son 720 0.6160, son 200 0.5216, ortanca tam grad (son 720) 6.63, kirpilan (tam norm > 10) 485
+donuk: ilk 200 ortanca kayip 0.1233, son 720 0.1801, son 200 0.1916, ortanca tam grad (son 720) 2.40, kirpilan (tam norm > 10) 108
+
+kontrol adim 3.000 sonrasi patlama sayisi 5 ve en buyuk tam gradyan 22563.4

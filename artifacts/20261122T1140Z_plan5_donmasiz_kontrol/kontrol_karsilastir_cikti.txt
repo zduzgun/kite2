@@ -1,0 +1,37 @@
+=== tohum 20261201: n taban 530, donuk 530 (atlanan 0), kontrol 530 (atlanan 0)
+ sigma    taban    donuk  kontrol   donuk/t  kontrol/t
+   0.5   0.3467   0.3887   0.7663    +12.1%    +121.0%
+   2.0   0.2229   0.2658   0.7358    +19.2%    +230.1%
+   8.0   0.1190   0.1227   0.3235     +3.2%    +171.9%
+  32.0   0.0643   0.0633   0.1695     -1.4%    +163.7%
+   ort   0.1882   0.2102   0.4988    +11.7%    +165.0%
+=== tohum 20261202: n taban 530, donuk 530 (atlanan 0), kontrol 530 (atlanan 0)
+ sigma    taban    donuk  kontrol   donuk/t  kontrol/t
+   0.5   0.3465   0.3868   0.7667    +11.6%    +121.3%
+   2.0   0.2214   0.2636   0.7336    +19.1%    +231.3%
+   8.0   0.1230   0.1258   0.3246     +2.3%    +164.0%
+  32.0   0.0648   0.0624   0.1694     -3.6%    +161.5%
+   ort   0.1889   0.2097   0.4986    +11.0%    +163.9%
+=== tohum 20261203: n taban 530, donuk 530 (atlanan 0), kontrol 530 (atlanan 0)
+ sigma    taban    donuk  kontrol   donuk/t  kontrol/t
+   0.5   0.3461   0.3876   0.7618    +12.0%    +120.1%
+   2.0   0.2227   0.2654   0.7344    +19.2%    +229.8%
+   8.0   0.1193   0.1228   0.3240     +2.9%    +171.6%
+  32.0   0.0633   0.0610   0.1699     -3.6%    +168.5%
+   ort   0.1878   0.2092   0.4975    +11.4%    +164.9%
+
+ozet (ortalama oran, taban 'a gore fark):
+  tohum 20261201: donuk +11.7%, kontrol +165.0%, kontrol/donuk 2.37x
+  tohum 20261202: donuk +11.0%, kontrol +163.9%, kontrol/donuk 2.38x
+  tohum 20261203: donuk +11.4%, kontrol +164.9%, kontrol/donuk 2.38x
+her tohumda kontrol tabandan kotu: True
+her tohumda donuk kontrolden iyi: True
+
+=== ayni tohumda (20261201) diger kosularla yan yana ===
+ sigma        taban    donuk3600  kontrol3600  atlamali37k   gorev6_37k
+   0.5       0.3467       0.3887       0.7663       0.3435       0.3717
+   2.0       0.2229       0.2658       0.7358       0.2050       0.2228
+   8.0       0.1190       0.1227       0.3235       0.1067       0.1152
+  32.0       0.0643       0.0633       0.1695       0.0588       0.0626
+   ort       0.1882       0.2102       0.4988       0.1785       0.1931
+/taban        +0.0%       +11.7%      +165.0%        -5.2%        +2.6%

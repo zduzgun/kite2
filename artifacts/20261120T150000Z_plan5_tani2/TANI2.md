@@ -135,3 +135,9 @@ Düzenek: pilot görev 6 ayarı (T2, lr 3e-4, ısınma 1000, çokluk 32, tohum 2
 Donuk koşunun EMA ağırlığı doğrulama bölmesinde (530 kompleks, dondurulmuş `ft_eval.py` ölçümü, üç ölçüm tohumu) tabandan **kötü** çıktı: ortalama çıktı/girdi oranı tabana göre +%11,7 / +%11,0 / +%11,4. Sigma 0,5 +%12,1, sigma 2 +%19,2, sigma 8 +%3,2, yalnız sigma 32 -%1,4. Eğitim kaybı donuk ve kontrol kolda ilk 1.000 adımda aynı (0,146 ve 0,148) ve her ikisinde 0,123'ten 0,16'ya yükseliyor; donuk kolun son 720 adımı 0,180. Yükseliş patlamadan bağımsız.
 
 **Yorum:** bölüm 10'daki kararlılık, bu ayarda (T2, lr 3e-4, 3.600 adım) tabandan iyi bir model getirmedi; kararlılık gerekli ama yeterli değil. Donmanın kalite bedeli ayrılamadı (3.600. adımda donmasız ağırlık yok). lr 3e-4'ün payı sınanmadı. Aday ayarda (lr 3e-5, 37.348 adım) donmanın etkisi ölçülmedi. Ayrıntı: `artifacts/20261120T1830Z_plan5_donuk_olcum/SONUC.md`.
+
+## 12. Donmasız eşleşik kontrol (22.11.2026, sayaç 1/12)
+
+Bölüm 11'in açık sorusu için aynı eğitim (T2, lr 3e-4, tohum 20261201, 3.600 adım, EMA) donmasız koşuldu. Kontrol pilot görev 6'nın ilk 3.600 adımıyla bit düzeyinde aynı çıktı (kayıp farkı 0; 81 patlama, ilki adım 1.471; donuk koşuda 0). Doğrulama bölmesinde (530 kompleks, dondurulmuş ölçüm, üç tohum) tabandan **+%165,0 / +%163,9 / +%164,9 kötü**; donuk koşu +%11,7 / +%11,0 / +%11,4. Dört sigmanın hepsinde ve her tohumda kontrol tabandan kötü, donuk kontrolden 2,4 kat iyi.
+
+**Yorum:** donma bu ayarda kalite kaybettirmiyor, çöküşü önlüyor; bölüm 11'deki "donmanın kalite bedeli" sorusu kazanç olarak kapandı. Donuk koşudaki kalan +%11,7'nin payı (lr 3e-4, kısa koşu, olası donma etkisi) ayrılamadı, çünkü bu ayarda kararlı donmasız referans yok. Kontrol, kayıp yükselirken (adım 3.001-3.600 ortanca 0,570) alınmış bir kesittir; aynı koşu 37.348 adımda +%2,6'da bitti. Ayrıntı: `artifacts/20261122T1140Z_plan5_donmasiz_kontrol/SONUC.md`.
