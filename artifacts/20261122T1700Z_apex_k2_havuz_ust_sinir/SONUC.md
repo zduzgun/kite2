@@ -47,7 +47,8 @@ KITE2 (tohum 20261201 / 202 / 203), aynı 213 vakada:
 
 ## Gerçek sınama için gerekenler (ayrı karar)
 
-1. Apex havuz SDF'leri ve üç CNN skorları (213 vaka). Yerelde yok; KITE3 tarafında nerede olduğu bilinmeli (TRUBA arşivi?).
+1. Apex havuz SDF'leri ve üç CNN skorları (213 vaka): **bulundu (22.11.2026)**. `KITE3_PRODUCT/deliveries/apex-truba-dual-fbench-20261120/results/linux/shard-<NNNN>.tar.gz` içinde `cases/<id>/poses.sdf` ve `run.json` (vaka-shard eşlemesi `deliveries/fbench-full-combos-20261121/panel.json`, alan `shard`). 213/213 ortak vakada ikisi de var, durum `complete`, havuz boyutu ortanca 132 (en az 50, en çok 170). `run.json` `ranked_poses` her poz için üç modelin skorunu (`model_scores`), ortalamayı (`cnn_score`), `source_engine` ve `engine_rank` değerini taşır; sıralama kuralı `mean-gnina-cnn-pose-score`. Ürün ikilisi aynı klasörde (`linux-x86_64/kite3`).
+   - **Teknik engel:** Apex pozları açık hidrojenli (10qh: 40 atom), KITE2 pozları yalnız ağır atomlu (21 atom). KITE2 pozları aynı CNN ile puanlanmadan önce aynı ligand şablonuna (Apex `query.sdf`) hidrojenle taşınmalı; CNN skorunun hidrojen konumuna duyarlılığı ayrıca denetlenmeli (örnek: arşivdeki birkaç Apex pozunun hidrojenlerini sildirip yeniden eklemek ve skor farkına bakmak).
 2. KITE2 pozları: WSL iş dizinlerinde duruyor (`~/kite2_wsl/work/*kite2_v1_s*_run/<vaka>/poses.sdf`, tohum başına 209 ile 211 vaka).
 3. KITE2 pozlarını `kite3 score` (CPU) ile aynı üç CNN'le puanlamak, sonra Apex'in kendi kuralıyla (değiştirilmeden, ayarsız) birleşik havuzdan birinci pozu seçmek; Apex birinci pozuna karşı eşleşik (McNemar) karşılaştırmak. Ayar ve eşik sonuca bakılarak değiştirilmez.
 4. KITE3 ürün klasörüne yazılmaz; çıktı KITE2 `artifacts/` altına gider.
