@@ -1,0 +1,28 @@
+secimler.json SHA256 dogrulandi: 883153e831769723a22d2734b28509628a2101dbe2da31fdb1616c72d203ea2b
+V3: Apex birinci poz, KITE2 degerlendiricisi ile per-case.csv: ortanca |RMSD farki| 0.0000 A, en buyuk 0.000 A, <=2 A karari uyusan 213/213, PB karari uyusan 213/213, eslesmeyen (RMSD yok) 0
+
+Apex birinci poz (KITE2 degerlendiricisiyle): arsivdeki gibi 131/213; hidrojensiz PB 131/213; KITE3 degerlendirici (per-case.csv) 131/213
+
+== tohum 20261201 ==
+Apex birinci poz 131/213 -> birlesik secim 133/213: kazanilan 3, kaybedilen 1, net +2, McNemar p = 0.625
+  KITE2 pozu secilen vaka 19, bunlardan dogru 15; Apex dogruyken kaybedilen: ['9h0g']
+  (Apex PB hidrojensiz varyant: taban 131/213 -> 133/213, kazanilan 3, kaybedilen 1, p = 0.625)
+  duyarlilik union_p02: 134/213, kazanilan 7, kaybedilen 4, net +3, p = 0.549, KITE2 pozu secilen 54
+  duyarlilik union_m02: 131/213, kazanilan 1, kaybedilen 1, net +0, p = 1.000, KITE2 pozu secilen 4
+  S1: KITE2 kendi secimi 111/213; ayni havuzda CNN ile secim 102/213 (kazanilan 10, kaybedilen 19, p = 0.136)
+
+== tohum 20261202 ==
+Apex birinci poz 131/213 -> birlesik secim 132/213: kazanilan 2, kaybedilen 1, net +1, McNemar p = 1.000
+  KITE2 pozu secilen vaka 18, bunlardan dogru 12; Apex dogruyken kaybedilen: ['8v6p']
+  (Apex PB hidrojensiz varyant: taban 131/213 -> 132/213, kazanilan 2, kaybedilen 1, p = 1.000)
+  duyarlilik union_p02: 130/213, kazanilan 5, kaybedilen 6, net -1, p = 1.000, KITE2 pozu secilen 66
+  duyarlilik union_m02: 131/213, kazanilan 1, kaybedilen 1, net +0, p = 1.000, KITE2 pozu secilen 8
+  S1: KITE2 kendi secimi 110/213; ayni havuzda CNN ile secim 103/213 (kazanilan 13, kaybedilen 20, p = 0.296)
+
+== tohum 20261203 ==
+Apex birinci poz 131/213 -> birlesik secim 131/213: kazanilan 1, kaybedilen 1, net +0, McNemar p = 1.000
+  KITE2 pozu secilen vaka 22, bunlardan dogru 14; Apex dogruyken kaybedilen: ['9h0g']
+  (Apex PB hidrojensiz varyant: taban 131/213 -> 131/213, kazanilan 1, kaybedilen 1, p = 1.000)
+  duyarlilik union_p02: 130/213, kazanilan 3, kaybedilen 4, net -1, p = 1.000, KITE2 pozu secilen 53
+  duyarlilik union_m02: 131/213, kazanilan 1, kaybedilen 1, net +0, p = 1.000, KITE2 pozu secilen 12
+  S1: KITE2 kendi secimi 110/213; ayni havuzda CNN ile secim 101/213 (kazanilan 11, kaybedilen 20, p = 0.150)

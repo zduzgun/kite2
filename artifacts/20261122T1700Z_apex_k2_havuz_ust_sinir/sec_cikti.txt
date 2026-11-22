@@ -1,0 +1,7 @@
+V1 ikili uyumu (213 vaka): ortalama skor farki en buyuk 5.23e-07, model skoru farki en buyuk 1.38e-06; <=1e-6: True
+Apex birinci poz arsivde en yuksek skorlu: 213/213
+V2 hidrojensiz fark (hidrojensiz eksi hidrojenli, ortalama skor): ortalama -0.0007, ortanca +0.0000, mutlak 90. yuzdelik 0.0048, mutlak en buyuk 0.0686, |fark|>0.02: 7/213
+secimler.json SHA256 883153e831769723a22d2734b28509628a2101dbe2da31fdb1616c72d203ea2b
+union: birlesik secimin KITE2 pozu sectigi vaka (tohum 201/202/203): 19 / 18 / 22
+union_p02: birlesik secimin KITE2 pozu sectigi vaka (tohum 201/202/203): 54 / 66 / 53
+union_m02: birlesik secimin KITE2 pozu sectigi vaka (tohum 201/202/203): 4 / 8 / 12
