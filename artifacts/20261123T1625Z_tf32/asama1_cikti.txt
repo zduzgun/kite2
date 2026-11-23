@@ -1,0 +1,4 @@
+vaka 20; ortanca (s) B {'load_model': 3.15, 'predict': 16.98, 'rescore': 2.7, 'wall': 26.77} T {'load_model': 3.24, 'predict': 14.08, 'rescore': 2.06, 'wall': 23.84}
+predict orani 0.829 (kapi <= 0.92); predict kazanc 2.90 s (kapi >= 1.0); uctan uca kazanc 2.93 s (betimleyici); eslesik {'ortalama': -2.29, 'ortanca': -2.18, 'daha_hizli_vaka': 16}
+HIZ KAPISI: GECTI
+birinci poz T karsi B: {'bayt_ayni_vaka': 0, 'agir_atom_rmsd_ortanca_A': 1.0101, 'agir_atom_rmsd_en_buyuk_A': 8.135, 'rmsd_gt_2A': 5}
