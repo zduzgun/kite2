@@ -2,6 +2,15 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 23.11.2026 ADR-K2-21: Örnek sayısı 30 adayı dev'de bir kez sınanır (ön kayıtlı); motor `kite2_v1` kalır
+
+Kullanıcı kararı: "Evet, n=30 sına" (23.11.2026), üretim farkı tanısının sonucu ve "Gerçek n=30 koşusunu ön kayıtla yapalım mı?" sorusu üzerine.
+
+- **Ne:** `configs/kite2_v1_n30.json`, kite2_v1.json ile tek farkla (`diffusion_samples` 10 -> 30), dev 228 vakada tek tohum (20261201), dizüstüde, `tools/kite2_run.py` ile. Önce 20 vakalık tutarlılık yoklaması (P0). Ön kayıt `artifacts/20261123T0950Z_n30_dev/ONKAYIT.md` koşudan önce yazılıp itilir; birincil karar kuralı net ≥ +6 vaka ve McNemar p < 0,05.
+- **Gerekçe:** üretim farkı tanısında 10 -> 30 poz kapsamı %64 -> %75, tohum birleştirmeyle birinci poz 111 -> 122/213 (p = 0,043, sonradan eklenmiş ipucu). Bunu gerçek tek çağrılı n = 30 ile bağımsız sınamak.
+- **Ne değişmez:** motor `kite2_v1` kalır; B yalnız aday ölçümüdür. Hız kapısı (DESIGN G-HIZ, ortanca < 30 s) sağlanmazsa B `kite2_v1`'in yerine geçmez, en çok "yüksek doğruluk modu adayı" olur; takas kullanıcı kararıdır. Holdout kilitli, ek tohum, yeni kapı ve motor değişikliği bu karara dahil değil.
+- **Sayaç:** dev bakışı 2/12 (muhafazakâr sayım). ADR-K2-10 gereği dev sonuçları iyimserdir.
+
 ## 22.11.2026 ADR-K2-20: Plan 5 (difüzyon ince ayarı) durduruldu; motor `kite2_v1` kalır
 
 Kullanıcı kararı: "Plan 5'i durdur" (22.11.2026), kısa donuk koşunun sonucu gösterildikten ve tam ölçekli donuk adayın (T2, lr 3e-5, 37.348 adım, `--freeze-massive`), 8.000 adımdan sonrasını izlemenin ve durdurmanın seçenekleri sunulduktan sonra. ADR-K2-15'teki "pilot geçmezse plan durur ve kullanıcıyla konuşulur" kuralı bu kararla sonuçlandı.
