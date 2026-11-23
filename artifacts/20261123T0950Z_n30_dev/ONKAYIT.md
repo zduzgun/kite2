@@ -54,3 +54,9 @@ Başarı = RMSD ≤ 2,0 Å ve PoseBusters geçerli, `kite2.eval` yolu (AGENTS il
 `kos.sh` (SHA256 `sha256.txt`'te) sırayla: canlı süreç ve temiz git denetimi, yük bekleme, P0 (20 vaka), P1 (228 vaka). Değerlendirme: `tools/pilot_report.py` (eval_venv), ardından bu klasördeki `n30_degerlendir.py` (sonuca bakılmadan önce itilir). Ham çıktılar `~/kite2_wsl/work/<damga>_n30dev_p{0,1}_run` altında, projeye yalnız özetler yazılır.
 
 Maliyet (ölçülmedi, kaba): P0 yaklaşık 10 dk, P1 yaklaşık 2,5 ile 3 saat (kite2_v1 ortanca 26,5 s; n = 30 için tahmin 40 ile 45 s). Tutarsızlık çıkarsa kontrol kolu ek 1,7 saat.
+
+## Ek 1 (23.11.2026, koşu başlamadan ve hiçbir B sonucu görülmeden; değerlendirme betikleri yazılırken, tarihsel tohum 2 verisiyle kuru deneme yapıldı)
+
+- **Süre ölçümünün "kirli" tanımı netleştirildi.** Ana metindeki "yük ≤ 2" ölçütü yetersizdi: kendi koşumuzun çok iş parçacıklı ChemPLP adımı 1 dk yükünü zaten 2'nin üstüne çıkarır (Ekim kapısı koşusunda en yüksek yük 5,57; kendi `python` süreci %753'e kadar). Kural: `load_log.json` örneklerinden, en yüksek CPU'lu süreç `python` değilse ve ≥ %25 ise ya da ondan sonra gelen herhangi bir süreç ≥ %25 ise o örnek "kirli"dir; kirli örnek oranı ≤ %5 ise süre ölçümü geçerli, değilse "kirli" etiketlenir ve G-HIZ kararında kullanılmaz (başarı sonucu etkilenmez). Not: `ps` %CPU değeri süreç ömrü ortalamasıdır, kısa patlamaları eksik gösterebilir.
+- **n etkisi eğrisi iki ölçütle verilir:** seçilen pozun yalnız RMSD ≤ 2 Å olması ve RMSD ≤ 2 Å ile PB. Gerekçe: `poses.sdf`'te cilalı kayıtlar çakışma gidericisizdir, PB geçerliliği motorun son adımına (i = 0 kaydı, çakışma gidericili) bağlıdır; tarihsel denemede yalnız-kayıt seçimi 91/228, motorun birinci pozu 110/228 çıktı. Birincil karar yine yalnız motorun birinci pozudur (≤ 2 Å ve PB), eğri betimleyicidir.
+- Değerlendirme betikleri (`n30_poz_degerlendir.py`, `n30_degerlendir.py`) bu ekle birlikte itilir; B sonucu görülmeden sonra değiştirilmezler.
