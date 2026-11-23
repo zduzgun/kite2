@@ -8,6 +8,8 @@ def sample_scores(out: dict, query_tokens) -> list[dict]:
     """Boltz `predict_step` çıktısından örnek başına ölçütler. `confidence_score` Boltz'un kendi sıralama
     değeri (`boltz/model/models/boltz2.py:1085-1094`); `ligand_plddt` sorgu belirteçlerinin pLDDT ortalaması."""
     n = int(out["coords"].shape[0])
+    if "plddt" not in out:  # `driver.predict(confidence=False)`: güven alanı yok, sıralama ölçütü de yok
+        return [{} for _ in range(n)]
     plddt = out["plddt"].float().cpu()
     if plddt.shape[0] != n:
         raise ValueError(f"pLDDT örnek sayısı {plddt.shape[0]} != {n}")

@@ -163,11 +163,15 @@ def deterministic(enabled: bool):
 
 
 def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_coords=None, fixed_mask=None,
-            extra_potentials=None, trace: bool = False, steering_override: dict | None = None) -> dict:
+            extra_potentials=None, trace: bool = False, steering_override: dict | None = None,
+            confidence: bool = True) -> dict:
     """`Boltz2.predict_step` çıktısı; örnekleme KITE2 örnekleyicisiyle (`sampler.kite_sample`).
 
     `fixed_mask` verilirse reseptör sabitlenir ve çıktı reseptör çerçevesindedir. Örnekleyici tanıları
-    `out["diagnostics"]`. Bellek taşmasında Boltz kaydı atlar; burada `E_OOM` yükselir."""
+    `out["diagnostics"]`. Bellek taşmasında Boltz kaydı atlar; burada `E_OOM` yükselir.
+    `confidence=False`: güven modülü çalıştırılmaz (Boltz `confidence_prediction` bayrağı çağrı süresince kapatılır,
+    sonra eski değer geri gelir); çıktıda güven alanları (`plddt`, `iptm`, `confidence_score`...) bulunmaz. Örnekleme
+    güven modülünden önce biter ve onu hiç kullanmaz, bu yüzden koordinatlar değişmez."""
     from pytorch_lightning import seed_everything
 
     from kite2.engine import sampler
@@ -177,10 +181,15 @@ def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_co
     diagnostics = {"trace": []} if trace else {}
     seed_everything(seed, verbose=False)
     guided = bool(extra_potentials) or steering_override is not None
-    with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics,
-                         steering_override=steering_override), deterministic(guided), \
-            torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
-        out = model.predict_step(batch, 0)
+    prev_confidence = model.confidence_prediction
+    model.confidence_prediction = bool(confidence) and prev_confidence
+    try:
+        with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics,
+                             steering_override=steering_override), deterministic(guided), \
+                torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
+            out = model.predict_step(batch, 0)
+    finally:
+        model.confidence_prediction = prev_confidence
     if out.get("exception"):
         raise EngineError(f"{E_OOM}: {batch['record'][0].id}")
     out["diagnostics"] = diagnostics

@@ -10,11 +10,52 @@ seçilen poz olduğu gibi kalır). Havuz boşsa güven sırasının ilk örneği
 Plan 4 (`rescore="learned"`): `choose` verilirse boş olmayan havuzda seçimi o yapar (`kite2.engine.ranker`); havuz,
 son adım, geri dönüş ve çıktı sırası aynıdır.
 """
+import multiprocessing
+import os
 import time
 
 import numpy as np
 
 E_RESCORE_INPUT = "E_RESCORE_INPUT"
+ENV_WORKERS = "KITE2_RESCORE_WORKERS"  # cila işlem sayısı; 1 ya da 0: seri
+MAX_WORKERS = 12
+POOL_TIMEOUT_S = 300.0
+_JOB = {}  # fork ile çocuk süreçlere geçen iş (puanlayıcı ve başlangıç pozları)
+
+
+def _polish_job(i):
+    return _JOB["scorer"].polish(_JOB["starts"][i])
+
+
+def worker_count(n_jobs: int, workers: int | None = None) -> int:
+    """İşlem sayısı: açık değer, yoksa ortam değişkeni, yoksa min(MAX_WORKERS, çekirdek sayısı); iş sayısını aşmaz."""
+    if workers is None:
+        env = os.environ.get(ENV_WORKERS, "")
+        workers = int(env) if env.strip() else min(MAX_WORKERS, os.cpu_count() or 1)
+    return max(1, min(int(workers), n_jobs))
+
+
+def polish_all(scorer, starts: list, workers: int | None = None) -> tuple[list, int]:
+    """Her başlangıç pozunu `scorer.polish` ile cilala; sonuçlar girdi sırasında, (sonuçlar, kullanılan işlem sayısı).
+
+    Adaylar birbirinden bağımsız ve cila belirlenimci olduğu için sonuç seri çalışmayla bayt düzeyinde aynıdır.
+    İlk aday ana süreçte cilalanır (Numba önbelleği yüklenir), kalanlar `fork` ile çocuk süreçlerde; çocuklar CUDA'ya
+    ya da PyTorch'a dokunmaz. Havuz hata verirse ya da zaman aşımına uğrarsa kalanlar seri cilalanır (sessiz değil:
+    dönen işlem sayısı 1 olur)."""
+    n = len(starts)
+    w = worker_count(n, workers)
+    if w <= 1 or n < 4:
+        return [scorer.polish(x) for x in starts], 1
+    first = scorer.polish(starts[0])
+    _JOB.update(scorer=scorer, starts=starts)
+    try:
+        with multiprocessing.get_context("fork").Pool(w) as pool:
+            rest = pool.map_async(_polish_job, range(1, n), chunksize=1).get(timeout=POOL_TIMEOUT_S)
+        return [first] + rest, w
+    except Exception:  # noqa: BLE001  havuz kurulamadı ya da zaman aşımı: seri yedek
+        return [first] + [scorer.polish(x) for x in starts[1:]], 1
+    finally:
+        _JOB.clear()
 
 
 def _with_xyz(mol, heavy_xyz):
@@ -48,21 +89,27 @@ def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | No
         raise EngineError(f"{E_RESCORE_INPUT}: hazırlık dosyasının ağır atom sırası sorguyla uyuşmuyor")
     t_setup = time.perf_counter() - t0
 
-    pool, per_sample = [], []
+    jobs = []  # (güven sırası, örnek, mol, aday türü, başlangıç pozu); sıra seri akıştakiyle aynı
     for conf_rank, (s, mol) in enumerate(poses, start=1):
         xyz = mol.GetConformer().GetPositions()
-        entry = {"sample": int(s), "conf_rank": conf_rank, "candidates": []}
         for kind, start in [("polish", xyz)] + [(f"flip{i}", f) for i, f in enumerate(flip_candidates(xyz))]:
-            p = scorer.polish(start)
-            pm = filters.repair_pseudo_stereo(query_mol, _with_xyz(mol, p["heavy_xyz"]))
-            ok, reason = filters.check(query_mol, pm)
-            entry["candidates"].append({"kind": kind, "chemplp": round(p["score"], 6), "filter": reason,
-                                        "fit_rmsd": round(p["fit_rmsd"], 4), "hit_budget": p["hit_budget"]})
-            if ok:
-                pool.append(dict(sample=int(s), conf_rank=conf_rank, kind=kind, score=p["score"], mol=pm,
-                                 terms=p["terms"], fit_rmsd=p["fit_rmsd"], n_evals=p["n_evals"],
-                                 hit_budget=p["hit_budget"]))
-        per_sample.append(entry)
+            jobs.append((conf_rank, s, mol, kind, start))
+    polished, n_workers = polish_all(scorer, [j[4] for j in jobs])
+
+    pool, per_sample = [], []
+    entry = None
+    for (conf_rank, s, mol, kind, _start), p in zip(jobs, polished):
+        if entry is None or entry["conf_rank"] != conf_rank:
+            entry = {"sample": int(s), "conf_rank": conf_rank, "candidates": []}
+            per_sample.append(entry)
+        pm = filters.repair_pseudo_stereo(query_mol, _with_xyz(mol, p["heavy_xyz"]))
+        ok, reason = filters.check(query_mol, pm)
+        entry["candidates"].append({"kind": kind, "chemplp": round(p["score"], 6), "filter": reason,
+                                    "fit_rmsd": round(p["fit_rmsd"], 4), "hit_budget": p["hit_budget"]})
+        if ok:
+            pool.append(dict(sample=int(s), conf_rank=conf_rank, kind=kind, score=p["score"], mol=pm,
+                             terms=p["terms"], fit_rmsd=p["fit_rmsd"], n_evals=p["n_evals"],
+                             hit_budget=p["hit_budget"]))
     if keep_pool is not None:
         keep_pool.extend(pool)
 
@@ -92,7 +139,8 @@ def chemplp_flip(query_mol, inputs, poses: list, rec_atoms, keep_pool: list | No
             "chosen": {"sample": best["sample"], "kind": best["kind"], "conf_rank": best["conf_rank"],
                        "chemplp": best["score"]},
             "refine": rinfo, "pool_size": len(pool), "per_sample": per_sample,
-            "setup_s": round(t_setup, 4), "total_s": round(time.perf_counter() - t0, 4)}
+            "setup_s": round(t_setup, 4), "polish_workers": n_workers,
+            "total_s": round(time.perf_counter() - t0, 4)}
     if chooser is not None:
         info["ranker"] = chooser
     return ranked, info

@@ -73,3 +73,36 @@ def test_rerank_without_query_pdbqt_uses_sdf_tree():
     assert np.isfinite(info["chosen"]["chemplp"]) and ranked
     ok, reason = filters.check(q, ranked[0][1])
     assert ok, reason
+
+
+def test_polish_parallel_equals_serial(monkeypatch):
+    """Hız (23.11.2026): fork havuzlu cila, seri cilayla bayt düzeyinde aynı seçimi ve havuzu verir."""
+    inp, q, poses = _poses()
+    rec = refine.receptor_atoms(inp.receptor_pdb)
+    monkeypatch.setenv(rerank.ENV_WORKERS, "1")
+    ranked1, info1 = rerank.chemplp_flip(q, inp, poses, rec)
+    monkeypatch.setenv(rerank.ENV_WORKERS, "4")
+    ranked4, info4 = rerank.chemplp_flip(q, inp, poses, rec)
+    assert info1["polish_workers"] == 1 and info4["polish_workers"] == 4
+    assert info1["chosen"] == info4["chosen"] and info1["pool_size"] == info4["pool_size"]
+    assert info1["per_sample"] == info4["per_sample"]
+    assert [(s, p) for s, _, p in ranked1] == [(s, p) for s, _, p in ranked4]
+    for (_, m1, _), (_, m4, _) in zip(ranked1, ranked4):
+        assert np.array_equal(m1.GetConformer().GetPositions(), m4.GetConformer().GetPositions())
+
+
+def test_polish_all_falls_back_to_serial_on_pool_error(monkeypatch):
+    class Scorer:
+        def polish(self, x):
+            return {"v": x}
+
+    monkeypatch.setattr(rerank, "POOL_TIMEOUT_S", -1.0)  # havuz süresi doldu gibi davranır
+    got, w = rerank.polish_all(Scorer(), list(range(8)), workers=4)
+    assert w == 1 and [g["v"] for g in got] == list(range(8))
+
+
+def test_worker_count_rules(monkeypatch):
+    monkeypatch.delenv(rerank.ENV_WORKERS, raising=False)
+    assert rerank.worker_count(3, workers=16) == 3 and rerank.worker_count(100, workers=0) == 1
+    monkeypatch.setenv(rerank.ENV_WORKERS, "5")
+    assert rerank.worker_count(100) == 5

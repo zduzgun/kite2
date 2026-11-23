@@ -14,7 +14,8 @@ RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_p
 RESCORE = ("none", "chemplp_flip", "learned")
 RANKER_FIELDS = ("ranker_model", "ranker_sha256")
 WEIGHTS_FIELDS = ("weights_cache", "weights_sha256")
-OPTIONAL_FIELDS = RANKER_FIELDS + WEIGHTS_FIELDS
+SPEED_FIELDS = ("skip_confidence",)  # hız (23.11.2026); kapalıyken özete girmez
+OPTIONAL_FIELDS = RANKER_FIELDS + WEIGHTS_FIELDS + SPEED_FIELDS
 HEX = "0123456789abcdef"
 
 
@@ -54,8 +55,14 @@ class EngineConfig:
     # kullanılır ve `config_sha`'ya girmez (eski yapılandırmaların özeti ve `poses.sdf` dosyaları değişmesin).
     weights_cache: str = ""  # DEV_TUNED: weights_cache (Plan 5 Görev 2)
     weights_sha256: str = ""  # DEV_TUNED: weights_sha256 (Plan 5 Görev 2)
+    # Hız (23.11.2026): güven modülü çalıştırılmaz. `rescore="chemplp_flip"` ile son poz bütün adaylar arasında en iyi
+    # ChemPLP puanıdır (`rerank.chemplp_flip`), güven sırası seçimi etkilemez; yalnız adayların cila sırası (ve
+    # çıktı özelliklerindeki güven alanları) değişir. Varsayılan (False) `config_sha`'ya girmez.
+    skip_confidence: bool = False  # DEV_TUNED: skip_confidence
 
     def __post_init__(self):
+        if self.skip_confidence and self.rescore != "chemplp_flip":
+            raise EngineError(f"{E_CONFIG}: skip_confidence yalnız rescore=chemplp_flip ile")
         if self.rescore not in RESCORE:
             raise EngineError(f"{E_CONFIG}: rescore {self.rescore}")
         if self.rescore == "learned":
@@ -100,7 +107,7 @@ def load_config(path: Path) -> EngineConfig:
 
 def config_sha(cfg: EngineConfig) -> str:
     doc = asdict(cfg)
-    for k in OPTIONAL_FIELDS:  # Plan 4 ve 5 öncesi yapılandırmaların özeti aynı kalır
+    for k in OPTIONAL_FIELDS:  # Plan 4, 5 ve hız alanları boşken/kapalıyken eski yapılandırmaların özeti aynı kalır
         if not doc[k]:
             del doc[k]
     return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()

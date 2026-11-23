@@ -75,6 +75,8 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
     try:
         if features and cfg.rescore not in ("chemplp_flip", "learned"):
             raise EngineError("E_CONFIG: öznitelik kaydı yalnız rescore=chemplp_flip ya da learned ile")
+        if features and cfg.skip_confidence:
+            raise EngineError("E_CONFIG: öznitelik kaydı güven alanlarını ister; skip_confidence ile birlikte olmaz")
         base.verify_boltz_base()
         lap("verify_base")
         if cfg.rescore == "learned":  # model tahminden önce doğrulanır (SHA256, sütunlar; önbellekli)
@@ -109,9 +111,11 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         steering = sampler.physical_steering() if cfg.guidance == "physical" else None
         if cfg.mode == "inpaint":
             out = driver.predict(model, batch, settings, seed, feats.fixed_coords.cuda(), feats.fixed_mask.cuda(),
-                                 extra_potentials=extra, steering_override=steering)
+                                 extra_potentials=extra, steering_override=steering,
+                                 confidence=not cfg.skip_confidence)
         else:
-            out = driver.predict(model, batch, settings, seed, extra_potentials=extra, steering_override=steering)
+            out = driver.predict(model, batch, settings, seed, extra_potentials=extra, steering_override=steering,
+                                 confidence=not cfg.skip_confidence)
         import torch
         torch.cuda.synchronize()
         lap("predict")
@@ -152,7 +156,10 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
             info["ligand_centroid_box_dist"] = float(box.distance(lig.mean(0)[None])[0]) if ok else None
             samples.append(info)
         valid = [x["sample"] for x in samples if x["filter"] == "ok"]
-        ranked = rank.order(scores, valid, cfg.rank_by) if valid else []
+        if cfg.skip_confidence:  # güven sırası yok: adaylar örnek sırasıyla cilalanır, seçimi ChemPLP yapar
+            ranked = list(valid)
+        else:
+            ranked = rank.order(scores, valid, cfg.rank_by) if valid else []
         for r, s in enumerate(ranked, start=1):
             samples[s]["rank"] = r
         result["samples"] = samples

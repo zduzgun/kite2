@@ -218,3 +218,21 @@ def test_rescore_smoke_and_determinism(tmp_path):
     assert res["rescore"]["method"] == "chemplp_flip" and res["inputs"]["receptor_pdbqt"].endswith("receptor.pdbqt")
     assert res["top1_sample"] == res["rescore"]["chosen"]["sample"]
     assert (tmp_path / "a/poses.sdf").read_bytes() == (tmp_path / "b/poses.sdf").read_bytes()
+
+
+def test_skip_confidence_config_and_sha():
+    """Hız (23.11.2026): skip_confidence yalnız chemplp_flip ile; varsayılan (kapalı) config_sha'yı değiştirmez."""
+    from kite2.engine.config import config_sha
+    from kite2.engine.driver import EngineError
+    v1 = load_config(ROOT / "configs/kite2_v1.json")
+    assert v1.skip_confidence is False and config_sha(v1).startswith("c3f959b7")
+    fast = EngineConfig(**{**v1.__dict__, "skip_confidence": True})
+    assert config_sha(fast) != config_sha(v1)
+    with pytest.raises(EngineError):
+        EngineConfig(skip_confidence=True)  # rescore none
+
+
+def test_sample_scores_without_confidence():
+    import torch
+    out = {"coords": torch.zeros(3, 4, 3)}
+    assert rank.sample_scores(out, [0]) == [{}, {}, {}]
