@@ -236,3 +236,23 @@ def test_sample_scores_without_confidence():
     import torch
     out = {"coords": torch.zeros(3, 4, 3)}
     assert rank.sample_scores(out, [0]) == [{}, {}, {}]
+
+
+def test_matmul_precision_config_sha_and_context():
+    """TF32 ön kaydı (23.11.2026): matmul_precision varsayılanda config_sha'ya girmez; geçerli değerler; bağlam geri alınır."""
+    import torch
+    from kite2.engine import driver
+    from kite2.engine.config import config_sha
+    from kite2.engine.driver import EngineError
+    v1 = load_config(ROOT / "configs/kite2_v1.json")
+    assert v1.matmul_precision == "highest" and config_sha(v1).startswith("c3f959b7")
+    tf32 = EngineConfig(**{**v1.__dict__, "matmul_precision": "high"})
+    assert config_sha(tf32) != config_sha(v1)
+    with pytest.raises(EngineError):
+        EngineConfig(matmul_precision="medium")
+    before = torch.get_float32_matmul_precision()
+    with driver.matmul_precision("highest"):
+        assert torch.get_float32_matmul_precision() == before
+    with driver.matmul_precision("high"):
+        assert torch.get_float32_matmul_precision() == "high"
+    assert torch.get_float32_matmul_precision() == before

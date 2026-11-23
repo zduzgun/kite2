@@ -14,7 +14,9 @@ RANK_BY = ("confidence_score", "iptm", "ligand_iptm", "complex_plddt", "ligand_p
 RESCORE = ("none", "chemplp_flip", "learned")
 RANKER_FIELDS = ("ranker_model", "ranker_sha256")
 WEIGHTS_FIELDS = ("weights_cache", "weights_sha256")
-SPEED_FIELDS = ("skip_confidence",)  # hız (23.11.2026); kapalıyken özete girmez
+MATMUL = ("highest", "high")  # torch.set_float32_matmul_precision: "high" fp32 matmul'ları TF32 tensör çekirdeğinde koşar
+OMIT_WHEN = {"matmul_precision": "highest"}  # varsayılan değerdeyken config_sha'ya girmeyen alanlar
+SPEED_FIELDS = ("skip_confidence",) + tuple(OMIT_WHEN)  # hız (23.11.2026); kapalıyken/varsayılandayken özete girmez
 OPTIONAL_FIELDS = RANKER_FIELDS + WEIGHTS_FIELDS + SPEED_FIELDS
 HEX = "0123456789abcdef"
 
@@ -59,10 +61,16 @@ class EngineConfig:
     # ChemPLP puanıdır (`rerank.chemplp_flip`), güven sırası seçimi etkilemez; yalnız adayların cila sırası (ve
     # çıktı özelliklerindeki güven alanları) değişir. Varsayılan (False) `config_sha`'ya girmez.
     skip_confidence: bool = False  # DEV_TUNED: skip_confidence
+    # Hız (TF32 ön kaydı, 23.11.2026): "high" iken yalnız `driver.predict` süresince fp32 matmul'lar TF32 çalışır
+    # (difüzyon ağı; gövde bf16 autocast altında zaten tensör çekirdeğinde). Sayısal sonuç değişir. Varsayılan
+    # "highest" PyTorch varsayılanıdır, hiçbir şeyi değiştirmez ve `config_sha`'ya girmez.
+    matmul_precision: str = "highest"  # DEV_TUNED: matmul_precision
 
     def __post_init__(self):
         if self.skip_confidence and self.rescore != "chemplp_flip":
             raise EngineError(f"{E_CONFIG}: skip_confidence yalnız rescore=chemplp_flip ile")
+        if self.matmul_precision not in MATMUL:
+            raise EngineError(f"{E_CONFIG}: matmul_precision {self.matmul_precision}")
         if self.rescore not in RESCORE:
             raise EngineError(f"{E_CONFIG}: rescore {self.rescore}")
         if self.rescore == "learned":
@@ -107,7 +115,7 @@ def load_config(path: Path) -> EngineConfig:
 
 def config_sha(cfg: EngineConfig) -> str:
     doc = asdict(cfg)
-    for k in OPTIONAL_FIELDS:  # Plan 4, 5 ve hız alanları boşken/kapalıyken eski yapılandırmaların özeti aynı kalır
-        if not doc[k]:
+    for k in OPTIONAL_FIELDS:  # Plan 4, 5 ve hız alanları boşken/kapalıyken/varsayılandayken eski özetler aynı kalır
+        if (doc[k] == OMIT_WHEN[k]) if k in OMIT_WHEN else not doc[k]:
             del doc[k]
     return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()

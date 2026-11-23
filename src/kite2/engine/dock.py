@@ -112,10 +112,10 @@ def run_dock(inputs, cfg, seed: int, out_dir: Path, model=None, canonicals=None,
         if cfg.mode == "inpaint":
             out = driver.predict(model, batch, settings, seed, feats.fixed_coords.cuda(), feats.fixed_mask.cuda(),
                                  extra_potentials=extra, steering_override=steering,
-                                 confidence=not cfg.skip_confidence)
+                                 confidence=not cfg.skip_confidence, matmul=cfg.matmul_precision)
         else:
             out = driver.predict(model, batch, settings, seed, extra_potentials=extra, steering_override=steering,
-                                 confidence=not cfg.skip_confidence)
+                                 confidence=not cfg.skip_confidence, matmul=cfg.matmul_precision)
         import torch
         torch.cuda.synchronize()
         lap("predict")

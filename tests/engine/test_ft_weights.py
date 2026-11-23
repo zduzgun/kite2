@@ -45,7 +45,7 @@ def test_config_sha_unchanged_when_empty():
     assert v1.weights_cache == "" and v1.weights_sha256 == ""
     assert config_sha(v1) == "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0"
     doc = {k: v for k, v in asdict(EngineConfig()).items()
-           if not k.startswith("ranker_") and not k.startswith("weights_") and k != "skip_confidence"}
+           if not k.startswith("ranker_") and not k.startswith("weights_") and k not in ("skip_confidence", "matmul_precision")}
     assert config_sha(EngineConfig()) == hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()
 
 

@@ -162,16 +162,32 @@ def deterministic(enabled: bool):
         torch.use_deterministic_algorithms(prev, warn_only=prev_warn)
 
 
+@contextmanager
+def matmul_precision(mode: str):
+    """`mode == "highest"` (PyTorch varsayılanı) hiçbir şeyi değiştirmez; "high" iken fp32 matmul'lar çıkışa kadar TF32 çalışır,
+    çıkışta önceki ayar geri gelir."""
+    if mode == "highest":
+        yield
+        return
+    prev = torch.get_float32_matmul_precision()
+    torch.set_float32_matmul_precision(mode)
+    try:
+        yield
+    finally:
+        torch.set_float32_matmul_precision(prev)
+
+
 def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_coords=None, fixed_mask=None,
             extra_potentials=None, trace: bool = False, steering_override: dict | None = None,
-            confidence: bool = True) -> dict:
+            confidence: bool = True, matmul: str = "highest") -> dict:
     """`Boltz2.predict_step` çıktısı; örnekleme KITE2 örnekleyicisiyle (`sampler.kite_sample`).
 
     `fixed_mask` verilirse reseptör sabitlenir ve çıktı reseptör çerçevesindedir. Örnekleyici tanıları
     `out["diagnostics"]`. Bellek taşmasında Boltz kaydı atlar; burada `E_OOM` yükselir.
     `confidence=False`: güven modülü çalıştırılmaz (Boltz `confidence_prediction` bayrağı çağrı süresince kapatılır,
     sonra eski değer geri gelir); çıktıda güven alanları (`plddt`, `iptm`, `confidence_score`...) bulunmaz. Örnekleme
-    güven modülünden önce biter ve onu hiç kullanmaz, bu yüzden koordinatlar değişmez."""
+    güven modülünden önce biter ve onu hiç kullanmaz, bu yüzden koordinatlar değişmez.
+    `matmul="high"`: bu çağrı süresince fp32 matmul'lar TF32 (difüzyon ağı fp32 çalıştığından asıl etkilenen o); sayısal sonuç değişir."""
     from pytorch_lightning import seed_everything
 
     from kite2.engine import sampler
@@ -186,7 +202,7 @@ def predict(model, batch: dict, settings: InferenceSettings, seed: int, fixed_co
     try:
         with sampler.install(model, fixed_coords, fixed_mask, extra_potentials, diagnostics,
                              steering_override=steering_override), deterministic(guided), \
-                torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
+                torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16), matmul_precision(matmul):
             out = model.predict_step(batch, 0)
     finally:
         model.confidence_prediction = prev_confidence
