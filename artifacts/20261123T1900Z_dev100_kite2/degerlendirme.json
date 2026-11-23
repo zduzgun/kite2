@@ -1,0 +1,241 @@
+{
+ "basari": {
+  "pb": {
+   "C0": 52,
+   "C1": 55,
+   "C2": 55,
+   "C3": 56
+  },
+  "rmsd": {
+   "C0": 52,
+   "C1": 56,
+   "C2": 56,
+   "C3": 57
+  }
+ },
+ "durum": {
+  "E_INPUT_MISSING": 10,
+  "E_NO_VALID_SAMPLE": 2,
+  "E_RES_NUMBERING": 1,
+  "ok": 87
+ },
+ "ilk_k_rmsd_iyilestirmesiz": {
+  "chemplp": {
+   "1": 52,
+   "3": 57,
+   "5": 58,
+   "10": 60
+  },
+  "cnn": {
+   "1": 56,
+   "3": 59,
+   "5": 59,
+   "10": 60
+  }
+ },
+ "kapsam": {
+  "rmsd_en_az_bir_kayit": 60,
+  "rmsd_ve_pb_en_az_bir_kayit": 59
+ },
+ "karsilastirma_rmsd": {
+  "AutoDock Vina 1.2.7 + 3 CNN (40)": {
+   "C0": {
+    "kaybedilen": 14,
+    "kazanilan": 26,
+    "kite2": 52,
+    "p": 0.0807
+   },
+   "C1": {
+    "kaybedilen": 13,
+    "kazanilan": 29,
+    "kite2": 56,
+    "p": 0.0195
+   },
+   "C2": {
+    "kaybedilen": 13,
+    "kazanilan": 29,
+    "kite2": 56,
+    "p": 0.0195
+   },
+   "C3": {
+    "kaybedilen": 12,
+    "kazanilan": 29,
+    "kite2": 57,
+    "p": 0.0115
+   },
+   "model": 40,
+   "n": 100
+  },
+  "KITE3 A 192x50x3 + hizli CNN (50)": {
+   "C0": {
+    "kaybedilen": 13,
+    "kazanilan": 15,
+    "kite2": 52,
+    "p": 0.8506
+   },
+   "C1": {
+    "kaybedilen": 11,
+    "kazanilan": 17,
+    "kite2": 56,
+    "p": 0.3449
+   },
+   "C2": {
+    "kaybedilen": 10,
+    "kazanilan": 16,
+    "kite2": 56,
+    "p": 0.3269
+   },
+   "C3": {
+    "kaybedilen": 10,
+    "kazanilan": 17,
+    "kite2": 57,
+    "p": 0.2478
+   },
+   "model": 50,
+   "n": 100
+  },
+  "KITE3 Vina+QVina2 birlesim + 3 CNN (56)": {
+   "C0": {
+    "kaybedilen": 18,
+    "kazanilan": 14,
+    "kite2": 52,
+    "p": 0.5966
+   },
+   "C1": {
+    "kaybedilen": 14,
+    "kazanilan": 14,
+    "kite2": 56,
+    "p": 1.0
+   },
+   "C2": {
+    "kaybedilen": 14,
+    "kazanilan": 14,
+    "kite2": 56,
+    "p": 1.0
+   },
+   "C3": {
+    "kaybedilen": 13,
+    "kazanilan": 14,
+    "kite2": 57,
+    "p": 1.0
+   },
+   "model": 56,
+   "n": 100
+  },
+  "KITE3 Vina-tarzi + 3 CNN (54)": {
+   "C0": {
+    "kaybedilen": 17,
+    "kazanilan": 15,
+    "kite2": 52,
+    "p": 0.8601
+   },
+   "C1": {
+    "kaybedilen": 13,
+    "kazanilan": 15,
+    "kite2": 56,
+    "p": 0.8506
+   },
+   "C2": {
+    "kaybedilen": 13,
+    "kazanilan": 15,
+    "kite2": 56,
+    "p": 0.8506
+   },
+   "C3": {
+    "kaybedilen": 12,
+    "kazanilan": 15,
+    "kite2": 57,
+    "p": 0.7011
+   },
+   "model": 54,
+   "n": 100
+  },
+  "KITE3 core_branch tek dal + hizli CNN (53)": {
+   "C0": {
+    "kaybedilen": 15,
+    "kazanilan": 14,
+    "kite2": 52,
+    "p": 1.0
+   },
+   "C1": {
+    "kaybedilen": 14,
+    "kazanilan": 17,
+    "kite2": 56,
+    "p": 0.7201
+   },
+   "C2": {
+    "kaybedilen": 12,
+    "kazanilan": 15,
+    "kite2": 56,
+    "p": 0.7011
+   },
+   "C3": {
+    "kaybedilen": 12,
+    "kazanilan": 16,
+    "kite2": 57,
+    "p": 0.5716
+   },
+   "model": 53,
+   "n": 100
+  },
+  "KITE3 dort uretici tam havuz + 3 CNN (53)": {
+   "C0": {
+    "kaybedilen": 16,
+    "kazanilan": 15,
+    "kite2": 52,
+    "p": 1.0
+   },
+   "C1": {
+    "kaybedilen": 14,
+    "kazanilan": 17,
+    "kite2": 56,
+    "p": 0.7201
+   },
+   "C2": {
+    "kaybedilen": 13,
+    "kazanilan": 16,
+    "kite2": 56,
+    "p": 0.7111
+   },
+   "C3": {
+    "kaybedilen": 12,
+    "kazanilan": 16,
+    "kite2": 57,
+    "p": 0.5716
+   },
+   "model": 53,
+   "n": 100
+  },
+  "QVina2.1 + 3 CNN (37)": {
+   "C0": {
+    "kaybedilen": 14,
+    "kazanilan": 29,
+    "kite2": 52,
+    "p": 0.0315
+   },
+   "C1": {
+    "kaybedilen": 11,
+    "kazanilan": 30,
+    "kite2": 56,
+    "p": 0.0043
+   },
+   "C2": {
+    "kaybedilen": 11,
+    "kazanilan": 30,
+    "kite2": 56,
+    "p": 0.0043
+   },
+   "C3": {
+    "kaybedilen": 10,
+    "kazanilan": 30,
+    "kite2": 57,
+    "p": 0.0022
+   },
+   "model": 37,
+   "n": 100
+  }
+ },
+ "kosulan_vaka": 87,
+ "payda": 100,
+ "sure_ortanca_s": 27.39
+}

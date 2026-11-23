@@ -1,0 +1,12 @@
+payda 100; kosulan 87; durum {'E_INPUT_MISSING': 10, 'E_NO_VALID_SAMPLE': 2, 'ok': 87, 'E_RES_NUMBERING': 1}; ortanca sure 27.39 s
+KITE2 basari (yalnız RMSD <= 2 A): {'C0': 52, 'C1': 56, 'C2': 56, 'C3': 57}
+KITE2 basari (RMSD <= 2 A ve PB):   {'C0': 52, 'C1': 55, 'C2': 55, 'C3': 56}
+kapsam (en az bir kayit <= 2 A): {'rmsd_en_az_bir_kayit': 60, 'rmsd_ve_pb_en_az_bir_kayit': 59}
+ilk k (RMSD, iyilestirmesiz): {'cnn': {1: 56, 3: 59, 5: 59, 10: 60}, 'chemplp': {1: 52, 3: 57, 5: 58, 10: 60}}
+karsi AutoDock Vina 1.2.7 + 3 CNN (40) (40/100): C0: 52 (+26/-14, p=0.0807) | C1: 56 (+29/-13, p=0.0195) | C2: 56 (+29/-13, p=0.0195) | C3: 57 (+29/-12, p=0.0115)
+karsi KITE3 A 192x50x3 + hizli CNN (50) (50/100): C0: 52 (+15/-13, p=0.8506) | C1: 56 (+17/-11, p=0.3449) | C2: 56 (+16/-10, p=0.3269) | C3: 57 (+17/-10, p=0.2478)
+karsi KITE3 Vina+QVina2 birlesim + 3 CNN (56) (56/100): C0: 52 (+14/-18, p=0.5966) | C1: 56 (+14/-14, p=1.0) | C2: 56 (+14/-14, p=1.0) | C3: 57 (+14/-13, p=1.0)
+karsi KITE3 Vina-tarzi + 3 CNN (54) (54/100): C0: 52 (+15/-17, p=0.8601) | C1: 56 (+15/-13, p=0.8506) | C2: 56 (+15/-13, p=0.8506) | C3: 57 (+15/-12, p=0.7011)
+karsi KITE3 core_branch tek dal + hizli CNN (53) (53/100): C0: 52 (+14/-15, p=1.0) | C1: 56 (+17/-14, p=0.7201) | C2: 56 (+15/-12, p=0.7011) | C3: 57 (+16/-12, p=0.5716)
+karsi KITE3 dort uretici tam havuz + 3 CNN (53) (53/100): C0: 52 (+15/-16, p=1.0) | C1: 56 (+17/-14, p=0.7201) | C2: 56 (+16/-13, p=0.7111) | C3: 57 (+16/-12, p=0.5716)
+karsi QVina2.1 + 3 CNN (37) (37/100): C0: 52 (+29/-14, p=0.0315) | C1: 56 (+30/-11, p=0.0043) | C2: 56 (+30/-11, p=0.0043) | C3: 57 (+30/-10, p=0.0022)

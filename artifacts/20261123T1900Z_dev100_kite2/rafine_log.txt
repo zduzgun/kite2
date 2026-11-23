@@ -1,0 +1,5 @@
+  20/87
+  40/87
+  60/87
+  80/87
+rafine edilen kayit 134, vaka 72 -> /home/zekeriya/kite2_wsl/work/20261123T1900Z_dev100_cnn/final

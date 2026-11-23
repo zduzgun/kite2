@@ -1,0 +1,6 @@
+vaka 87 (panelde olmayan 0, poses.sdf yok 0)
+  20/87
+  40/87
+  60/87
+  80/87
+yazildi /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/artifacts/20261123T1900Z_dev100_kite2/puanlar.json; poz sayisi 864; tekrar farki en buyuk 0.0
