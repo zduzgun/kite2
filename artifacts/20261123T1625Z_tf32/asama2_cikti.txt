@@ -1,0 +1,8 @@
+A 111/228, T 103/228; kazanilan 6, kaybedilen 14, net -8, McNemar p = 0.1153
+SINIF (onkayitli kural): dogruluk kaybi isareti
+bootstrap fark (puan, %95): [-3.51, -7.46, 0.0]; PB orani ok icinde A 0.9809 T 0.9761
+  known_target_new_ligand    n= 90 A  39 T  37 kazanilan 4 kaybedilen 6
+  new_target                 n= 97 A  48 T  43 kazanilan 1 kaybedilen 6
+  similar                    n= 41 A  24 T  23 kazanilan 1 kaybedilen 2
+durum T: {'ok': 209, 'E_INPUT_MISSING': 15, 'E_NO_VALID_SAMPLE': 4} | cokenler (zaman asimi, OOM benzeri): 0 | olcum kusurlu: False
+sure: {'T_ortanca_s': 25.718, 'A_kayitli_ortanca_s': 26.523, 'n': 209, 'T_asama_ortancalari_s': {'load_model': 3.99, 'predict': 13.83, 'rescore': 2.94}, 'g_hiz_30s_saglandi': True, 'kirli_ornek_orani': 0.0, 'olcum_gecerli': True}

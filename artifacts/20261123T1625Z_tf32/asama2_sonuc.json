@@ -1,0 +1,92 @@
+{
+ "A": 111,
+ "T": 103,
+ "kazanilan": 6,
+ "kaybedilen": 14,
+ "net": -8,
+ "p": 0.11531829833984375,
+ "sinif": "dogruluk kaybi isareti",
+ "bootstrap_fark_puan": [
+  -3.51,
+  -7.46,
+  0.0
+ ],
+ "pb_orani_ok_icinde": {
+  "A": 0.9809,
+  "T": 0.9761,
+  "n_A": 209,
+  "n_T": 209
+ },
+ "kazanilan_vakalar": [
+  "7H9O",
+  "8AAM",
+  "8BI6",
+  "8S3A",
+  "9ETQ",
+  "9RLY"
+ ],
+ "kaybedilen_vakalar": [
+  "10QH",
+  "8CRI",
+  "8OXE",
+  "8PXT",
+  "8Q17",
+  "8VIQ",
+  "8Y98",
+  "9AX2",
+  "9FWD",
+  "9GR6",
+  "9I0W",
+  "9P0Q",
+  "9WQ4",
+  "9XWT"
+ ],
+ "katman": {
+  "known_target_new_ligand": {
+   "n": 90,
+   "A": 39,
+   "T": 37,
+   "kazanilan": 4,
+   "kaybedilen": 6
+  },
+  "new_target": {
+   "n": 97,
+   "A": 48,
+   "T": 43,
+   "kazanilan": 1,
+   "kaybedilen": 6
+  },
+  "similar": {
+   "n": 41,
+   "A": 24,
+   "T": 23,
+   "kazanilan": 1,
+   "kaybedilen": 2
+  }
+ },
+ "durum_T": {
+  "ok": 209,
+  "E_INPUT_MISSING": 15,
+  "E_NO_VALID_SAMPLE": 4
+ },
+ "durum_A": {
+  "ok": 209,
+  "E_INPUT_MISSING": 15,
+  "E_NO_VALID_SAMPLE": 4
+ },
+ "cokenler": 0,
+ "olcum_kusurlu": false,
+ "sure": {
+  "T_ortanca_s": 25.718,
+  "A_kayitli_ortanca_s": 26.523,
+  "n": 209,
+  "T_asama_ortancalari_s": {
+   "load_model": 3.99,
+   "predict": 13.83,
+   "rescore": 2.94
+  },
+  "g_hiz_30s_saglandi": true,
+  "kirli_ornek_orani": 0.0,
+  "olcum_gecerli": true
+ }
+}

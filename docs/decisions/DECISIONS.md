@@ -2,6 +2,15 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 23.11.2026 ADR-K2-23: Difüzyon ağında TF32 denendi (ön kayıtlı); doğruluk kaybı işareti, benimsenmez
+
+Kullanıcı kararı: "TF32 ön kayıtla" (23.11.2026). Ön kayıt `artifacts/20261123T1625Z_tf32/ONKAYIT.md` koşudan önce itildi.
+
+- **Ne:** `EngineConfig.matmul_precision` ("highest" varsayılan, `config_sha`'ya girmez; "high" yalnız `driver.predict` süresince fp32 matmul'ları TF32 koşturur) ve `configs/kite2_v1_hizli_tf32.json`. Kod motorda kalır, varsayılan kapalıdır.
+- **Sonuç:** aşama 1 hız kapısı geçti (`predict` 16,98 -> 14,08 s). Aşama 2 dev 228: kayıtlı `kite2_v1` 111, TF32 103; kazanılan 6, kaybedilen 14, net -8, McNemar p = 0,115; ön kayıtlı sınıf "doğruluk kaybı işareti". Kural gereği TF32 kullanılmaz; `kite2_v1` değişmez.
+- **Ne değişmez:** motor `kite2_v1`, protokol, kapılar ve holdout. bf16 ve diğer hassasiyet düşürmeleri bu sonuca bakılarak denenmez; istenirse ayrı ön kayıt ister. Dev bakış sayacı 4/12; ADR-K2-10 gereği dev sonuçları iyimserdir.
+- Kayıt: `artifacts/20261123T1625Z_tf32/SONUC.md`.
+
 ## 23.11.2026 ADR-K2-22: Hız Kademe 0: güven modülünü atlama seçeneği ve paralel ChemPLP cilası; `kite2_v1` çıktısı değişmez
 
 Kullanıcı kararı: "Evet, P1 sonrası" (doğruluğu değiştirmeyen iki hız değişikliği).
