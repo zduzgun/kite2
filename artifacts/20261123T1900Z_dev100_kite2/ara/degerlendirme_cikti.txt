@@ -1,0 +1,12 @@
+payda 42; kosulan 38; durum {'E_NO_VALID_SAMPLE': 1, 'ok': 38, 'E_INPUT_MISSING': 3}; ortanca sure 27.18 s
+KITE2 basari (yalnız RMSD <= 2 A): {'C0': 18, 'C1': 21, 'C2': 21, 'C3': 22}
+KITE2 basari (RMSD <= 2 A ve PB):   {'C0': 18, 'C1': 20, 'C2': 20, 'C3': 21}
+kapsam (en az bir kayit <= 2 A): {'rmsd_en_az_bir_kayit': 23, 'rmsd_ve_pb_en_az_bir_kayit': 22}
+ilk k (RMSD, iyilestirmesiz): {'cnn': {1: 21, 3: 23, 5: 23, 10: 23}, 'chemplp': {1: 18, 3: 22, 5: 22, 10: 23}}
+karsi AutoDock Vina 1.2.7 + 3 CNN (40) (19/42): C0: 18 (+9/-10, p=1.0) | C1: 21 (+12/-10, p=0.8318) | C2: 21 (+11/-9, p=0.8238) | C3: 22 (+11/-8, p=0.6476)
+karsi KITE3 A 192x50x3 + hizli CNN (50) (20/42): C0: 18 (+6/-8, p=0.7905) | C1: 21 (+8/-7, p=1.0) | C2: 21 (+7/-6, p=1.0) | C3: 22 (+8/-6, p=0.7905)
+karsi KITE3 Vina+QVina2 birlesim + 3 CNN (56) (23/42): C0: 18 (+4/-9, p=0.2668) | C1: 21 (+6/-8, p=0.7905) | C2: 21 (+5/-7, p=0.7744) | C3: 22 (+5/-6, p=1.0)
+karsi KITE3 Vina-tarzi + 3 CNN (54) (23/42): C0: 18 (+4/-9, p=0.2668) | C1: 21 (+6/-8, p=0.7905) | C2: 21 (+5/-7, p=0.7744) | C3: 22 (+5/-6, p=1.0)
+karsi KITE3 core_branch tek dal + hizli CNN (53) (23/42): C0: 18 (+5/-10, p=0.3018) | C1: 21 (+7/-9, p=0.8036) | C2: 21 (+6/-8, p=0.7905) | C3: 22 (+7/-8, p=1.0)
+karsi KITE3 dort uretici tam havuz + 3 CNN (53) (22/42): C0: 18 (+5/-9, p=0.424) | C1: 21 (+7/-8, p=1.0) | C2: 21 (+6/-7, p=1.0) | C3: 22 (+6/-6, p=1.0)
+karsi QVina2.1 + 3 CNN (37) (16/42): C0: 18 (+11/-9, p=0.8238) | C1: 21 (+13/-8, p=0.3833) | C2: 21 (+12/-7, p=0.3593) | C3: 22 (+12/-6, p=0.2379)

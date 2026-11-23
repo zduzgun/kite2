@@ -37,3 +37,8 @@ Aynı 100 kompleksle KITE3'ün önceki DEV100 sonuçları (kompleks başına Top
 ## Sınırlar
 
 Tek tohum, tek koşu; eğitim paneli (Boltz-2 ile örtüşme olası); KITE2 ve KITE3 girdi hazırlıkları farklı; KITE3 tanımı PB içermez; havuz boyutları farklı; dev bakış sayacı bu panel için artmaz (BENCH_F dev değil), ama bu bir geliştirme provasıdır, nihai değerlendirme değildir.
+
+## Ek 1 (23.11.2026, koşu sürerken, nihai DEV100 sonucu görülmeden)
+
+- Kullanıcı isteğiyle koşu sürerken ARA bakış alındı: o ana kadar biten 42 vaka için `ara.sh` (ONKAYIT sırası aynen: puanlama, seçimleri dondurma `ara/secimler.json`, iyileştirme, ancak sonra RMSD ve PB). Çıktılar `ara/` altındadır; nihai değerlendirme koşu bitince `degerlendir.sh` ile tüm vakalar için yeniden yapılır ve bağlayıcı olan odur.
+- `dev100_cnn_puanla.py` ilk ara denemesinde bir değişken adı çakışması hatası verdi (tekrar denetimi döngüsünde `cases` sonuç sözlüğünü ezdi, 2 satır); puanlama hesabına dokunmadan düzeltildi. Dondurma dosyasındaki bu betiğin SHA256'sı bu yüzden eskidir; DEV100 betikleri nihai küme protokolünün parçası değildir (nihai kümede ikincil analiz `cnn_*.py` ile yapılır).

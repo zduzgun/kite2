@@ -80,8 +80,8 @@ def main():
             if n % 20 == 0:
                 print(f"  {n}/{len(tasks)}", flush=True)
     diffs = []
-    for cid, run_dir, work, cases in tasks[:a.repeat]:
-        _, res2 = run_case((cid, run_dir, str(Path(work) / "_tekrar"), cases))
+    for cid, run_dir, work, case_root in tasks[:a.repeat]:
+        _, res2 = run_case((cid, run_dir, str(Path(work) / "_tekrar"), case_root))
         diffs.append(max(abs(x - y) for s1, s2 in zip(cases[cid]["scores"], res2["scores"]) for x, y in zip(s1, s2)))
     out = {"models": MODELS, "not_in_panel": not_in_panel, "no_poses": no_poses,
            "repeat_max_abs_diff": max(diffs) if diffs else None, "cases": cases}
