@@ -22,6 +22,7 @@ yalnız `~/.ssh/config`'te ve `artifacts/` altındaki yoklama çıktısındadır
 | `kota.sh` (kök `kota.cmd` ile çift tıklanır; masaüstü kısayolu "MN5 kota") | Kota sayacı: `bsc_acct` (resmi, günde bir güncellenir) ve `sacct` dökümünden anlık kullanım, kalan çekirdek-saat ve GPU-saat; `--detay` ile iş iş | 16.11.2026'da koşuldu |
 | `ft_eval_array.slurm` | Pilot seçimi (dev'e bakmadan): doğrulama bölmesinde `ft_eval.py`, 10 tek GPU işi (her formülasyon için taban ve dört ağırlık) | B4'te yazıldı, koşulmadı |
 | `smoke_acc.slurm` | ACC ortam duman işi: GPU ve torch, cuEquivariance çekirdekli model yükleme, `data/bench_f` gerektirmeyen motor testleri; veri ve eğitim yok | koşuldu (B2, iş 2, geçti) |
+| `holdout_plan.py`, `holdout_shard.py`, `holdout_run.slurm`, `sync_holdout.sh` | Nihai küme (holdout) koşusu (ADR-K2-24): vakalar 10 parçaya dağıtılır, her iş 3 tohumla kendi parçasını koşar; ön denetim DEV vakasıyla, yeniden başlatılabilir, karantina kuralı; `sync_holdout.sh` yalnız docking girdilerini aktarır | gönderildi 24.11.2026 (`artifacts/20261123T2336Z_holdout_mn5/GONDERIM.md`) |
 
 Ölçekleme (A7, `artifacts/20261028T184446Z_ft_adim_profili/SONUC.md`): pilotta paralellik işler arasındadır; bir koşunun içinde
 DDP yoktur (etkin yığın boyutu dondurulmuş öğrenme hızı ızgarasının anlamını değiştirirdi). CPU öznitelik üretimi dizüstünde
