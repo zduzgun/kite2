@@ -2,6 +2,15 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 23.11.2026 ADR-K2-22: Hız Kademe 0: güven modülünü atlama seçeneği ve paralel ChemPLP cilası; `kite2_v1` çıktısı değişmez
+
+Kullanıcı kararı: "Evet, P1 sonrası" (doğruluğu değiştirmeyen iki hız değişikliği).
+
+- **Ne:** `EngineConfig.skip_confidence` (varsayılan kapalı; `config_sha`'ya girmez; yalnız `rescore=chemplp_flip`) ve `rerank.polish_all` (fork havuzlu cila; varsayılan açık, `KITE2_RESCORE_WORKERS=1` seri). Yeni yapılandırmalar `configs/kite2_v1_hizli.json` ve `configs/kite2_v1_n30_hizli.json`.
+- **Gerekçe:** son poz tüm adaylar arasında en iyi ChemPLP'dir, güven sırası seçimi etkilemez; cila adayları bağımsızdır ve belirlenimcidir. Aynı 20 dev vakasında n=10 ve n=30 için birinci poz eski kodla bayt düzeyinde aynı (20/20); n=30 ortanca süre 47,3 -> 41,0 s.
+- **Ne değişmez:** motor `kite2_v1` kalır, protokol, kapılar, dev bakış sayacı (3/12) ve holdout aynı. n=30 hâlâ G-HIZ'ı sağlamaz. Sayısal sonucu değiştirecek hız işleri (TF32, bf16, daha az adım) bu karara dahil değildir; ayrı ön kayıt ve dev bakışı ister.
+- Kayıt: `artifacts/20261123T1510Z_hiz_kademe0/SONUC.md`.
+
 ## 23.11.2026 ADR-K2-21: Örnek sayısı 30 adayı dev'de bir kez sınanır (ön kayıtlı); motor `kite2_v1` kalır
 
 Kullanıcı kararı: "Evet, n=30 sına" (23.11.2026), üretim farkı tanısının sonucu ve "Gerçek n=30 koşusunu ön kayıtla yapalım mı?" sorusu üzerine.

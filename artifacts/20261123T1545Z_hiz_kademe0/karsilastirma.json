@@ -1,0 +1,54 @@
+{
+ "stages": {
+  "ref": {
+   "load_model": 4.4,
+   "build": 0.78,
+   "featurize": 0.52,
+   "predict": 36.26,
+   "filter_rank": 0.03,
+   "rescore": 6.72,
+   "wall": 50.97,
+   "n": 210
+  },
+  "a": {
+   "load_model": 3.32,
+   "build": 0.55,
+   "featurize": 0.49,
+   "predict": 36.31,
+   "filter_rank": 0.03,
+   "rescore": 1.93,
+   "wall": 43.63,
+   "n": 20
+  },
+  "b": {
+   "load_model": 3.36,
+   "build": 0.58,
+   "featurize": 0.53,
+   "predict": 31.6,
+   "filter_rank": 0.02,
+   "rescore": 3.01,
+   "wall": 41.01,
+   "n": 20
+  }
+ },
+ "a_vs_ref": {
+  "vaka": 20,
+  "ayni_durum": 20,
+  "bayt_ayni_koordinat": 20,
+  "en_buyuk_fark_A": 0.0,
+  "ayni_ornek": 20,
+  "ayni_tur": 20,
+  "ayni_puan": 20,
+  "farkli": []
+ },
+ "b_vs_ref": {
+  "vaka": 20,
+  "ayni_durum": 20,
+  "bayt_ayni_koordinat": 20,
+  "en_buyuk_fark_A": 0.0,
+  "ayni_ornek": 20,
+  "ayni_tur": 20,
+  "ayni_puan": 20,
+  "farkli": []
+ }
+}
