@@ -1,0 +1,95 @@
+{
+ "holdout_ids_sha256": "b65c0311ee38aab1bedcea617384ce3f0772389231e4b1c62e7fc54de72dad7b",
+ "n_cases": 1284,
+ "n_jobs": 10,
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "n_with_input": 1183,
+ "n_no_input": 101,
+ "cost_model": "22.2 + 0.169*rec_atoms/1000 + 0.542*box_vol_A3/1000 (s, dizustu vekili); girdisiz 3",
+ "shards": [
+  {
+   "shard": 0,
+   "n_cases": 130,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3180.7,
+   "sha256": "18e2cf3bf7d5be672ea6ad289dae35845ae8dad1dfdcd7f7ee793fc7bb40ef50"
+  },
+  {
+   "shard": 1,
+   "n_cases": 130,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3180.1,
+   "sha256": "06713de87c939483e370aa723a8c34db058a29312df5d0076a0e526866770d49"
+  },
+  {
+   "shard": 2,
+   "n_cases": 131,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3183.0,
+   "sha256": "cb7b0959d7302aae1d025571e8ad78b14ed59769dc266d193dcb1d8c28985102"
+  },
+  {
+   "shard": 3,
+   "n_cases": 130,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3180.1,
+   "sha256": "ba596a899ec0f757356548bd1f199ef5cc05921a2f0dd1d3419e56883f677449"
+  },
+  {
+   "shard": 4,
+   "n_cases": 123,
+   "n_with_input": 119,
+   "n_runs_with_input": 357,
+   "est_cost_s_per_seed": 3180.1,
+   "sha256": "bf6606196cd20e4b4ce3f94aa0a787ff0082239f68e87804dd2bbe720e81234c"
+  },
+  {
+   "shard": 5,
+   "n_cases": 124,
+   "n_with_input": 119,
+   "n_runs_with_input": 357,
+   "est_cost_s_per_seed": 3183.0,
+   "sha256": "8c46dbe9c34f3568a05f3001adc505bfafa18b350cd3a1d178c216fa2d20011c"
+  },
+  {
+   "shard": 6,
+   "n_cases": 124,
+   "n_with_input": 119,
+   "n_runs_with_input": 357,
+   "est_cost_s_per_seed": 3183.0,
+   "sha256": "81f4a0a33c8e54c81f8e7ed64a21f328ec514901c62695a035c92d8f4c36e1f0"
+  },
+  {
+   "shard": 7,
+   "n_cases": 130,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3180.1,
+   "sha256": "0cf7c3d5c9886cbe8587a3495952ff2e7e26bd73495da0394a6962d3037ca68c"
+  },
+  {
+   "shard": 8,
+   "n_cases": 131,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3183.0,
+   "sha256": "8492d43f5f777c25dd06021146dc0c0f1ccba4c0e5f3405f43a5785f0c8e34f9"
+  },
+  {
+   "shard": 9,
+   "n_cases": 131,
+   "n_with_input": 118,
+   "n_runs_with_input": 354,
+   "est_cost_s_per_seed": 3183.0,
+   "sha256": "57da71a5a14ba65e358120af4e7b2a9d162be6ef1bac3a2a1a71f5389096da80"
+  }
+ ]
+}
