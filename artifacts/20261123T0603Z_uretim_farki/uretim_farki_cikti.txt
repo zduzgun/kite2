@@ -1,0 +1,55 @@
+vaka 213
+
+== G1 kapsam egrisi (<= 2 A poz iceren vaka) ==
+(a) ham Boltz ornekleri, tohum 1: rastgele k ornek icin beklenen kapsam
+   k=1..10: 39.4% 47.7% 52.4% 55.6% 58.0% 59.9% 61.6% 63.1% 64.5% 65.7%
+   10 ornegin hepsi (gozlenen): 140/213 (65.7%)
+(b) cilali havuz (ornek basina en iyi ChemPLP adayi):
+   tohum 20261201 (10 poz): 140/213 (65.7%)
+   tohum 20261202 (10 poz): 138/213 (64.8%)
+   tohum 20261203 (10 poz): 133/213 (62.4%)
+   iki tohum birlesimi (20 poz): 153/213 (71.8%), 154/213 (72.3%), 150/213 (70.4%); ortalama 71.5%
+   uc tohum birlesimi (30 poz): 159/213 (74.6%)
+   30 poz eksi 10 poz (tek tohum ortalamasi 137.0): +10.3 puan; ONKAYITLI KURAL (>= 5 puan = 'daha cok ornek yardimci'): saglandi
+
+== G2 kalici basarisizlik ==
+30 pozdan hicbiri <= 2 A olmayan vaka: 54/213 (25.4%); en iyi RMSD: {'2-3 A': 30, '3-5 A': 19, 'poz yok': 2, '>=5 A': 3}
+tohum 1: ham ornekte <= 2 A var ama cilali havuzda yok: 0 []; cilali havuzda var ama hamda yok: 0 []
+
+== G3 kalici basarisizliklarin ozellikleri ==
+kalici basarisiz  n= 54 katman {'new_target': 27, 'known_target_new_ligand': 21, 'similar': 6}; agir atom ortanca 31.0 (ceyrekler 26-36); burulma ortanca 9.5 (6-14); Apex havuzunda <= 2 A: 37/54
+diger             n=159 katman {'new_target': 66, 'known_target_new_ligand': 60, 'similar': 33}; agir atom ortanca 27 (ceyrekler 21-32); burulma ortanca 10 (5-13); Apex havuzunda <= 2 A: 152/159
+   katman similar                  : 39 vaka, kalici basarisiz 6 (15%)
+   katman known_target_new_ligand  : 81 vaka, kalici basarisiz 21 (26%)
+   katman new_target               : 93 vaka, kalici basarisiz 27 (29%)
+
+== G4 ornek cesitliligi (10 cilali pozun 2 A'da acgozlu kumelenmesi) ==
+vaka x tohum 630: kume sayisi ortanca 3.0, ceyrekler 2-6, en az 1, en cok 10; dagilim {1: 155, 2: 89, 3: 81, 4: 74, 5: 45, 6: 40, 7: 41, 8: 48, 9: 34, 10: 23}
+   kume 1-2: 244 gozlem, tohum icinde <= 2 A poz olan 211 (86%)
+   kume 3-4: 155 gozlem, tohum icinde <= 2 A poz olan 119 (77%)
+   kume 5-6: 85 gozlem, tohum icinde <= 2 A poz olan 37 (44%)
+   kume 7-10: 146 gozlem, tohum icinde <= 2 A poz olan 44 (30%)
+kalici basarisiz vakalarda kume sayisi ortanca 6; <= 3 kume: 32/155 (21%)
+ONKAYITLI KURAL ('cesitlilik sorunu': ortanca kume < 4 ya da basarisizlarin >= %50'si <= 3 kume): saglandi
+tohum icinde en az bir isabet olan 411 gozlemde poz basina dogru orani: ortanca 0.67, ceyrekler 0.30-1.00; tek isabetli (<= 0.1): 54
+
+== G5 Apex ve KITE2 (uc tohum) ikisinin de kapsamadigi vakalar ==
+Apex havuzunda <= 2 A yok: 24; KITE2 uc tohumda yok: 54; ikisinde de yok: 17 ['13XS', '28IT', '8B5S', '8B6K', '8BI6', '8FRK', '8KA0', '9D9I', '9ERV', '9ETR', '9F7F', '9HJH', '9QEU', '9RLV', '9UZI', '9WYC', '9XF9']
+yalniz KITE2 kapsiyor: 7; yalniz Apex kapsiyor: 37; birlesik kapsam 196/213
+   13XS: katman new_target, agir atom 15, burulma 3, KITE2 en iyi RMSD 4.1361, Apex en iyi 2.34
+   28IT: katman known_target_new_ligand, agir atom 18, burulma 8, KITE2 en iyi RMSD 2.3512, Apex en iyi 2.81
+   8B5S: katman new_target, agir atom 36, burulma 17, KITE2 en iyi RMSD 2.433, Apex en iyi 2.12
+   8B6K: katman new_target, agir atom 28, burulma 14, KITE2 en iyi RMSD 2.6648, Apex en iyi 2.17
+   8BI6: katman known_target_new_ligand, agir atom 37, burulma 10, KITE2 en iyi RMSD 3.8873, Apex en iyi 2.27
+   8FRK: katman new_target, agir atom 38, burulma 14, KITE2 en iyi RMSD 4.0864, Apex en iyi 2.25
+   8KA0: katman new_target, agir atom 44, burulma 17, KITE2 en iyi RMSD 3.1902, Apex en iyi 3.53
+   9D9I: katman known_target_new_ligand, agir atom 52, burulma 12, KITE2 en iyi RMSD 3.5624, Apex en iyi 2.12
+   9ERV: katman new_target, agir atom 31, burulma 15, KITE2 en iyi RMSD 2.54, Apex en iyi 2.06
+   9ETR: katman known_target_new_ligand, agir atom 31, burulma 4, KITE2 en iyi RMSD 3.1567, Apex en iyi 2.12
+   9F7F: katman new_target, agir atom 15, burulma 3, KITE2 en iyi RMSD 3.0834, Apex en iyi 2.12
+   9HJH: katman known_target_new_ligand, agir atom 31, burulma 7, KITE2 en iyi RMSD 3.2493, Apex en iyi 2.16
+   9QEU: katman known_target_new_ligand, agir atom 34, burulma 8, KITE2 en iyi RMSD 2.7833, Apex en iyi 3.07
+   9RLV: katman known_target_new_ligand, agir atom 30, burulma 6, KITE2 en iyi RMSD 3.5124, Apex en iyi 2.23
+   9UZI: katman new_target, agir atom 34, burulma 2, KITE2 en iyi RMSD 3.5521, Apex en iyi 3.32
+   9WYC: katman known_target_new_ligand, agir atom 36, burulma 8, KITE2 en iyi RMSD 4.9306, Apex en iyi 3.47
+   9XF9: katman new_target, agir atom 32, burulma 2, KITE2 en iyi RMSD 3.6506, Apex en iyi 2.99

@@ -1,0 +1,13 @@
+vaka 213
+tohum 20261201: kendi birinci poz 111/213
+tohum 20261202: kendi birinci poz 110/213
+tohum 20261203: kendi birinci poz 110/213
+
+== havuz buyutunce ChemPLP ile secim (<= 2 A ve PB) ==
+20 poz (iki tohum, uc cift) 1+[2]: 115/213 (54.0%), tohum 1 kendi birinci pozuna gore kazanilan 10, kaybedilen 6, net +4, p = 0.454
+20 poz (iki tohum, uc cift) 1+[3]: 119/213 (55.9%), tohum 1 kendi birinci pozuna gore kazanilan 15, kaybedilen 7, net +8, p = 0.134
+20 poz (iki tohum, uc cift) 2+[3]: 116/213 (54.5%), tohum 1 kendi birinci pozuna gore kazanilan 19, kaybedilen 14, net +5, p = 0.487
+30 poz (uc tohum) 1+[2, 3]: 122/213 (57.3%), tohum 1 kendi birinci pozuna gore kazanilan 18, kaybedilen 7, net +11, p = 0.043
+
+30 pozda <= 2 A poz olan vaka 159/213; ChemPLP birinci poz basarisiz (secim kaybi): 37 vaka
+tek tohumda ortalama secim kaybi: 26.7 vaka
