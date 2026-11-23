@@ -1,0 +1,12 @@
+vaka 210 (panelde olmayan 0, poses.sdf yok 0)
+  20/210
+  40/210
+  60/210
+  80/210
+  100/210
+  120/210
+  140/210
+  160/210
+  180/210
+  200/210
+yazildi /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/artifacts/20261123T1235Z_n30_cnn_hakem/puanlar.json; poz sayisi 5889; tekrar farki en buyuk 0.0

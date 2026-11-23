@@ -1,0 +1,14 @@
+  100/523
+  200/523
+  300/523
+  400/523
+  500/523
+payda 228; C0 capraz: en buyuk RMSD farki 0.0000, basari uyusmayan 0
+basari: {'C0': 120, 'C1': 118, 'C2': 120, 'C3': 124}
+C1: 118 kazanilan 20 kaybedilen 22 net -2 p=0.8776 -> fark yok; kayit 0'dan farkli 180
+C2: 120 kazanilan 12 kaybedilen 12 net +0 p=1.0000 -> fark yok; kayit 0'dan farkli 158
+C3: 124 kazanilan 11 kaybedilen 7 net +4 p=0.4807 -> fark yok; kayit 0'dan farkli 142
+rafine: {'kayit': 313, 'geri_alinan': 2, 'pb_gecerli': 306, 'rmsd_en_fazla_2': 173}
+kapsam_rafinesiz_en_fazla_2A 160
+dogru_poz_sirasi {'cnn': {'ortanca': 1.0, '<=1': 122, '<=3': 139, '<=5': 147, 'n': 160}, 'chemplp': {'ortanca': 1.0, '<=1': 123, '<=3': 139, '<=5': 141, 'n': 160}}
+secim_kaybi {'C0': 40, 'C1': 42, 'C2': 40, 'C3': 36}

@@ -1,0 +1,168 @@
+{
+ "alpha": 0.016666666666666666,
+ "basari": {
+  "C0": 120,
+  "C1": 118,
+  "C2": 120,
+  "C3": 124
+ },
+ "c0_capraz": {
+  "basari_uyusmayan": [],
+  "rmsd_en_buyuk_fark": 0.0
+ },
+ "dogru_poz_sirasi": {
+  "chemplp": {
+   "<=1": 123,
+   "<=3": 139,
+   "<=5": 141,
+   "n": 160,
+   "ortanca": 1.0
+  },
+  "cnn": {
+   "<=1": 122,
+   "<=3": 139,
+   "<=5": 147,
+   "n": 160,
+   "ortanca": 1.0
+  }
+ },
+ "kapsam_rafinesiz_en_fazla_2A": 160,
+ "kurallar": {
+  "C1": {
+   "basari": 118,
+   "kaybedilen": 22,
+   "kaybedilen_vakalar": [
+    "24uh",
+    "8btq",
+    "8c8v",
+    "8fu5",
+    "8jt3",
+    "8k62",
+    "8ppf",
+    "8pts",
+    "8v2k",
+    "8v6s",
+    "8w8j",
+    "8wr2",
+    "9ax2",
+    "9etq",
+    "9f4k",
+    "9fwd",
+    "9g5o",
+    "9gr6",
+    "9i0w",
+    "9qye",
+    "9t27",
+    "9tch"
+   ],
+   "kayit0dan_farkli_secilen": 180,
+   "kazanilan": 20,
+   "kazanilan_vakalar": [
+    "13yy",
+    "28it",
+    "7gef",
+    "7h9o",
+    "8bi6",
+    "8cex",
+    "8ix7",
+    "8ovr",
+    "8q17",
+    "8rof",
+    "8tcx",
+    "8uiv",
+    "8v2t",
+    "8v4j",
+    "9egf",
+    "9qos",
+    "9qsm",
+    "9tn9",
+    "9wq4",
+    "9xys"
+   ],
+   "net": -2,
+   "p": 0.8776143287523155,
+   "sinif": "fark yok"
+  },
+  "C2": {
+   "basari": 120,
+   "kaybedilen": 12,
+   "kaybedilen_vakalar": [
+    "24uh",
+    "8btq",
+    "8c8v",
+    "8fu5",
+    "8k62",
+    "8pts",
+    "8v2k",
+    "8v6s",
+    "8w8j",
+    "9etq",
+    "9gr6",
+    "9i0w"
+   ],
+   "kayit0dan_farkli_secilen": 158,
+   "kazanilan": 12,
+   "kazanilan_vakalar": [
+    "7h9o",
+    "8bi6",
+    "8cex",
+    "8ix7",
+    "8jjq",
+    "8ovr",
+    "8q17",
+    "8tcx",
+    "8v2t",
+    "9lpd",
+    "9wq4",
+    "9xys"
+   ],
+   "net": 0,
+   "p": 1.0,
+   "sinif": "fark yok"
+  },
+  "C3": {
+   "basari": 124,
+   "kaybedilen": 7,
+   "kaybedilen_vakalar": [
+    "24uh",
+    "8btq",
+    "8fu5",
+    "8pts",
+    "8v2k",
+    "9gr6",
+    "9i0w"
+   ],
+   "kayit0dan_farkli_secilen": 142,
+   "kazanilan": 11,
+   "kazanilan_vakalar": [
+    "7h9o",
+    "8bi6",
+    "8cex",
+    "8ix7",
+    "8ovr",
+    "8q17",
+    "8tcx",
+    "8v2t",
+    "9iit",
+    "9qos",
+    "9xys"
+   ],
+   "net": 4,
+   "p": 0.480682373046875,
+   "sinif": "fark yok"
+  }
+ },
+ "payda": 228,
+ "rafine": {
+  "geri_alinan": 2,
+  "kayit": 313,
+  "pb_gecerli": 306,
+  "rmsd_en_fazla_2": 173
+ },
+ "secim_kaybi": {
+  "C0": 40,
+  "C1": 42,
+  "C2": 40,
+  "C3": 36
+ }
+}

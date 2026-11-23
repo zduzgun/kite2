@@ -1,0 +1,1 @@
+228 gorev, 5889 poz degerlendirildi -> /mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/artifacts/20261123T0950Z_n30_dev/poses_eval.jsonl

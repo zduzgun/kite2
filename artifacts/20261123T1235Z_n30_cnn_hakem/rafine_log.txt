@@ -1,0 +1,10 @@
+  20/210
+  40/210
+  60/210
+  80/210
+  100/210
+  120/210
+  160/210
+  180/210
+  200/210
+rafine edilen kayit 313, vaka 180 -> /home/zekeriya/kite2_wsl/work/20261123T1235Z_n30_cnn_hakem/final

@@ -10,6 +10,7 @@ Kullanıcı kararı: "Evet, n=30 sına" (23.11.2026), üretim farkı tanısını
 - **Gerekçe:** üretim farkı tanısında 10 -> 30 poz kapsamı %64 -> %75, tohum birleştirmeyle birinci poz 111 -> 122/213 (p = 0,043, sonradan eklenmiş ipucu). Bunu gerçek tek çağrılı n = 30 ile bağımsız sınamak.
 - **Ne değişmez:** motor `kite2_v1` kalır; B yalnız aday ölçümüdür. Hız kapısı (DESIGN G-HIZ, ortanca < 30 s) sağlanmazsa B `kite2_v1`'in yerine geçmez, en çok "yüksek doğruluk modu adayı" olur; takas kullanıcı kararıdır. Holdout kilitli, ek tohum, yeni kapı ve motor değişikliği bu karara dahil değil.
 - **Sayaç:** dev bakışı 2/12 (muhafazakâr sayım). ADR-K2-10 gereği dev sonuçları iyimserdir.
+- **Sonuç (23.11.2026):** B 120/228, A 111/228, kazanılan 18, kaybedilen 9, net +9, McNemar p = 0,122: ön kayıtlı sınıf "işaret var, kanıt yok"; ortanca süre 50,9 s, G-HIZ sağlanmadı, B `kite2_v1`'in yerine geçmez. Motor değişmedi. Ayrıntı `artifacts/20261123T0950Z_n30_dev/SONUC.md`. Aynı havuzda üç CNN'li GNINA ikinci hakem sınaması (ayrı ön kayıt, sayaç 3/12) hiçbir kuralda fark göstermedi (net -2, 0, +4); ChemPLP son skor kalır, GNINA gömülmez (`artifacts/20261123T1235Z_n30_cnn_hakem/SONUC.md`).
 
 ## 22.11.2026 ADR-K2-20: Plan 5 (difüzyon ince ayarı) durduruldu; motor `kite2_v1` kalır
 

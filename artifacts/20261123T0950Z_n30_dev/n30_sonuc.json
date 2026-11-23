@@ -1,0 +1,69 @@
+{
+ "n": 228,
+ "primary": {
+  "A": 111,
+  "B": 120,
+  "win": 18,
+  "lose": 9,
+  "net": 9,
+  "p": 0.12207812070846558,
+  "class": "isaret var, kanit yok"
+ },
+ "bootstrap_ci_points": [
+  -0.43859649122807154,
+  8.333333333333337
+ ],
+ "p0": {
+  "same": 20,
+  "n": 20,
+  "consistent": true,
+  "diffs": []
+ },
+ "time": {
+  "B_median": 50.942,
+  "A_seed1_median": 26.523,
+  "ghiz": false,
+  "clean": false,
+  "dirty_fraction": 0.09917355371900827,
+  "bad_tasks": 3
+ },
+ "coverage": {
+  "cov_ok": 150,
+  "cov_2A": 160,
+  "selection_loss": 30,
+  "curve": {
+   "10": {
+    "rmsd_only": [
+     106.565,
+     3.3993786196891924
+    ],
+    "rmsd_pb": [
+     88.96,
+     3.6576495184749453
+    ]
+   },
+   "20": {
+    "rmsd_only": [
+     112.47,
+     2.260331834045612
+    ],
+    "rmsd_pb": [
+     95.895,
+     2.407067718199885
+    ]
+   },
+   "30": {
+    "rmsd_only": [
+     115.0,
+     0.0
+    ],
+    "rmsd_pb": [
+     99.0,
+     0.0
+    ]
+   }
+  },
+  "all_records_chemplp_pb": 99,
+  "all_records_chemplp_rmsd": 115
+ }
+}
