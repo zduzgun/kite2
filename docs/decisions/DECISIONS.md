@@ -2,6 +2,17 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 23.11.2026 ADR-K2-24: `kite2_v1` nihai küme için donduruldu; ADR-K2-10'un nihai motor maddesi ve ara kapı (a) hakkında
+
+Kullanıcı kararı: "donduralım" (23.11.2026), "Sıradaki yön hangisi olsun?" sorusuna yanıt olarak (ek istek: DEV100 provası ve üç CNN'li GNINA bakışı, bkz. `artifacts/20261123T1900Z_dev100_kite2/ONKAYIT.md`).
+
+- **Ne:** nihai küme (`splits/holdout_ids.txt`, 1284 vaka) için protokol `artifacts/20261123T1900Z_final_freeze/donmus_protokol/protocol_freeze_final.json` ile donduruldu (git başı 5897a51; kod, yapılandırma `configs/kite2_v1.json`, ağırlık makbuzu, değerlendirme kodu, bölmeler, rakip satırları, kapılar ve ortam SHA256 ile). Nihai kümede koşu YALNIZ bir kez, tohumlar 20261201/02/03; sonuca bakılarak hiçbir şey değişmez.
+- **ADR-K2-10 güncellemesi:** nihai küme "öğrenilmiş sıralayıcılı son motorla" planlanmıştı. Sıralayıcı dev'de F2c'yi geçmedi (Plan 4, 28.10.2026) ve Plan 5 durduruldu (ADR-K2-20); bu yüzden nihai motor `kite2_v1` (F2c: ChemPLP cilası ve çevirme, ChemPLP top-1). "kite2_v1 nihai kümede koşulmaz" maddesi bu kararla kaldırıldı.
+- **Ara kapı (a):** DESIGN bölüm 7 aşama 5, ara kapı sağlanmazsa "durulur ve kullanıcıyla tartışılır" der. `kite2_v1` dev'de Vina ile berabere kaldı (331/684, "kesin büyük" sağlanmadı); kullanıcı kararıyla devam edilir. Nihai G_DOGRULUK kapısı (eşleşik GA alt sınırı > 0) ve G_HIZ kapısı (ortanca < 30 s, yalnız dizüstü) değişmedi.
+- **Önceden bildirilen ikincil analizler (karar vermez):** S1 üç GNINA CNN seçimi (C1, C2, C3; `kite3 score-reference` ikilisi SHA256 ile dondurulu) ve S2 PB'ye duyarlı seçim. Kapsam dışı: n = 30 modu, TF32 (ADR-K2-23), öğrenilmiş sıralayıcı ve her yeni ayar.
+- **Başlatmaz:** bu karar nihai koşuyu başlatmaz. Koşunun yeri (dizüstü, TRUBA, MN5; kapı G_HIZ yalnız dizüstünde ölçülür) ve zamanı ayrı kullanıcı kararıdır. Holdout dondurma sonrası bir kez koşulacağı için kilitli kalır.
+- Rakip satırlarından holdout Vina oranı (≤ 2 Å ve PB) 0,41822 (KITE2 sonucu değildir). Dev bakış sayacı 4/12.
+
 ## 23.11.2026 ADR-K2-23: Difüzyon ağında TF32 denendi (ön kayıtlı); doğruluk kaybı işareti, benimsenmez
 
 Kullanıcı kararı: "TF32 ön kayıtla" (23.11.2026). Ön kayıt `artifacts/20261123T1625Z_tf32/ONKAYIT.md` koşudan önce itildi.
