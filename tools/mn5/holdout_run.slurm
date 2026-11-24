@@ -1,8 +1,9 @@
 #!/bin/bash
-# KITE2 nihai küme (holdout, 1284 vaka) MN5 koşusu: 10 bağımsız tek GPU işi (dizi 0-9), her biri kendi vaka parçasını üç tohumla
+# KITE2 nihai küme (holdout, 1284 vaka) MN5 koşusu: 40 dakikalık tek GPU işleri (dizi 0-9 = parça), her biri kendi vaka parçasını üç tohumla
 # koşar (tools/mn5/holdout_plan.py dağıtımı). Dondurulmuş protokol: artifacts/20261123T1900Z_final_freeze (ADR-K2-24).
 # Ön denetim (dondurulmuş SHA256, ağırlık önbelleği, DEV vakasıyla uçtan uca koşu) tutmazsa holdout'a dokunulmaz.
-# Biten görev yeniden koşulmaz: süre dolarsa (çıkış 10) aynı komut yeniden gönderilir, kalan görevlerden sürer.
+# Biten görev yeniden koşulmaz; aynı parça için birden çok kopya (ayrı sbatch) gönderilebilir, görevler kilitle paylaşılır.
+# 24.11.2026: 3 saatlik ilk dizi 19 saat beklediği için (tahmini başlangıç 10 gün) kullanıcı kararıyla 40 dakikalık parçalara geçildi.
 # Kullanım ($MN5ROOT/KITE2 içinde; hesap ve QOS izlenen dosyaya yazılmaz, ADR-K2-16):
 #   mkdir -p logs && sbatch -A "$MN5_ACCOUNT" -p acc -q acc_ehpc --array=0-9 \
 #     --export=ALL,MN5ROOT=...,PLAN=artifacts/<damga>_holdout_mn5,CASES=...,OUT=... tools/mn5/holdout_run.slurm
@@ -12,7 +13,7 @@
 #SBATCH -n 1
 #SBATCH -c 20
 #SBATCH --gres=gpu:1
-#SBATCH --time=03:00:00
+#SBATCH --time=00:40:00
 #SBATCH -o logs/kite2_holdout_%A_%a.out
 set -uo pipefail
 MN5ROOT="${MN5ROOT:?}"
@@ -30,7 +31,9 @@ cat SYNC.json; sha256sum "$0" tools/mn5/holdout_shard.py "$PLAN/shard_$K.txt" "$
 EXTRA=()
 [ "${PREFLIGHT_ONLY:-0}" = "1" ] && EXTRA+=(--preflight-only)
 "$PY" tools/mn5/holdout_shard.py --shard-ids "$PLAN/shard_$K.txt" --cases "$CASES" --freeze "$PLAN/protocol_freeze_final.json" \
-  --out "$OUT/shard_$K" --stop-after-s "${STOP_AFTER_S:-9800}" "${EXTRA[@]}"
+  --out "$OUT/shard_$K" --budget-s "${BUDGET_S:-2340}" "${EXTRA[@]}"
 R=$?
 echo "== bitti cikis $R $(date -u +%FT%TZ)"
+# 10 (sure doldu, kalan gorev var) ve 11 (kalanlar baska kopyada) normal sayilir; Slurm yalniz gercek hatalari (3 on denetim, 4 ortam) FAILED gosterir
+[ "$R" -eq 10 ] || [ "$R" -eq 11 ] && exit 0
 exit $R
