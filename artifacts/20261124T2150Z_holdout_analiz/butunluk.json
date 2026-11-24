@@ -1,0 +1,145 @@
+{
+ "freeze_file": "artifacts/20261123T1900Z_final_freeze/donmus_protokol/protocol_freeze_final.json",
+ "freeze_git_head": "5897a516294ab6dd23dda8c91bf60eece6702d3b",
+ "dondurulmus_dosya": {
+  "toplam": 70,
+  "uyan": 70,
+  "uymayan": {},
+  "bilinen_sapma": {
+   "dosya": "artifacts/20261123T1900Z_dev100_kite2/dev100_cnn_puanla.py",
+   "dondurma_commit_ozeti_uyuyor": true,
+   "degisen_satirlar": [
+    "-    for cid, run_dir, work, cases in tasks[:a.repeat]:",
+    "-        _, res2 = run_case((cid, run_dir, str(Path(work) / \"_tekrar\"), cases))",
+    "+    for cid, run_dir, work, case_root in tasks[:a.repeat]:",
+    "+        _, res2 = run_case((cid, run_dir, str(Path(work) / \"_tekrar\"), case_root))"
+   ],
+   "sonuc": "bilinen sapma: yalnız döngü değişkeni adı (run_case ve puanlama kodu aynı)"
+  },
+  "apex_ikili_uyuyor": true
+ },
+ "holdout_ids": {
+  "n": 1284,
+  "tekil": 1284
+ },
+ "rows_jsonl": {
+  "gorev": 3852,
+  "kopya": [],
+  "eksik": [],
+  "eksik_sayi": 0,
+  "fazla": [],
+  "fazla_sayi": 0
+ },
+ "runs_klasoru": {
+  "n": 3852,
+  "rows_disinda": [],
+  "rows_olup_klasoru_yok": []
+ },
+ "tutarlilik": {
+  "sorunlu": [],
+  "sorunlu_sayi": 0,
+  "durum_result_json": {
+   "ok": 3460,
+   "E_INPUT_MISSING": 303,
+   "E_NO_VALID_SAMPLE": 77,
+   "E_RES_NUMBERING": 12
+  },
+  "durum_rows": {
+   "ok": 3460,
+   "E_INPUT_MISSING": 303,
+   "E_NO_VALID_SAMPLE": 77,
+   "E_RES_NUMBERING": 12
+  },
+  "ok_ama_poses_yok": [],
+  "ok_degil_ama_poses_var": []
+ },
+ "tohum_basina_gorev": {
+  "20261201": 1284,
+  "20261202": 1284,
+  "20261203": 1284
+ },
+ "girdisiz_vaka": 101,
+ "makbuz_runner_gruplari": [
+  {
+   "runner_sha256": {
+    "holdout_shard.py": "e84b381ad780645f7f48cc5ac1d974924a940426b8a3368c6464fe1bc7bb4397",
+    "kite2_run.py": "b3d44f84b645052cfc9af043f71d0d14264880a45aeaf187f8ec6b55e49d2dc3"
+   },
+   "makbuz_sayisi": 2,
+   "is_numaralari": [
+    "49360391",
+    "49361378"
+   ]
+  },
+  {
+   "runner_sha256": {
+    "holdout_shard.py": "74a1eb34dc7f4b894b4a7a619438a16f2faffe3b77fb131fc1815fb5c99d4b85",
+    "kite2_run.py": "b3d44f84b645052cfc9af043f71d0d14264880a45aeaf187f8ec6b55e49d2dc3"
+   },
+   "makbuz_sayisi": 60,
+   "is_numaralari": [
+    "49378916",
+    "49378917",
+    "49378918",
+    "49378919",
+    "49378920",
+    "49378921",
+    "49382788",
+    "49382789",
+    "49382790",
+    "49382791",
+    "49382792",
+    "49382793",
+    "49382794",
+    "49382795",
+    "49382796",
+    "49382797",
+    "49382798",
+    "49382799",
+    "49382800",
+    "49382801",
+    "49382802",
+    "49382803",
+    "49382804",
+    "49382805",
+    "49382806",
+    "49382807",
+    "49382808",
+    "49382809",
+    "49382810",
+    "49382811",
+    "49382812",
+    "49382813",
+    "49382814",
+    "49382815",
+    "49382816",
+    "49382817",
+    "49382818",
+    "49382819",
+    "49382820",
+    "49382821",
+    "49382822",
+    "49382823",
+    "49382824",
+    "49382825",
+    "49382826",
+    "49382827",
+    "49382828",
+    "49382829",
+    "49382830",
+    "49382831",
+    "49382832",
+    "49382833",
+    "49382834",
+    "49382835",
+    "49382836",
+    "49382837",
+    "49382838",
+    "49382839",
+    "49382840",
+    "49382841"
+   ]
+  }
+ ],
+ "genel": "TAMAM"
+}

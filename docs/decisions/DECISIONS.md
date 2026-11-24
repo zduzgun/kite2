@@ -2,6 +2,16 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 24.11.2026 ADR-K2-25: Nihai küme sonucu: G_DOGRULUK geçti (KITE2 Vina'dan iyi), motor `kite2_v1` değişmez
+
+Kullanıcı talimatı "Çek ve analiz et" (24.11.2026); ön kayıtlı kural (ADR-K2-24, `artifacts/20261124T2150Z_holdout_analiz/ONKAYIT.md`) aynen uygulandı.
+
+- **Sonuç:** KITE2 0,4631 (1784/3852 görev), Vina 0,4182, eşleşik fark +0,0449, %95 GA [0,0179; 0,0717]. Alt sınır > 0: G_DOGRULUK geçti. Üstünlük iddiası yalnız Vina karşısında RMSD ≤ 2 Å ve PB geçerli başarı ölçütü için serbesttir.
+- **Sınırlar:** GNINA anlamlı daha iyi (0,5301; fark -0,067 [-0,092; -0,043]); h2 ile ayırt edilemedi; `known_target_new_ligand` katmanında Vina'ya göre kazanç yok; 101 girdisiz vaka (303 görev) başarısız sayıldı. Betimleyici dökümler sonuçtan sonra bakıldı, karar vermez.
+- **İkincil (karar vermez):** S1 üç CNN seçimi C0'a göre +0,025 ile +0,032 (alt sınırlar > 0); S2 etkisiz. Ürüne alınması bu ADR ile değil, ayrı karar ve yeni doğrulama ile olur.
+- **Değişmeyenler:** motor, protokol, kapılar. Holdout bir kez kullanıldı. G-HIZ (dizüstü) hâlâ ölçülmedi ve ayrı adımdır; H100 süreleri (ortanca 17,19 s) hız kapısı değildir.
+- Kayıt: `artifacts/20261124T2150Z_holdout_analiz/SONUC.md`.
+
 ## 23.11.2026 ADR-K2-24: `kite2_v1` nihai küme için donduruldu; ADR-K2-10'un nihai motor maddesi ve ara kapı (a) hakkında
 
 Kullanıcı kararı: "donduralım" (23.11.2026), "Sıradaki yön hangisi olsun?" sorusuna yanıt olarak (ek istek: DEV100 provası ve üç CNN'li GNINA bakışı, bkz. `artifacts/20261123T1900Z_dev100_kite2/ONKAYIT.md`).

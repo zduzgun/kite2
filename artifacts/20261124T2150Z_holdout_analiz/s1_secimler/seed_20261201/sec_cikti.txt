@@ -1,0 +1,5 @@
+secimler.json SHA256 cd28740728b4abf21c65390f2ad186f53490aef8bb40994a671df1f7ab66b07e
+C1: kayit 0'dan farkli secilen vaka 870/1155
+C2: kayit 0'dan farkli secilen vaka 806/1155
+C3: kayit 0'dan farkli secilen vaka 548/1155
+kayit sayisi ortanca 10
