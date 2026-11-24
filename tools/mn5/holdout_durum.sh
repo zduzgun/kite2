@@ -20,4 +20,25 @@ for k in 0 1 2 3 4 5 6 7 8 9; do
   echo "parca $k: $n gorev bitti | $st"
 done
 echo "toplam biten gorev: $tot / 3852"
+echo "== H100 gorev suresi (rows_*.jsonl; girdili gorevler)"
+python3 - "$OUT" <<'PY'
+import glob, json, statistics as st, sys
+w, ip, pr, rs = [], [], [], []
+n = 0
+for f in glob.glob(sys.argv[1] + "/shard_*/rows_*.jsonl"):
+    for ln in open(f):
+        r = json.loads(ln)
+        if r.get("no_input"):
+            continue
+        n += 1
+        w.append(r["wall_s"])
+        t = r.get("timings_s") or {}
+        if t:
+            ip.append(t.get("load_model", 0)); pr.append(t.get("predict", 0)); rs.append(t.get("rescore", 0))
+print("girdili gorev kaydi:", n)
+if w:
+    print("uctan uca wall_s ortanca %.1f ort %.1f p90 %.1f max %.1f" % (st.median(w), st.mean(w), sorted(w)[int(0.9 * len(w))], max(w)))
+if ip:
+    print("ortanca: model yukleme %.1f, predict %.1f, rescore %.1f s" % (st.median(ip), st.median(pr), st.median(rs)))
+PY
 EOF
