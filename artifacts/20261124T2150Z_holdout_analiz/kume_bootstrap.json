@@ -1,0 +1,16 @@
+{
+ "n_vaka": 1284,
+ "n_kume": 830,
+ "kume_boyutu_ortalama": 1.547,
+ "kume_boyutu_en_cok": 3,
+ "fark": 0.044911737538940816,
+ "vaka_duzeyi_ci95_kontrol": [
+  0.01791276713395639,
+  0.07165110204439253
+ ],
+ "kume_duzeyi_ci95": [
+  0.016272969625984252,
+  0.07448000862944927
+ ],
+ "not": "post hoc duyarlılık; kapı kararı vaka düzeyinde dondurulmuştu"
+}

@@ -111,3 +111,7 @@ Ham veri (SHA256 doğrulanmış 11531 dosya, 3852 `result.json`) git dışında:
 - G-HIZ dizüstü ölçümü (kapı, ayrı, adil hız v2).
 - Yayın metnine bu sonucun işlenmesi (ayrı iş; `yayin/` bu işte değiştirilmedi).
 - C1/C2/C3 ikincil bulgusunun ürün için değerlendirilmesi (yeni ön kayıt ve yeni doğrulama kümesi gerekir).
+
+## Ek (25.11.2026): post hoc duyarlılık, küme düzeyinde bootstrap
+
+Kapı vaka düzeyinde dondurulmuştu (sonuç değişmez). Duyarlılık olarak aynı fark BENCH_F sıra kümeleri (`cluster_id`) yeniden örneklenerek hesaplandı (`kume_bootstrap.py`, `kume_bootstrap.json`; 830 küme, ortalama 1,55 vaka, en çok 3; 10000 tekrar, tohum 20261004): fark +0,0449, %95 GA [+0,0163; +0,0745]. Vaka düzeyi kontrol satırı dondurulmuş sonuçla uyuşuyor ([0,0179; 0,0717]). Alt sınır küme düzeyinde de sıfırın üstünde. Katman başına GA'lar `katman_ga.json` içindedir (post hoc).
