@@ -56,7 +56,7 @@ ok <- function(x0, y0, x1, y1) annotate("segment", x = x0, y = y0, xend = x1, ye
                                          arrow = arrow(length = unit(1.6, "mm"), type = "closed"), colour = "black")
 W <- function(s, n) paste(strwrap(s, round(n * 0.93)), collapse = "\n")
 pa <- ggplot() + coord_cartesian(xlim = c(0, 100), ylim = c(0, 50), expand = FALSE) + theme_void(base_family = FONT) +
-  kutu(16, 36, 25, 20, W("Inputs: prepared receptor, docking box, query ligand (chemistry and stereochemistry). The crystal ligand is never an input.", 27), "#F2F2F2") +
+  kutu(16, 36, 25, 20, W("Inputs: prepared receptor, docking box (around the crystal ligand), query ligand. No crystal ligand coordinates are used for the search.", 27), "#F2F2F2") +
   kutu(50, 36, 25, 20, W("Crop to the neighbourhood of the box (at most 256 tokens); pocket residues condition the network.", 27)) +
   kutu(84, 36, 28, 20, W("Boltz-2 reverse diffusion with receptor coordinates held fixed (inpainting) and physical guidance; 10 samples, 30 steps.", 30), "#DCEBF6") +
   kutu(84, 11, 28, 20, W("Reject samples whose chirality or connectivity differs from the query ligand.", 30)) +
@@ -234,3 +234,14 @@ p6c <- ggplot(sc6, aes(t1, t2)) + geom_abline(slope = 1, intercept = 0, linewidt
 f6 <- (p6a | p6b | p6c) + plot_layout(widths = c(1.15, 1.05, 0.8)) + plot_annotation(tag_levels = "a") & theme(plot.tag = element_text(face = "bold", size = 11, family = FONT))
 salla(f6, "Figure6_speed", 7.0, 3.6)
 cat("r (run1, tekrar) =", rr, "\n")
+
+# ============================ EK ŞEKİL S1: süzgeçten geçen örnek sayısı ============================
+oz <- fromJSON(file.path(VERI, "ornek_suzgec.json"))
+dz <- tibble(n_valid = as.integer(names(oz$n_valid_dagilimi)), gorev = unlist(oz$n_valid_dagilimi)) %>% arrange(n_valid)
+stopifnot(sum(dz$gorev) == oz$ornekleme_asamasina_ulasan_gorev, sum(dz$n_valid * dz$gorev) == oz$suzgeci_gecen_ornek)
+ps1 <- ggplot(dz, aes(n_valid, gorev, fill = n_valid == 0)) + geom_col(width = 0.75) +
+  geom_text(aes(label = format(gorev, big.mark = ",")), vjust = -0.35, size = 2.3, family = FONT) +
+  scale_fill_manual(values = c(`FALSE` = "#0072B2", `TRUE` = "#B0B0B0"), guide = "none") +
+  scale_x_continuous(breaks = 0:10) + scale_y_continuous(limits = c(0, 2900), labels = comma, expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Samples passing the chirality and connectivity filter (of 10)", y = "Tasks") + tema() + theme(panel.grid.major.x = element_blank())
+salla(ps1, "FigureS1_valid_samples", 4.2, 3.0)

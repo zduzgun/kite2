@@ -64,12 +64,13 @@
 </defs>
 <g clip-path='url(#cpMTIuMjB8NDk4LjUyfDE1LjY3fDE5Ny4xNg==)'>
 <rect x='29.22' y='30.19' width='121.58' height='72.60' style='stroke-width: 0.85; stroke-linecap: butt; stroke-linejoin: miter; fill: #F2F2F2;' />
-<text x='90.01' y='48.05' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='53.81px' lengthAdjust='spacingAndGlyphs'>Inputs: prepared</text>
-<text x='90.01' y='56.49' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='72.31px' lengthAdjust='spacingAndGlyphs'>receptor, docking box,</text>
-<text x='90.01' y='64.92' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='76.42px' lengthAdjust='spacingAndGlyphs'>query ligand (chemistry</text>
-<text x='90.01' y='73.35' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='71.08px' lengthAdjust='spacingAndGlyphs'>and stereochemistry).</text>
-<text x='90.01' y='81.79' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='65.31px' lengthAdjust='spacingAndGlyphs'>The crystal ligand is</text>
-<text x='90.01' y='90.22' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='48.88px' lengthAdjust='spacingAndGlyphs'>never an input.</text>
+<text x='90.01' y='43.84' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='53.81px' lengthAdjust='spacingAndGlyphs'>Inputs: prepared</text>
+<text x='90.01' y='52.27' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='70.27px' lengthAdjust='spacingAndGlyphs'>receptor, docking box</text>
+<text x='90.01' y='60.70' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='61.22px' lengthAdjust='spacingAndGlyphs'>(around the crystal</text>
+<text x='90.01' y='69.14' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='68.59px' lengthAdjust='spacingAndGlyphs'>ligand), query ligand.</text>
+<text x='90.01' y='77.57' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='54.64px' lengthAdjust='spacingAndGlyphs'>No crystal ligand</text>
+<text x='90.01' y='86.00' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='79.70px' lengthAdjust='spacingAndGlyphs'>coordinates are used for</text>
+<text x='90.01' y='94.44' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='36.56px' lengthAdjust='spacingAndGlyphs'>the search.</text>
 <rect x='194.57' y='30.19' width='121.58' height='72.60' style='stroke-width: 0.85; stroke-linecap: butt; stroke-linejoin: miter; fill: #FFFFFF;' />
 <text x='255.36' y='52.27' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='36.55px' lengthAdjust='spacingAndGlyphs'>Crop to the</text>
 <text x='255.36' y='60.70' text-anchor='middle' style='font-size: 7.40px; font-family: "Arial";' textLength='83.80px' lengthAdjust='spacingAndGlyphs'>neighbourhood of the box</text>
