@@ -137,7 +137,7 @@ p3c <- ggplot(um, aes(kite2_basarili_tohum, vina_basarili_tohum, fill = vaka)) +
   scale_fill_gradient(low = "#EEF4F9", high = "#0B3C5D", guide = "none") + scale_x_continuous(breaks = 0:3, expand = c(0, 0)) + scale_y_continuous(breaks = 0:3, expand = c(0, 0)) +
   coord_fixed() + labs(x = "Seeds solved by KITE2 (of 3)", y = "Seeds solved by Vina (of 3)") + tema() + theme(panel.grid.major.x = element_blank())
 f3 <- (p3a | p3b | p3c) + plot_layout(widths = c(1.05, 1.15, 0.9), guides = "collect") + plot_annotation(tag_levels = "a") & theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 11, family = FONT))
-salla(f3, "Figure3_strata_agreement", 7.0, 3.1)
+salla(f3, "Figure4_strata_agreement", 7.0, 3.1)
 
 # ============================ ŞEKİL 4: RMSD eşik eğrileri ============================
 eg$yontem <- factor(eg$yontem, levels = c("KITE2", "AutoDock Vina", "GNINA 1.3.3", "GNINA pool rescoring", "KITE-Judge (H2)", "KITE-GA (H0)"))
@@ -152,7 +152,7 @@ egr <- function(crit, baslik) {
 }
 f4 <- (egr("RMSD", "RMSD criterion only") | egr("RMSD+PB", "RMSD and PoseBusters-valid")) + plot_layout(guides = "collect") +
   plot_annotation(tag_levels = "a") & theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 11, family = FONT))
-salla(f4, "Figure4_rmsd_thresholds", 7.0, 3.5)
+salla(f4, "Figure3_rmsd_thresholds", 7.0, 3.5)
 
 # ============================ ŞEKİL 5: havuz ve seçiciler ============================
 ref <- yo %>% filter(yontem %in% c("AutoDock Vina", "GNINA 1.3.3")) %>% select(yontem, oran)

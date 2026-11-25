@@ -15,9 +15,9 @@ Kullanıcı kuralı: veri uydurulmaz. Her çizilen sayı kayıtlı bir sonuçtan
 | 2b eşleşik fark | `veri/eslesik_fark.csv` | `report.json` `G_DOGRULUK` ve `diger_rakipler_eslesik` (fark ve alt sınır) |
 | 2c tohum başına | `veri/tohum_oranlari.csv` | `report.json` `tohum_basina` |
 | 2d görev sonuçları | `veri/gorev_sonuc.csv` (`birincil/rows_kite2_v1.tsv`) | `report.json` `gorev_ayrisimi` (1784, 52, 1624, 303, 77, 12; toplam 3852) |
-| 3a, 3b katman | `veri/katman.csv` | `katman_ga.json` (n, fark, GA) |
-| 3c uyum matrisi | `veri/uyum_matrisi.csv` | toplam 1284 vaka |
-| 4a, 4b RMSD eşik eğrileri | `veri/rmsd_egri.csv` (1152 satır; RMSD ve RMSD+PB) | 2 Å, RMSD+PB satırları yöntem oranlarıyla birebir (denetim) |
+| 4a, 4b katman | `veri/katman.csv` | `katman_ga.json` (n, fark, GA) |
+| 4c uyum matrisi | `veri/uyum_matrisi.csv` | toplam 1284 vaka |
+| 3a, 3b RMSD eşik eğrileri | `veri/rmsd_egri.csv` (1152 satır; RMSD ve RMSD+PB) | 2 Å, RMSD+PB satırları yöntem oranlarıyla birebir (denetim) |
 | 5a, 5b seçiciler ve havuz | `veri/secici.csv` (`havuz/havuz_vaka_degerleri.tsv`) | `havuz/havuz_report.json` (oranlar, C0'a göre fark ve GA, kapsam 0,5584) |
 | 6a, 6c süre | `artifacts/20261125T0510Z_g_hiz_dizustu/kosu_tekrar/rows.jsonl` ve `kosu/rows.jsonl` (150 görev); MN5 `birincil/rows_kite2_v1.tsv` `wall_s` (3549 girdili görev) | `sonuc_tekrar.json` ortanca 28,234 s; koşu 1 28,649 s; `report.json` `wall_s` ortanca 17,193 s; r = 0,597 |
 | 6b aşama ortancaları | laptop: `kosu_tekrar/rows.jsonl` `timings_s` (aşama kaydı olan görevler); H100: `report.json` `stage_median_s` | `sonuc_tekrar.json` aşama ortancaları (3,77, 17,64, 3,50 s) |
