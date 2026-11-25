@@ -42,7 +42,7 @@ Yalnız RMSD ≤ 2 Å: 1836/3852 (0,4766). Zaman aşımı ve çöken görev 0.
 | Rakip | Rakip oranı | KITE2 eksi rakip | %95 GA | Okuma |
 |---|---:|---:|---|---|
 | GNINA | 0,5301 | -0,0670 | [-0,0916; -0,0426] | GNINA anlamlı daha iyi |
-| `gnina_pool` (GNINA havuz TAVANI, kehanet) | 0,5496 | -0,0864 | [-0,1103; -0,0623] | dağıtılabilir yöntem değil, tavan; üstünde olmamak beklenir |
+| `gnina_pool` (GNINA'nın KITE-GA 9 + Vina 5 pozluk havuzu `--score_only` yeniden puanlaması, en yüksek CNNscore) | 0,5496 | -0,0864 | [-0,1103; -0,0623] | KITE2'den anlamlı daha iyi; iki motorlu, KITE2'den farklı bir havuz (düzeltme: ilk sürümde "havuz tavanı" yazılmıştı, yanlıştı; tavan kolu `ceiling` ayrıdır) |
 | h2 (öğrenilmiş hakem, KITE ve Vina havuzu, yavaş hat) | 0,4785 | -0,0153 | [-0,0405; +0,0096] | ayırt edilemedi |
 | h0 (KITE tek başına) | 0,3263 | +0,1368 | [+0,1111; +0,1623] | KITE2, KITE'in çok üstünde |
 
@@ -77,7 +77,7 @@ S1 seçimleri RMSD ve PB okunmadan önce donduruldu (`S1_DONDURMA.md`, SHA256'la
 - Havuz kapsamı (10 pozdan en az biri ≤ 2 Å ve PB geçerli): 0,5584 (2151/3852 görev); yalnız RMSD ≤ 2 Å: 0,5932 (2285). Yani seçimle ulaşılabilecek tavan 0,558; C1 bunun 0,496'sına çıkıyor.
 - Üç CNN kuralı da C0'dan anlamlı iyi (GA alt sınırları > 0), yön DEV100 ile uyumlu (DEV100: `kite2_v1` 52, üç CNN 56-57). Bu ikincil bir bulgudur: ön kayıtta karar vermez olarak bildirildi, motoru ya da protokolü değiştirmez. Böyle bir seçimi ürüne almak ayrı bir kullanıcı kararı ve yeni bir doğrulama ister; holdout bu amaçla yeniden kullanılamaz.
 - S2 etkisiz: ilk 10 pozda PB geçersiz kayıt 0 yalnız 5 görevde (0,0003 puan).
-- C1 ve C2, GNINA tek başına (0,5301) ve `gnina_pool` (0,5496) altında kalır; KITE2 havuzu seçimle GNINA'yı yakalayamıyor.
+- C1 ve C2, GNINA tek başına (0,5301) ve `gnina_pool` (0,5496) altında kalır; KITE2 havuzunda CNN seçimi GNINA'yı yakalamıyor.
 
 ## H100 süreleri (yalnız betimleyici; G-HIZ DEĞİL)
 
