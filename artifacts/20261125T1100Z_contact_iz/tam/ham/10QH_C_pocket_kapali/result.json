@@ -1,0 +1,382 @@
+{
+ "status": "ok",
+ "seed": 20261201,
+ "kite2_version": "0.1.0",
+ "config": {
+  "mode": "inpaint",
+  "crop_neighborhood": 10,
+  "crop_max_tokens": 256,
+  "crop_max_tokens_protein": 200,
+  "crop_max_atoms": 2048,
+  "pocket_condition": false,
+  "recycling_steps": 1,
+  "sampling_steps": 30,
+  "diffusion_samples": 10,
+  "max_parallel_samples": 5,
+  "step_scale": 1.5,
+  "guidance": "physical",
+  "rank_by": "confidence_score",
+  "refine": "none",
+  "use_kernels": true,
+  "rescore": "chemplp_flip",
+  "ranker_model": "",
+  "ranker_sha256": "",
+  "weights_cache": "",
+  "weights_sha256": "",
+  "skip_confidence": false,
+  "matmul_precision": "highest"
+ },
+ "config_sha": "4ea9f65246f23e6ce28770af6820bd494a7a4eb2d9ee62143d12a8d419a70d44",
+ "boltz_source_sha256": "b9ffdda054e83d6c034b24654b6007010217cb7ffe9938580618b83dc845c84b",
+ "inputs": {
+  "receptor_pdb": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/data/bench_f/inputs/10QH/reseptor_hazirlanmis.pdb",
+  "box_json": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/data/bench_f/inputs/10QH/docking_girdileri/box.json",
+  "query_sdf": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/data/bench_f/inputs/10QH/docking_girdileri/query.sdf",
+  "receptor_pdbqt": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/data/bench_f/inputs/10QH/docking_girdileri/receptor.pdbqt",
+  "query_pdbqt": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/data/bench_f/inputs/10QH/docking_girdileri/query.pdbqt"
+ },
+ "build": {
+  "protein_residues": 500,
+  "components_kept": [
+   {
+    "id": "H1",
+    "chain": "A",
+    "resseq": 601,
+    "name": "CD"
+   },
+   {
+    "id": "H2",
+    "chain": "A",
+    "resseq": 602,
+    "name": "CD"
+   },
+   {
+    "id": "H3",
+    "chain": "A",
+    "resseq": 603,
+    "name": "CD"
+   },
+   {
+    "id": "H4",
+    "chain": "A",
+    "resseq": 604,
+    "name": "CD"
+   },
+   {
+    "id": "H5",
+    "chain": "A",
+    "resseq": 605,
+    "name": "CD"
+   },
+   {
+    "id": "H6",
+    "chain": "A",
+    "resseq": 606,
+    "name": "CD"
+   },
+   {
+    "id": "H7",
+    "chain": "A",
+    "resseq": 607,
+    "name": "CD"
+   },
+   {
+    "id": "H8",
+    "chain": "A",
+    "resseq": 608,
+    "name": "CD"
+   },
+   {
+    "id": "H9",
+    "chain": "A",
+    "resseq": 609,
+    "name": "CD"
+   },
+   {
+    "id": "H10",
+    "chain": "A",
+    "resseq": 610,
+    "name": "CD"
+   },
+   {
+    "id": "H11",
+    "chain": "A",
+    "resseq": 611,
+    "name": "CD"
+   },
+   {
+    "id": "H12",
+    "chain": "A",
+    "resseq": 612,
+    "name": "CD"
+   },
+   {
+    "id": "H13",
+    "chain": "A",
+    "resseq": 613,
+    "name": "CD"
+   },
+   {
+    "id": "H14",
+    "chain": "A",
+    "resseq": 614,
+    "name": "CD"
+   },
+   {
+    "id": "H15",
+    "chain": "A",
+    "resseq": 615,
+    "name": "CD"
+   },
+   {
+    "id": "H16",
+    "chain": "A",
+    "resseq": 616,
+    "name": "CD"
+   },
+   {
+    "id": "H17",
+    "chain": "A",
+    "resseq": 617,
+    "name": "CD"
+   }
+  ],
+  "components_dropped": [],
+  "free_template_atoms": 0,
+  "query_heavy_atoms": 21,
+  "query_smiles": "CC(=O)N[C@H]1[C@H]([C@H](O)[C@H](O)CO)O[C@](O)(C(=O)O)C[C@@H]1O"
+ },
+ "crop": {
+  "tokens_before": 538,
+  "tokens_after": 223,
+  "protein_tokens_after": 200,
+  "atoms_after": 1570,
+  "query_tokens": 21,
+  "components_after": [
+   "H10",
+   "H2"
+  ],
+  "max_selected_box_dist_A": 17.272810044662382,
+  "pocket_contacts": 0
+ },
+ "samples": [
+  {
+   "sample": 0,
+   "confidence_score": 0.4639565944671631,
+   "iptm": 0.6512269377708435,
+   "ligand_iptm": 0.6512269377708435,
+   "complex_plddt": 0.4171389937400818,
+   "ligand_plddt": 0.30542460083961487,
+   "fixed_x0_rmsd": 0.0028796682599931955,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 1,
+   "confidence_score": 0.46219030022621155,
+   "iptm": 0.6380375623703003,
+   "ligand_iptm": 0.6380375623703003,
+   "complex_plddt": 0.41822847723960876,
+   "ligand_plddt": 0.3039468228816986,
+   "fixed_x0_rmsd": 0.0029085564892739058,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 2,
+   "confidence_score": 0.4678059220314026,
+   "iptm": 0.6664859056472778,
+   "ligand_iptm": 0.6664859056472778,
+   "complex_plddt": 0.4181359112262726,
+   "ligand_plddt": 0.3002079725265503,
+   "fixed_x0_rmsd": 0.002911826130002737,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 3,
+   "confidence_score": 0.46902599930763245,
+   "iptm": 0.6741034984588623,
+   "ligand_iptm": 0.6741034984588623,
+   "complex_plddt": 0.4177566468715668,
+   "ligand_plddt": 0.30202507972717285,
+   "fixed_x0_rmsd": 0.0028458444867283106,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 4,
+   "confidence_score": 0.46639522910118103,
+   "iptm": 0.6609110236167908,
+   "ligand_iptm": 0.6609110236167908,
+   "complex_plddt": 0.417766273021698,
+   "ligand_plddt": 0.3057067096233368,
+   "fixed_x0_rmsd": 0.002884491113945842,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 5,
+   "confidence_score": 0.49846410751342773,
+   "iptm": 0.8256421089172363,
+   "ligand_iptm": 0.8256421089172363,
+   "complex_plddt": 0.4166695773601532,
+   "ligand_plddt": 0.3169470429420471,
+   "fixed_x0_rmsd": 0.0028849749360233545,
+   "filter": "ok",
+   "ligand_centroid_box_dist": 0.0,
+   "rank": 1
+  },
+  {
+   "sample": 6,
+   "confidence_score": 0.47794458270072937,
+   "iptm": 0.7188099026679993,
+   "ligand_iptm": 0.7188099026679993,
+   "complex_plddt": 0.4177282154560089,
+   "ligand_plddt": 0.303996741771698,
+   "fixed_x0_rmsd": 0.002961845602840185,
+   "filter": "ok",
+   "ligand_centroid_box_dist": 0.0,
+   "rank": 2
+  },
+  {
+   "sample": 7,
+   "confidence_score": 0.47084489464759827,
+   "iptm": 0.6794394254684448,
+   "ligand_iptm": 0.6794394254684448,
+   "complex_plddt": 0.41869625449180603,
+   "ligand_plddt": 0.3049931824207306,
+   "fixed_x0_rmsd": 0.0028664222918450832,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 8,
+   "confidence_score": 0.4465501010417938,
+   "iptm": 0.5675376653671265,
+   "ligand_iptm": 0.5675376653671265,
+   "complex_plddt": 0.41630321741104126,
+   "ligand_plddt": 0.252560019493103,
+   "fixed_x0_rmsd": 0.0028869423549622297,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  },
+  {
+   "sample": 9,
+   "confidence_score": 0.4794468879699707,
+   "iptm": 0.7350272536277771,
+   "ligand_iptm": 0.7350272536277771,
+   "complex_plddt": 0.4155517816543579,
+   "ligand_plddt": 0.3107816278934479,
+   "fixed_x0_rmsd": 0.0028564035892486572,
+   "filter": "connectivity",
+   "ligand_centroid_box_dist": null
+  }
+ ],
+ "n_valid": 2,
+ "rescore": {
+  "method": "chemplp_flip",
+  "chosen": {
+   "sample": 5,
+   "kind": "polish",
+   "conf_rank": 1,
+   "chemplp": -45.16066063738539
+  },
+  "refine": {
+   "status": "ok",
+   "ff": "mmff94",
+   "iterations": 484,
+   "min_ratio_before": 0.5353,
+   "min_ratio_after": 0.7738,
+   "max_shift_A": 1.1136,
+   "rmsd_shift_A": 0.5272
+  },
+  "pool_size": 8,
+  "per_sample": [
+   {
+    "sample": 5,
+    "conf_rank": 1,
+    "candidates": [
+     {
+      "kind": "polish",
+      "chemplp": -45.160661,
+      "filter": "ok",
+      "fit_rmsd": 0.3142,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip0",
+      "chemplp": -16.302461,
+      "filter": "ok",
+      "fit_rmsd": 0.3142,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip1",
+      "chemplp": -19.473724,
+      "filter": "ok",
+      "fit_rmsd": 0.3142,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip2",
+      "chemplp": 20.732608,
+      "filter": "ok",
+      "fit_rmsd": 0.3142,
+      "hit_budget": true
+     }
+    ]
+   },
+   {
+    "sample": 6,
+    "conf_rank": 2,
+    "candidates": [
+     {
+      "kind": "polish",
+      "chemplp": -17.475567,
+      "filter": "ok",
+      "fit_rmsd": 0.2994,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip0",
+      "chemplp": -14.542704,
+      "filter": "ok",
+      "fit_rmsd": 0.2994,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip1",
+      "chemplp": -18.533876,
+      "filter": "ok",
+      "fit_rmsd": 0.2994,
+      "hit_budget": true
+     },
+     {
+      "kind": "flip2",
+      "chemplp": -20.166075,
+      "filter": "ok",
+      "fit_rmsd": 0.2994,
+      "hit_budget": true
+     }
+    ]
+   }
+  ],
+  "setup_s": 0.1818,
+  "polish_workers": 8,
+  "total_s": 0.4313
+ },
+ "top1_sample": 5,
+ "timings_s": {
+  "verify_base": 0.0436,
+  "build": 0.1801,
+  "crop": 0.0267,
+  "featurize": 0.2352,
+  "predict": 17.6533,
+  "filter_rank": 0.0054,
+  "rescore": 0.46,
+  "write": 0.0106
+ },
+ "wall_s_in_process": 18.6226,
+ "exit_code": 0
+}

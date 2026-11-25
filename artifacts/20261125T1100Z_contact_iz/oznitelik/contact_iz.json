@@ -1,0 +1,99 @@
+{
+ "config": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2/configs/kite2_v1.json",
+ "config_sha256": "df3ab4586dcb2960b0cb87a54aa0e5efa9bfea7fad3f02dbf23a5b42e936ada8",
+ "seed": 20261201,
+ "olgular": {
+  "10QH": {
+   "oznitelik": {
+    "pocket_acik": {
+     "pocket_condition": true,
+     "pocket_contacts_kalinti": 18,
+     "contact_conditioning_sinif_sayilari": {
+      "UNSELECTED": 48973,
+      "POCKET>BINDER": 378,
+      "BINDER>POCKET": 378
+     },
+     "contact_pair_index_boyut": [
+      1,
+      2,
+      0
+     ],
+     "contact_union_index_boyut": [
+      1,
+      0
+     ],
+     "contact_thresholds_boyut": [
+      1,
+      0
+     ],
+     "template_force_var": false,
+     "template_mask_cb_var": true,
+     "potansiyeller": [
+      "SymmetricChainCOMPotential",
+      "VDWOverlapPotential",
+      "ConnectionsPotential",
+      "PoseBustersPotential",
+      "ChiralAtomPotential",
+      "StereoBondPotential",
+      "PlanarBondPotential",
+      "ContactPotentital",
+      "TemplateReferencePotential"
+     ],
+     "ContactPotentital_compute_args_indeks_boyut": [
+      2,
+      0
+     ],
+     "ContactPotentital_guidance_weight_t0.5": 0.5,
+     "TemplateReferencePotential_compute_args_indeks_boyut": [
+      1,
+      0
+     ],
+     "TemplateReferencePotential_guidance_weight_t0.5": 0.1
+    },
+    "pocket_kapali": {
+     "pocket_condition": false,
+     "pocket_contacts_kalinti": 0,
+     "contact_conditioning_sinif_sayilari": {
+      "UNSPECIFIED": 49729
+     },
+     "contact_pair_index_boyut": [
+      1,
+      2,
+      0
+     ],
+     "contact_union_index_boyut": [
+      1,
+      0
+     ],
+     "contact_thresholds_boyut": [
+      1,
+      0
+     ],
+     "template_force_var": false,
+     "template_mask_cb_var": true,
+     "potansiyeller": [
+      "SymmetricChainCOMPotential",
+      "VDWOverlapPotential",
+      "ConnectionsPotential",
+      "PoseBustersPotential",
+      "ChiralAtomPotential",
+      "StereoBondPotential",
+      "PlanarBondPotential",
+      "ContactPotentital",
+      "TemplateReferencePotential"
+     ],
+     "ContactPotentital_compute_args_indeks_boyut": [
+      2,
+      0
+     ],
+     "ContactPotentital_guidance_weight_t0.5": 0.5,
+     "TemplateReferencePotential_compute_args_indeks_boyut": [
+      1,
+      0
+     ],
+     "TemplateReferencePotential_guidance_weight_t0.5": 0.1
+    }
+   }
+  }
+ }
+}
