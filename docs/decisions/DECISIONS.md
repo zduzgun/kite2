@@ -2,6 +2,12 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 25.11.2026 ADR-K2-28: Makale v2 ortak yazımında Codex (gpt-6.2-sol, high) kullanıcının açık isteğiyle çalıştı; ADR-K2-7 istisnası bu iş için genişletildi
+
+Kullanıcı kararı ("codex-sol6.2 high ile ve agy-carbon ile konuşur musun? manuscripti beğenmedim. baştan beraber yeniden yazın. özellikle figürler ... agy neon extra ... desktop commander ile iletişime geç"). AGENTS.md Gizlilik bölümü proje içeriğini yalnız Antigravity'ye açar (ADR-K2-7). Bu iş için Codex'e de makale taslakları, nihai küme sonuç dosyaları ve motor kodu okuma erişimi verildi; yazma yalnız `artifacts/20261125T2030Z_makale_v2_ortak_yazim/` altındaki kendi alt klasörlerine. Kurallar (BRIEF.md bölüm 3): yeni docking, GPU işi ve yeniden analiz yok; hiçbir sayı, eşik veya protokol değişmez; git ve paket kurma yok; Antigravity Carbon ve Neon Extra High aynı kurallarla (Carbon eleştiri, Yöntem ve bağımsız sayı denetimi; Neon R şekilleri). Genişleme yalnız bu makale yazımı içindir, başka işe ve başka içeriğe uzanmaz.
+- **Süreç:** Codex `codex exec` ile başsız başlatıldı (oturum `01a2145e-fdde-72f0-8563-33a757f2f14f`, Codex uygulamasının kenar çubuğunda görünmez). Antigravity iletileri `agentapi send-message` ile, sohbet ve çalışma klasörü eşleşmesi doğrulanarak gönderildi (Carbon `7b7400f6`, Neon `d28ea052`).
+- **Denetim:** Ajan beyanları kanıt sayılmadı; Claude sayıları `report.json`, `havuz_report.json`, `kume_bootstrap.json`, `sonuc_gercek.json`, `sonuc_tekrar.json` ve `cnn_sec.py` ile karşılaştırdı, Carbon ayrıca satır satır denetledi (0 sayısal hata).
+
 ## 25.11.2026 ADR-K2-27: Ek Bilgi veri ve kod beyanı Zenodo ve CC BY 4.0 olarak yazılır; yükleme henüz yapılmadı
 
 Kullanıcı kararı ("Zenodo ve CC BY"; soru: Ek Bilgi S11 için depo ve lisans). Ek Bilgi S11 desteği Zenodo kaydında, CC BY 4.0 lisansıyla beyan eder; DOI yükleme sonrası eklenir. İçerik: dondurulmuş protokol dosyası ve etiketli kod (`kite2-v1-final-freeze`), nihai küme değerlendirme betikleri, görev başına sonuç tabloları, rakip satırları (`tum_gorevler.tsv`), BENCH_F kimlikleri, katmanlar ve bölme listeleri, şekil veri tabloları, dizüstü süre satırları. Boltz kaynağından türeyen kod Boltz'un MIT lisansı ve telif bildirimlerini korur; Boltz-2 ağırlıkları ve PDBbind türevi veri paylaşılmaz.
