@@ -1,0 +1,68 @@
+# KITE2 supporting data and code
+
+Supporting record for the manuscript on KITE2, a docking engine that uses Boltz-2 with a known receptor (known-receptor inpainting) and is evaluated once on a locked time-split benchmark. The record contains the frozen protocol, the frozen engine code, the split, the per-task results of the locked-set run, the stored comparator rows, the figure scripts and data, and the laptop timing records. Section numbers (S1 to S11) refer to the Supporting Information of the manuscript.
+
+DOI of this record: **[to be assigned at deposit]**. Manuscript: **[to be added]**.
+
+## Contents
+
+| Folder | Content | Supporting Information |
+|---|---|---|
+| `protocol/` | `protocol_freeze_final.json`: engine, configuration, gates, success definition, SHA256 of 61 frozen files, software environment (frozen 2026-11-23, git head 5897a51, tag `kite2-v1-final-freeze`) | S3, S6 |
+| `code/` | The frozen engine, evaluation, scoring, and run code (`src/`, `tools/`, `configs/`), the Boltz 2.2.1 license and source record | S3, S5 |
+| `splits/` | `dev_ids.txt` (228), `holdout_ids.txt` (1284, locked set), `split_receipt.json` (split rule, seed salt, cluster counts) | S1 |
+| `benchmark/` | `bench_f_complexes.tsv`: the 1512 benchmark complexes with cluster, stratum, split, release date, resolution, ligand component, and similarity values (derived from the selection records) | S1 |
+| `comparators/` | `tum_gorevler.tsv`: stored task rows of all comparator arms (36,288 rows), unchanged | S4, S5 |
+| `locked_set_analysis/` | Analysis scripts, per-task rows of the KITE2 locked-set run (`birincil/rows_kite2_v1.tsv`, 3852 tasks), per-case values, pool analysis, re-selection records, bootstrap results, integrity check, and the pre-registration notes | S5 to S7 |
+| `figures/` | R and Python scripts, figure data tables, figure files (PDF, SVG, PNG, TIFF), legends | Figures 1 to 6, S1 |
+| `speed_laptop/` | Pre-registration, scripts, per-task timing rows, load logs, and results of the laptop speed measurement (run 1 and the valid repeat) | S8 |
+| `docs/` | Design document (`DESIGN.md`) and decision log (`DECISIONS.md`) that contain the prespecified gates (both in Turkish) | S6, S9 |
+
+`MANIFEST_SHA256.tsv` lists the SHA256 and size of every file. `SHA256SUMS` has the same hashes in the format of `sha256sum -c`.
+
+## Key facts
+
+- Locked set: 1284 complexes, three engine seeds (20261201, 20261202, 20261203), 3852 tasks, run once on one environment (MareNostrum 5, NVIDIA H100).
+- Success: status `ok`, heavy-atom RMSD of at most 2.0 Å in the receptor frame, and PoseBusters 0.6.5 valid.
+- The frozen files in `code/`, `splits/`, and `comparators/` match the SHA256 values stored in `protocol/protocol_freeze_final.json`. The package build checked this before the record was assembled.
+
+## Column names in the tables
+
+The tables keep the original Turkish column names.
+
+| Column | Meaning |
+|---|---|
+| `pdb_id` | PDB entry |
+| `katman` | stratum (`new_target`, `known_target_new_ligand`, `similar`) |
+| `birincil_1478` | membership flag for the 1478-complex primary set of the original comparator campaign |
+| `kol` | method arm (`kite2_v1`, `vina`, `gnina`, `gnina_pool`, `h0` = KITE-GA, `h2` = KITE-Judge, `h1`, `ceiling`, `boltz2`) |
+| `poz_ureten_motor` | pose-generating engine |
+| `tohum` | seed |
+| `durum` | task status (`ok` or an error code such as `E_INPUT_MISSING`, `E_NO_VALID_SAMPLE`, `E_RES_NUMBERING`) |
+| `rmsd_A` | heavy-atom RMSD to the crystal ligand in Å |
+| `basari_2A` | 1 if the RMSD is at most 2.0 Å |
+| `pb_gecerli` | 1 if the pose is PoseBusters-valid |
+| `skor` | method score (not comparable across methods) |
+| `wall_s` | wall-clock seconds of the task |
+
+## What this record does not contain
+
+- Boltz-2 model weights. The engine imports the Boltz 2.2.1 package unchanged; weights come from the official release, and the weight receipt hash is in the protocol file.
+- The prepared receptor, ligand, and box inputs, the raw poses of the locked-set run, and the code that prepared the inputs. The benchmark complexes are identified by their PDB entries in `benchmark/bench_f_complexes.tsv`.
+- The code of KITE-GA and KITE-Judge, which are in-house comparator methods. Only their stored result rows are included.
+- PDBbind-derived data.
+
+## Notes on specific files
+
+- `comparators/tum_gorevler.tsv`: the columns `ligand_sdf` and `kompleks_pdb_gz` point to pose and complex files of the original campaign folder; those files are not part of this record. The rows of the arm `boltz2` carry `pb_gecerli = 0` as a placeholder and not as a PoseBusters decision; Boltz-2 cofolding is not evaluated in the manuscript.
+- `code/src/kite2/score/` and `code/src/legacy_eval/` are copies of modules from an earlier in-house project (ChemPLP scoring, local polish, and the RMSD and mapping toolkit); KITE2 changes in them are marked with `# KITE2:` in `code/src/kite2/score/__init__.py`. The genetic-algorithm search of that project is not included.
+- Scripts and logs keep the paths of the original working environment (Windows Subsystem for Linux). They are records, not portable commands.
+- `docs/DESIGN.md`, `docs/DECISIONS.md`, and several notes are written in Turkish.
+
+## License
+
+This record is released under the Creative Commons Attribution 4.0 International license (CC BY 4.0), see `LICENSE.md`. Source code that derives from Boltz keeps the MIT license and copyright notice in `code/third_party/boltz-2.2.1/LICENSE`.
+
+## How to cite
+
+[Authors], KITE2 supporting data and code, Zenodo, [year], DOI [to be assigned].

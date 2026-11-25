@@ -1,0 +1,17 @@
+{
+ "dosya": 182,
+ "toplam_bayt": 12174761,
+ "klasorler": {
+  "benchmark": 1,
+  "code": 56,
+  "comparators": 1,
+  "docs": 2,
+  "figures": 43,
+  "LICENSE.md": 1,
+  "locked_set_analysis": 32,
+  "protocol": 1,
+  "README.md": 1,
+  "speed_laptop": 41,
+  "splits": 3
+ }
+}
