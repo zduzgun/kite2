@@ -10,6 +10,8 @@ args <- commandArgs(TRUE)
 BASE <- normalizePath(args[1], winslash = "/")
 VERI <- file.path(BASE, "veri"); OUT <- file.path(BASE, "cikti"); dir.create(OUT, showWarnings = FALSE)
 ROOT <- normalizePath(file.path(BASE, "..", ".."), winslash = "/")
+# Girdi yolu: Zenodo arşivinde (figures/ klasöründen çalışırken) arşiv düzeni, depoda artifacts/ düzeni
+loc <- function(zip_rel, repo_rel) { p <- file.path(BASE, "..", zip_rel); if (file.exists(p)) normalizePath(p, winslash = "/") else file.path(ROOT, repo_rel) }
 FONT <- "Arial"
 MINUS <- "−"
 fmt <- function(x, d = 3) gsub("-", MINUS, sprintf(paste0("%.", d, "f"), x), fixed = TRUE)
@@ -182,10 +184,10 @@ salla(f5, "Figure5_pool_selectors", 7.0, 3.3)
 
 # ============================ ŞEKİL 6: hız ============================
 rd <- function(p) stream_in(file(p), verbose = FALSE, flatten = TRUE)
-r1 <- rd(file.path(ROOT, "artifacts/20261125T0510Z_g_hiz_dizustu/kosu/rows.jsonl"))
-r2 <- rd(file.path(ROOT, "artifacts/20261125T0510Z_g_hiz_dizustu/kosu_tekrar/rows.jsonl"))
+r1 <- rd(loc("speed_laptop/kosu/rows.jsonl", "artifacts/20261125T0510Z_g_hiz_dizustu/kosu/rows.jsonl"))
+r2 <- rd(loc("speed_laptop/kosu_tekrar/rows.jsonl", "artifacts/20261125T0510Z_g_hiz_dizustu/kosu_tekrar/rows.jsonl"))
 stopifnot(nrow(r1) == 150, nrow(r2) == 150, setequal(r1$pdb_id, r2$pdb_id), !any(r1$no_input), !any(r2$no_input))
-mn5 <- read_tsv(file.path(ROOT, "artifacts/20261124T2150Z_holdout_analiz/birincil/rows_kite2_v1.tsv"), show_col_types = FALSE) %>%
+mn5 <- read_tsv(loc("locked_set_analysis/birincil/rows_kite2_v1.tsv", "artifacts/20261124T2150Z_holdout_analiz/birincil/rows_kite2_v1.tsv"), show_col_types = FALSE) %>%
   filter(durum != "E_INPUT_MISSING", !is.na(wall_s))
 stopifnot(nrow(mn5) == 3549)
 med_l <- median(r2$wall_s); med_h <- median(mn5$wall_s)
@@ -207,7 +209,7 @@ st_lap <- tibble(`Model loading` = md2(r2$timings_s.load_model),
                  `Input preparation` = md2(r2$timings_s.build) + md2(r2$timings_s.crop) + md2(r2$timings_s.featurize),
                  `Diffusion sampling` = md2(r2$timings_s.predict), `Physical final step` = md2(r2$timings_s.rescore),
                  Other = md2(r2$timings_s.verify_base) + md2(r2$timings_s.load_canonicals) + md2(r2$timings_s.filter_rank) + md2(r2$timings_s.write))
-rep_h <- fromJSON(file.path(ROOT, "artifacts/20261124T2150Z_holdout_analiz/birincil/report.json"))$stage_median_s
+rep_h <- fromJSON(loc("locked_set_analysis/birincil/report.json", "artifacts/20261124T2150Z_holdout_analiz/birincil/report.json"))$stage_median_s
 st_h <- tibble(`Model loading` = rep_h$load_model, `Input preparation` = rep_h$build + rep_h$crop + rep_h$featurize,
                `Diffusion sampling` = rep_h$predict, `Physical final step` = rep_h$rescore,
                Other = rep_h$verify_base + rep_h$load_canonicals + rep_h$filter_rank + rep_h$write)

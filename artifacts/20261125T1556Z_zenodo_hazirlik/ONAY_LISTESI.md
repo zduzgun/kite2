@@ -6,7 +6,7 @@ Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR
 
 | Dosya | Boyut | SHA256 | İçerik |
 |---|---|---|---|
-| `kite2_supporting_data_v1.0.0.zip` | 6,67 MB | `0446699f...d3bd` | ana paket: 182 dosya, 12,18 MB açık hâlde, `SHA256SUMS` 182/182 tuttu |
+| `kite2_supporting_data_v1.0.0.zip` | 6,67 MB | `31f936ac...b5f8` | ana paket: 187 dosya, 12,19 MB açık hâlde, `SHA256SUMS` 182/182 tuttu |
 | `kite2_locked_set_raw_outputs_v1.0.0.zip` | 29,53 MB | `bf9eef02...2503` | nihai kümenin ham çıktıları: 3852 görevin `result.json` dosyası, 3460 `poses.sdf`, shard satırları, iş kayıtları ve makbuzlar, 60 Slurm günlüğü |
 
 Üreticiler: `paket_kur.py`, `zip_kur.py`, `ham_zip_kur.py` (WSL içinde), doğrulama `ham_zip_dogrula.py`. Dondurulmuş kod, bölmeler, tasarım belgesi ve rakip satırları protokoldeki SHA256 değerleriyle karşılaştırıldı, hepsi uyuştu.
@@ -62,3 +62,7 @@ Yayınlama geri alınamaz: Zenodo'da yayımlanan kaydın dosyaları silinemez, d
 ## Zenodo taslak kaydı (25.11.2026)
 
 Kullanıcı "Sen doldur" dedi ve Claude in Chrome'da Zenodo oturumunu açtı. Taslak kayıt: https://zenodo.org/uploads/24539731 (durum `draft`, **yayımlanmadı**, DOI ayrılmadı). Yüklenen: `kite2_supporting_data_v1.0.0.zip` (6.666.010 bayt, Zenodo MD5 `718501cf...6cf632` yerel dosyayla aynı). Doldurulan alanlar API'den okunarak doğrulandı: tür Dataset, başlık, tarih 2026-11-25, sürüm 1.0.0, yazar Düzgün, Zekeriya (ORCID 0000-0001-6420-6292, Giresun University), CC BY 4.0, açık erişim, dil eng, yedi anahtar kelime, açıklama. Ham çıktı zip'i (29,5 MB) yüklenmedi: tarayıcı aracı dosya başına 10 MB sınırı koyuyor; kullanıcının elle sürüklemesi gerekiyor. Yayımlama (Publish) kullanıcıda.
+
+## Yeniden üretilebilirlik düzeltmesi (25.11.2026, kullanıcı "Evet, gider")
+
+Denetimde bulunan eksikler giderildi ve ana zip yeniden kuruldu (187 dosya; SHA256 `31f936ac...b5f8`, MD5 `523e0c7b...6c9`, 6.673.872 bayt). Eklenen: `code/src/kite2/__init__.py`, `code/src/kite2/split.py`, `code/tools/make_split.py` (etiketli sürümden, çalışma kopyasıyla aynı), `reproduce/recompute_primary.py` ve `reproduce/README.md` (ne yeniden üretilebilir, ne üretilemez). `figurler.R`, `figur_veri.py` ve `ornek_suzgec.py` hem depo düzeninde hem arşiv düzeninde çalışıyor. Temiz klasörde baştan denendi: birincil sonuç kayıtlı değerle birebir, sekiz veri tablosu ve Şekil S1 verisi (ham zip'ten) birebir, yedi şeklin SVG ve PNG dosyaları birebir (PDF'ler oluşturma tarihini taşıdığı için birebir değil), `import kite2` ve `kite2.split` çalışıyor. Zenodo taslağında eski zip silindi, yenisi yüklendi (MD5 yerel dosyayla aynı), açıklamaya yeniden üretilebilirlik cümlesi eklendi; taslak hâlâ yayımlanmadı. Ham çıktı zip'i değişmedi ve henüz taslakta yok.

@@ -64,6 +64,25 @@ for k, v in frozen.items():
 put("third_party/boltz-2.2.1/LICENSE", "code/third_party/boltz-2.2.1/LICENSE")
 put("third_party/boltz-2.2.1/SOURCE.json", "code/third_party/boltz-2.2.1/SOURCE.json", frozen["third_party/boltz-2.2.1/SOURCE.json"])
 
+# 2b. dondurma listesinde olmayan ama gerekli üç kod dosyası: etiketli sürümden alınır (motor `from kite2 import __version__` ister;
+#     bölme kuralı kodu)
+import subprocess  # noqa: E402
+
+for k in ("src/kite2/__init__.py", "src/kite2/split.py", "tools/make_split.py"):
+    blob = subprocess.run(["git", "-C", str(ROOT), "show", f"kite2-v1-final-freeze:{k}"], check=True, capture_output=True).stdout
+    dst = OUT / "code" / k
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(blob)
+    assert hashlib.sha256(blob).hexdigest() == sha(ROOT / k), f"çalışma kopyası etiketten farklı: {k}"
+    log.append(f"code/{k}")
+
+# 2c. yeniden üretme kılavuzu ve betiği
+for p in sorted((HERE / "kayit_belgeleri" / "reproduce").iterdir()):
+    dst = OUT / "reproduce" / p.name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(p, dst)
+    log.append(f"reproduce/{p.name}")
+
 # 3. bölmeler ve tasarım/karar kayıtları
 for k in ("splits/dev_ids.txt", "splits/holdout_ids.txt", "splits/split_receipt.json"):
     put(k, k, frozen[k])

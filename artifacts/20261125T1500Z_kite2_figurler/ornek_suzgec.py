@@ -10,7 +10,9 @@ import glob
 import json
 from pathlib import Path
 
-WORK = Path.home() / "kite2_wsl/work/20261123T2336Z_holdout_mn5"
+# Girdi: nihai küme ham çıktıları (shard_*/runs/*/result.json). Zenodo ham çıktı zip'i açılınca: python ornek_suzgec.py <açılan klasör>
+import sys
+WORK = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "kite2_wsl/work/20261123T2336Z_holdout_mn5"
 OUT = Path(__file__).resolve().parent / "veri/ornek_suzgec.json"
 c, dist, tot, n = collections.Counter(), collections.Counter(), 0, 0
 for p in sorted(glob.glob(str(WORK / "shard_*/runs/*/result.json"))):

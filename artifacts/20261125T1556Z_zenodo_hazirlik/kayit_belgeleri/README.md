@@ -9,18 +9,23 @@ DOI of this record: **[to be assigned at deposit]**. Manuscript: not yet publish
 | Folder | Content | Supporting Information |
 |---|---|---|
 | `protocol/` | `protocol_freeze_final.json`: engine, configuration, gates, success definition, SHA256 of 61 frozen files, software environment (frozen 2026-11-23, git head 5897a51, tag `kite2-v1-final-freeze`) | S3, S6 |
-| `code/` | The frozen engine, evaluation, scoring, and run code (`src/`, `tools/`, `configs/`), the Boltz 2.2.1 license and source record | S3, S5 |
+| `code/` | The frozen engine, evaluation, scoring, and run code (`src/`, `tools/`, `configs/`), the split code (`src/kite2/split.py`, `tools/make_split.py`), the package file `src/kite2/__init__.py`, the Boltz 2.2.1 license and source record | S3, S5 |
 | `splits/` | `dev_ids.txt` (228), `holdout_ids.txt` (1284, locked set), `split_receipt.json` (split rule, seed salt, cluster counts) | S1 |
 | `benchmark/` | `bench_f_complexes.tsv`: the 1512 benchmark complexes with cluster, stratum, split, release date, resolution, ligand component, and similarity values (derived from the selection records) | S1 |
 | `comparators/` | `tum_gorevler.tsv`: stored task rows of all comparator arms (36,288 rows), unchanged | S4, S5 |
 | `locked_set_analysis/` | Analysis scripts, per-task rows of the KITE2 locked-set run (`birincil/rows_kite2_v1.tsv`, 3852 tasks), per-case values, pool analysis, re-selection records, bootstrap results, integrity check, and the pre-registration notes | S5 to S7 |
 | `figures/` | R and Python scripts, figure data tables, figure files (PDF, SVG, PNG, TIFF), legends | Figures 1 to 6, S1 |
 | `speed_laptop/` | Pre-registration, scripts, per-task timing rows, load logs, and results of the laptop speed measurement (run 1 and the valid repeat) | S8 |
+| `reproduce/` | `recompute_primary.py` and `README.md`: what can be reproduced from this record (the primary result, the figures) and what cannot | S5 |
 | `docs/` | Design document (`DESIGN.md`) and decision log (`DECISIONS.md`) that contain the prespecified gates (both in Turkish) | S6, S9 |
 
 `MANIFEST_SHA256.tsv` lists the SHA256 and size of every file. `SHA256SUMS` has the same hashes in the format of `sha256sum -c`.
 
 **Companion file.** `kite2_locked_set_raw_outputs_v1.0.0.zip` holds the raw outputs of the locked-set run: the task record (`result.json`) and the poses (`poses.sdf`) of each of the 3852 tasks, the shard row files, job completion records and receipts, and the Slurm logs. Its own `README_RAW.md` describes the content and the one change made to the files (replacement of cluster path prefixes by placeholders, with the SHA256 before and after in `SANITIZE_MAP.tsv`).
+
+## Reproducing the results
+
+The primary result and the figures can be regenerated from this record: run `python reproduce/recompute_primary.py` from the archive root. `reproduce/README.md` lists what is reproduced (levels 1 and 2) and what is not (level 3: re-scoring poses and re-running the engine need the prepared inputs, which are not included).
 
 ## Key facts
 

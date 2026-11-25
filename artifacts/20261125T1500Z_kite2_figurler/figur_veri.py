@@ -14,21 +14,29 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2")
-sys.path.insert(0, str(ROOT / "src"))
+# Düzen: Zenodo arşivinde bu betik <arşiv>/figures/ içindedir; depoda artifacts/<ad>/ içindedir.
+HERE = Path(__file__).resolve().parent
+ZIP = HERE.parent
+if (ZIP / "locked_set_analysis").is_dir():
+    CODE, A = ZIP / "code" / "src", ZIP / "locked_set_analysis"
+    IDS_FILE, BASE_FILE = ZIP / "splits/holdout_ids.txt", ZIP / "comparators/tum_gorevler.tsv"
+else:
+    ROOT = Path("/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2")
+    CODE, A = ROOT / "src", ROOT / "artifacts/20261124T2150Z_holdout_analiz"
+    IDS_FILE, BASE_FILE = ROOT / "splits/holdout_ids.txt", ROOT / "baselines/bench_f/results/tum_gorevler.tsv"
+sys.path.insert(0, str(CODE))
 from kite2.eval import compare  # noqa: E402
 from kite2.eval.baselines import load_rows, success_pb  # noqa: E402
 from kite2.eval.kite2_rows import read_tsv  # noqa: E402
 
-A = ROOT / "artifacts/20261124T2150Z_holdout_analiz"
-OUT = Path(__file__).resolve().parent / "veri"
+OUT = HERE / "veri"
 OUT.mkdir(exist_ok=True)
 SEEDS = (20261201, 20261202, 20261203)
 TOL = 2e-5
 
-ids = (ROOT / "splits/holdout_ids.txt").read_text(encoding="utf-8").split()
+ids = IDS_FILE.read_text(encoding="utf-8").split()
 assert len(ids) == 1284
-base = load_rows(ROOT / "baselines/bench_f/results/tum_gorevler.tsv")
+base = load_rows(BASE_FILE)
 prim = {k: v[0] for k, v in read_tsv(A / "birincil/rows_kite2_v1.tsv").items()}  # (pdb, arm, seed) -> satır
 rep = json.loads((A / "birincil/report.json").read_text(encoding="utf-8"))
 havuz = json.loads((A / "havuz/havuz_report.json").read_text(encoding="utf-8"))
