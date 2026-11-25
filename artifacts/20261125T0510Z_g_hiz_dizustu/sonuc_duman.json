@@ -1,0 +1,41 @@
+{
+ "n_gorev": 1,
+ "n_girdili_sureli": 1,
+ "durum": {
+  "ok": 1
+ },
+ "ortanca_wall_s": 31.852,
+ "ortanca_ga95": [
+  31.852,
+  31.852
+ ],
+ "ortalama_wall_s": 31.852,
+ "p90_wall_s": 31.852,
+ "min": 31.852,
+ "max": 31.852,
+ "ok_gorevlerin_ortancasi": 31.852,
+ "ilk10_ortanca": 31.852,
+ "kalan_ortanca": null,
+ "ilk_gorev_s": 31.852,
+ "asama_ortancalari_s": {
+  "load_model": 6.15,
+  "build": 1.0,
+  "featurize": 0.71,
+  "predict": 16.41,
+  "rescore": 2.11
+ },
+ "kirli_ornek": {
+  "oran": 0.0,
+  "ornek_sayisi": 2
+ },
+ "olcum_gecerli": true,
+ "gpu_isi_max": 47.0,
+ "gpu_kisitlama_kodlari_gorev_sonrasi": {
+  "0x0000000000000001": 1
+ },
+ "gpu_sm_saati_min_mhz": 2175.0,
+ "zaman_asimi": 0,
+ "limit_s": 30.0,
+ "g_hiz_ortanca_30_alti": false,
+ "sinif": "G-HIZ SAGLANMADI"
+}

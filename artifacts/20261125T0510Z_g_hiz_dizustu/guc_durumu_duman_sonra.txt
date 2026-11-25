@@ -1,0 +1,2 @@
+{"BatteryStatus":2,"EstimatedChargeRemaining":97}
+{"LoadPercentage":30}
