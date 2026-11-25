@@ -2,6 +2,12 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 25.11.2026 ADR-K2-27: Ek Bilgi veri ve kod beyanı Zenodo ve CC BY 4.0 olarak yazılır; yükleme henüz yapılmadı
+
+Kullanıcı kararı ("Zenodo ve CC BY"; soru: Ek Bilgi S11 için depo ve lisans). Ek Bilgi S11 desteği Zenodo kaydında, CC BY 4.0 lisansıyla beyan eder; DOI yükleme sonrası eklenir. İçerik: dondurulmuş protokol dosyası ve etiketli kod (`kite2-v1-final-freeze`), nihai küme değerlendirme betikleri, görev başına sonuç tabloları, rakip satırları (`tum_gorevler.tsv`), BENCH_F kimlikleri, katmanlar ve bölme listeleri, şekil veri tabloları, dizüstü süre satırları. Boltz kaynağından türeyen kod Boltz'un MIT lisansı ve telif bildirimlerini korur; Boltz-2 ağırlıkları ve PDBbind türevi veri paylaşılmaz.
+- **Ne değişmedi:** AGENTS.md uyarınca GitHub deposu özel kalır, bu karar depoyu herkese açmaz; yükleme yapılmadı, Zenodo'ya hiçbir dosya gönderilmedi. KITE-GA ve KITE-Judge kodunun kayda girip girmediği ayrı kullanıcı kararıdır (rakip satırları kayda girer, kod girmez diye varsayılmadı).
+- **Sıradaki:** yükleme öncesi içerik listesi kullanıcı onayına sunulur; DOI Ek Bilgi'ye ve ana metnin Veri ve Kod Erişilebilirliği bölümüne eklenir.
+
 ## 25.11.2026 ADR-K2-26: G-HIZ dizüstünde sağlandı (ortanca 28,23 s, 150 holdout vakası, yalnız süre); holdout "bir kez" kuralına süre amaçlı istisna
 
 Kullanıcı kararları: "Evet, geçelim" (G-HIZ dizüstü ölçümüne geçilsin) ve küme sorusuna "Holdout'tan 150 vaka". Ön kayıt `artifacts/20261125T0510Z_g_hiz_dizustu/ONKAYIT.md` koşudan önce itildi (f2fad2d), Ek 1 tekrardan önce (2a2eebd).
