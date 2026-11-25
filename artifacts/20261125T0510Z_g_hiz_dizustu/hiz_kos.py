@@ -39,8 +39,51 @@ def gpu_state() -> dict:
         return {"hata": str(e)}
 
 
+def _tree_pids(root_pid: int, table: list) -> set:
+    """`table` = [(pid, ppid, pcpu, comm)]; kök sürecin soyundakiler (kendi koşumuz: motor, ps, nvidia-smi...)."""
+    kids = {root_pid}
+    grew = True
+    while grew:
+        grew = False
+        for pid, ppid, _c, _n in table:
+            if ppid in kids and pid not in kids:
+                kids.add(pid)
+                grew = True
+    return kids
+
+
+def foreign_busy() -> list:
+    """Süreç ağacımız DIŞINDA, `ps` dışında ve pcpu >= 25 olan süreçler (python dahil; yalnız tekrar koşusunda kullanılır)."""
+    try:
+        out = subprocess.run(["ps", "-eo", "pid,ppid,pcpu,comm", "--sort=-pcpu", "--no-headers"], capture_output=True,
+                             text=True, timeout=30).stdout.splitlines()
+        table = []
+        for line in out:
+            p = line.split(None, 3)
+            if len(p) == 4:
+                table.append((int(p[0]), int(p[1]), float(p[2]), p[3].strip()))
+        mine = _tree_pids(os.getpid(), table)
+        return [f"{c} {n}" for pid, _pp, c, n in table if pid not in mine and c >= 25 and n != "ps"][:6]
+    except Exception as e:  # noqa: BLE001
+        return [f"izleme hatasi {e}"]
+
+
+def monitor_strict(stop, log):
+    """kite2_run._monitor ile aynı kayıt biçimi (`top` alanı; ön kayıtlı kirli tanımı bunu okur) + süreç ağacına duyarlı `yabanci`."""
+    while not stop.is_set():
+        try:
+            la = open("/proc/loadavg").read().split()[:3]
+            top = subprocess.run(["ps", "-eo", "pcpu,comm", "--sort=-pcpu"], capture_output=True, text=True).stdout.splitlines()[1:8]
+            log.append({"t": round(time.time(), 1), "load": la, "top": [x.strip() for x in top], "yabanci": foreign_busy()})
+        except Exception:  # noqa: BLE001
+            pass
+        stop.wait(30)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--bekle-yabanci", action="store_true",
+                    help="her görevden ÖNCE yabancı yük (ağaç dışı, python dahil, pcpu >= 25) varsa 15 s aralıkla bekle (görev başına en çok 1800 s)")
     ap.add_argument("--ids", required=True)
     ap.add_argument("--freeze", required=True)
     ap.add_argument("--out", required=True)
@@ -92,7 +135,7 @@ def main(argv=None) -> int:
     load_log, stop = [], threading.Event()
     if resume and (out / "load_log.json").is_file():
         load_log = json.loads((out / "load_log.json").read_text(encoding="utf-8"))
-    th = threading.Thread(target=kr._monitor, args=(stop, load_log), daemon=True)
+    th = threading.Thread(target=monitor_strict if a.bekle_yabanci else kr._monitor, args=(stop, load_log), daemon=True)
     th.start()
     t0 = time.time()
     with (out / "rows.jsonl").open("a", encoding="utf-8") as f:
@@ -102,6 +145,17 @@ def main(argv=None) -> int:
             case = bp.INPUTS / ident
             dest = work / f"{ident}_{a.seed}"
             row = {"pdb_id": ident, "seed": a.seed, "no_input": not (case / kr.QUERY).is_file(), "run_dir": str(dest)}
+            if a.bekle_yabanci:
+                waited, seen = 0.0, []
+                t_w = time.time()
+                while time.time() - t_w < 1800:
+                    busy = foreign_busy()
+                    if not busy:
+                        break
+                    seen = busy
+                    time.sleep(15)
+                waited = round(time.time() - t_w, 1)
+                row.update(bekleme_s=waited if waited >= 1.0 else 0.0, bekleme_yabanci=seen if waited >= 1.0 else [])
             row.update(kr.run_task(kr.dock_cmd(case, CONFIG, a.seed, dest), dest, env, a.timeout))
             res = json.loads((dest / "result.json").read_text(encoding="utf-8"))
             row.update(n_valid=res.get("n_valid"), timings_s=res.get("timings_s"), wall_s_in_process=res.get("wall_s_in_process"),

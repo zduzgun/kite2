@@ -12,9 +12,14 @@ cd "$P" || exit 1
 export XDG_CACHE_HOME=$E/cache/xdg TORCH_HOME=$E/cache/torch TRITON_CACHE_DIR=$E/cache/triton BOLTZ_CACHE=$E/cache/boltz CUDA_CACHE_PATH=$E/cache/nv
 if pgrep -f 'boltz predict|gnina-1.3.3/gnina|kite2.engine|startup_probe|kite2_run|hiz_kos|speed_profile|pytest|ranker_train|pool_labels|ft_eval|ft_train|dev_features_run|holdout_shard' >/dev/null; then echo "HATA: baska kosu var"; exit 9; fi
 [ -z "$(git status --porcelain -- src tools configs splits)" ] || { echo "HATA: commitlenmemis degisiklik var (src tools configs splits)"; exit 7; }
+EXTRA=""
 if [ "$MODE" = "duman" ]; then
   head -1 splits/dev_ids.txt > "$BASE/duman_ids.txt"
   IDS="$BASE/duman_ids.txt"; OUT="$BASE/duman"; ALLOWED=dev
+elif [ "$MODE" = "tekrar" ]; then
+  # ONKAYIT Ek 1: ilk koşu geçersiz çıktı; aynı 150 kimlik, aynı motor, yabancı yük bekletmesi ve sıkı izleme açık, yeni klasör
+  IDS="$BASE/hiz_ids.txt"; OUT="$BASE/kosu_tekrar"; ALLOWED=holdout; EXTRA="--bekle-yabanci"
+  [ ! -e "$OUT/rows.jsonl" ] || { echo "HATA: $OUT zaten var (en cok bir tekrar)"; exit 8; }
 else
   IDS="$BASE/hiz_ids.txt"; OUT="$BASE/kosu"; ALLOWED=holdout
   [ ! -e "$OUT/rows.jsonl" ] || { echo "HATA: $OUT zaten var (yeniden kosu yeni klasore)"; exit 8; }
@@ -29,7 +34,7 @@ while [ $quiet -lt 3 ]; do
   sleep 30
 done
 echo "== ${MODE} basladi $(date -u +%H:%M:%S) yuk $(cut -d' ' -f1 /proc/loadavg)"
-PYTHONPATH=src:tools $E/boltz_venv/bin/python "$BASE/hiz_kos.py" --ids "$IDS" --freeze "$FREEZE" --out "$OUT" --allowed $ALLOWED > "$BASE/run_${MODE}.log" 2>&1
+PYTHONPATH=src:tools $E/boltz_venv/bin/python "$BASE/hiz_kos.py" --ids "$IDS" --freeze "$FREEZE" --out "$OUT" --allowed $ALLOWED $EXTRA > "$BASE/run_${MODE}.log" 2>&1
 echo "RUN_EXIT=$? $(date -u +%H:%M:%S)"
 powershell.exe -NoProfile -Command "Get-CimInstance Win32_Battery | Select-Object BatteryStatus,EstimatedChargeRemaining | ConvertTo-Json -Compress; Get-CimInstance Win32_Processor | Select-Object LoadPercentage | ConvertTo-Json -Compress" > "$BASE/guc_durumu_${MODE}_sonra.txt" 2>&1
 N=150; [ "$MODE" = "duman" ] && N=1

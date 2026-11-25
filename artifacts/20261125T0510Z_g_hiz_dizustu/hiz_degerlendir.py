@@ -63,7 +63,14 @@ def main() -> int:
     lo, hi = boot_median_ci(walls)
     med = st.median(walls)
     df = dirty_fraction(run)
-    valid = df is not None and df[0] <= DIRTY_MAX
+    valid_prereg = df is not None and df[0] <= DIRTY_MAX
+    # tekrar koşusu (Ek 1): süreç ağacına duyarlı sıkı ölçüm (python dahil yabancı yük); iki ölçümden KATI olan geçerliliği belirler
+    log = json.loads((run / "load_log.json").read_text(encoding="utf-8")) if (run / "load_log.json").is_file() else []
+    strict_entries = [e for e in log if "yabanci" in e]
+    strict = (sum(1 for e in strict_entries if e["yabanci"]) / len(strict_entries)) if strict_entries else None
+    valid = valid_prereg and (strict is None or strict <= DIRTY_MAX)
+    waits = [r.get("bekleme_s", 0.0) for r in rows]
+    wcpu = [r["win_cpu_oncesi"] for r in rows if r.get("win_cpu_oncesi") is not None]
     stage = {}
     for k in ("load_model", "build", "featurize", "predict", "rescore"):
         v = [r["timings_s"][k] for r in timed if r.get("timings_s") and k in r["timings_s"]]
@@ -79,7 +86,11 @@ def main() -> int:
            "ilk10_ortanca": round(st.median(walls[:10]), 3), "kalan_ortanca": round(st.median(walls[10:]), 3) if len(walls) > 10 else None,
            "ilk_gorev_s": walls[0], "asama_ortancalari_s": stage,
            "kirli_ornek": {"oran": None if df is None else round(df[0], 4), "ornek_sayisi": None if df is None else df[1]},
-           "olcum_gecerli": valid, "gpu_isi_max": max(temps) if temps else None,
+           "olcum_gecerli": valid, "olcum_gecerli_onkayitli_tanim": valid_prereg,
+           "yabanci_yuk_sik_olcum": {"oran": None if strict is None else round(strict, 4), "ornek_sayisi": len(strict_entries)},
+           "bekleme": {"toplam_s": round(sum(waits), 1), "bekleyen_gorev": sum(1 for x in waits if x > 0)},
+           "windows_cpu_gorev_oncesi": {"ortanca": st.median(wcpu), "max": max(wcpu)} if wcpu else None,
+           "gpu_isi_max": max(temps) if temps else None,
            "gpu_kisitlama_kodlari_gorev_sonrasi": {c: thr.count(c) for c in sorted(set(thr))},
            "gpu_sm_saati_min_mhz": min((float(g["clocks.sm"]) for g in gpu if g.get("clocks.sm", "").replace(".", "").isdigit()), default=None),
            "zaman_asimi": sum(1 for r in timed if r.get("timed_out")), "limit_s": LIMIT_S}

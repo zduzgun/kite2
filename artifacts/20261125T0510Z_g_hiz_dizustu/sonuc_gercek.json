@@ -1,0 +1,44 @@
+{
+ "n_gorev": 150,
+ "n_girdili_sureli": 150,
+ "durum": {
+  "ok": 145,
+  "E_NO_VALID_SAMPLE": 3,
+  "E_RES_NUMBERING": 2
+ },
+ "ortanca_wall_s": 28.649,
+ "ortanca_ga95": [
+  27.427,
+  29.038
+ ],
+ "ortalama_wall_s": 28.394,
+ "p90_wall_s": 34.436,
+ "min": 6.537,
+ "max": 40.98,
+ "ok_gorevlerin_ortancasi": 28.724,
+ "ilk10_ortanca": 31.398,
+ "kalan_ortanca": 28.373,
+ "ilk_gorev_s": 34.207,
+ "asama_ortancalari_s": {
+  "load_model": 4.13,
+  "build": 0.9,
+  "featurize": 0.54,
+  "predict": 17.91,
+  "rescore": 1.98
+ },
+ "kirli_ornek": {
+  "oran": 0.0694,
+  "ornek_sayisi": 144
+ },
+ "olcum_gecerli": false,
+ "gpu_isi_max": 67.0,
+ "gpu_kisitlama_kodlari_gorev_sonrasi": {
+  "0x0000000000000001": 145,
+  "0x0000000000000400": 5
+ },
+ "gpu_sm_saati_min_mhz": 210.0,
+ "zaman_asimi": 0,
+ "limit_s": 30.0,
+ "g_hiz_ortanca_30_alti": true,
+ "sinif": "OLCUM GECERSIZ (kirli > %5): sonuc kapi sayilmaz, kirlilik nedeni giderilip yeni klasorde yeniden kosulur"
+}
