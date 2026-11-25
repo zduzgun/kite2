@@ -2,6 +2,16 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 25.11.2026 ADR-K2-26: G-HIZ dizüstünde sağlandı (ortanca 28,23 s, 150 holdout vakası, yalnız süre); holdout "bir kez" kuralına süre amaçlı istisna
+
+Kullanıcı kararları: "Evet, geçelim" (G-HIZ dizüstü ölçümüne geçilsin) ve küme sorusuna "Holdout'tan 150 vaka". Ön kayıt `artifacts/20261125T0510Z_g_hiz_dizustu/ONKAYIT.md` koşudan önce itildi (f2fad2d), Ek 1 tekrardan önce (2a2eebd).
+
+- **İstisna:** holdout "bir kez" kuralı (AGENTS.md, ADR-K2-24) doğruluk koşusu içindir. G-HIZ için holdout'un girdili vakalarından sabit tohumlu 150'si dizüstünde YALNIZ SÜRE ölçmek için koşuldu; poz, RMSD ve PB hiçbir aşamada okunmadı, değerlendirilmedi, doğruluk analizine girmedi. Başka hiçbir holdout kullanımı için emsal olmaz.
+- **Sonuç:** koşu 1 ortanca 28,649 s ama ön kayıtlı geçerlilik kuralına göre GEÇERSİZ (kirli örnek %6,94 > %5; başka oturumun `rustc` derlemesi, ayrıca 147 dk makine uykusu). Ön kayıtlı tekrar (yabancı yük bekletmesi ve sıkı izleme; aynı kimlikler, aynı motor): ortanca 28,234 s, %95 GA [27,636; 29,159], geçerli (kirli %0,0; sıkı %0,69). **G-HIZ SAĞLANDI** (< 30 s). Pay dar: "sınıra yakın"; p90 33,6 s, görevlerin %32'si 30 s üstü.
+- **Sınırlar:** 150 vakalık örnek (tam 1183 görev ölçülmedi), tek makine (RTX 4070 Laptop), tek tohum, Windows tarafı yük görünmez. Kapı geçerli koşuya dayanır; iki koşu raporlandı.
+- **Değişmeyenler:** motor, protokol, kapılar, doğruluk sonucu (ADR-K2-25). Nihai iki kapı da kapandı (G_DOGRULUK geçti, G-HIZ sağlandı). Yayına işleme ayrı iş.
+- Kayıt: `artifacts/20261125T0510Z_g_hiz_dizustu/SONUC.md`.
+
 ## 24.11.2026 ADR-K2-25: Nihai küme sonucu: G_DOGRULUK geçti (KITE2 Vina'dan iyi), motor `kite2_v1` değişmez
 
 Kullanıcı talimatı "Çek ve analiz et" (24.11.2026); ön kayıtlı kural (ADR-K2-24, `artifacts/20261124T2150Z_holdout_analiz/ONKAYIT.md`) aynen uygulandı.

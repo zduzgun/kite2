@@ -1,0 +1,3 @@
+{"BatteryStatus":2,"EstimatedChargeRemaining":95}
+{"Name":"13th Gen Intel(R) Core(TM) i9-13900HX","LoadPercentage":7}
+Power Scheme GUID: a9932169-f1fb-4dff-9034-fe1c4ca1886e  (High performance)

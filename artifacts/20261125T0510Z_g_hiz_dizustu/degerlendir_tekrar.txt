@@ -1,0 +1,54 @@
+{
+ "n_gorev": 150,
+ "n_girdili_sureli": 150,
+ "durum": {
+  "ok": 145,
+  "E_NO_VALID_SAMPLE": 3,
+  "E_RES_NUMBERING": 2
+ },
+ "ortanca_wall_s": 28.234,
+ "ortanca_ga95": [
+  27.636,
+  29.159
+ ],
+ "ortalama_wall_s": 28.288,
+ "p90_wall_s": 33.612,
+ "min": 10.365,
+ "max": 39.421,
+ "ok_gorevlerin_ortancasi": 28.383,
+ "ilk10_ortanca": 30.005,
+ "kalan_ortanca": 28.056,
+ "ilk_gorev_s": 38.074,
+ "asama_ortancalari_s": {
+  "load_model": 3.77,
+  "build": 0.63,
+  "featurize": 0.45,
+  "predict": 17.64,
+  "rescore": 3.5
+ },
+ "kirli_ornek": {
+  "oran": 0.0,
+  "ornek_sayisi": 144
+ },
+ "olcum_gecerli": true,
+ "olcum_gecerli_onkayitli_tanim": true,
+ "yabanci_yuk_sik_olcum": {
+  "oran": 0.0069,
+  "ornek_sayisi": 144
+ },
+ "bekleme": {
+  "toplam_s": 15.0,
+  "bekleyen_gorev": 1
+ },
+ "windows_cpu_gorev_oncesi": null,
+ "gpu_isi_max": 59.0,
+ "gpu_kisitlama_kodlari_gorev_sonrasi": {
+  "0x0000000000000001": 146,
+  "0x0000000000000400": 4
+ },
+ "gpu_sm_saati_min_mhz": 210.0,
+ "zaman_asimi": 0,
+ "limit_s": 30.0,
+ "g_hiz_ortanca_30_alti": true,
+ "sinif": "G-HIZ SAGLANDI"
+}
