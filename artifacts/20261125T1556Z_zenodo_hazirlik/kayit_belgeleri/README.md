@@ -20,6 +20,8 @@ DOI of this record: **[to be assigned at deposit]**. Manuscript: **[to be added]
 
 `MANIFEST_SHA256.tsv` lists the SHA256 and size of every file. `SHA256SUMS` has the same hashes in the format of `sha256sum -c`.
 
+**Companion file.** `kite2_locked_set_raw_outputs_v1.0.0.zip` holds the raw outputs of the locked-set run: the task record (`result.json`) and the poses (`poses.sdf`) of each of the 3852 tasks, the shard row files, job completion records and receipts, and the Slurm logs. Its own `README_RAW.md` describes the content and the one change made to the files (replacement of cluster path prefixes by placeholders, with the SHA256 before and after in `SANITIZE_MAP.tsv`).
+
 ## Key facts
 
 - Locked set: 1284 complexes, three engine seeds (20261201, 20261202, 20261203), 3852 tasks, run once on one environment (MareNostrum 5, NVIDIA H100).
@@ -48,7 +50,7 @@ The tables keep the original Turkish column names.
 ## What this record does not contain
 
 - Boltz-2 model weights. The engine imports the Boltz 2.2.1 package unchanged; weights come from the official release, and the weight receipt hash is in the protocol file.
-- The prepared receptor, ligand, and box inputs, the raw poses of the locked-set run, and the code that prepared the inputs. The benchmark complexes are identified by their PDB entries in `benchmark/bench_f_complexes.tsv`.
+- The prepared receptor, ligand, and box inputs, and the code that prepared the inputs. The benchmark complexes are identified by their PDB entries in `benchmark/bench_f_complexes.tsv`.
 - The code of KITE-GA and KITE-Judge, which are in-house comparator methods. Only their stored result rows are included.
 - PDBbind-derived data.
 

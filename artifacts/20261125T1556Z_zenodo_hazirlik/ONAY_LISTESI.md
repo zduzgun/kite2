@@ -1,23 +1,30 @@
 # KITE2 Zenodo yükleme paketi: onay listesi (25.11.2026)
 
-Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR-K2-27 (Zenodo, CC BY 4.0). Bu liste yüklemeden önce senin onayın içindir.
+Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR-K2-27 (Zenodo, CC BY 4.0). Kullanıcı "önerilere göre" dedi (25.11.2026); aşağıdaki kararlar buna göre işlendi. Yükleme için tek eksik kullanıcı bilgisi yazar, bağlılık, ORCID ve makale DOI'si.
 
-Paket: `artifacts/20261125T1556Z_zenodo_hazirlik/paket/kite2_supporting_data/` (git dışı kopya), yükleme zip'i `kite2_supporting_data_v1.0.0.zip` (6,67 MB, SHA256 `ecaeacbd...5666`). 182 dosya, 12,17 MB açık hâlde; `SHA256SUMS` 182/182 tuttu. Üretici `paket_kur.py`, zip `zip_kur.py`. Dondurulmuş kod, bölmeler, tasarım belgesi ve rakip satırları protokol dondurma dosyasındaki SHA256 değerleriyle karşılaştırıldı, hepsi uyuştu.
+## Yüklenecek iki dosya
 
-## Pakete giren içerik
+| Dosya | Boyut | SHA256 | İçerik |
+|---|---|---|---|
+| `kite2_supporting_data_v1.0.0.zip` | 6,67 MB | `ac799c5c...6499` | ana paket: 182 dosya, 12,18 MB açık hâlde, `SHA256SUMS` 182/182 tuttu |
+| `kite2_locked_set_raw_outputs_v1.0.0.zip` | 29,53 MB | `bf9eef02...2503` | nihai kümenin ham çıktıları: 3852 görevin `result.json` dosyası, 3460 `poses.sdf`, shard satırları, iş kayıtları ve makbuzlar, 60 Slurm günlüğü |
+
+Üreticiler: `paket_kur.py`, `zip_kur.py`, `ham_zip_kur.py` (WSL içinde), doğrulama `ham_zip_dogrula.py`. Dondurulmuş kod, bölmeler, tasarım belgesi ve rakip satırları protokoldeki SHA256 değerleriyle karşılaştırıldı, hepsi uyuştu.
+
+## Ana paketin içeriği
 
 | Klasör | Dosya | Boyut | İçerik |
 |---|---|---|---|
-| `protocol/` | 1 | 0,01 MB | `protocol_freeze_final.json` (61 dondurulmuş dosyanın SHA256'sı, kapılar, ortam) |
-| `code/` | 56 | 0,33 MB | donmuş motor, değerlendirme, puanlama ve koşu kodu (`src`, `tools`, `configs`), Boltz 2.2.1 MIT lisansı ve kaynak kaydı |
-| `splits/` | 3 | 0,01 MB | `dev_ids.txt` (228), `holdout_ids.txt` (1284), `split_receipt.json` |
-| `benchmark/` | 1 | 0,24 MB | `bench_f_complexes.tsv`: 1512 kompleks, küme, katman, bölme, çözünürlük, ligand bileşeni, benzerlik (seçim kaydından türetildi; katman sayıları 640/590/282 doğrulandı) |
-| `comparators/` | 1 | 4,34 MB | `tum_gorevler.tsv` rakip satırları, değiştirilmemiş |
-| `locked_set_analysis/` | 32 | 0,67 MB | nihai küme analiz betikleri ve çıktıları, görev başına KITE2 satırları (3852), ön kayıt, bütünlük denetimi, S1 seçim kayıtları ve dört CNN betiği |
-| `figures/` | 43 | 6,15 MB | R ve Python betikleri, şekil veri tabloları, Şekil 1-6 ve S1 (PDF, SVG, PNG, TIFF), alt yazılar |
-| `speed_laptop/` | 41 | 0,34 MB | dizüstü süre ölçümünün ön kaydı, betikleri, görev başına satırları, yük günlükleri, sonuçları |
-| `docs/` | 2 | 0,07 MB | `DESIGN.md` ve `DECISIONS.md` (önceden belirlenmiş kapılar, Türkçe) |
-| kök | 2 | 0,01 MB | `README.md`, `LICENSE.md` (+ `MANIFEST_SHA256.tsv`, `SHA256SUMS`) |
+| `protocol/` | 1 | 0,01 MB | `protocol_freeze_final.json` |
+| `code/` | 56 | 0,33 MB | donmuş motor, değerlendirme, puanlama ve koşu kodu, Boltz 2.2.1 MIT lisansı ve kaynak kaydı |
+| `splits/` | 3 | 0,01 MB | geliştirme (228) ve nihai küme (1284) listeleri, bölme makbuzu |
+| `benchmark/` | 1 | 0,24 MB | 1512 kompleksli türetilmiş BENCH_F tablosu |
+| `comparators/` | 1 | 4,34 MB | rakip satırları, değiştirilmemiş |
+| `locked_set_analysis/` | 32 | 0,67 MB | analiz betikleri, görev başına KITE2 satırları (3852), ön kayıt, bütünlük denetimi, S1 seçim kayıtları |
+| `figures/` | 43 | 6,15 MB | betikler, veri tabloları, Şekil 1-6 ve S1, alt yazılar |
+| `speed_laptop/` | 41 | 0,34 MB | dizüstü süre ölçümü kayıtları |
+| `docs/` | 2 | 0,07 MB | `DESIGN.md`, `DECISIONS.md` |
+| kök | 2 | 0,01 MB | `README.md`, `LICENSE.md` (+ manifest ve `SHA256SUMS`) |
 
 ## Pakette olmayan içerik
 
@@ -25,26 +32,29 @@ Paket: `artifacts/20261125T1556Z_zenodo_hazirlik/paket/kite2_supporting_data/` (
 |---|---|
 | Boltz-2 ağırlıkları, Boltz kaynağı | resmî sürümden alınır; hash kaydı protokolde |
 | KITE-GA ve KITE-Judge kodu | yayımlanmamış karşılaştırıcılar; yalnız sonuç satırları var |
-| hazırlanmış girdiler (reseptör, ligand, kutu) | büyük (1512 vaka, tek vakadan tahmin yaklaşık 4 GB); PDB'den türetilir; aşağıda seçenek |
-| ham pozlar (3852 görev, 189 MB, 11.591 dosya) | aşağıda seçenek |
-| girdi hazırlama kodu | donmuş kümede değil; aşağıda not |
+| hazırlanmış girdiler (yaklaşık 4 GB, tahmin) | kararla şimdilik eklenmedi; README yeniden üretilebilirlik sınırını yazıyor |
+| girdi hazırlama kodu | donmuş kümede değil |
+| görev `stdout.log` dosyaları, preflight işleri | küme yolları içeren kütüphane uyarıları, sonuç yok; preflight geliştirme vakasıyla yapıldı |
 | PDBbind türevi veri, `AGENTS.md`, `STATE.md`, `legacy_kite/` | gizlilik ve kapsam |
 
-## Taranan riskler
+## Kararlar (hepsi "önerilere göre")
 
-- Parola, anahtar, jeton deseni yok; e-posta adresi yok (paket tamamı tarandı).
-- Kullanıcı adı izi: `/home/zekeriya/...` dizüstü süre kayıtlarında (6 dosya), `DESIGN.md` sahip satırında "Zekeriya Düzgün (Giresun Üniversitesi)"; `/mnt/d/...` yolları 11 dosyada.
-- `DECISIONS.md` içinde özel GitHub deposu adı (`zduzgun/kite2`), Giresun Üniversitesi Boltz API kredisi ve Antigravity istisnası geçiyor.
+| # | Karar | Uygulama |
+|---|---|---|
+| 1 | ChemPLP kodu pakette kalsın | `code/src/kite2/score/` ve `code/src/legacy_eval/` pakette (GA yok), README'de kökeni yazılı |
+| 2 | `DESIGN.md` ve `DECISIONS.md` kalsın | ikisi de `docs/` altında, olduğu gibi |
+| 3 | Yol önekleri olduğu gibi | WSL yolları (`/home/zekeriya`, `/mnt/d/...`) ham kayıtta duruyor; **istisna aşağıda** |
+| 4 | Ham pozlar eklensin, hazırlanmış girdiler eklenmesin | ham çıktı ayrı zip, girdiler yok |
+| 5 | Tek kayıt, CC BY 4.0 | `zenodo_metadata.json`: `cc-by-4.0` |
+| 6 | Yazar bilgisi | **bekliyor**: yer tutucu |
 
-## Senin kararın gereken noktalar
+**Karar 3'e bir istisna (senin onayına sunulur):** ham çıktıdaki `result.json` (3852) ve makbuz (60) dosyalarında MN5 hesap yolları vardı (`/gpfs/scratch/<proje>/<kullanıcı>/...`, `/home/gire/<kullanıcı>/...`). Bunlar senin WSL yollarından farklı bir kimlik türü (kümedeki oturum adı ve proje grubu), bu yüzden bu iki dosya türünde yalnız yol öneklerini `<MN5_SCRATCH>`, `<MN5_HOME>`, `<MN5_USER>`, `<MN5_PROJECT>` yer tutucularıyla değiştirdim; başka hiçbir şey değişmedi. Özgün ve yeni SHA256 `SANITIZE_MAP.tsv` içinde (3912 dosya). `stdout.log` aynı yollar yüzünden zip'e alınmadı. Slurm günlükleri temiz çıktı, olduğu gibi duruyor. İstersen yolların olduğu gibi kalmasını sağlarım; bunun için `ham_zip_kur.py` içindeki yer tutucu değişimini kapatıp zip'i yeniden kurmak yeterli.
 
-1. **ChemPLP kodu.** `code/src/kite2/score/` ve `code/src/legacy_eval/` KITE'nin yayımlanmamış kodundan kopya (GA yok). Motorun son adımı buna bağlı. *Öneri: pakette kalsın.* Çıkarırsan motor yeniden koşturulamaz.
-2. **`DESIGN.md` ve `DECISIONS.md`.** Önceden belirlenmiş kapıları ve SI'daki ADR numaralarının dayanağını taşıyor, ama iç yazışma izleri de var (üstteki risk listesi). *Öneri: kalsın.* Çıkarırsan SI'daki ADR atıfları dayanaksız kalır; istersen `DECISIONS.md`'den yalnız ilgili satırları çıkarılmış bir sürüm hazırlarım (`DECISIONS.md` dondurulmuş dosya değil). `DESIGN.md` ise dondurulmuş dosyadır: SHA256'sı protokolde, değiştirilirse hash uyuşmaz; sahip satırı olduğu gibi kalır.
-3. **Yol önekleri.** *Öneri: olduğu gibi (ham kayıt).* İstersen `/home/zekeriya` ve `/mnt/d/...` önekleri değiştirilir, değişen dosyaların iki SHA256'sı kayda geçer.
-4. **İsteğe bağlı ek içerik.** Ham pozlar (189 MB) yeniden değerlendirmeyi sağlar: *öneri: ekle.* Hazırlanmış girdiler (yaklaşık 4 GB) motorun yeniden koşturulması için gerekir: *öneri: şimdilik ekleme*, hazırlama kodu da pakette olmadığından yeniden üretilebilirlik sınırı README'de yazılı.
-5. **Lisans.** Tek kayıt CC BY 4.0. Yazılım için CC BY önerilen bir lisans değil; kodu ayrı bir kayıtta MIT ile vermek mümkün. *Öneri: tek kayıt kalsın*, karar sende.
-6. **Yazar bilgisi.** `zenodo_metadata.json` içinde ad, sıra, bağlılık ve ORCID yer tutucu. Makale DOI'si de yer tutucu.
+## Doğrulama
+
+- Ham zip: SHA256 listesi tuttu, 3852 `result.json` geçerli JSON, durum sayıları SI ile aynı (`ok` 3460, `E_INPUT_MISSING` 303, `E_NO_VALID_SAMPLE` 77, `E_RES_NUMBERING` 12), küme hesap yolu veya e-posta izi yok.
+- Ana paket: parola, anahtar, e-posta izi yok; kullanıcı adı izi yalnız dizüstü süre kayıtlarında (`/home/zekeriya`, 6 dosya) ve `DESIGN.md` sahip satırında.
 
 ## Yükleme nasıl olacak
 
-Yayınlama geri alınamaz: Zenodo'da yayımlanan kaydın dosyaları silinemez, düzeltme yeni sürümle yapılır. Önerilen sıra: onayından sonra Zenodo'da önce **taslak kayıt** açılır (DOI ayrılır, kimse görmez), içerik ve metin kontrol edilir, "Publish" düğmesini sen basarsın. Zenodo hesabı ve erişim jetonu senin; jeton bana verilmez. Taslağı sen yüklersen zip ve `zenodo_metadata.json` hazır; ya da Zenodo'da oturumunu tarayıcı panelinde açarsan taslağı ben doldururum, yayınlamayı yapmam.
+Yayınlama geri alınamaz: Zenodo'da yayımlanan kaydın dosyaları silinemez, düzeltme yeni sürümle yapılır. Önerilen sıra: önce Zenodo'da **taslak kayıt** açılır (DOI ayrılır, kimse görmez), iki zip ve üst veri yüklenir, içerik kontrol edilir, "Publish" düğmesini sen basarsın. Zenodo hesabı ve erişim jetonu senin; jeton bana verilmez. Taslağı sen yüklersen zip'ler ve `zenodo_metadata.json` hazır; ya da Zenodo'da oturumunu tarayıcı panelinde açarsan taslağı ben doldururum, yayınlamayı yapmam. Yayınlamadan önce yazar bilgisini ve makale DOI'sini (yoksa "isSupplementTo" ilişkisi boş kalır) tamamlamak gerekir; DOI sonradan eklenebilir ama yayımlanmış kayda ekleme yeni sürüm demektir.

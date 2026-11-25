@@ -3,9 +3,13 @@
   "metadata": {
     "title": "KITE2 supporting data and code: known-receptor inpainting with Boltz-2 for protein-ligand docking, evaluated once on a locked time-split benchmark",
     "upload_type": "dataset",
-    "description": "<p>Supporting record for the KITE2 manuscript. Contains the frozen protocol, the frozen engine and evaluation code (tag kite2-v1-final-freeze), the development and locked-set split of the 1512-complex time-split benchmark, the per-task results of the single locked-set run (1284 complexes, 3 seeds, 3852 tasks), the stored task rows of the comparator methods, the analysis, figure, and timing scripts and records, and the design and decision logs that contain the prespecified gates. Boltz-2 weights, prepared inputs, raw poses, and PDBbind-derived data are not included. See README.md for the contents, column names, and notes on specific files.</p>",
+    "description": "<p>Supporting record for the KITE2 manuscript. Contains the frozen protocol, the frozen engine and evaluation code (tag kite2-v1-final-freeze), the development and locked-set split of the 1512-complex time-split benchmark, the per-task results of the single locked-set run (1284 complexes, 3 seeds, 3852 tasks), the stored task rows of the comparator methods, the analysis, figure, and timing scripts and records, and the design and decision logs that contain the prespecified gates. The raw outputs of the locked-set run are in a companion zip file. Boltz-2 weights, prepared inputs, and PDBbind-derived data are not included. See README.md for the contents, column names, and notes on specific files.</p>",
     "creators": [
-      {"name": "[CONFIRM: Family name, Given name; order of authors]", "affiliation": "[CONFIRM: affiliation]", "orcid": "[CONFIRM: ORCID or remove]"}
+      {
+        "name": "[CONFIRM: Family name, Given name; order of authors]",
+        "affiliation": "[CONFIRM: affiliation]",
+        "orcid": "[CONFIRM: ORCID or remove]"
+      }
     ],
     "license": "cc-by-4.0",
     "access_right": "open",
@@ -21,13 +25,26 @@
       "reproducibility"
     ],
     "related_identifiers": [
-      {"identifier": "[MANUSCRIPT DOI, when available]", "relation": "isSupplementTo", "scheme": "doi"}
+      {
+        "identifier": "[MANUSCRIPT DOI, when available]",
+        "relation": "isSupplementTo",
+        "scheme": "doi"
+      }
     ],
     "notes": "Files keep the original working-environment paths in scripts and logs. docs/DESIGN.md and docs/DECISIONS.md are in Turkish."
   },
   "upload": {
-    "dosya": "kite2_supporting_data_v1.0.0.zip",
-    "sha256": "ecaeacbdf34dc9812bd4dc9cb529f05a70fcf675ee110d7c585465ba9bba5666",
-    "boyut_MB": 6.67
+    "dosyalar": [
+      {
+        "dosya": "kite2_supporting_data_v1.0.0.zip",
+        "sha256": "ac799c5c43bbc68cf8daf88a2cf1b800e499a3c141166973e60b6817a9146499",
+        "boyut_MB": 6.67
+      },
+      {
+        "dosya": "kite2_locked_set_raw_outputs_v1.0.0.zip",
+        "sha256": "bf9eef0233d6052d6aadf31a550468a50caa20d41b42ffc0e2421307d1eb2503",
+        "boyut_MB": 29.53
+      }
+    ]
   }
 }
