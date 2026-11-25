@@ -1,12 +1,12 @@
 # KITE2 Zenodo yükleme paketi: onay listesi (25.11.2026)
 
-Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR-K2-27 (Zenodo, CC BY 4.0). Kullanıcı "önerilere göre" dedi (25.11.2026); aşağıdaki kararlar buna göre işlendi. Yükleme için tek eksik kullanıcı bilgisi yazar, bağlılık, ORCID ve makale DOI'si.
+Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR-K2-27 (Zenodo, CC BY 4.0). Kullanıcı "önerilere göre" dedi (25.11.2026); aşağıdaki kararlar buna göre işlendi. Yazar bilgisi işlendi (25.11.2026): tek yazar Düzgün, Zekeriya, Giresun University, ORCID 0000-0001-6420-6292 (kamusal ORCID kaydıyla doğrulandı; kayıtta soyadı ASCII "Duzgun" yazılı, kayıtta çalışma yeri Giresun University Faculty of Medicine, Department of Medical Biology). Makale DOI'si yok, ilişkili tanımlayıcı alanı çıkarıldı.
 
 ## Yüklenecek iki dosya
 
 | Dosya | Boyut | SHA256 | İçerik |
 |---|---|---|---|
-| `kite2_supporting_data_v1.0.0.zip` | 6,67 MB | `ac799c5c...6499` | ana paket: 182 dosya, 12,18 MB açık hâlde, `SHA256SUMS` 182/182 tuttu |
+| `kite2_supporting_data_v1.0.0.zip` | 6,67 MB | `0446699f...d3bd` | ana paket: 182 dosya, 12,18 MB açık hâlde, `SHA256SUMS` 182/182 tuttu |
 | `kite2_locked_set_raw_outputs_v1.0.0.zip` | 29,53 MB | `bf9eef02...2503` | nihai kümenin ham çıktıları: 3852 görevin `result.json` dosyası, 3460 `poses.sdf`, shard satırları, iş kayıtları ve makbuzlar, 60 Slurm günlüğü |
 
 Üreticiler: `paket_kur.py`, `zip_kur.py`, `ham_zip_kur.py` (WSL içinde), doğrulama `ham_zip_dogrula.py`. Dondurulmuş kod, bölmeler, tasarım belgesi ve rakip satırları protokoldeki SHA256 değerleriyle karşılaştırıldı, hepsi uyuştu.
@@ -46,7 +46,7 @@ Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR
 | 3 | Yol önekleri olduğu gibi | WSL yolları (`/home/zekeriya`, `/mnt/d/...`) ham kayıtta duruyor; **istisna aşağıda** |
 | 4 | Ham pozlar eklensin, hazırlanmış girdiler eklenmesin | ham çıktı ayrı zip, girdiler yok |
 | 5 | Tek kayıt, CC BY 4.0 | `zenodo_metadata.json`: `cc-by-4.0` |
-| 6 | Yazar bilgisi | **bekliyor**: yer tutucu |
+| 6 | Yazar bilgisi | tek yazar, Giresun University, ORCID doğrulandı; makale DOI'si yok |
 
 **Karar 3'e bir istisna (kullanıcı onayladı, 25.11.2026 "Uyar"):** ham çıktıdaki `result.json` (3852) ve makbuz (60) dosyalarında MN5 hesap yolları vardı (`/gpfs/scratch/<proje>/<kullanıcı>/...`, `/home/gire/<kullanıcı>/...`). Bunlar senin WSL yollarından farklı bir kimlik türü (kümedeki oturum adı ve proje grubu), bu yüzden bu iki dosya türünde yalnız yol öneklerini `<MN5_SCRATCH>`, `<MN5_HOME>`, `<MN5_USER>`, `<MN5_PROJECT>` yer tutucularıyla değiştirdim; başka hiçbir şey değişmedi. Özgün ve yeni SHA256 `SANITIZE_MAP.tsv` içinde (3912 dosya). `stdout.log` aynı yollar yüzünden zip'e alınmadı. Slurm günlükleri temiz çıktı, olduğu gibi duruyor. İstersen yolların olduğu gibi kalmasını sağlarım; bunun için `ham_zip_kur.py` içindeki yer tutucu değişimini kapatıp zip'i yeniden kurmak yeterli.
 
@@ -57,4 +57,4 @@ Durum: paket yerelde hazır, **Zenodo'ya hiçbir şey gönderilmedi**. Karar ADR
 
 ## Yükleme nasıl olacak
 
-Yayınlama geri alınamaz: Zenodo'da yayımlanan kaydın dosyaları silinemez, düzeltme yeni sürümle yapılır. Önerilen sıra: önce Zenodo'da **taslak kayıt** açılır (DOI ayrılır, kimse görmez), iki zip ve üst veri yüklenir, içerik kontrol edilir, "Publish" düğmesini sen basarsın. Zenodo hesabı ve erişim jetonu senin; jeton bana verilmez. Taslağı sen yüklersen zip'ler ve `zenodo_metadata.json` hazır; ya da Zenodo'da oturumunu tarayıcı panelinde açarsan taslağı ben doldururum, yayınlamayı yapmam. Yayınlamadan önce yazar bilgisini ve makale DOI'sini (yoksa "isSupplementTo" ilişkisi boş kalır) tamamlamak gerekir; DOI sonradan eklenebilir ama yayımlanmış kayda ekleme yeni sürüm demektir.
+Yayınlama geri alınamaz: Zenodo'da yayımlanan kaydın dosyaları silinemez, düzeltme yeni sürümle yapılır. Önerilen sıra: önce Zenodo'da **taslak kayıt** açılır (DOI ayrılır, kimse görmez), iki zip ve üst veri yüklenir, içerik kontrol edilir, "Publish" düğmesini sen basarsın. Zenodo hesabı ve erişim jetonu senin; jeton bana verilmez. Taslağı sen yüklersen zip'ler ve `zenodo_metadata.json` hazır; ya da Zenodo'da oturumunu tarayıcı panelinde açarsan taslağı ben doldururum, yayınlamayı yapmam. Makale DOI'si olmadığından ilişkili tanımlayıcı yok; makale çıkınca eklemek yayımlanmış kayıtta yeni sürüm demektir. Zenodo DOI'yi taslakta ayırır; README'deki "DOI of this record" satırı DOI ayrıldıktan sonra doldurulacaksa zip yeniden kurulur ve hash değişir.

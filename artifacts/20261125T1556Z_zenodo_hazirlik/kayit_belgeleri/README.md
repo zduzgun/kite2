@@ -2,7 +2,7 @@
 
 Supporting record for the manuscript on KITE2, a docking engine that uses Boltz-2 with a known receptor (known-receptor inpainting) and is evaluated once on a locked time-split benchmark. The record contains the frozen protocol, the frozen engine code, the split, the per-task results of the locked-set run, the stored comparator rows, the figure scripts and data, and the laptop timing records. Section numbers (S1 to S11) refer to the Supporting Information of the manuscript.
 
-DOI of this record: **[to be assigned at deposit]**. Manuscript: **[to be added]**.
+DOI of this record: **[to be assigned at deposit]**. Manuscript: not yet published.
 
 ## Contents
 
@@ -67,4 +67,4 @@ This record is released under the Creative Commons Attribution 4.0 International
 
 ## How to cite
 
-[Authors], KITE2 supporting data and code, Zenodo, [year], DOI [to be assigned].
+Düzgün, Z. KITE2 supporting data and code. Zenodo, 2026. DOI: [to be assigned at deposit].
