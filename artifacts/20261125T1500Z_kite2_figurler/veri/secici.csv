@@ -1,0 +1,7 @@
+kural,etiket,oran,ga_alt,ga_ust,fark_C0,fark_ga_alt,fark_ga_ust
+C0,"C0 (default, ChemPLP top-1)",0.463136,0.438474,0.488058,,,
+C1,C1 (highest mean CNN),0.495587,0.470665,0.520768,0.032451,0.019730,0.045171
+C2,C2 (best CNN in top-5 ChemPLP),0.493250,0.468328,0.517913,0.030114,0.018951,0.041018
+C3,C3 (rank sum),0.487799,0.462876,0.512721,0.024663,0.015317,0.034008
+S2,S2 (first PB-valid),0.463396,0.438993,0.488318,0.000260,0.000000,0.000779
+Pool,Ten-sample pool coverage (any pose RMSD<=2 A and PB-valid),0.558411,0.533229,0.583074,,,
