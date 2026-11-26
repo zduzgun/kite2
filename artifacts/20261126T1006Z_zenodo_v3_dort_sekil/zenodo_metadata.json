@@ -1,0 +1,45 @@
+{
+  "_not": "TASLAK. Zenodo'ya gonderilmedi (v3 guncellemesi: dort ana sekil ve S1-S4, 26.11.2026). Yazar bilgisi kullanicidan (25.11.2026), ORCID kamusal ORCID kaydiyla dogrulandi.",
+  "metadata": {
+    "title": "KITE2 supporting data and code: known-receptor inpainting with Boltz-2 for protein-ligand docking, evaluated once on a locked time-split benchmark",
+    "upload_type": "dataset",
+    "description": "<p>Supporting record for the KITE2 manuscript. Contains the frozen protocol, the frozen engine and evaluation code (tag kite2-v1-final-freeze), the development and locked-set split of the 1512-complex time-split benchmark, the per-task results of the single locked-set run (1284 complexes, 3 seeds, 3852 tasks), the stored task rows of the comparator methods, the analysis, figure, and timing scripts and records, the Supporting Information of the manuscript (PDF), and the design and decision logs that contain the prespecified gates. The raw outputs of the locked-set run are in a companion zip file. Boltz-2 weights, prepared inputs, and PDBbind-derived data are not included. See README.md for the contents, column names, and notes on specific files.</p><p>The primary result and Figures 1 to 4 and S1 to S4 can be regenerated from the main archive alone (see reproduce/README.md in the main archive). Re-scoring the poses or re-running the engine additionally needs the prepared inputs and the Boltz-2 weights, which are not included.</p>",
+    "creators": [
+      {
+        "name": "Düzgün, Zekeriya",
+        "affiliation": "Giresun University",
+        "orcid": "0000-0001-6420-6292"
+      }
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "version": "1.0.0",
+    "keywords": [
+      "molecular docking",
+      "protein-ligand complexes",
+      "Boltz-2",
+      "diffusion models",
+      "PoseBusters",
+      "time-split benchmark",
+      "reproducibility"
+    ],
+    "notes": "Files keep the original working-environment paths in scripts and logs. docs/DESIGN.md and docs/DECISIONS.md are in Turkish."
+  },
+  "upload": {
+    "dosyalar": [
+      {
+        "dosya": "kite2_supporting_data_v1.0.0.zip",
+        "sha256": "8f10ee038f0387be91dfbde0e9ae0890825f3a067492e7737e8cc31c6a5d1651",
+        "boyut_MB": 9.59,
+        "bayt": 9593915,
+        "md5": "4990fbe0c64fbd70fe938a1afc570729"
+      },
+      {
+        "dosya": "kite2_locked_set_raw_outputs_v1.0.0.zip",
+        "sha256": "bf9eef0233d6052d6aadf31a550468a50caa20d41b42ffc0e2421307d1eb2503",
+        "boyut_MB": 29.53
+      }
+    ]
+  }
+}

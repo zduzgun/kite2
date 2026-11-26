@@ -1,0 +1,131 @@
+# ==============================================================================
+# FIGURE 2 (v3 layout): a forest + paired difference, b RMSD-threshold curves,
+# c task outcomes. Panels b and c were Figure 3a and Figure 2b of the six-figure layout.
+# ==============================================================================
+build_fig2_acc <- function() {
+  top_a <- build_fig2(parts = TRUE)$top_a
+
+  method_levels <- c(
+    "GNINA pool rescoring", "GNINA 1.3.3", "KITE-Judge (H2)",
+    "KITE2", "AutoDock Vina", "KITE-GA (H0)"
+  )
+  short_lab <- c(
+    "GNINA pool rescoring" = "GNINA pool", "GNINA 1.3.3" = "GNINA",
+    "KITE-Judge (H2)" = "KITE-Judge", "KITE2" = "KITE2",
+    "AutoDock Vina" = "Vina", "KITE-GA (H0)" = "KITE-GA"
+  )
+  eg_df <- eg %>% mutate(yontem = factor(yontem, levels = method_levels))
+
+  # ---- Panel b: combined success across RMSD thresholds ----
+  d_pb <- eg_df %>% filter(olcut == "RMSD+PB")
+  pts2 <- d_pb %>% filter(abs(esik_A - 2.0) < 1e-6)
+  # Consistency: the 2.0 A points of the curves are the success rates of panel a
+  chk <- pts2 %>%
+    mutate(yontem = as.character(yontem)) %>%
+    inner_join(yo %>% select(yontem, oran_a = oran), by = "yontem")
+  stopifnot(nrow(chk) == 6L, all(abs(chk$oran - chk$oran_a) < 2e-5))
+
+  ends_b <- d_pb %>%
+    filter(abs(esik_A - 5.0) < 1e-6) %>%
+    mutate(
+      y_lab = repel_1d(oran, min_gap = 0.075, lower = 0.05, upper = 0.83),
+      txt   = unname(short_lab[as.character(yontem)]),
+      is_k2 = yontem == "KITE2"
+    )
+
+  p_b <- ggplot(d_pb, aes(esik_A, oran, colour = yontem, linetype = yontem, linewidth = yontem)) +
+    geom_segment(data = tibble(y = seq(0.2, 0.8, 0.2)),
+                 aes(x = 0.25, xend = 5.0, y = y, yend = y),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(data = tibble(x = 1:5),
+                 aes(x = x, xend = x, y = 0, yend = 0.84),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(x = 2.0, xend = 2.0, y = 0, yend = 0.84,
+                 linetype = "dashed", colour = "#64748B", linewidth = 0.4) +
+    geom_line() +
+    geom_point(data = pts2, aes(esik_A, oran, colour = yontem),
+               shape = 21, fill = "white", size = 1.6, stroke = 0.7, inherit.aes = FALSE) +
+    geom_segment(data = ends_b, aes(x = 5.04, xend = 5.20, y = oran, yend = y_lab, colour = yontem),
+                 linewidth = 0.35, linetype = "solid", inherit.aes = FALSE) +
+    geom_text(data = ends_b, aes(x = 5.26, y = y_lab, label = txt, colour = yontem,
+                                 fontface = ifelse(is_k2, "bold", "plain")),
+              hjust = 0, size = 2.2, family = FONT, inherit.aes = FALSE) +
+    annotate("text", x = 2.06, y = 0.03, label = "2.0 Å",
+             hjust = 0, size = 2.15, colour = "#475569", family = FONT) +
+    annotate("segment", x = 0.25, xend = 5.0, y = 0, yend = 0, colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = COL_METHOD, guide = "none") +
+    scale_linetype_manual(values = LTY_METHOD, guide = "none") +
+    scale_linewidth_manual(values = LW_METHOD, guide = "none") +
+    scale_x_continuous(limits = c(0.25, 6.9), breaks = 1:5, expand = expansion(mult = c(0.008, 0))) +
+    scale_y_continuous(limits = c(0, 0.86), breaks = seq(0, 0.8, 0.2), expand = expansion(mult = c(0, 0.01))) +
+    labs(x = "RMSD threshold (Å)", y = "Success rate\n(RMSD & PB-valid)", tag = "b") +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.35),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+
+  # ---- Panel c: outcome of the 3,852 tasks ----
+  gs_df <- gs %>%
+    mutate(
+      etiket = recode(
+        sonuc,
+        basari                        = "Success",
+        ok_rmsd_2A_ustu               = "Pose, RMSD > 2 Å",
+        ok_rmsd_2A_icinde_PB_gecersiz = "Pose ≤ 2 Å, PB-invalid",
+        E_INPUT_MISSING               = "No docking input",
+        E_NO_VALID_SAMPLE             = "Error: no valid sample",
+        E_RES_NUMBERING               = "Error: residue numbering"
+      ),
+      ord_key = match(sonuc, c(
+        "basari", "ok_rmsd_2A_ustu", "ok_rmsd_2A_icinde_PB_gecersiz",
+        "E_INPUT_MISSING", "E_NO_VALID_SAMPLE", "E_RES_NUMBERING"
+      )),
+      grp = case_when(
+        sonuc == "basari" ~ "Primary success",
+        sonuc %in% c("ok_rmsd_2A_ustu", "ok_rmsd_2A_icinde_PB_gecersiz") ~ "Pose failed gate",
+        sonuc == "E_INPUT_MISSING" ~ "Shared input gap",
+        TRUE ~ "KITE2 engine error"
+      ),
+      pay = gorev / sum(gorev),
+      lbl = paste0(format(gorev, big.mark = ","), " (", sprintf("%.1f%%", 100 * pay), ")")
+    ) %>%
+    arrange(ord_key) %>%
+    mutate(etiket = factor(etiket, levels = rev(etiket)))
+  stopifnot(sum(gs_df$gorev) == 3852L, gs_df$gorev[gs_df$sonuc == "E_INPUT_MISSING"] == 303L)
+
+  COL_OUT <- c(
+    "Primary success"    = "#0072B2",
+    "Pose failed gate"   = "#8DB4CE",
+    "Shared input gap"   = "#CBD5E1",
+    "KITE2 engine error" = "#D55E00"
+  )
+
+  p_c <- ggplot(gs_df, aes(gorev, etiket, fill = grp)) +
+    geom_col(width = 0.64) +
+    geom_text(aes(label = lbl), hjust = -0.08, size = 2.2, colour = "#0F172A", family = FONT) +
+    scale_fill_manual(values = COL_OUT, guide = "none") +
+    scale_x_continuous(limits = c(0, 2750), breaks = c(0, 1000, 2000),
+                       labels = comma, expand = expansion(mult = c(0, 0))) +
+    labs(
+      x = paste0("KITE2 locked-set tasks (n = ", format(sum(gs_df$gorev), big.mark = ","), ")"),
+      y = NULL, tag = "c"
+    ) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_line(colour = "#F1F5F9", linewidth = 0.25),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+
+  # The bottom row is wrapped as one block so that its panels are not aligned to the
+  # long row labels of panel a (patchwork would otherwise align the left panel edges).
+  bottom <- wrap_elements(
+    full = ((p_b | p_c) + plot_layout(widths = c(0.92, 1.08))) &
+      theme(plot.tag = element_text(face = "bold", size = 10.5, family = FONT, colour = "#0F172A"))
+  )
+  (top_a / bottom) +
+    plot_layout(heights = c(1.22, 1.0)) &
+    theme(plot.tag = element_text(face = "bold", size = 10.5, family = FONT, colour = "#0F172A"))
+}
