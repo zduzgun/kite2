@@ -1265,3 +1265,10 @@ En yeni kayıt en üsttedir.
 - Sınırlar: Boltz-2 eşdeğer görev değildir (cebi bilmez, reseptörü tahmin eder, poz kristal cebe hizalanır); PB sonucu hangi reseptöre karşı koşulduğuna bağlıdır; PB başarısızlık nedenleri tablolanmadı; KITE2 (3-CNN) ikinci bir kilitli kümede sınanmadı ve puanlayıcı GNINA programı değildir (uyum ölçülmedi); Zenodo taslağı 24539731 henüz yeni pakete güncellenmedi (kullanıcı onayı bekleniyor); sekiz dondurulmuş kayıttaki apex/kite3 adları ve dondurulmuş raporlardaki KITE-Judge/KITE-GA adları paketle gidiyor (kullanıcı kararı).
 - Açık (kullanıcı kararı veya ayrı iş): GNINA süre karşılaştırması makalede eski ölçümü (25,7 s, `baselines/fair_timing_v2`) kullanıyor, STATE 21.10.2026 kaydı yeni ölçümün (22,5 s, `artifacts/20261021T002620Z_e3_gnina`) kullanılacağını söylüyor; "GNINA daha hızlı" sonucu ikisinde de aynı.
 - Sıradaki: kullanıcı yeni Şekil 2, Şekil 3, Tablo 1 ve Boltz-2 yorumunu inceler; Zenodo taslağını güncelleme onayı; apex/kite3 ve dondurulmuş kayıt adları kararı.
+
+
+## 26.11.2026 (ek 11): Zenodo taslağı 24539731 v4 paketiyle güncellendi (yayımlanmadı)
+
+- Kullanıcı "Evet, yükle" dedi. Claude in Chrome ile taslakta eski ana zip (MD5 4990fbe0..., 9,59 MB) silindi, `artifacts/20261126T1405Z_zenodo_v4_dort_yontem/kite2_supporting_data_v1.0.0.zip` yüklendi; ham çıktı zip'i yerinde kaldı. Açıklama `zenodo_metadata.json` ile aynı metne çevrildi (iki paragraf), taslak kaydedildi.
+- Doğrulama (sunucudaki taslak kaydı, `/api/records/24539731/draft`): ana zip 9.751.577 bayt, MD5 d0aaebf8224f026860f2d195851efe14 (yerel dosyayla aynı); ham zip 29.527.872 bayt, MD5 ed544c8e26a578d90147a065a0718410 (yerel dosyayla aynı); durum `draft`, yayımlanmadı, DOI ayrılmadı; başlık, sürüm 1.0.0, tarih 2026-11-25, CC BY 4.0 ve yazar değişmedi. Ek açıklama (notes alanı) taslakta yok, README aynı bilgiyi veriyor.
+- Publish kullanıcıda. Açık: hedef dergi ve başlık, S11 DOI yer tutucusu (DOI atanınca Ek Bilgi ve README güncellenir), apex/kite3 ve dondurulmuş kayıt adları kararı.
