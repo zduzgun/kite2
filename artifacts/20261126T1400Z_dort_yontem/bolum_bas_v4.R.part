@@ -1,0 +1,86 @@
+# KITE2 publication figures (R 4.6.2, ggplot2 + patchwork).
+# v4: four-method comparison. Methods: KITE2 (ChemPLP selection, primary), KITE2 (3-CNN selection, C1),
+# AutoDock Vina, GNINA 1.3.3 and Boltz-2. Main Figures 1-4 and Supporting Figures S1-S4.
+# Reads only recorded CSV/JSON/TSV/JSONL files; no hand-typed result values.
+# Outputs: embedded-font PDF (cairo_pdf), SVG (svglite), 600 dpi PNG and TIFF (ragg).
+# Width: 180 mm double column; Arial embedded; colorblind-safe consistent palette.
+#
+# Usage (repository):   Rscript figurler_v4.R <KITE2_repo_root>
+# Usage (Zenodo zip):   Rscript figures/figurler_v4.R <archive_root>
+
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(patchwork)
+  library(dplyr)
+  library(readr)
+  library(tidyr)
+  library(scales)
+  library(jsonlite)
+})
+
+args <- commandArgs(TRUE)
+ROOT <- if (length(args) >= 1 && nzchar(args[1])) {
+  normalizePath(args[1], winslash = "/")
+} else {
+  normalizePath(
+    "D:/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE2",
+    winslash = "/"
+  )
+}
+
+# Layout: Zenodo archive (figures/, locked_set_analysis/, speed_laptop/, code/) or the original repository (artifacts/...).
+if (dir.exists(file.path(ROOT, "locked_set_analysis")) && dir.exists(file.path(ROOT, "speed_laptop"))) {
+  VERI     <- file.path(ROOT, "figures/veri")
+  HOLDOUT  <- file.path(ROOT, "locked_set_analysis")
+  SPEED    <- file.path(ROOT, "speed_laptop")
+  CFG_PATH <- file.path(ROOT, "code/configs/kite2_v1.json")
+  OUT_BASE <- file.path(ROOT, "figures/cikti")
+} else {
+  VERI     <- file.path(ROOT, "artifacts/20261126T1400Z_dort_yontem/veri")
+  HOLDOUT  <- file.path(ROOT, "artifacts/20261124T2150Z_holdout_analiz")
+  SPEED    <- file.path(ROOT, "artifacts/20261125T0510Z_g_hiz_dizustu")
+  CFG_PATH <- file.path(ROOT, "configs/kite2_v1.json")
+  OUT_BASE <- file.path(ROOT, "artifacts/20261126T1400Z_dort_yontem/cikti")
+}
+# Optional overrides (layout trials only; the defaults above are the real paths)
+if (nzchar(Sys.getenv("KITE2_VERI"))) VERI <- Sys.getenv("KITE2_VERI")
+if (nzchar(Sys.getenv("KITE2_OUT")))  OUT_BASE <- Sys.getenv("KITE2_OUT")
+dir.create(OUT_BASE, recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(OUT_BASE, "preview"), recursive = TRUE, showWarnings = FALSE)
+
+# ============================ Design System ============================
+FONT      <- "Arial"
+MINUS     <- "\u2212"
+EN_DASH   <- "\u2013"
+MM_PER_IN <- 25.4
+
+fmt  <- function(x, d = 3) gsub("-", MINUS, sprintf(paste0("%.", d, "f"), x), fixed = TRUE)
+fmts <- function(x, d = 3) gsub("-", MINUS, sprintf(paste0("%+.", d, "f"), x), fixed = TRUE)
+
+# Consistent colorblind-safe method palette across all figures ("KITE2" is an alias of the ChemPLP blue
+# used by the figures that show the engine only)
+COL_METHOD <- c(
+  "KITE2"           = "#0072B2",
+  "KITE2 (ChemPLP)" = "#0072B2",
+  "KITE2 (3-CNN)"   = "#56B4E9",
+  "AutoDock Vina"   = "#D97706",
+  "GNINA 1.3.3"     = "#009E73",
+  "Boltz-2"         = "#AA4499"
+)
+
+LTY_METHOD <- c(
+  "KITE2 (ChemPLP)" = "solid",
+  "KITE2 (3-CNN)"   = "longdash",
+  "AutoDock Vina"   = "solid",
+  "GNINA 1.3.3"     = "solid",
+  "Boltz-2"         = "dotdash"
+)
+
+LW_METHOD <- c(
+  "KITE2 (ChemPLP)" = 1.10,
+  "KITE2 (3-CNN)"   = 0.95,
+  "AutoDock Vina"   = 0.70,
+  "GNINA 1.3.3"     = 0.72,
+  "Boltz-2"         = 0.72
+)
+

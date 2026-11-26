@@ -1,0 +1,272 @@
+# ==============================================================================
+# FIGURE 2: a forest + paired difference (five rows), b RMSD-threshold curves, c task outcomes of KITE2 (ChemPLP)
+# ==============================================================================
+build_fig2_top <- function() {
+  lev     <- yo$yontem[order(yo$oran)]
+  n_m     <- length(lev)
+  lab2key <- setNames(yo$anahtar, yo$yontem)
+  yo_df <- yo %>%
+    mutate(
+      yontem = factor(yontem, levels = lev),
+      y_num  = as.numeric(yontem),
+      is_k2  = anahtar == "kite2_v1",
+      lbl    = fmt(oran)
+    )
+  k2_rate <- yo_df$oran[yo_df$is_k2]
+  k2_y    <- yo_df$y_num[yo_df$is_k2]
+  vina_y  <- yo_df$y_num[yo_df$anahtar == "vina"]
+  y_top   <- n_m + 0.38
+  y_hdr   <- n_m + 0.62
+  y_hdr2  <- n_m + 1.08
+  y_lim   <- c(0.45, n_m + 1.30)
+
+  # ---- left: success rate with 95% CI and the three seed rates ----
+  x_lo  <- floor((min(yo$ga_alt) - 0.015) / 0.05) * 0.05
+  x_hi  <- ceiling((max(yo$ga_ust) + 0.005) / 0.05) * 0.05
+  x_txt <- x_hi + 0.040
+  x_max <- x_txt + 0.032
+  brks  <- seq(ceiling(x_lo / 0.1 - 1e-9) * 0.1, floor(x_hi / 0.1 + 1e-9) * 0.1, 0.1)
+
+  seeds_sorted <- sort(unique(ts$tohum))
+  seed_pts <- ts %>%
+    mutate(y_num = match(yontem, lev) - (0.19 + 0.085 * (match(tohum, seeds_sorted) - 1)))
+
+  p_left <- ggplot(yo_df, aes(oran, y_num, colour = yontem)) +
+    annotate("rect", xmin = x_lo - 0.005, xmax = x_max, ymin = k2_y - 0.44, ymax = k2_y + 0.44,
+             fill = "#EFF6FB", colour = NA) +
+    geom_segment(data = tibble(x = brks), aes(x = x, xend = x, y = 0.45, yend = y_top),
+                 colour = "#E5E7EB", linewidth = 0.28, inherit.aes = FALSE) +
+    geom_segment(x = k2_rate, xend = k2_rate, y = 0.45, yend = y_top,
+                 linetype = "dotted", colour = COL_METHOD[["KITE2 (ChemPLP)"]], linewidth = 0.5) +
+    geom_errorbar(aes(xmin = ga_alt, xmax = ga_ust), width = 0.22, orientation = "y", linewidth = 0.55) +
+    geom_point(aes(size = is_k2)) +
+    geom_point(data = seed_pts, aes(oran, y_num, colour = yontem),
+               shape = 21, fill = "white", size = 1.1, stroke = 0.5, inherit.aes = FALSE) +
+    annotate("point", x = x_lo + 0.006, y = y_hdr, shape = 21, fill = "white",
+             colour = "#475569", size = 1.5, stroke = 0.6) +
+    annotate("text", x = x_lo + 0.018, y = y_hdr, label = "3 individual seeds",
+             hjust = 0, size = 1.95, fontface = "italic", colour = "#475569", family = FONT) +
+    annotate("text", x = x_txt, y = y_hdr, label = "Rate", size = 2.35, fontface = "bold",
+             colour = "#334155", hjust = 0.5, family = FONT) +
+    geom_text(aes(x = x_txt, label = lbl, fontface = ifelse(is_k2, "bold", "plain")),
+              colour = "#0F172A", size = 2.45, hjust = 0.5, family = FONT) +
+    annotate("segment", x = x_lo, xend = x_hi + 0.005, y = 0.45, yend = 0.45,
+             colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = COL_METHOD, guide = "none") +
+    scale_size_manual(values = c(`TRUE` = 2.8, `FALSE` = 2.2), guide = "none") +
+    scale_y_continuous(breaks = seq_along(lev), labels = lev, expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(x_lo - 0.005, x_max), breaks = brks, expand = expansion(mult = c(0, 0))) +
+    coord_cartesian(ylim = y_lim, clip = "off") +
+    labs(x = "Success rate (RMSD ≤ 2 Å & PB-valid)", y = NULL, tag = "a") +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.30),
+      plot.margin        = margin(5, 6, 4, 4)
+    )
+
+  # ---- right: paired difference (KITE2 variant minus the row method), two series ----
+  series <- c("kite2_v1", "kite2_c1")
+  d <- tidyr::expand_grid(yontem = lev, ref_anahtar = series) %>%
+    mutate(anahtar = unname(lab2key[yontem])) %>%
+    left_join(ef %>% select(ref_anahtar, anahtar, fark, ga_alt, ga_ust), by = c("ref_anahtar", "anahtar")) %>%
+    mutate(
+      ser     = ifelse(ref_anahtar == "kite2_v1", "KITE2 (ChemPLP)", "KITE2 (3-CNN)"),
+      y_num   = match(yontem, lev) + ifelse(ref_anahtar == "kite2_v1", 0.17, -0.17),
+      is_ref  = anahtar == ref_anahtar,
+      is_gate = ref_anahtar == "kite2_v1" & anahtar == "vina",
+      lbl     = ifelse(is_ref, "Reference", paste0(fmts(fark), " [", fmt(ga_alt), ", ", fmt(ga_ust), "]"))
+    )
+  d$fark[d$is_ref] <- 0
+  d_est <- filter(d, !is_ref)
+  d_ref <- filter(d, is_ref)
+
+  xr  <- range(c(d_est$ga_alt, d_est$ga_ust, 0))
+  xl  <- floor((xr[1] - 0.02) / 0.05) * 0.05
+  xh  <- ceiling((xr[2] + 0.01) / 0.05) * 0.05
+  xt  <- xh + 0.02
+  xm  <- xt + (xh - xl) * 0.50
+  gb  <- seq(ceiling(xl / 0.1 - 1e-9) * 0.1, floor(xh / 0.1 + 1e-9) * 0.1, 0.1)
+  gb  <- gb[abs(gb) > 1e-9]
+  SER_TXT <- c("KITE2 (ChemPLP)" = "#00507F", "KITE2 (3-CNN)" = "#1D6FA3")
+
+  p_right <- ggplot(d, aes(fark, y_num)) +
+    annotate("rect", xmin = xl, xmax = xm, ymin = vina_y - 0.44, ymax = vina_y + 0.44,
+             fill = "#FEF3C7", alpha = 0.72, colour = NA) +
+    annotate("rect", xmin = xl, xmax = xm, ymin = k2_y - 0.44, ymax = k2_y + 0.44,
+             fill = "#EFF6FB", colour = NA) +
+    geom_segment(data = tibble(x = gb), aes(x = x, xend = x, y = 0.45, yend = y_top),
+                 colour = "#E5E7EB", linewidth = 0.28, inherit.aes = FALSE) +
+    geom_segment(x = 0, xend = 0, y = 0.45, yend = y_top, linewidth = 0.45, colour = "#1E293B") +
+    annotate("text", x = -0.012, y = y_hdr, label = "← Row method higher",
+             hjust = 1, size = 2.0, colour = "#475569", fontface = "italic", family = FONT) +
+    annotate("text", x = 0.012, y = y_hdr, label = "KITE2 higher →",
+             hjust = 0, size = 2.0, colour = "#0072B2", fontface = "italic", family = FONT) +
+    annotate("text", x = xt, y = y_hdr, label = "Δ [95% CI]",
+             hjust = 0, size = 2.35, fontface = "bold", colour = "#334155", family = FONT) +
+    # series legend
+    annotate("point", x = xl + 0.012, y = y_hdr2, shape = 16, size = 2.0, colour = COL_METHOD[["KITE2 (ChemPLP)"]]) +
+    annotate("text", x = xl + 0.026, y = y_hdr2, label = paste0("KITE2 (ChemPLP) ", MINUS, " row"),
+             hjust = 0, size = 1.95, colour = SER_TXT[["KITE2 (ChemPLP)"]], family = FONT) +
+    annotate("point", x = xl + (xh - xl) * 0.60, y = y_hdr2, shape = 18, size = 2.5, colour = COL_METHOD[["KITE2 (3-CNN)"]]) +
+    annotate("text", x = xl + (xh - xl) * 0.60 + 0.014, y = y_hdr2, label = paste0("KITE2 (3-CNN) ", MINUS, " row"),
+             hjust = 0, size = 1.95, colour = SER_TXT[["KITE2 (3-CNN)"]], family = FONT) +
+    geom_errorbar(data = d_est, aes(xmin = ga_alt, xmax = ga_ust, colour = ser),
+                  width = 0.16, orientation = "y", linewidth = 0.55) +
+    geom_point(data = d_est, aes(colour = ser, shape = I(ifelse(ser == "KITE2 (ChemPLP)", 16, 18)),
+                                 size = I(ifelse(ser == "KITE2 (ChemPLP)", ifelse(is_gate, 3.0, 2.2), 2.9)))) +
+    geom_point(data = d_ref, aes(colour = ser, shape = I(ifelse(ser == "KITE2 (ChemPLP)", 21, 23))),
+               fill = "white", size = 2.3, stroke = 0.8) +
+    annotate("text", x = -0.016, y = vina_y, label = "Prespecified\ncomparison",
+             hjust = 1, size = 1.85, fontface = "bold", colour = "#B45309", lineheight = 0.95, family = FONT) +
+    geom_text(data = d, aes(x = xt, y = y_num, label = lbl, colour = I(unname(SER_TXT[ser])),
+                            fontface = ifelse(is_gate, "bold", ifelse(is_ref, "italic", "plain"))),
+              hjust = 0, size = 2.2, family = FONT, show.legend = FALSE) +
+    annotate("segment", x = xl + 0.005, xend = xh, y = 0.45, yend = 0.45, colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = c(COL_METHOD, setNames(unname(SER_TXT), unname(SER_TXT))), guide = "none") +
+    scale_y_continuous(breaks = seq_along(lev), labels = NULL, expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(xl, xm), breaks = gb,
+                       labels = function(x) gsub("-", MINUS, sprintf("%.1f", x)),
+                       expand = expansion(mult = c(0, 0))) +
+    coord_cartesian(ylim = y_lim, clip = "off") +
+    labs(x = paste0("Paired difference in success rate (KITE2 variant ", MINUS, " row method)"), y = NULL) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.text.y        = element_blank(),
+      axis.ticks.y       = element_blank(),
+      axis.line.y        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.25),
+      plot.margin        = margin(5, 4, 4, 2)
+    )
+
+  (p_left | p_right) + plot_layout(widths = c(1.0, 1.36))
+}
+
+build_fig2_acc <- function() {
+  top <- build_fig2_top()
+
+  method_levels <- yo$yontem[order(-yo$oran)]
+  short_lab <- c(
+    "KITE2 (ChemPLP)" = "KITE2 (ChemPLP)", "KITE2 (3-CNN)" = "KITE2 (3-CNN)",
+    "AutoDock Vina" = "Vina", "GNINA 1.3.3" = "GNINA", "Boltz-2" = "Boltz-2"
+  )
+  eg_df <- eg %>% mutate(yontem = factor(yontem, levels = method_levels))
+
+  # ---- Panel b: combined success across RMSD thresholds ----
+  d_pb <- eg_df %>% filter(olcut == "RMSD+PB")
+  pts2 <- d_pb %>% filter(abs(esik_A - 2.0) < 1e-6)
+  # Consistency: the 2.0 A points of the curves are the success rates of panel a
+  chk <- pts2 %>%
+    mutate(yontem = as.character(yontem)) %>%
+    inner_join(yo %>% select(yontem, oran_a = oran), by = "yontem")
+  stopifnot(nrow(chk) == 5L, all(abs(chk$oran - chk$oran_a) < 2e-5))
+
+  y_max_b <- ceiling((max(d_pb$oran) + 0.02) / 0.2) * 0.2
+  ends_b <- d_pb %>%
+    filter(abs(esik_A - 5.0) < 1e-6) %>%
+    mutate(
+      y_lab = repel_1d(oran, min_gap = 0.075, lower = 0.05, upper = y_max_b - 0.02),
+      txt   = unname(short_lab[as.character(yontem)]),
+      is_k2 = yontem == "KITE2 (ChemPLP)"
+    )
+
+  p_b <- ggplot(d_pb, aes(esik_A, oran, colour = yontem, linetype = yontem, linewidth = yontem)) +
+    geom_segment(data = tibble(y = seq(0.2, y_max_b - 0.1, 0.2)),
+                 aes(x = 0.25, xend = 5.0, y = y, yend = y),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(data = tibble(x = 1:5),
+                 aes(x = x, xend = x, y = 0, yend = y_max_b),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(x = 2.0, xend = 2.0, y = 0, yend = y_max_b,
+                 linetype = "dashed", colour = "#64748B", linewidth = 0.4) +
+    geom_line() +
+    geom_point(data = pts2, aes(esik_A, oran, colour = yontem),
+               shape = 21, fill = "white", size = 1.6, stroke = 0.7, inherit.aes = FALSE) +
+    geom_segment(data = ends_b, aes(x = 5.04, xend = 5.20, y = oran, yend = y_lab, colour = yontem),
+                 linewidth = 0.35, linetype = "solid", inherit.aes = FALSE) +
+    geom_text(data = ends_b, aes(x = 5.26, y = y_lab, label = txt, colour = yontem,
+                                 fontface = ifelse(is_k2, "bold", "plain")),
+              hjust = 0, size = 2.2, family = FONT, inherit.aes = FALSE) +
+    annotate("text", x = 2.06, y = 0.03, label = "2.0 Å",
+             hjust = 0, size = 2.15, colour = "#475569", family = FONT) +
+    annotate("segment", x = 0.25, xend = 5.0, y = 0, yend = 0, colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = COL_METHOD, guide = "none") +
+    scale_linetype_manual(values = LTY_METHOD, guide = "none") +
+    scale_linewidth_manual(values = LW_METHOD, guide = "none") +
+    scale_x_continuous(limits = c(0.25, 7.6), breaks = 1:5, expand = expansion(mult = c(0.008, 0))) +
+    scale_y_continuous(limits = c(0, y_max_b + 0.02), breaks = seq(0, y_max_b - 0.1, 0.2), expand = expansion(mult = c(0, 0.01))) +
+    labs(x = "RMSD threshold (Å)", y = "Success rate\n(RMSD & PB-valid)", tag = "b") +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.35),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+
+  # ---- Panel c: outcome of the 3,852 KITE2 (ChemPLP) tasks ----
+  gs_df <- gs %>%
+    mutate(
+      etiket = recode(
+        sonuc,
+        basari                        = "Success",
+        ok_rmsd_2A_ustu               = "Pose, RMSD > 2 Å",
+        ok_rmsd_2A_icinde_PB_gecersiz = "Pose ≤ 2 Å, PB-invalid",
+        E_INPUT_MISSING               = "No docking input",
+        E_NO_VALID_SAMPLE             = "Error: no valid sample",
+        E_RES_NUMBERING               = "Error: residue numbering"
+      ),
+      ord_key = match(sonuc, c(
+        "basari", "ok_rmsd_2A_ustu", "ok_rmsd_2A_icinde_PB_gecersiz",
+        "E_INPUT_MISSING", "E_NO_VALID_SAMPLE", "E_RES_NUMBERING"
+      )),
+      grp = case_when(
+        sonuc == "basari" ~ "Primary success",
+        sonuc %in% c("ok_rmsd_2A_ustu", "ok_rmsd_2A_icinde_PB_gecersiz") ~ "Pose failed gate",
+        sonuc == "E_INPUT_MISSING" ~ "Shared input gap",
+        TRUE ~ "KITE2 engine error"
+      ),
+      pay = gorev / sum(gorev),
+      lbl = paste0(format(gorev, big.mark = ","), " (", sprintf("%.1f%%", 100 * pay), ")")
+    ) %>%
+    arrange(ord_key) %>%
+    mutate(etiket = factor(etiket, levels = rev(etiket)))
+  stopifnot(sum(gs_df$gorev) == 3852L, gs_df$gorev[gs_df$sonuc == "E_INPUT_MISSING"] == 303L)
+
+  COL_OUT <- c(
+    "Primary success"    = "#0072B2",
+    "Pose failed gate"   = "#8DB4CE",
+    "Shared input gap"   = "#CBD5E1",
+    "KITE2 engine error" = "#D55E00"
+  )
+
+  p_c <- ggplot(gs_df, aes(gorev, etiket, fill = grp)) +
+    geom_col(width = 0.64) +
+    geom_text(aes(label = lbl), hjust = -0.08, size = 2.2, colour = "#0F172A", family = FONT) +
+    scale_fill_manual(values = COL_OUT, guide = "none") +
+    scale_x_continuous(limits = c(0, 2750), breaks = c(0, 1000, 2000),
+                       labels = comma, expand = expansion(mult = c(0, 0))) +
+    labs(
+      x = paste0("KITE2 (ChemPLP) locked-set tasks (n = ", format(sum(gs_df$gorev), big.mark = ","), ")"),
+      y = NULL, tag = "c"
+    ) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_line(colour = "#F1F5F9", linewidth = 0.25),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+
+  # The bottom row is wrapped as one block so that its panels are not aligned to the
+  # long row labels of panel a (patchwork would otherwise align the left panel edges).
+  bottom <- wrap_elements(
+    full = ((p_b | p_c) + plot_layout(widths = c(1.12, 0.88))) &
+      theme(plot.tag = element_text(face = "bold", size = 10.5, family = FONT, colour = "#0F172A"))
+  )
+  (top / bottom) +
+    plot_layout(heights = c(1.22, 1.0)) &
+    theme(plot.tag = element_text(face = "bold", size = 10.5, family = FONT, colour = "#0F172A"))
+}
+

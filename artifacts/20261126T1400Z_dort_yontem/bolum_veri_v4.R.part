@@ -1,0 +1,63 @@
+# ============================ Load & Verify All Recorded Data ============================
+yo  <- read_csv(file.path(VERI, "yontem_oranlari.csv"), show_col_types = FALSE)
+ef  <- read_csv(file.path(VERI, "eslesik_fark.csv"), show_col_types = FALSE)
+ts  <- read_csv(file.path(VERI, "tohum_oranlari.csv"), show_col_types = FALSE)
+kto <- read_csv(file.path(VERI, "katman_oranlari.csv"), show_col_types = FALSE)
+ktf <- read_csv(file.path(VERI, "katman_fark.csv"), show_col_types = FALSE)
+um  <- read_csv(file.path(VERI, "uyum_matrisi.csv"), show_col_types = FALSE)
+eg  <- read_csv(file.path(VERI, "rmsd_egri.csv"), show_col_types = FALSE)
+gs  <- read_csv(file.path(VERI, "gorev_sonuc.csv"), show_col_types = FALSE)
+sc  <- read_csv(file.path(VERI, "secici.csv"), show_col_types = FALSE)
+oz  <- fromJSON(file.path(VERI, "ornek_suzgec.json"))
+kt  <- kto %>% filter(anahtar == "kite2_v1") %>% select(katman, n)   # stratum sizes
+
+rep_primary <- fromJSON(file.path(HOLDOUT, "birincil/report.json"))
+rep_havuz   <- fromJSON(file.path(HOLDOUT, "havuz/havuz_report.json"))
+rep_speed2  <- fromJSON(file.path(SPEED, "sonuc_tekrar.json"))
+rep_speed1  <- fromJSON(file.path(SPEED, "sonuc_gercek.json"))
+cfg_kite2   <- fromJSON(CFG_PATH)
+
+read_jsonl <- function(path) stream_in(file(path), verbose = FALSE, flatten = TRUE)
+r1_rows  <- read_jsonl(file.path(SPEED, "kosu/rows.jsonl"))
+r2_rows  <- read_jsonl(file.path(SPEED, "kosu_tekrar/rows.jsonl"))
+mn5_rows <- read_tsv(file.path(HOLDOUT, "birincil/rows_kite2_v1.tsv"), show_col_types = FALSE) %>%
+  filter(durum != "E_INPUT_MISSING", !is.na(wall_s))
+
+# Strict automated verification against recorded reports
+stopifnot(
+  rep_primary$n_cases == 1284L,
+  nrow(yo) == 5L,
+  setequal(yo$anahtar, c("kite2_v1", "kite2_c1", "vina", "gnina", "boltz2")),
+  sum(kt$n) == 1284L,
+  sum(um$vaka) == 1284L,
+  sum(gs$gorev) == 3852L,
+  abs(yo$oran[yo$anahtar == "kite2_v1"] - rep_primary$success_pb_rate) < 1e-5,
+  abs(yo$oran[yo$anahtar == "kite2_c1"] - rep_havuz$kural$pb$C1$vaka_degeri_orani) < 1e-5,
+  abs(yo$oran[yo$anahtar == "vina"] - rep_primary$G_DOGRULUK$vina) < 1e-5,
+  abs(ef$fark[ef$anahtar == "vina" & ef$ref_anahtar == "kite2_v1"] - rep_primary$G_DOGRULUK$fark) < 1e-5,
+  abs(ef$fark[ef$anahtar == "kite2_v1" & ef$ref_anahtar == "kite2_c1"] -
+        rep_havuz$kural$pb$C1$C0_a_gore_fark_ve_ga$diff) < 1e-5,
+  abs(sc$oran[sc$kural == "Pool"] - rep_havuz$kapsam_vaka_degeri$pb) < 1e-5,
+  abs(sc$fark_C0[sc$kural == "C1"] - rep_havuz$kural$pb$C1$C0_a_gore_fark_ve_ga$diff) < 1e-5,
+  oz$ornekleme_asamasina_ulasan_gorev == 3537L,
+  oz$cekilen_ornek == 35370L,
+  oz$suzgeci_gecen_ornek == 32439L,
+  sum(unlist(rep_primary$filter_reasons_all_samples)) == 35370L,
+  nrow(r1_rows) == 150L,
+  nrow(r2_rows) == 150L,
+  setequal(r1_rows$pdb_id, r2_rows$pdb_id),
+  !any(r1_rows$no_input),
+  !any(r2_rows$no_input),
+  nrow(mn5_rows) == 3549L,
+  abs(median(r2_rows$wall_s) - rep_speed2$ortanca_wall_s) < 1e-3,
+  abs(median(r1_rows$wall_s) - rep_speed1$ortanca_wall_s) < 1e-3,
+  abs(median(mn5_rows$wall_s) - rep_primary$wall_s$median) < 1e-3,
+  cfg_kite2$diffusion_samples == 10L,
+  cfg_kite2$sampling_steps == 30L,
+  cfg_kite2$crop_max_tokens == 256L,
+  cfg_kite2$crop_max_tokens_protein == 200L,
+  cfg_kite2$crop_max_atoms == 2048L,
+  cfg_kite2$crop_neighborhood == 10L
+)
+cat("All recorded-value stopifnot integrity checks PASSED.\n")
+

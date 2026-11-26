@@ -1,0 +1,156 @@
+# ==============================================================================
+# FIGURE 3: Strata (a: success rate of every method per stratum + paired difference KITE2 (ChemPLP) minus Vina)
+#           and 4x4 seed concordance matrix of KITE2 (ChemPLP) and Vina (b)
+# ==============================================================================
+build_fig3_strata <- function() {
+  ord_s <- c("new_target", "known_target_new_ligand", "similar")
+  lab_s <- c(new_target = "New target", known_target_new_ligand = "Known target,\nnew ligand", similar = "Similar")
+  n_s   <- kt$n[match(ord_s, kt$katman)]
+  names(n_s) <- ord_s
+
+  y_strat <- c(new_target = 3, known_target_new_ligand = 2, similar = 1)
+  y_lim   <- c(0.45, 4.72)
+  kt_df <- ktf %>%
+    filter(ref_anahtar == "kite2_v1", anahtar == "vina") %>%
+    mutate(
+      y_num    = y_strat[katman],
+      sig      = (ga_alt > 0) | (ga_ust < 0),
+      diff_lbl = paste0(fmts(fark), "\n[", fmt(ga_alt), ", ", fmt(ga_ust), "]")
+    )
+  y_breaks <- unname(y_strat[ord_s])
+  y_labels <- paste0(lab_s[ord_s], "\n(n = ", n_s[ord_s], ")")
+
+  # method dots, vertically dodged inside each stratum row
+  m_order <- c("KITE2 (ChemPLP)", "KITE2 (3-CNN)", "AutoDock Vina", "GNINA 1.3.3", "Boltz-2")
+  dodge   <- setNames(seq(0.30, -0.30, length.out = length(m_order)), m_order)
+  pts <- kto %>%
+    mutate(y_pt = y_strat[katman] + dodge[yontem], is_k2 = anahtar == "kite2_v1")
+
+  x_rng <- range(pts$oran)
+  x_lo  <- floor((x_rng[1] - 0.02) / 0.05) * 0.05
+  x_hi  <- ceiling((x_rng[2] + 0.02) / 0.05) * 0.05
+  gx_a  <- tibble(x = seq(ceiling(x_lo / 0.1 - 1e-9) * 0.1, floor(x_hi / 0.1 + 1e-9) * 0.1, 0.1))
+
+  # legend (two lines in the reserved top strip)
+  leg <- tibble(
+    yontem = c("KITE2 (ChemPLP)", "KITE2 (3-CNN)", "AutoDock Vina", "GNINA 1.3.3", "Boltz-2"),
+    x      = x_lo + (x_hi - x_lo) * c(0.03, 0.56, 0.03, 0.56, 0.03),
+    y      = c(4.52, 4.52, 4.24, 4.24, 3.96)
+  )
+
+  p_left <- ggplot() +
+    geom_segment(data = gx_a, aes(x = x, xend = x, y = 0.50, yend = 3.62),
+                 colour = "#E5E7EB", linewidth = 0.28) +
+    geom_segment(data = tibble(y = y_breaks), aes(x = x_lo, xend = x_hi, y = y, yend = y),
+                 colour = "#F1F5F9", linewidth = 0.4) +
+    geom_point(data = pts, aes(oran, y_pt, colour = yontem, size = is_k2), shape = 16) +
+    geom_point(data = leg, aes(x, y, colour = yontem), shape = 16, size = 2.0) +
+    geom_text(data = leg, aes(x = x + (x_hi - x_lo) * 0.026, y = y, label = yontem, colour = yontem),
+              hjust = 0, size = 2.0, fontface = "bold", family = FONT) +
+    scale_colour_manual(values = COL_METHOD, guide = "none") +
+    scale_size_manual(values = c(`TRUE` = 2.4, `FALSE` = 1.9), guide = "none") +
+    scale_y_continuous(breaks = y_breaks, labels = y_labels, expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(x_lo, x_hi), breaks = gx_a$x, expand = expansion(mult = c(0, 0))) +
+    coord_cartesian(ylim = y_lim, clip = "off") +
+    labs(x = "Success rate", y = NULL, tag = "a") +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      plot.margin        = margin(5, 16, 4, 4)
+    )
+
+  # paired-difference half of panel a: KITE2 (ChemPLP) minus Vina (prespecified comparator)
+  xr <- range(c(kt_df$ga_alt, kt_df$ga_ust, 0))
+  xl <- floor((xr[1] - 0.02) / 0.05) * 0.05
+  xh <- ceiling((xr[2] + 0.01) / 0.05) * 0.05
+  xt <- xh + 0.015
+  xm <- xt + (xh - xl) * 0.60
+  gb <- seq(ceiling(xl / 0.1 - 1e-9) * 0.1, floor(xh / 0.1 + 1e-9) * 0.1, 0.1)
+  gb <- gb[abs(gb) > 1e-9]
+  p_right <- ggplot(kt_df, aes(fark, y_num)) +
+    geom_segment(data = tibble(x = gb), aes(x = x, xend = x, y = 0.50, yend = 3.62),
+                 colour = "#E5E7EB", linewidth = 0.28, inherit.aes = FALSE) +
+    geom_segment(x = 0, xend = 0, y = 0.50, yend = 3.62, colour = "#1E293B", linewidth = 0.45) +
+    geom_errorbar(aes(xmin = ga_alt, xmax = ga_ust), width = 0.18, orientation = "y",
+                  linewidth = 0.55, colour = COL_METHOD[["KITE2 (ChemPLP)"]]) +
+    geom_point(aes(fill = sig), shape = 21, size = 2.5, stroke = 0.8, colour = COL_METHOD[["KITE2 (ChemPLP)"]]) +
+    annotate("text", x = xt, y = 3.72, label = "Δ [95% CI]",
+             hjust = 0, size = 2.25, fontface = "bold", colour = "#334155", family = FONT) +
+    geom_text(aes(x = xt, y = y_num, label = diff_lbl, fontface = ifelse(sig, "bold", "plain")),
+              hjust = 0, size = 2.15, lineheight = 0.98, colour = "#0F172A", family = FONT) +
+    annotate("segment", x = xl, xend = xh, y = 0.50, yend = 0.50, colour = "#1E293B", linewidth = 0.38) +
+    scale_fill_manual(values = c(`TRUE` = COL_METHOD[["KITE2 (ChemPLP)"]], `FALSE` = "white"), guide = "none") +
+    scale_y_continuous(breaks = y_breaks, labels = NULL, expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(xl, xm), breaks = sort(c(gb, 0)),
+                       labels = function(x) gsub("-", MINUS, sprintf("%.2f", x)),
+                       expand = expansion(mult = c(0, 0))) +
+    coord_cartesian(ylim = y_lim, clip = "off") +
+    labs(x = paste0("KITE2 (ChemPLP) ", MINUS, " Vina"), y = NULL) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.line.y        = element_blank(),
+      axis.ticks.y       = element_blank(),
+      axis.text.y        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.25),
+      plot.margin        = margin(5, 3, 4, 4)
+    )
+
+  # ---- Panel b: 4x4 concordance matrix of KITE2 (ChemPLP) and Vina ----
+  n_k2_more   <- sum(um$vaka[um$kite2_basarili_tohum > um$vina_basarili_tohum])
+  n_equal     <- sum(um$vaka[um$kite2_basarili_tohum == um$vina_basarili_tohum])
+  n_vina_more <- sum(um$vaka[um$kite2_basarili_tohum < um$vina_basarili_tohum])
+  stopifnot(n_k2_more == 307L, n_equal == 740L, n_vina_more == 237L,
+            n_k2_more + n_equal + n_vina_more == 1284L)
+
+  um_df <- um %>%
+    mutate(
+      txt  = format(vaka, big.mark = ","),
+      koyu = sqrt(vaka) > sqrt(440) * 0.56
+    )
+
+  # Diagonal segments along y = x breaking cleanly around each cell center (0..3) so zero digits are crossed
+  diag_segs <- tibble(
+    x0 = c(-0.48, 0.26, 1.22, 2.22, 3.28),
+    x1 = c(-0.26, 0.78, 1.78, 2.74, 3.48)
+  )
+
+  p_b <- ggplot(um_df, aes(kite2_basarili_tohum, vina_basarili_tohum, fill = vaka)) +
+    geom_tile(colour = "white", linewidth = 0.9) +
+    geom_segment(data = diag_segs, aes(x = x0, y = x0, xend = x1, yend = x1),
+                 linetype = "dashed", colour = "#475569", linewidth = 0.45, inherit.aes = FALSE) +
+    geom_text(aes(label = txt, colour = koyu), size = 2.45, fontface = "bold", family = FONT) +
+    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#0F172A"), guide = "none") +
+    scale_fill_gradient(
+      low = "#F1F5F9", high = "#0B3C5D", trans = "sqrt",
+      breaks = c(0, 50, 150, 300, 440),
+      guide = guide_colourbar(
+        title = "Complexes", title.position = "top",
+        barwidth = unit(2.5, "mm"), barheight = unit(24, "mm")
+      )
+    ) +
+    scale_x_continuous(breaks = 0:3, expand = c(0, 0)) +
+    scale_y_continuous(breaks = 0:3, expand = c(0, 0)) +
+    coord_fixed(clip = "off") +
+    labs(
+      x = "Seeds solved by KITE2 (ChemPLP) (of 3)",
+      y = "Seeds solved by Vina (of 3)",
+      subtitle = paste0("KITE2 > Vina: ", n_k2_more, "  |  Equal: ", n_equal,
+                        "  |  Vina > KITE2: ", n_vina_more),
+      tag = "b"
+    ) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      plot.subtitle      = element_text(size = 6.7, colour = "#334155", hjust = 0.5, margin = margin(b = 4)),
+      legend.title       = element_text(size = 6.8, colour = "#334155", face = "bold"),
+      legend.text        = element_text(size = 6.5),
+      plot.margin        = margin(5, 4, 4, 4)
+    )
+
+  (p_left | p_right | p_b) +
+    plot_layout(widths = c(1.0, 1.0, 1.04)) &
+    theme(plot.tag = element_text(face = "bold", size = 10.5, family = FONT, colour = "#0F172A"))
+}
+

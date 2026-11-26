@@ -1,0 +1,28 @@
+{
+ "gorev_sayisi_toplam": 3852,
+ "durum": {
+  "ok": 3460,
+  "E_INPUT_MISSING": 303,
+  "E_NO_VALID_SAMPLE": 77,
+  "E_RES_NUMBERING": 12
+ },
+ "ornekleme_asamasina_ulasan_gorev": 3537,
+ "cekilen_ornek": 35370,
+ "suzgeci_gecen_ornek": 32439,
+ "gecen_oran": 0.9171,
+ "n_valid_dagilimi": {
+  "0": 77,
+  "1": 19,
+  "2": 26,
+  "3": 21,
+  "4": 17,
+  "5": 48,
+  "6": 67,
+  "7": 101,
+  "8": 173,
+  "9": 376,
+  "10": 2612
+ },
+ "ondan_ondu_gecen_gorev": 2612,
+ "hic_gecmeyen_gorev": 77
+}

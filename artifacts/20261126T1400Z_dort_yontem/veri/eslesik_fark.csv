@@ -1,0 +1,9 @@
+ref_anahtar,ref,anahtar,rakip,fark,ga_alt,ga_ust
+kite2_v1,KITE2 (ChemPLP),kite2_c1,KITE2 (3-CNN),-0.032451,-0.045171,-0.019730
+kite2_v1,KITE2 (ChemPLP),vina,AutoDock Vina,0.044912,0.017913,0.071651
+kite2_v1,KITE2 (ChemPLP),gnina,GNINA 1.3.3,-0.066978,-0.091641,-0.042575
+kite2_v1,KITE2 (ChemPLP),boltz2,Boltz-2,0.141225,0.113707,0.167965
+kite2_c1,KITE2 (3-CNN),kite2_v1,KITE2 (ChemPLP),0.032451,0.019730,0.045171
+kite2_c1,KITE2 (3-CNN),vina,AutoDock Vina,0.077362,0.050104,0.104102
+kite2_c1,KITE2 (3-CNN),gnina,GNINA 1.3.3,-0.034528,-0.059190,-0.010125
+kite2_c1,KITE2 (3-CNN),boltz2,Boltz-2,0.173676,0.146677,0.200156

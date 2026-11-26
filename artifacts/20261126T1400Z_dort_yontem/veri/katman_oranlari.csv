@@ -1,0 +1,16 @@
+katman,n,anahtar,yontem,oran
+new_target,543,kite2_v1,KITE2 (ChemPLP),0.457336
+new_target,543,kite2_c1,KITE2 (3-CNN),0.486802
+new_target,543,vina,AutoDock Vina,0.399632
+new_target,543,gnina,GNINA 1.3.3,0.515040
+new_target,543,boltz2,Boltz-2,0.269490
+known_target_new_ligand,500,kite2_v1,KITE2 (ChemPLP),0.438000
+known_target_new_ligand,500,kite2_c1,KITE2 (3-CNN),0.475333
+known_target_new_ligand,500,vina,AutoDock Vina,0.443333
+known_target_new_ligand,500,gnina,GNINA 1.3.3,0.536667
+known_target_new_ligand,500,boltz2,Boltz-2,0.312000
+similar,241,kite2_v1,KITE2 (ChemPLP),0.528354
+similar,241,kite2_c1,KITE2 (3-CNN),0.557400
+similar,241,vina,AutoDock Vina,0.408022
+similar,241,gnina,GNINA 1.3.3,0.550484
+similar,241,boltz2,Boltz-2,0.460581

@@ -1,0 +1,173 @@
+# ==============================================================================
+# FIGURE S2: PoseBusters loss across RMSD thresholds (five methods)
+# ==============================================================================
+build_figS2_pb <- function() {
+  method_levels <- yo$yontem[order(-yo$oran)]
+  eg_df <- eg %>% mutate(yontem = factor(yontem, levels = method_levels))
+
+  pb_loss <- eg_df %>%
+    select(yontem, olcut, esik_A, oran) %>%
+    pivot_wider(names_from = olcut, values_from = oran) %>%
+    mutate(loss = RMSD - `RMSD+PB`)
+  stopifnot(all(pb_loss$loss >= -1e-9))
+
+  y_max <- ceiling((max(pb_loss$loss) + 0.004) / 0.02) * 0.02
+  short <- c("KITE2 (ChemPLP)" = "KITE2 (ChemPLP)", "KITE2 (3-CNN)" = "KITE2 (3-CNN)",
+             "AutoDock Vina" = "Vina", "GNINA 1.3.3" = "GNINA", "Boltz-2" = "Boltz-2")
+  pts2b <- pb_loss %>% filter(abs(esik_A - 2.0) < 1e-6)
+  ends_b <- pb_loss %>%
+    filter(abs(esik_A - 5.0) < 1e-6) %>%
+    left_join(pts2b %>% select(yontem, l2 = loss), by = "yontem") %>%
+    mutate(
+      y_lab = repel_1d(loss, min_gap = y_max * 0.085, lower = 0.004, upper = y_max - 0.004),
+      txt   = paste0(short[as.character(yontem)], "  (2 Å: ", fmt(l2), ", 5 Å: ", fmt(loss), ")"),
+      is_k2 = yontem == "KITE2 (ChemPLP)"
+    )
+
+  ggplot(pb_loss, aes(esik_A, loss, colour = yontem, linetype = yontem, linewidth = yontem)) +
+    geom_segment(data = tibble(y = seq(0.02, y_max - 0.001, 0.02)),
+                 aes(x = 0.25, xend = 5.0, y = y, yend = y),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(data = tibble(x = 1:5),
+                 aes(x = x, xend = x, y = 0, yend = y_max),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(x = 2.0, xend = 2.0, y = 0, yend = y_max,
+                 linetype = "dashed", colour = "#64748B", linewidth = 0.4) +
+    geom_line() +
+    geom_point(data = pts2b, aes(esik_A, loss, colour = yontem),
+               shape = 21, fill = "white", size = 1.85, stroke = 0.75, inherit.aes = FALSE) +
+    geom_segment(data = ends_b, aes(x = 5.04, xend = 5.18, y = loss, yend = y_lab, colour = yontem),
+                 linewidth = 0.35, linetype = "solid", inherit.aes = FALSE) +
+    geom_text(data = ends_b, aes(x = 5.23, y = y_lab, label = txt, colour = yontem,
+                                 fontface = ifelse(is_k2, "bold", "plain")),
+              hjust = 0, size = 2.22, family = FONT, inherit.aes = FALSE) +
+    annotate("text", x = 2.06, y = y_max - 0.004, label = "2.0 Å",
+             hjust = 0, size = 2.15, colour = "#475569", family = FONT) +
+    annotate("segment", x = 0.25, xend = 5.0, y = 0, yend = 0, colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = COL_METHOD, guide = "none") +
+    scale_linetype_manual(values = LTY_METHOD, guide = "none") +
+    scale_linewidth_manual(values = LW_METHOD, guide = "none") +
+    scale_x_continuous(limits = c(0.25, 8.25), breaks = 1:5, expand = expansion(mult = c(0.008, 0))) +
+    scale_y_continuous(limits = c(0, y_max + 0.003), breaks = seq(0, y_max, 0.02), expand = expansion(mult = c(0, 0.01))) +
+    labs(
+      x = "RMSD threshold (Å)",
+      y = "PoseBusters loss\n(RMSD only − RMSD+PB)"
+    ) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.33),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+}
+
+# ==============================================================================
+# FIGURE S3: re-selection from the stored pool, one panel.
+# Dots with 95% intervals show the success rate; the text column gives the paired gain.
+# AutoDock Vina, GNINA and Boltz-2 are drawn as reference lines (their rows are in Figure 2).
+# ==============================================================================
+build_figS3_pool <- function() {
+  vina_row  <- yo %>% filter(anahtar == "vina")
+  gnina_row <- yo %>% filter(anahtar == "gnina")
+  boltz_row <- yo %>% filter(anahtar == "boltz2")
+  c0_rate   <- sc$oran[sc$kural == "C0"]
+  pool_rate <- sc$oran[sc$kural == "Pool"]
+  headroom  <- pool_rate - c0_rate
+
+  pick <- function(k, lab, grp) {
+    sc %>% filter(kural == k) %>% transmute(
+      key = kural, grp = grp, lab = lab,
+      oran, ga_alt, ga_ust, fark_C0, fark_ga_alt, fark_ga_ust
+    )
+  }
+  rows <- bind_rows(
+    pick("C0",   "C0: KITE2 (ChemPLP)\n(default top-1)",          "default"),
+    pick("S2",   "S2: First PB-valid\n(KITE2 pool)",              "selector"),
+    pick("C3",   "C3: Record order +\nCNN rank sum",              "selector"),
+    pick("C2",   "C2: Best CNN among\nfirst 5 stored records",    "selector"),
+    pick("C1",   "C1: KITE2 (3-CNN)\n(highest mean CNN)",         "selector"),
+    pick("Pool", "KITE2 stored-pool\ncoverage (retrospective)",   "oracle")
+  ) %>%
+    mutate(
+      y_num    = seq_len(n()),
+      rate_lbl = fmt(oran),
+      is_sel   = grp == "selector",
+      gain_lbl = case_when(
+        is_sel       ~ paste0(fmts(fark_C0), " [", fmt(fark_ga_alt), ", ", fmt(fark_ga_ust), "]"),
+        key == "C0"  ~ "Reference (0)",
+        TRUE         ~ paste0("Retrospective bound (", fmts(headroom), ")")
+      ),
+      gain_col = case_when(is_sel ~ "#0F172A", key == "C0" ~ "#0072B2", TRUE ~ "#475569")
+    )
+  stopifnot(nrow(rows) == 6L, abs(rows$oran[rows$key == "C0"] - yo$oran[yo$anahtar == "kite2_v1"]) < 2e-5,
+            abs(rows$oran[rows$key == "C1"] - yo$oran[yo$anahtar == "kite2_c1"]) < 2e-5)
+
+  COL_S3 <- c(default = COL_METHOD[["KITE2 (ChemPLP)"]], selector = "#3B82F6", oracle = "#475569")
+  top_y  <- max(rows$y_num) + 0.55
+  x_lo   <- floor((min(c(rows$ga_alt, boltz_row$oran, vina_row$oran)) - 0.02) / 0.05) * 0.05
+  x_hi   <- ceiling((max(c(rows$ga_ust, gnina_row$oran)) + 0.005) / 0.05) * 0.05
+  x_rate <- x_hi + 0.030
+  x_gain <- x_hi + 0.062
+  x_max  <- x_gain + 0.185
+  brk    <- seq(ceiling(x_lo / 0.05 - 1e-9) * 0.05, floor(x_hi / 0.05 + 1e-9) * 0.05, 0.05)
+
+  ref_lines <- bind_rows(vina_row, gnina_row, boltz_row) %>%
+    mutate(
+      nm  = c("AutoDock Vina", "GNINA 1.3.3", "Boltz-2"),
+      hj  = c(1, 0, 1),
+      dx  = c(-0.004, 0.004, -0.004),
+      dy  = c(0.25, 0.25, 0.78)
+    )
+
+  ggplot(rows, aes(oran, y_num)) +
+    annotate("rect", xmin = c0_rate, xmax = pool_rate, ymin = 0.45, ymax = top_y,
+             fill = "#DBEAFE", alpha = 0.42, colour = NA) +
+    geom_segment(data = tibble(x = brk),
+                 aes(x = x, xend = x, y = 0.45, yend = top_y),
+                 colour = "#E5E7EB", linewidth = 0.25, inherit.aes = FALSE) +
+    geom_segment(x = c0_rate, xend = c0_rate, y = 0.45, yend = top_y,
+                 linetype = "dotted", colour = COL_METHOD[["KITE2 (ChemPLP)"]], linewidth = 0.48) +
+    geom_segment(x = pool_rate, xend = pool_rate, y = 0.45, yend = top_y,
+                 linetype = "dashed", colour = "#475569", linewidth = 0.45) +
+    # Reference lines of the three comparators (rows in Figure 2)
+    geom_segment(data = ref_lines, aes(x = oran, xend = oran, y = 0.45, yend = top_y + dy - 0.05, colour = I(unname(COL_METHOD[nm]))),
+                 linetype = "longdash", linewidth = 0.38) +
+    geom_text(data = ref_lines, aes(x = oran + dx, y = top_y + dy, label = paste0(nm, " ", fmt(oran)),
+                                    hjust = hj, colour = I(unname(COL_METHOD[nm]))),
+              size = 2.0, fontface = "bold", family = FONT) +
+    annotate("text", x = (c0_rate + pool_rate) / 2, y = top_y + 1.35,
+             label = paste0("Selection headroom (", fmts(headroom), ")"),
+             size = 2.08, fontface = "bold", colour = "#1E40AF", family = FONT) +
+    annotate("text", x = x_rate, y = top_y + 1.35, label = "Rate",
+             size = 2.3, fontface = "bold", colour = "#334155", family = FONT) +
+    annotate("text", x = x_gain, y = top_y + 1.35, label = "Δ vs C0 [95% CI]",
+             hjust = 0, size = 2.3, fontface = "bold", colour = "#334155", family = FONT) +
+    geom_errorbar(aes(xmin = ga_alt, xmax = ga_ust, colour = grp),
+                  width = 0.24, orientation = "y", linewidth = 0.55) +
+    geom_point(aes(colour = grp, shape = grp, fill = grp), size = 2.5, stroke = 0.75) +
+    geom_text(aes(x = x_rate, label = rate_lbl,
+                  fontface = ifelse(key %in% c("C0", "C1", "Pool"), "bold", "plain")),
+              size = 2.35, colour = "#0F172A", family = FONT) +
+    geom_text(aes(x = x_gain, label = gain_lbl, colour = I(gain_col),
+                  fontface = ifelse(is_sel, "plain", "italic")),
+              hjust = 0, size = 2.3, family = FONT) +
+    annotate("segment", x = x_lo, xend = x_hi, y = 0.45, yend = 0.45, colour = "#1E293B", linewidth = 0.38) +
+    scale_colour_manual(values = COL_S3, guide = "none") +
+    scale_shape_manual(values = c(default = 16, selector = 16, oracle = 23), guide = "none") +
+    scale_fill_manual(values = c(default = COL_METHOD[["KITE2 (ChemPLP)"]], selector = "#3B82F6", oracle = "white"),
+                      guide = "none") +
+    scale_y_continuous(breaks = rows$y_num, labels = rows$lab, expand = expansion(mult = c(0, 0))) +
+    scale_x_continuous(limits = c(x_lo, x_max), breaks = brk, expand = expansion(mult = c(0, 0))) +
+    coord_cartesian(ylim = c(0.45, top_y + 1.75), clip = "off") +
+    labs(x = "Success rate (RMSD ≤ 2 Å & PB-valid)", y = NULL) +
+    theme_kite(8.0) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      axis.line.x        = element_blank(),
+      axis.title.x       = element_text(hjust = 0.27),
+      axis.text.y        = element_text(size = 7.0, lineheight = 0.95),
+      plot.margin        = margin(6, 4, 4, 4)
+    )
+}
+

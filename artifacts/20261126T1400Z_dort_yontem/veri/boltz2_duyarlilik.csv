@@ -1,0 +1,7 @@
+tanim,oran
+"Primary: RMSD ≤ 2 Å and PoseBusters on the prepared receptor, permutation-aware chain matching",0.321911
+"RMSD ≤ 2 Å only (no PoseBusters), same poses",0.477155
+RMSD ≤ 2 Å and PoseBusters on the protein predicted by Boltz-2 itself,0.383697
+"RMSD ≤ 2 Å and PoseBusters on the prepared receptor, single fixed chain matching",0.306594
+"Archived record 24 (RMSD ≤ 2 Å only, no PoseBusters), locked set",0.472222
+"Frozen BENCH_F rows (RMSD ≤ 2 Å only, before the symmetry correction), locked set",0.305815

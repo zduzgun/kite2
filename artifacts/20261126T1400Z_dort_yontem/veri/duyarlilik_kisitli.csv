@@ -1,0 +1,14 @@
+kume,n_vaka,anahtar,yontem,oran,ga_alt,ga_ust,ref_anahtar,fark,fark_ga_alt,fark_ga_ust
+girdili_ve_boltz2_kosulan,1147,kite2_v1,KITE2 (ChemPLP),0.503051,0.477187,0.528625,,,,
+girdili_ve_boltz2_kosulan,1147,kite2_c1,KITE2 (3-CNN),0.539087,0.513514,0.564661,,,,
+girdili_ve_boltz2_kosulan,1147,vina,AutoDock Vina,0.452194,0.424869,0.479512,,,,
+girdili_ve_boltz2_kosulan,1147,gnina,GNINA 1.3.3,0.574252,0.548096,0.599542,,,,
+girdili_ve_boltz2_kosulan,1147,boltz2,Boltz-2,0.359198,0.333915,0.385934,,,,
+girdili_ve_boltz2_kosulan,1147,kite2_c1,KITE2 (3-CNN),,,,kite2_v1,-0.036036,-0.050276,-0.022087
+girdili_ve_boltz2_kosulan,1147,vina,AutoDock Vina,,,,kite2_v1,0.050857,0.021796,0.079919
+girdili_ve_boltz2_kosulan,1147,gnina,GNINA 1.3.3,,,,kite2_v1,-0.071200,-0.098227,-0.044173
+girdili_ve_boltz2_kosulan,1147,boltz2,Boltz-2,,,,kite2_v1,0.143854,0.113920,0.173496
+girdili_ve_boltz2_kosulan,1147,kite2_v1,KITE2 (ChemPLP),,,,kite2_c1,0.036036,0.022087,0.050276
+girdili_ve_boltz2_kosulan,1147,vina,AutoDock Vina,,,,kite2_c1,0.086893,0.057541,0.115955
+girdili_ve_boltz2_kosulan,1147,gnina,GNINA 1.3.3,,,,kite2_c1,-0.035164,-0.061617,-0.008428
+girdili_ve_boltz2_kosulan,1147,boltz2,Boltz-2,,,,kite2_c1,0.179890,0.150247,0.209241

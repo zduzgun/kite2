@@ -1,0 +1,45 @@
+{
+  "_not": "TASLAK. Zenodo'ya gonderilmedi (v4 guncellemesi: KITE2 ChemPLP ve 3-CNN, Vina, GNINA, Boltz-2; 26.11.2026). Yazar bilgisi kullanicidan (25.11.2026), ORCID kamusal ORCID kaydiyla dogrulandi.",
+  "metadata": {
+    "title": "KITE2 supporting data and code: known-receptor inpainting with Boltz-2 for protein-ligand docking, evaluated once on a locked time-split benchmark",
+    "upload_type": "dataset",
+    "description": "<p>Supporting record for the KITE2 manuscript. Contains the frozen protocol, the frozen engine and evaluation code (tag kite2-v1-final-freeze), the development and locked-set split of the 1512-complex time-split benchmark, the per-task results of the single locked-set run (1284 complexes, 3 seeds, 3852 tasks), the stored task rows of the comparators (AutoDock Vina, GNINA 1.3.3, and Boltz-2), the re-evaluation of the stored Boltz-2 poses on the locked set, the analysis, figure, and timing scripts and records, the Supporting Information of the manuscript (PDF), and the design and decision logs that contain the prespecified gates. The raw outputs of the locked-set run are in a companion zip file. Boltz-2 weights, prepared inputs, and PDBbind-derived data are not included. See README.md for the contents, column names, and notes on specific files.</p><p>The primary result and Figures 1 to 4 and S1 to S4 can be regenerated from the main archive alone (see reproduce/README.md in the main archive). Re-scoring the poses, re-running the engine, or re-evaluating the stored Boltz-2 predictions additionally needs inputs that are not included (prepared receptors, the Boltz-2 weights, and the stored predictions).</p>",
+    "creators": [
+      {
+        "name": "Düzgün, Zekeriya",
+        "affiliation": "Giresun University",
+        "orcid": "0000-0001-6420-6292"
+      }
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "version": "1.0.0",
+    "keywords": [
+      "molecular docking",
+      "protein-ligand complexes",
+      "Boltz-2",
+      "diffusion models",
+      "PoseBusters",
+      "time-split benchmark",
+      "reproducibility"
+    ],
+    "notes": "Files keep the original working-environment paths in scripts and logs. docs/DESIGN.md and docs/DECISIONS.md are in Turkish."
+  },
+  "upload": {
+    "dosyalar": [
+      {
+        "dosya": "kite2_supporting_data_v1.0.0.zip",
+        "sha256": "27aafd9018a841c7bbccf9720247607566644e1bd51e93d1d677c5987fb40c6c",
+        "boyut_MB": 9.75,
+        "bayt": 9751577,
+        "md5": "d0aaebf8224f026860f2d195851efe14"
+      },
+      {
+        "dosya": "kite2_locked_set_raw_outputs_v1.0.0.zip",
+        "sha256": "bf9eef0233d6052d6aadf31a550468a50caa20d41b42ffc0e2421307d1eb2503",
+        "boyut_MB": 29.53
+      }
+    ]
+  }
+}
