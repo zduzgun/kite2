@@ -1,0 +1,21 @@
+=== tests/eval (eval_venv)
+...................................                                      [100%]
+35 passed in 7.53s
+exit eval=0
+=== tests/engine -m not gpu (boltz_venv)
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+tests/engine/test_kernels.py::test_cuequivariance_imports_after_preload
+  /home/zekeriya/kite2_wsl/boltz_venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+163 passed, 12 deselected, 1 warning in 32.61s
+exit engine=0
+=== tests/boltz (boltz_venv)
+........                                                                 [100%]
+8 passed in 2.50s
+exit boltz=0
+bitti
