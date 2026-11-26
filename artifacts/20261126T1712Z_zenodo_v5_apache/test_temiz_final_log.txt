@@ -1,0 +1,41 @@
+== sha256sum -c
+214
+== recompute_primary
+locked-set complexes 1284, KITE2 task rows 3852, comparator rows 13608
+KITE2 success rate 0.4631, AutoDock Vina 0.4182, difference +0.0449, 95% CI [+0.0179, +0.0717]
+recorded     : difference +0.044912, 95% CI [+0.017913, +0.071651]
+MATCH
+EXIT=0
+== figur_veri_v4 (veri yeniden uretilir)
+C1 vaka vektörü havuz raporuyla birebir aynı
+yontem_oranlari.csv: 5 satır
+eslesik_fark.csv: 8 satır
+tohum_oranlari.csv: 15 satır
+katman_oranlari.csv: 15 satır
+katman_fark.csv: 24 satır
+uyum_matrisi.csv: 16 satır
+rmsd_egri.csv: 960 satır
+gorev_sonuc.csv: 6 satır
+secici.csv: 6 satır
+boltz2_gorev_sonuc.csv: 8 satır
+boltz2_duyarlilik.csv: 6 satır
+Boltz-2 / Kayıt 24 uyum: {"ortak_ok_gorev": 2831, "ort_fark_yeni_eksi_k24_A": -0.10617963493192316, "medyan_mutlak_fark_A": 4.854829267131322e-05, "fark_ustu_0_01_A": 175, "yeni_daha_kucuk_0_01": 158, "yeni_daha_buyuk_0_01": 17, "basari_sinifi_ayni": 2782, "yalniz_yeni_ok": 7, "yalniz_k24_ok": 42, "kilitli_kume_k24_gorev": 3852}
+KITE2 RMSD-only: 0.4766355140186916 Boltz-2 RMSD-only: 0.4771547248182762
+duyarlilik_kisitli.csv: 13 satır
+TUM DENETIMLER GECTI
+EXIT=0
+== veri karsilastirma
+AYNI boltz2_duyarlilik.csv
+AYNI boltz2_gorev_sonuc.csv
+AYNI boltz2_k24_uyum.json
+AYNI duyarlilik_kisitli.csv
+AYNI eslesik_fark.csv
+AYNI gorev_sonuc.csv
+AYNI katman_fark.csv
+AYNI katman_oranlari.csv
+AYNI ornek_suzgec.json
+AYNI rmsd_egri.csv
+AYNI secici.csv
+AYNI tohum_oranlari.csv
+AYNI uyum_matrisi.csv
+AYNI yontem_oranlari.csv

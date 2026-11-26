@@ -1,0 +1,12 @@
+All recorded-value stopifnot integrity checks PASSED.
+Wrote Figure1_engine_protocol        (180 x 114 mm)
+Wrote Figure2_accuracy               (180 x 140 mm)
+Wrote Figure3_strata_agreement       (180 x 90 mm)
+Wrote Figure4_speed                  (180 x 86 mm)
+Wrote FigureS1_valid_samples         (180 x 78 mm)
+Wrote FigureS2_pb_loss               (180 x 66 mm)
+Wrote FigureS3_pool_selectors        (180 x 84 mm)
+Wrote FigureS4_laptop_repeatability  (180 x 84 mm)
+ALL 8 FIGURES RENDERED SUCCESSFULLY.
+R EXIT=0
+ayni=24 pdf_farkli=8 diger_farkli=0

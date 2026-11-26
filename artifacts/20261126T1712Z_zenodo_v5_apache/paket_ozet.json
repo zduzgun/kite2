@@ -1,0 +1,22 @@
+{
+ "dosya": 214,
+ "toplam_bayt": 16302215,
+ "klasorler": {
+  "benchmark": 1,
+  "boltz2_locked_set": 10,
+  "code": 61,
+  "comparators": 3,
+  "docs": 2,
+  "figures": 53,
+  "LICENSE-Apache-2.0.txt": 1,
+  "LICENSE.md": 1,
+  "locked_set_analysis": 32,
+  "NOTICE": 1,
+  "protocol": 1,
+  "README.md": 1,
+  "reproduce": 2,
+  "speed_laptop": 41,
+  "splits": 3,
+  "supporting_information": 1
+ }
+}
