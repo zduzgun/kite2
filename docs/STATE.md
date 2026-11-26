@@ -1297,3 +1297,10 @@ En yeni kayıt en üsttedir.
 - Sınama (temiz klasör): `sha256sum -c` 214/214; `recompute_primary` MATCH; `figur_veri_v4` tüm denetimler geçti, 14 tablo aynı; R 4.6.2 ile 8 şekil: 24 dosya bayt düzeyinde aynı, 8 PDF metin ve görüntü aynı. Nihai zip yalnız `reproduce/README.md` ile sınanan sürümden ayrılır; nihai zip tekrar sınandı.
 - Zenodo taslağı 24539731: lisanslar `cc-by-4.0` ve `apache-2.0`, açıklamada lisans paragrafı, ana zip değişti (9.760.607 bayt, MD5 d31503b3bdcbc66d1c9726ff13765f74, SHA256 c315dfb3...; sunucudaki boyut ve MD5 yerel dosyayla aynı), ham zip yerinde (MD5 ed544c8e...). Durum `draft`, DOI yok, yayımlanmadı.
 - Açık (kullanıcı işi): kurum denetimi (TTO, SMK 121, fon koşulları) Publish'ten önce; S11 DOI yer tutucusu; ham zip içindeki `README_RAW.md` değişmedi (veri için "CC BY 4.0" doğru).
+
+
+## 26.11.2026 (ek 15): Yayın öncesi hatırlatma notu eklendi
+
+- Kullanıcı ("Hatırlatma notu ekle", kurum denetimi sorusuna yanıt): `docs/PUBLISH_ONCESI_KONTROL.md` yazıldı (yalnız depoda, Zenodo paketine girmez). Yedi madde: kurum denetimi (TTO, SMK 121, kurum fikri mülkiyet politikası, fon koşulları), DOI yer tutucusu (yayımlanınca kayıt dosyaları değişmez; yayımlamadan önce DOI ayırmak kullanıcı işi), dondurulmuş kayıtlardaki apex/kite3 ve KITE-Judge/KITE-GA adları, hedef dergi ve başlık, GNINA süresi (25,7 s karşı 22,5 s), yeni şekil ve Boltz-2 yorumunun incelenmesi, Publish. Her madde için kim, neden ve durum yazılı; taslak durumu (iki zip MD5'i, iki lisans) belgenin başında.
+- Bellek: `kite2-zenodo-publish-oncesi.md` ve `MEMORY.md` satırı eklendi; sonraki oturumlar Zenodo, DOI, depo açma, makale gönderme ya da lisans konusu açılınca maddeleri hatırlatır.
+- Değişmeyenler: kod, paket, Zenodo taslağı ve makale dosyaları değişmedi; Publish ve DOI ayırma yapılmadı.
