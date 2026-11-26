@@ -2,6 +2,15 @@
 
 En yeni karar en üsttedir. KITE kararları `legacy_kite/docs/decisions/DECISIONS.md` içindedir.
 
+## 26.11.2026 ADR-K2-30: Depoya Apache-2.0 lisansı eklendi (telif sahibi Zekeriya Düzgün); depo özel kalır
+
+Kullanıcı sorusu (26.11.2026): "MIT mi apache mi ekleyelim?" Claude önerisi ve uygulaması: **Apache-2.0**. Kullanıcı başka bir lisans isterse `LICENSE`, `NOTICE` ve README "License" bölümü tek commit'le değiştirilir.
+
+- **Gerekçe.** (1) Kullanıcı aynı konuda daha önce karar vermişti: KITE ve kite-judge Apache-2.0 (kullanıcı kararı 08.10.2026, gerekçe: bilimsel etki ve yayın, OSI onaylı, patent hakkı devri; `legacy_kite/docs/DESIGN_D_PACKAGE.md` bölüm 4) ve `NOTICE` telif sahibi "Zekeriya Düzgün" (kullanıcı kararı 09.10.2026). (2) KITE2'ye kopyalanan kod (`src/kite2/score/`, `src/legacy_eval/`, `legacy_kite/`) zaten bu eski projeden gelir, yani aynı lisansta kalır; MIT seçilseydi aynı yazarın kodu iki lisansa bölünürdü. (3) Boltz (MIT) ve alphafold3-pytorch (MIT) Apache-2.0 ile uyumludur; MIT dosyaları kendi telif bildirimini ve lisans metnini korur (`src/kite2/engine/BOLTZ_LICENSE`). MIT'nin artısı yalnız sadelik ve Boltz ile aynı lisans olmasıdır; bunlar yukarıdakileri aşmadı.
+- **Dosyalar.** `LICENSE`: Apache-2.0 metni, kite-judge 2.0.0'ın `package/LICENSE` dosyasından bayt bayt (SHA256 0d542e0c...; ek bölümü "APPENDIX" yok, hüküm metni 1-9 tam). `NOTICE`: telif satırı, Boltz ve alphafold3-pytorch MIT bildirimleri, yayımlanmış parametre tabloları (Huey 2007, Clark 1989), ChemPLP kaynağı, eski projeden kopyalanan kod.
+- **Ne değişmedi.** ADR-K2-16 geçerli: GitHub deposu ÖZEL kalır ve herkese açılmaz; lisans dosyası depoyu açmaz. Zenodo kaydı ADR-K2-27 uyarınca CC BY 4.0 olarak kalır (kayıt paketi bu karardan etkilenmedi).
+- **Açık (kullanıcı işi).** (a) Kurum denetimi: eski karar ilk dış paylaşımdan önce TTO, SMK 121 ve kurum fikri mülkiyet politikası ile varsa fon koşullarının kullanıcı tarafından kontrol edilmesini şart koşmuştu (`DESIGN_D_PACKAGE.md`); bu kontrol KITE2 için ayrıca teyit edilmedi ve depo herkese açılmadan önce yapılmalıdır. (b) Zenodo kaydındaki kodun Apache-2.0 ile de sunulup sunulmayacağı; kayıt şu an CC BY 4.0 yazar ve yalnız Boltz'dan türeyen kod için MIT'yi korur (ek paket ve taslak güncellemesi gerektirir).
+
 ## 26.11.2026 ADR-K2-29: Makalede yalnız KITE2, Vina, GNINA ve Boltz-2; KITE2 iki satırlı (ChemPLP ve üçlü CNN seçimi); Boltz-2 kilitli kümede yeniden değerlendirildi
 
 Kullanıcı kararı (26.11.2026): "makalede diğer kite modellerine yer vermiyoruz. sadece kite2 vina ve boltz2. boltz2 yürüttüğümüz fbench verileri vardı. onlar ile bizim kite2 yi kıyaslayacağız. bir de vina ve gninayı ekleyelim. kite2 de skorlamayı gnina 3lü skorlama ile yapalım. ona göre kodumuzu güncelleyelim." İki ayrıntı sorusuna kullanıcı yanıtı: KITE2 için "iki KITE2 satırı", Boltz-2 için "PoseBusters'ı yeniden koş".
