@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+root=$(cd -- "${0%/*}" && pwd -P)
+directories=()
+for arg in "$@"; do
+    case "$arg" in -L*) directories+=("${arg#-L}");; esac
+done
+args=()
+for arg in "$@"; do
+    if [[ "$arg" == -l:* ]]; then
+        for directory in "${directories[@]}"; do
+            candidate="$directory/${arg#-l:}"
+            if [[ -f "$candidate" ]]; then
+                arg="$candidate"
+                break
+            fi
+        done
+    fi
+    args+=("$arg")
+done
+exec "$root/zig/zig" cc "${args[@]}"

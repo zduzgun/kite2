@@ -1,0 +1,16 @@
+== 20261126T184000Z_apex-support 2026-11-27T14:22:40+03:00
+SHA256SUMS satir: 94507
+sha256sum -c cikis=0 hata_satiri=0
+== doctor --verify-weights
+{
+  "status": "ok",
+  "python": "/home/zekeriya/kite2_wsl/work/20261126T184000Z_apex-support/KITE2 Linux/runtime/python/bin/python3.11",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "bf16": true,
+  "weight_sha256": "a58bdca220baaf408930ad0d6f234baf805d9abad36cba8aafbf92c0b22ca6e6",
+  "full_weight_check": true
+}
+doctor cikis=0
+== bitti 2026-11-27T14:23:08+03:00

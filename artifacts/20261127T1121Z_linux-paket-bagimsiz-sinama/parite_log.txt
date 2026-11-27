@@ -1,0 +1,127 @@
+== basladi 2026-11-27T14:25:24+03:00 | depo HEAD 053d066 | etiket 0cc32c5
+
+== 0. paketteki motor kaynagi ile etiket
+-- 20261126T174926Z_linux-prototip
+{
+ "etiket": "kite2-v1-final-freeze",
+ "ayni_dosya": 55,
+ "farkli_dosya": [],
+ "etikette_olmayan_dosya": [],
+ "etiketteki_ama_pakette_olmayan": [],
+ "etiketteki_ama_pakette_olmayan_sayi": 0
+}
+-- 20261126T184000Z_apex-support
+{
+ "etiket": "kite2-v1-final-freeze",
+ "ayni_dosya": 53,
+ "farkli_dosya": [
+  "src/kite2/engine/dock.py",
+  "src/kite2/engine/writer.py"
+ ],
+ "etikette_olmayan_dosya": [],
+ "etiketteki_ama_pakette_olmayan": [],
+ "etiketteki_ama_pakette_olmayan_sayi": 0
+}
+
+== 1. agirlik tensorleri (paket onbellegi ile resmi ckpt)
+orijinal ckpt sha256: 090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1
+paket receipt.json: {
+ "source_checkpoint": "/home/zekeriya/kite2_wsl/cache/boltz/boltz2_conf.ckpt",
+ "source_checkpoint_sha256": "090e82ac8c92f5e943fa1b39e7410a44027bea7243c0bbb3caa67a77fc1428e1",
+ "tensors": 5102,
+ "dtypes": [
+  "torch.float32"
+ ],
+ "files": {
+  "state_dict.pt": {
+   "sha256": "a58bdca220baaf408930ad0d6f234baf805d9abad36cba8aafbf92c0b22ca6e6",
+   "bytes": 2085935749,
+   "mtime_ns": 1792559512594642106
+  },
+  "hparams.pt": {
+   "sha256": "bc713f0ff806b1d6053db44680900b8d79dca78dde7c1559535d45ec787f58e6",
+   "bytes": 17965,
+   "mtime_ns": 1792559512598614330
+  }
+ }
+}
+anahtar sayisi orijinal/paket: 5102 5102
+yalniz orijinalde: [] | yalniz pakette: [] | farkli tensor: [] | sayi: 0
+hparams tipleri: dict dict
+hparams esit: True
+{"tensor_sayisi": 5102, "tum_tensorler_esit": true, "hparams_esit": true, "ESIT": true}
+cikis=0
+
+== 2. girdiler (depo BENCH_F dev vakalari)
+10QH hazir [-10.1845, 20.0895, 3.5809999999999995] [17.865000000000002, 14.949000000000002, 17.906]
+9PSQ hazir [14.143, -16.705, -6.005] [21.582, 17.766000000000002, 16.03]
+tarama ligandlari: ['10QH.sdf', '9PSQ.sdf']
+-- config.txt 10QH
+# Pocket centers and full side lengths in Angstroms
+center_x = -10.1845
+center_y = 20.0895
+center_z = 3.5809999999999995
+size_x = 17.865000000000002
+size_y = 14.949000000000002
+size_z = 17.906
+
+== 3. referans kosular (depo motoru)
+referans dock 10QH cikis=0
+referans dock 9PSQ cikis=0
+referans screen cikis=0
+
+== 4. paket kosulari (10QH agsiz: unshare -rn, yeni ag ad alani)
+-- ag ad alani arayuzleri:
+lo: 
+paket dock 10QH (agsiz) cikis=0 sure=45 s
+paket dock 9PSQ cikis=0
+paket screen cikis=0
+
+== 5. karsilastirma (poses.sdf bayt + result.json bilimsel alanlar)
+{"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "ad62146a4889c84f", "etiket": "dock-10QH-agsiz", "ESIT": true}
+-> 0
+{"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "be4d8957e0be48a3", "etiket": "dock-9PSQ", "ESIT": true}
+-> 0
+{"etiket": "screen-10QH-2ligand", "tur": "screen", "ozet_ayni": false, "ozet_farklari": ["[0]/box: /home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/in != /home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/pk"], "ligandlar": {"10QH": {"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "dd2694edaa43e4b4"}, "9PSQ": {"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "de61e2faf2703b5d"}}, "ESIT": false}
+-> 1
+-- onceki oturumda depo motoruyla alinan 10QH referansi (artifacts/20261126T1700Z_readme_duman) ile paket:
+{"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "ad62146a4889c84f", "etiket": "dock-10QH-onceki-referans", "ESIT": true}
+-> 0
+
+== 6. olumsuz denemeler
+KITE2: /home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/neg/eksik_alan.txt: missing size_z
+eksik size_z cikis=2
+KITE2: /home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/neg/negatif.txt:5: use finite centers and positive sizes in Angstroms
+negatif size cikis=2
+KITE2: [Errno 17] File exists: '/home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/neg/o_var'
+var olan --out cikis=2
+KITE2: Required input not found: /home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/neg/pdbqtsiz/receptor.pdbqt
+receptor.pdbqt yok cikis=2
+                  [--seed SEED]
+kite2 dock: error: argument --seed: invalid int value: 'abc'
+gecersiz tohum cikis=2
+
+== 7. apex-support (ayri kopya)
+apex-support 10QH cikis=0
+drwxr-xr-x  3 zekeriya zekeriya 4096 Nov 27 14:29 .
+drwxr-xr-x 11 zekeriya zekeriya 4096 Nov 27 14:29 ..
+drwxr-xr-x  2 zekeriya zekeriya 4096 Nov 27 14:29 .kite2-inputs
+-rw-r--r--  1 zekeriya zekeriya 8360 Nov 27 14:29 poses.sdf
+-rw-r--r--  1 zekeriya zekeriya 4749 Nov 27 14:29 result.json
+{'status': 'ok', 'seed': 20261201, 'n_valid': 4, 'exit_code': 0, 'mode': None, 'config_sha': 'afeab6e5b8c766d736e08f1ac35d7946a4610cc320aa8e8926e67d9e581ded42'}
+anahtarlar: ['boltz_source_sha256', 'build', 'config', 'config_sha', 'crop', 'exit_code', 'exported_pose_count', 'inputs', 'kite2_version', 'n_valid', 'operation', 'samples', 'scoring', 'seed', 'status', 'timings_s', 'wall_s_in_process']
+config: {'rescore': 'none', 'refine': 'none', 'diffusion_samples': 10, 'sampling_steps': 30, 'guidance': 'physical', 'mode': 'inpaint'}
+referans rescore=none cikis=0
+apex poz: 4 | referans poz: 4
+apex SD alanlari: ['KITE2_CONFIG_SHA', 'KITE2_MODE', 'KITE2_OPERATION', 'KITE2_SAMPLE', 'KITE2_SEED', 'KITE2_VERSION']
+referans SD alanlari: ['KITE2_CONFIG_SHA', 'KITE2_MODE', 'KITE2_RANK', 'KITE2_RANK_BY', 'KITE2_SAMPLE', 'KITE2_SCORE', 'KITE2_SEED', 'KITE2_VERSION', 'complex_plddt', 'confidence_score', 'fixed_x0_rmsd', 'iptm', 'ligand_iptm', 'ligand_plddt']
+apex'te ChemPLP/guven alani var mi: []
+ornek basina en buyuk koordinat farki (A): [('0', 0.0), ('1', 0.0), ('6', 0.0), ('8', 0.0)]
+{"apex_poz": 4, "referans_poz": 4, "tum_koordinatlar_bayt_ayni": true, "en_buyuk_fark": 0.0}
+apex karsilastirma cikis=0
+-- apex paketinde normal dock (10QH) referansla:
+apex paketi dock cikis=0
+{"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "ad62146a4889c84f", "etiket": "ax-dock-10QH", "ESIT": true}
+-> 0
+
+== bitti 2026-11-27T14:30:34+03:00

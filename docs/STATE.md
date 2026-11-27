@@ -1304,3 +1304,24 @@ En yeni kayıt en üsttedir.
 - Kullanıcı ("Hatırlatma notu ekle", kurum denetimi sorusuna yanıt): `docs/PUBLISH_ONCESI_KONTROL.md` yazıldı (yalnız depoda, Zenodo paketine girmez). Yedi madde: kurum denetimi (TTO, SMK 121, kurum fikri mülkiyet politikası, fon koşulları), DOI yer tutucusu (yayımlanınca kayıt dosyaları değişmez; yayımlamadan önce DOI ayırmak kullanıcı işi), dondurulmuş kayıtlardaki apex/kite3 ve KITE-Judge/KITE-GA adları, hedef dergi ve başlık, GNINA süresi (25,7 s karşı 22,5 s), yeni şekil ve Boltz-2 yorumunun incelenmesi, Publish. Her madde için kim, neden ve durum yazılı; taslak durumu (iki zip MD5'i, iki lisans) belgenin başında.
 - Bellek: `kite2-zenodo-publish-oncesi.md` ve `MEMORY.md` satırı eklendi; sonraki oturumlar Zenodo, DOI, depo açma, makale gönderme ya da lisans konusu açılınca maddeleri hatırlatır.
 - Değişmeyenler: kod, paket, Zenodo taslağı ve makale dosyaları değişmedi; Publish ve DOI ayırma yapılmadı.
+
+## 26.11.2026: KITE2 v1 çevrimdışı Linux prototipi
+
+- Kullanıcı klasör destekli küçük başlatıcı, PDB/SDF ve Apex uyumlu cep config.txt ile Linux prototipi istedi. Yerel teslim 20261126T174926Z_linux-prototip artefaktında. Başlatıcı 336.840 bayt. Model, Python/CUDA ortamı, kimyasal veri ve çalışma dizini WSL yerel diskte. Hazır reseptör PDBQT ChemPLP için cep dosyasının yanında aranıyor.
+- Ubuntu 24.04.5 WSL2 ve RTX 4070 Laptop GPU'da ağ kapalı kabul geçti. Paket boşluklu başka bir konuma bağlandı ve sistem Python'u, referans ortamı ve proje dizini gizlendi. Dondurulmuş 1c0f02f ve tohum 20261201 ile dock 2/2, screen 2/2, 27/27 poz SDF bayt eşliği. Puanlar, örnek sırası ve Top1 aynı. Çıkış 0. Model SHA256 ve 94.507 paket girdisi doğrulandı. Apex örneğinin config.txt alanları aynı cep değerlerine çevrildi.
+- Kayıt ve çalıştırma örnekleri: [SONUC.md](../artifacts/20261126T174926Z_linux-prototip/SONUC.md) ve [PARITY.json](../artifacts/20261126T174926Z_linux-prototip/PARITY.json).
+
+## 26.11.2026: KITE2 Apex destek modu
+
+- Yerel Linux paketinin ayrı bir kopyasına apex-support komutu eklendi. Sabit Boltz-2 örneklemesi ve kimyasal filtre ile üretim sırasındaki pozları döndürüyor. Güven, ChemPLP ve KITE2 sıralaması kapalı.
+- 5V8O / 8ZM ağsız pilotunda KITE2 10 poz verdi. Dondurulmuş örnekleyiciyle poz blokları ve normal dock ile screen için önceki SDF kayıtları eşleşti. Apex+ 96 + 10 pozu üç CNN ile skorladı. Bağımsız skor doğrulamasında 10/10 KITE2 pozunun üç poz ve üç afinite skoru FP32 düzeyinde eşleşti.
+- [Paket ve kabul kaydı](../artifacts/20261126T184000Z_apex-support/SONUC.md).
+
+
+## 27.11.2026: Codex'in Linux paketi bağımsız sınandı ve kayıtları işlendi
+
+- Kullanıcı ("Evet, sına ve commit et"): Codex'in 26.11'deki çevrimdışı Linux paketi (`artifacts/20261126T174926Z_linux-prototip`, başlatıcı `kite2` 336.840 bayt, paket ~11 GB WSL'de) ve `apex-support` kopyası (`artifacts/20261126T184000Z_apex-support`) bağımsız sınandı; Codex'in STATE bölümleri (yukarıdaki iki 26.11.2026 kaydı) ve üç artefakt klasörü bu commit'le depoya işlendi. Paket, başlatıcı ikilisi ve `.lnk` kısayolları git dışı kaldı (ikili ve 11 GB paket; yeniden üretim kaynakları klasörlerde).
+- Sınama klasörü `artifacts/20261127T1121Z_linux-paket-bagimsiz-sinama/` (`SONUC.md`, betikler, günlükler). Sonuç: hiçbir sınamada fark çıkmadı. İki pakette `sha256sum -c` 94.507 dosya 0 hata, `doctor --verify-weights` tam geçti; temel paketteki motor kaynağı (55 dosya) `kite2-v1-final-freeze` ile bayt bayt aynı, apex kopyasında yalnız `dock.py` ve `writer.py` farklı; paket ağırlık önbelleği resmî `boltz2_conf.ckpt` ile 5.102 tensörde eşit.
+- Eşlik (girdiler depodaki dev vakalarından yeniden kuruldu, referans depo motoru, tohum 20261201): `dock` 10QH (yeni ağ ad alanında, yalnız `lo`) ve 9PSQ, `screen` (10QH ve 9PSQ ligandları) `poses.sdf` ve `result.json` bakımından referansla aynı; 10QH çıktısı önceki oturumdaki depo motoru referansıyla ve Codex'in `PARITY.json` SHA256'larıyla da aynı. Olumsuz denemeler (eksik veya negatif cep, var olan `--out`, eksik PDBQT, geçersiz tohum) çıkış 2 ve açık iletiyle reddedildi. `apex-support` 10QH: 4 poz, depo motorunun `rescore: none` çıktısıyla örnek örnek bayt eşit, ChemPLP, güven, sıra ve skor alanı yok.
+- Başlatıcı `launcher.rs`'den yeniden derlendi: aynı boyut, yalnız 6 bayt farklı (rustc'nin rastgele geçici klasör adı); kaynak ve betik karmaları Codex'in kayıtlarıyla aynı. Depodaki `src` ve `configs` etiketle aynı (0 dosya farkı).
+- Sınırlar: iki dev vakası ve iki ligandlık tarama; başka GPU ve sürücü yok; Codex'in tam yalıtımı (sistem Python'u gizleme, başka konuma taşıma) tekrarlanmadı; hız ölçümü yok; Apex+ CNN skorlama tarafı sınanmadı. `apex-support` KITE2'nin dondurulmuş seçimini kapatır, makale sonuçlarına girmez.

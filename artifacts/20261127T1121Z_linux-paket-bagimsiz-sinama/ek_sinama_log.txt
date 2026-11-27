@@ -1,0 +1,41 @@
+== 1. tarama karsilastirmasi (baslangic olayi yol alanlari disarida)
+{"etiket": "screen-10QH-9PSQ", "tur": "screen", "ozet_ayni": true, "ozet_farklari": [], "ligandlar": {"10QH": {"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "dd2694edaa43e4b4"}, "9PSQ": {"poses_sdf_ayni": true, "result_json_ayni": true, "farklar": [], "poses_sha256": "de61e2faf2703b5d"}}, "ESIT": true}
+-> 0
+-- screen_summary.jsonl (aday), yol alanlari kisaltilmis
+{"event": "start", "receptor": "/home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/inputs/10QH/receptor.pdb", "box": "/home/zekeriya/kite2_wsl/work/20261127T1121Z_linux_sinama/pk-screen/.kite2-inputs/box.json", "ligands": "/home/zekeriya/kite2_wsl/work/
+{"event": "ligand", "name": "10QH", "status": "ok", "exit_code": 0, "wall_s": 18.129, "top1_score": 0.5300984978675842}
+{"event": "ligand", "name": "9PSQ", "status": "ok", "exit_code": 0, "wall_s": 17.513, "top1_score": 0.5014686584472656}
+{"event": "end", "ligands": 2, "total_s": 44.34}
+
+== 2. baslatici ve betik karmalari
+d851ae201903d69ac8ca7b849c20129dbd7d9873e17dfad04eef3e71ace944c2  /home/zekeriya/kite2_wsl
+d851ae201903d69ac8ca7b849c20129dbd7d9873e17dfad04eef3e71ace944c2  /home/zekeriya/kite2_wsl
+launcher.rs (depo) : 5fc0579ef0d29f363b8a2c52d480a1285c93fb39dc5971d6ef3d909811ab8a45
+launcher.rs (kayit)  : 5fc0579ef0d29f363b8a2c52d480a1285c93fb39dc5971d6ef3d909811ab8a45
+portable_cli.py (depo, temel paket kaydi): 30355a8f0ad14972c7fd8c9b8ceec3b7f76288c403a527a659d6fc96cc471611
+portable_cli.py (temel paket worker)     : 30355a8f0ad14972c7fd8c9b8ceec3b7f76288c403a527a659d6fc96cc471611
+portable_cli.py (apex paketi worker)     : 7a008dda1c78f3c9ad5007ea53e1d78b6406ec51645e7b41bef0b117bc1eadac
+-- ELF ayrintilari
+/home/zekeriya/kite2_wsl/work/20261126T174926Z_linux-prototip/KITE2 Linux/kite2: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.0.0, stripped
+-- dinamik bagimliliklar (temel paket)
+	linux-vdso.so.1 (0x00007ab132677000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ab132200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ab132679000)
+
+== 3. launcher.rs'den yeniden derleme (ayni rustc bayraklari ve paketin zigcc'si)
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+derleme cikis=0
+kalan rustc gecici klasoru: 0
+336840 bayt (yeniden derlenen)
+336840 bayt (paketteki)
+yeniden derlenen : 58fbc4a54ec12de78e9524c525707bb490a00b6105c8c3273659bd29c36612a6
+paketteki        : d851ae201903d69ac8ca7b849c20129dbd7d9873e17dfad04eef3e71ace944c2
+SONUC: bayt bayt ayni DEGIL; farkli bayt sayisi: 6
+ilk farklar (ofset, yeniden derlenen, paketteki; sekizlik):
+  4203 157 104
+  4204 103 101
+  4205 107 151
+  4206 117 115
+  4207 131 111
+  4208  70 153
+== bitti

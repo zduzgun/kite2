@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "apex_config": "/mnt/d/BULUT_DEPO/PROJE/2026/DOCKING_ALGORITHM_PROJECT/KITE_project/KITE3_PRODUCT/deliveries/kite-apex-1.0-hazirlik-20261125/rc24-temelli-1.0.0-rc.1-20261126/ornek-toplu-apex/reseptor/config.txt",
+  "parsed": {
+    "center_A": [
+      44.204,
+      3.964,
+      -19.684
+    ],
+    "size_A": [
+      20.0,
+      20.0,
+      20.0
+    ]
+  }
+}

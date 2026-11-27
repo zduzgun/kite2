@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "frozen_commit": "1c0f02fc6f3fa5c226f60d5c89f1ecdaed4ab6c8",
+  "seed": 20261201,
+  "cases": [
+    {
+      "case": "dock-10QH",
+      "status": "ok",
+      "sdf_sha256": "ad62146a4889c84ff38786cd70bf9d1218b1a4f3a2b1e60e38fd9c8372220b3e",
+      "poses": 4,
+      "top1_sample": 0,
+      "config_sha": "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0",
+      "scientific_json_equal": true
+    },
+    {
+      "case": "dock-9PSQ",
+      "status": "ok",
+      "sdf_sha256": "be4d8957e0be48a3c8e627cb5df4009a267639e16d1fe794b1f14de20cf0e5c7",
+      "poses": 10,
+      "top1_sample": 1,
+      "config_sha": "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0",
+      "scientific_json_equal": true
+    },
+    {
+      "case": "screen/10QH",
+      "status": "ok",
+      "sdf_sha256": "dd2694edaa43e4b489ab89a56790e0fd0ac4756da1a0e3889dc854eacaf5ab1a",
+      "poses": 4,
+      "top1_sample": 0,
+      "config_sha": "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0",
+      "scientific_json_equal": true
+    },
+    {
+      "case": "screen/10QV",
+      "status": "ok",
+      "sdf_sha256": "6de0989a8aaa1d2cd4a83b7baae405da9cbf72375d2ff1187068033a19dfbf78",
+      "poses": 9,
+      "top1_sample": 0,
+      "config_sha": "c3f959b7c4f8dd8e4a728b1bacb849695d32862e597babf0a08cdc2811267ea0",
+      "scientific_json_equal": true
+    }
+  ],
+  "poses": 27,
+  "screen_summary_equal": true,
+  "candidate_diagnostics": {
+    "status": "ok",
+    "python": "/tmp/kite2-portable-ZecLB506/KITE2 sirket ici/runtime/python/bin/python3.11",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16": true,
+    "weight_sha256": "a58bdca220baaf408930ad0d6f234baf805d9abad36cba8aafbf92c0b22ca6e6",
+    "full_weight_check": true
+  },
+  "candidate_isolation": [
+    "Bundled root: /tmp/kite2-portable-ZecLB506/KITE2 sirket ici",
+    "Host Python: hidden",
+    "Reference environment: hidden",
+    "Project directory: hidden",
+    "Network: loopback down; no route"
+  ],
+  "reference_network": "lo               DOWN           00:00:00:00:00:00 <LOOPBACK>",
+  "launcher_bytes": 336840,
+  "launcher_sha256": "d851ae201903d69ac8ca7b849c20129dbd7d9873e17dfad04eef3e71ace944c2",
+  "excluded_result_fields": [
+    "inputs (paths only, presence equals)",
+    "timings_s",
+    "wall_s_in_process",
+    "rescore.setup_s",
+    "rescore.total_s"
+  ]
+}
