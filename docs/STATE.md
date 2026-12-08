@@ -2,6 +2,13 @@
 
 En yeni kayıt en üsttedir.
 
+## 08.12.2026: MN5 kota başlatıcısı ve büyük Slurm dökümü
+
+- `kota.cmd` önce `awk: Argument list too long` hatası verdi. Canlı `sacct` dökümü 3.009 satır ve 147.211 bayttı. `tools/mn5/kota.sh` üç sorguyu geçici dosyalardan satır satır okuyor. `squeue -r` dizi elemanlarını ayrı sayıyor. Windows başlatıcısı alt betiğin çıkış kodunu iletiyor.
+- Resmi kalan `bsc_acct` üzerinden hesaplanıyor. `CPUTimeRAW` toplamı ayrı gösteriliyor. 8 Aralık resmi anlık görüntüsünde ACC 174.440 ve GPP 9.910 çekirdek-saat kaldı. GPU-saat karşılığı yalnız ACC satırında veriliyor.
+- Doğrulama: `bash -n tools/mn5/kota.sh` geçti. Windows'ta `kota.cmd` ve `kota.cmd --detay` kod 0 döndürdü, ayrıntı 3.009 satır. Geçersiz SSH hedefinde başlatıcı kod 2 döndürdü. Sentetik 5.001 satır, boş sonuç, tahsis bulunmayan bölüm ve üç sorgu hatası sınandı. MN5'e hesaplama işi gönderilmedi.
+- Windows çalışma kopyası SHA-256: `kota.cmd` `9b1f71484e5e2722e414b2e27f09d377e31fa078e82273c1aa13f2966f696586`, `tools/mn5/kota.sh` `0cf7e2247d777a851145bdd8cbddb8726bb4587603abbc7c1d15262a513bceea`.
+
 ## 26.10.2026: Revizyon talimatı (KITE_JCIM_Claude_Revizyon_Talimati_2026-10-26) uygulandı; GNINA Vina-14 kontrolü
 
 - Değişiklik raporu: `yayin/1-JCIM/08_revizyon_talimatı/DEGISIKLIK_RAPORU_2026-10-26.md` (R01-R23). Yedekler `*.talimat26_oncesi_yedek.md`; betikler `duzeltme_talimat26_p0.py`, `_sure.py`, `_vina14.py`, `_ozet.py`, `kaynak_ekle_numarala.py` (makale klasöründe).
