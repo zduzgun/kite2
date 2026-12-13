@@ -326,3 +326,7 @@ The engine is a thin fork of Boltz-2. The installed `boltz==2.2.1` package is im
 6. McNutt AT, Francoeur P, Aggarwal R, et al. GNINA 1.0: molecular docking with deep learning. J Cheminform 2021, 13(1), 43. https://doi.org/10.1186/s13321-021-00522-2
 7. McNutt AT, Li Y, Meli R, Aggarwal R, Koes DR. GNINA 1.3: the next increment in molecular docking with deep learning. J Cheminform 2025, 17(1), 28. https://doi.org/10.1186/s13321-025-00973-x
 8. Nelder JA, Mead R. A simplex method for function minimization. Comput J 1965, 7(4), 308-313. https://doi.org/10.1093/comjnl/7.4.308
+
+## Acknowledgments
+
+We thank the [Boltz-2](https://github.com/jwohlwend/boltz) team and the [`alphafold3-pytorch`](https://github.com/lucidrains/alphafold3-pytorch) contributors for releasing their biomolecular diffusion architectures openly under the MIT License. We also thank the [PoseBusters](https://github.com/maabuu/posebusters), [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina), [GNINA](https://github.com/gnina/gnina), [RDKit](https://github.com/rdkit/rdkit), [ColabFold](https://github.com/sokrypton/ColabFold), and [wwPDB](https://www.wwpdb.org) teams for making their validation tools, baseline engines, and structural archives openly available to the community, as well as the Barcelona Supercomputing Center (BSC-CNS, MareNostrum 5) and TÜBİTAK ULAKBİM (TRUBA) for high-performance GPU computing resources.
