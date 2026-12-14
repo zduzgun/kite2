@@ -326,3 +326,30 @@ The engine is a thin fork of Boltz-2. The installed `boltz==2.2.1` package is im
 6. McNutt AT, Francoeur P, Aggarwal R, et al. GNINA 1.0: molecular docking with deep learning. J Cheminform 2021, 13(1), 43. https://doi.org/10.1186/s13321-021-00522-2
 7. McNutt AT, Li Y, Meli R, Aggarwal R, Koes DR. GNINA 1.3: the next increment in molecular docking with deep learning. J Cheminform 2025, 17(1), 28. https://doi.org/10.1186/s13321-025-00973-x
 8. Nelder JA, Mead R. A simplex method for function minimization. Comput J 1965, 7(4), 308-313. https://doi.org/10.1093/comjnl/7.4.308
+
+
+---
+
+## License, Commercial Use, Citation & Trademark
+
+### License
+
+KITE2 is prepared for release under the [Apache License, Version 2.0](LICENSE) (`SPDX-License-Identifier: Apache-2.0`). The license permits academic and commercial use, modification, and redistribution subject to its terms.
+
+Third-party software, model weights, datasets, and other materials retain their respective upstream licenses. See [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component-level details.
+
+> **Repository Status:** Currently a private research repository (`zduzgun/kite2`) prepared under `Apache-2.0` pending manuscript submission and institutional release confirmation. Official `Boltz-2 v2.2.1` code and weights retain the upstream `MIT` License (`NOTICE`).
+
+### Citation
+
+If you use KITE2 in scientific research, please cite the software release ([`CITATION.cff`](CITATION.cff)) and associated publication as good scientific practice.
+
+### Commercial use
+
+Commercial use of the Apache-2.0-licensed software does not require a separate commercial agreement.
+
+Optional enterprise support, custom integrations, and managed deployment services may be offered separately under independent agreements.
+
+### Trademark
+
+The Apache-2.0 software license does not grant rights to use `KITE`, `KITE Studio`, `KITE Apex`, `KITE Affinity`, or `AssayHub` names, logos, or branding beyond reasonable nominative attribution permitted by applicable law and Section 6 of the license. See [`TRADEMARK_POLICY.md`](TRADEMARK_POLICY.md).

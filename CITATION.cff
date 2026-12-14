@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "KITE2: Pocket-Aware Protein-Ligand Docking with a Fixed-Receptor Boltz-2 Sampler"
+message: "If you use this software or resource in scientific research, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/zduzgun/kite2"
+abstract: "Pocket-aware protein-ligand redocking combining fixed-receptor Boltz-2 reverse diffusion sampling with local ChemPLP Nelder-Mead refinement."
+authors:
+  - family-names: "Düzgün"
+    given-names: "Zekeriya"
+    orcid: "https://orcid.org/0000-0001-6420-6292"
+    affiliation: "Department of Medical Biology, Faculty of Medicine, Giresun University, Giresun, Türkiye"
