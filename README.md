@@ -14,7 +14,7 @@ A kite flies freely but is tied to a fixed point on the ground. In KITE2 the lig
 | **Output** | Ranked poses (`poses.sdf`) and a task record (`result.json`) |
 | **Success criterion** | Heavy-atom RMSD ≤ 2.0 Å to the crystal ligand and PoseBusters valid |
 | **Status** | Engine frozen as `kite2_v1` (tag `kite2-v1-final-freeze`, 2026-11-23). Evaluated once on a locked benchmark. Manuscript in preparation. |
-| **Access** | Private research repository (`zduzgun/kite2`). Licensed under the Apache License 2.0, see [License](#license-and-third-party-code). |
+| **Access** | Public research repository [zduzgun/kite2](https://github.com/zduzgun/kite2). See [License and third-party code](#license-and-third-party-code). |
 
 Author: Zekeriya Düzgün, Giresun University.
 
@@ -298,7 +298,7 @@ The rules for contributors and coding agents are in `AGENTS.md` (Turkish). Read,
 - The crystal ligand is never an input of the search. It is used only for evaluation.
 - Data folders (`data/`, `baselines/`, `legacy_kite/`, `third_party/`, `literature/`) are read-only. New outputs go to `artifacts/<UTC stamp>_<name>/`, and old experiment folders are not deleted.
 - Every setting that Boltz-2 does not define is tagged `# DEV_TUNED` or `# SOURCE_GAP` in the code and listed in `docs/DESIGN.md`, section 9.
-- Each finished task updates `docs/STATE.md`, and significant decisions become an ADR. Commits are pushed to the private remote with a plain `git push origin main` (no force, no history rewriting, no public mirror).
+- Each finished task updates `docs/STATE.md`, and significant decisions become an ADR. Commits are pushed to the public repository with a plain `git push origin main` (no force pushes or history rewriting).
 
 ## Scope and limitations
 
@@ -312,7 +312,7 @@ The rules for contributors and coding agents are in `AGENTS.md` (Turkish). Read,
 
 ## License and third-party code
 
-The code and documents of this repository are licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE)), Copyright 2026 Zekeriya Düzgün. This is the license of the earlier in-house docking project, from which parts of the code were copied. The repository itself stays private, and the license text does not make it public. The supporting record on Zenodo (not yet published) licenses its software under Apache-2.0 and its data and documents under CC BY 4.0, as its `LICENSE.md` states (ADR-K2-27 and ADR-K2-31).
+The code and documents of this repository are licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE)), Copyright 2026 Zekeriya Düzgün. This is the license of the earlier in-house docking project, from which parts of the code were copied. The supporting record on Zenodo (not yet published) licenses its software under Apache-2.0 and its data and documents under CC BY 4.0, as its `LICENSE.md` states (ADR-K2-27 and ADR-K2-31).
 
 The engine is a thin fork of Boltz-2. The installed `boltz==2.2.1` package is imported unchanged, and only the functions that must differ are copied into `src/kite2/engine/` with every change marked `# KITE2:`. Boltz is released under the MIT License, which is compatible with Apache-2.0 and stays in force for the Boltz-derived files. Its license text and copyright notice are kept in `src/kite2/engine/BOLTZ_LICENSE` and `third_party/boltz-2.2.1/LICENSE`. The diffusion sampler follows code that the Boltz source takes from `alphafold3-pytorch` (MIT). [`NOTICE`](NOTICE) lists these attributions together with the published parameter tables that the scoring module uses. Boltz-2 model weights are not redistributed here. AutoDock Vina and GNINA are used only as comparators and are not included.
 
